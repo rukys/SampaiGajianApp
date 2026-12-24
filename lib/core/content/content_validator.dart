@@ -1,0 +1,369 @@
+import 'choice.dart';
+import 'city_price.dart';
+import 'content_bundle.dart';
+import 'content_files.dart';
+import 'content_ids.dart';
+import 'content_problem.dart';
+import 'content_validation_options.dart';
+import 'day_phase.dart';
+import 'ending_type.dart';
+import 'event_card.dart';
+import 'event_conditions.dart';
+import 'level_definition.dart';
+import 'player_text_rules.dart';
+import 'reference_source.dart';
+import 'stat_effects.dart';
+
+const _minChoicesPerCard = 2;
+const _maxChoicesPerCard = 3;
+const _minStatValue = 0;
+const _maxStatValue = 100;
+const _maxChancePercent = 100;
+const _minStars = 0;
+const _maxStars = 3;
+
+List<ContentProblem> validateContent(ContentBundle bundle, ContentValidationOptions options) {
+  final validator = _ContentValidator(bundle, options);
+  validator.validateEvents();
+  validator.validateLevels();
+  validator.validateEndings();
+  validator.validateLoanProducts();
+  validator.validateOfficialData();
+  return validator.problems;
+}
+
+class _ContentValidator {
+  _ContentValidator(this.bundle, this.options)
+    : _levelNumbers = {for (final level in bundle.levels) level.number},
+      _sourcesById = {for (final source in bundle.sources) source.id.value: source};
+
+  final ContentBundle bundle;
+  final ContentValidationOptions options;
+  final List<ContentProblem> problems = [];
+  final Set<int> _levelNumbers;
+  final Map<String, ReferenceSource> _sourcesById;
+
+  void _error(String location, String message) {
+    problems.add(ContentProblem.error(location: location, message: message));
+  }
+
+  void _warning(String location, String message) {
+    problems.add(ContentProblem.warning(location: location, message: message));
+  }
+
+  void validateEvents() {
+    for (final card in bundle.eventCards) {
+      final location = '${ContentFiles.eventsDirectory} ${card.id.value}';
+      _validateCardShape(card, location);
+      _validatePlayerText(card.text, location);
+      _validateIllustration(card.illustration, location);
+      _validateCardConditions(card, location);
+      for (final (index, choice) in card.choices.indexed) {
+        final choiceLocation = '$location choices[$index]';
+        _validatePlayerText(choice.label, choiceLocation);
+        _validateEffects(choice.effects, choiceLocation);
+        _validateChoiceReferences(choice, choiceLocation);
+      }
+    }
+  }
+
+  void _validateCardShape(EventCard card, String location) {
+    final choiceCount = card.choices.length;
+    if (choiceCount < _minChoicesPerCard || choiceCount > _maxChoicesPerCard) {
+      _error(location, 'jumlah pilihan harus $_minChoicesPerCard sampai $_maxChoicesPerCard');
+    }
+    if (card.levels.isEmpty) {
+      _error(location, 'levels tidak boleh kosong');
+    }
+    for (final levelNumber in card.levels.where((number) => !_levelNumbers.contains(number))) {
+      _error(location, 'level $levelNumber tidak ada di levels.json');
+    }
+    if (card.weight < 0) {
+      _error(location, 'weight tidak boleh negatif');
+    }
+    if (!card.followUpOnly && card.weight == 0) {
+      _error(location, 'weight 0 hanya untuk kartu follow_up_only');
+    }
+  }
+
+  void _validateCardConditions(EventCard card, String location) {
+    final conditions = card.conditions;
+    if (conditions case EventConditions(:final minDay?, :final maxDay?) when minDay > maxDay) {
+      _error(location, 'min_day lebih besar dari max_day');
+    }
+    final maxOccurrences = conditions.maxOccurrences;
+    if (maxOccurrences != null && maxOccurrences < 1) {
+      _error(location, 'max_occurrences minimal 1');
+    }
+  }
+
+  void _validateChoiceReferences(Choice choice, String location) {
+    if (choice.followUp case final followUp?) {
+      if (bundle.eventCardOrNull(followUp.eventId) == null) {
+        _error(location, 'follow_up.event_id "${followUp.eventId.value}" tidak ada');
+      }
+      if (followUp.afterDays < 1) {
+        _error(location, 'follow_up.after_days minimal 1');
+      }
+    }
+    final takeLoan = choice.takeLoan;
+    if (takeLoan != null && bundle.loanProductOrNull(takeLoan) == null) {
+      _error(location, 'take_loan "${takeLoan.value}" tidak ada di temptations.json');
+    }
+  }
+
+  void _validateEffects(StatEffects effects, String location) {
+    final statChanges = {
+      'energy': effects.energy,
+      'mood': effects.mood,
+      'relationships': effects.relationships,
+      'gambling_addiction': effects.gamblingAddiction,
+    };
+    for (final MapEntry(key: statName, value: change) in statChanges.entries) {
+      if (change.abs() > options.maxAbsoluteStatEffect) {
+        _error(location, 'efek $statName $change melewati batas ${options.maxAbsoluteStatEffect}');
+      }
+    }
+    if (effects.moneyRupiah.abs() > options.maxAbsoluteMoneyEffectRupiah) {
+      _error(location, 'efek money ${effects.moneyRupiah} melewati batas');
+    }
+  }
+
+  void _validatePlayerText(String text, String location) {
+    for (final violation in playerTextViolations(text, bannedTerms: options.bannedTerms)) {
+      _error(location, violation);
+    }
+  }
+
+  void _validateIllustration(String? illustration, String location) {
+    final existingIllustrations = options.existingIllustrations;
+    if (illustration == null || existingIllustrations == null) {
+      return;
+    }
+    if (!existingIllustrations.contains(illustration)) {
+      _error(location, 'ilustrasi "$illustration" tidak ada di assets/svg');
+    }
+  }
+
+  void validateLevels() {
+    for (final level in bundle.levels) {
+      final location = '${ContentFiles.levelsPath} ${level.id.value}';
+      _validatePlayerText(level.characterName, location);
+      _validateLevelReferences(level, location);
+      _validateStartingStats(level, location);
+      for (final phase in DayPhase.values) {
+        _validatePhasePlan(level, phase, location);
+      }
+    }
+  }
+
+  void _validateLevelReferences(LevelDefinition level, String location) {
+    final unlockAfterLevelId = level.unlockAfterLevelId;
+    if (unlockAfterLevelId != null && bundle.levelOrNull(unlockAfterLevelId) == null) {
+      _error(location, 'unlock_after_level_id "${unlockAfterLevelId.value}" tidak ada');
+    }
+    final exhaustedEventId = level.exhaustedEventId;
+    if (exhaustedEventId != null && bundle.eventCardOrNull(exhaustedEventId) == null) {
+      _error(location, 'exhausted_event_id "${exhaustedEventId.value}" tidak ada');
+    }
+    if (level.daysPerRun < 1) {
+      _error(location, 'days_per_run minimal 1');
+    }
+  }
+
+  void _validateStartingStats(LevelDefinition level, String location) {
+    final stats = level.startingStats;
+    for (final value in [stats.energy, stats.mood, stats.relationships]) {
+      if (value < _minStatValue || value > _maxStatValue) {
+        _error(location, 'starting_stats harus $_minStatValue sampai $_maxStatValue');
+      }
+    }
+  }
+
+  void _validatePhasePlan(LevelDefinition level, DayPhase phase, String location) {
+    final plan = level.dayPlan.planFor(phase);
+    final phaseLocation = '$location day_plan.${phase.name}';
+    if (plan.minRandomCards < 0 || plan.minRandomCards > plan.maxRandomCards) {
+      _error(phaseLocation, 'min_random_cards harus 0 sampai max_random_cards');
+    }
+    for (final slot in plan.slots) {
+      if (slot.chancePercent < 0 || slot.chancePercent > _maxChancePercent) {
+        _error(phaseLocation, 'chance_percent harus 0 sampai $_maxChancePercent');
+      }
+      final hasSlotCard = _drawableCards(
+        level,
+        phase,
+      ).any((card) => card.category == slot.category);
+      if (!hasSlotCard) {
+        _error(phaseLocation, 'tidak ada kartu untuk slot ${slot.category.name}');
+      }
+    }
+    _validateRandomCardCapacity(level, phase, phaseLocation);
+  }
+
+  void _validateRandomCardCapacity(LevelDefinition level, DayPhase phase, String location) {
+    final plan = level.dayPlan.planFor(phase);
+    if (plan.maxRandomCards == 0) {
+      return;
+    }
+    final neededCards = plan.maxRandomCards * level.daysPerRun;
+    final availableCards = _drawableCards(
+      level,
+      phase,
+    ).fold<int>(0, (total, card) => total + (card.conditions.maxOccurrences ?? level.daysPerRun));
+    if (availableCards < neededCards) {
+      _error(location, 'kartu acak hanya cukup untuk $availableCards tarikan, butuh $neededCards');
+    }
+  }
+
+  Iterable<EventCard> _drawableCards(LevelDefinition level, DayPhase phase) {
+    return bundle.eventCards.where(
+      (card) =>
+          card.phase == phase &&
+          card.levels.contains(level.number) &&
+          !card.followUpOnly &&
+          card.weight > 0,
+    );
+  }
+
+  void validateEndings() {
+    for (final type in EndingType.values) {
+      final count = bundle.endings.where((ending) => ending.type == type).length;
+      if (count != 1) {
+        _error(ContentFiles.endingsPath, 'ending ${type.name} harus ada tepat satu kali');
+      }
+    }
+    for (final ending in bundle.endings) {
+      final location = '${ContentFiles.endingsPath} ${ending.type.name}';
+      if (ending.stars < _minStars || ending.stars > _maxStars) {
+        _error(location, 'stars harus $_minStars sampai $_maxStars');
+      }
+      for (final text in [ending.title, ending.text, ending.closingLine]) {
+        _validatePlayerText(text, location);
+      }
+      _validateIllustration(ending.illustration, location);
+    }
+  }
+
+  void validateLoanProducts() {
+    for (final product in bundle.loanProducts) {
+      final location = '${ContentFiles.temptationsPath} ${product.id.value}';
+      _validatePlayerText(product.lenderName, location);
+      if (product.principalRupiah <= 0) {
+        _error(location, 'principal_rupiah harus lebih dari 0');
+      }
+      if (product.upfrontFeeRupiah < 0 || product.upfrontFeeRupiah >= product.principalRupiah) {
+        _error(location, 'upfront_fee_rupiah harus 0 sampai di bawah principal_rupiah');
+      }
+      if (product.tenorDays < 1) {
+        _error(location, 'tenor_days minimal 1');
+      }
+    }
+  }
+
+  void validateOfficialData() {
+    for (final level in bundle.levels) {
+      final location = '${ContentFiles.levelsPath} ${level.id.value}';
+      _validateOfficialNumber(
+        location,
+        'salary_rupiah',
+        level.salaryRupiah,
+        level.salarySourceId,
+        isSourceRequired: true,
+      );
+      for (final expense in level.fixedExpenses) {
+        _validateOfficialNumber(
+          '$location ${expense.id}',
+          'amount_rupiah',
+          expense.amountRupiah,
+          expense.amountSourceId,
+          isSourceRequired: true,
+        );
+      }
+    }
+    for (final product in bundle.loanProducts) {
+      final location = '${ContentFiles.temptationsPath} ${product.id.value}';
+      _validateOfficialNumber(
+        location,
+        'interest_rate_per_million_per_day',
+        product.interestRatePerMillionPerDay,
+        product.interestRateSourceId,
+        isSourceRequired: false,
+      );
+      _validateOfficialNumber(
+        location,
+        'late_fee_rate_per_million_per_day',
+        product.lateFeeRatePerMillionPerDay,
+        product.lateFeeRateSourceId,
+        isSourceRequired: false,
+      );
+    }
+    for (final price in bundle.city?.prices ?? const <CityPrice>[]) {
+      _validateOfficialNumber(
+        '${ContentFiles.cityPath} ${price.id}',
+        'amount_rupiah',
+        price.amountRupiah,
+        price.sourceId,
+        isSourceRequired: true,
+      );
+    }
+    for (final contact in bundle.helpContacts) {
+      _validateOfficialValue(
+        '${ContentFiles.helpPath} ${contact.id}',
+        'contact',
+        hasValue: contact.contact != null,
+        sourceId: contact.sourceId,
+      );
+    }
+  }
+
+  void _validateOfficialNumber(
+    String location,
+    String fieldName,
+    int? value,
+    SourceId? sourceId, {
+    required bool isSourceRequired,
+  }) {
+    if (sourceId == null) {
+      if (value == null) {
+        _error(location, '$fieldName kosong tanpa source_id');
+      } else if (isSourceRequired) {
+        _error(location, '$fieldName adalah angka nyata, wajib punya source_id');
+      }
+      return;
+    }
+    _validateOfficialValue(location, fieldName, hasValue: value != null, sourceId: sourceId);
+  }
+
+  void _validateOfficialValue(
+    String location,
+    String fieldName, {
+    required bool hasValue,
+    required SourceId sourceId,
+  }) {
+    if (sourceId.isPendingOfficialData) {
+      if (hasValue) {
+        _error(location, '$fieldName harus null selama source_id pending_official_data');
+      } else if (options.isReleaseBuild) {
+        _error(location, '$fieldName masih menunggu data resmi');
+      } else {
+        _warning(location, '$fieldName masih menunggu data resmi');
+      }
+      return;
+    }
+    final source = _sourcesById[sourceId.value];
+    if (source == null) {
+      _error(location, 'source_id "${sourceId.value}" tidak ada di sources.json');
+    }
+    if (!hasValue) {
+      _error(location, '$fieldName kosong padahal source_id sudah diisi');
+    }
+    if (source != null && source.isFiction) {
+      if (options.isReleaseBuild) {
+        _error(location, '$fieldName masih memakai angka fiksi');
+      } else {
+        _warning(location, '$fieldName memakai angka fiksi');
+      }
+    }
+  }
+}

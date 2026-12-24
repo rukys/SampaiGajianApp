@@ -1,0 +1,68 @@
+{
+  "events": [
+    {
+      "id": "fixture_loan_offer",
+      "levels": [1],
+      "category": "temptation",
+      "phase": "events",
+      "weight": 2,
+      "conditions": {"max_money_rupiah": 1000000},
+      "text": "Pesan masuk: cair dalam lima menit, tanpa syarat.",
+      "choices": [
+        {
+          "label": "Ajukan sekarang",
+          "take_loan": "fixture_fast_loan",
+          "set_flags": ["used_fast_loan"]
+        },
+        {"label": "Hapus pesannya"}
+      ]
+    },
+    {
+      "id": "fixture_betting_ad",
+      "levels": [1],
+      "category": "gambling",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 3},
+      "text": "Iklan menjanjikan uang berlipat dari modal kecil.",
+      "choices": [
+        {
+          "label": "Coba sekali",
+          "effects": {"money": -100000, "mood": 5, "gambling_addiction": 15}
+        },
+        {"label": "Tutup iklannya"}
+      ]
+    },
+    {
+      "id": "fixture_scam_invite",
+      "levels": [1],
+      "category": "investment_scam",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1, "excludes_flags": ["joined_scam"]},
+      "text": "Kenalan menawarkan investasi untung pasti tiap minggu.",
+      "choices": [
+        {
+          "label": "Ikut setor",
+          "effects": {"money": -500000, "mood": 5},
+          "set_flags": ["joined_scam"],
+          "follow_up": {"event_id": "fixture_scam_collapse", "after_days": 2}
+        },
+        {"label": "Tolak dengan sopan"}
+      ]
+    },
+    {
+      "id": "fixture_scam_collapse",
+      "levels": [1],
+      "category": "investment_scam",
+      "phase": "events",
+      "weight": 0,
+      "follow_up_only": true,
+      "text": "Grup investasi itu mendadak sepi dan admin menghilang.",
+      "choices": [
+        {"label": "Lapor ke pihak berwenang", "effects": {"mood": -10, "energy": -5}},
+        {"label": "Pasrah", "effects": {"mood": -20}}
+      ]
+    }
+  ]
+}

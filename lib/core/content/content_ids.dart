@@ -1,0 +1,27 @@
+extension type const EventId(String value) {
+  factory EventId.fromJson(String json) => EventId(json);
+
+  String toJson() => value;
+}
+
+extension type const LevelId(String value) {
+  factory LevelId.fromJson(String json) => LevelId(json);
+
+  String toJson() => value;
+}
+
+extension type const LoanProductId(String value) {
+  factory LoanProductId.fromJson(String json) => LoanProductId(json);
+
+  String toJson() => value;
+}
+
+extension type const SourceId(String value) {
+  factory SourceId.fromJson(String json) => SourceId(json);
+
+  static const pendingOfficialData = SourceId('pending_official_data');
+
+  bool get isPendingOfficialData => value == pendingOfficialData.value;
+
+  String toJson() => value;
+}

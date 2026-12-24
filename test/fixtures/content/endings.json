@@ -1,0 +1,45 @@
+{
+  "rules": {
+    "near_zero_money_max_rupiah": 100000,
+    "debt_limit_rupiah": 2000000,
+    "bad_debt_overdue_days": 3,
+    "tuning_notes": "Angka fiksi untuk pengujian."
+  },
+  "endings": [
+    {
+      "type": "secure",
+      "stars": 3,
+      "title": "Aman Sampai Gajian",
+      "text": "Uang masih ada dan tidak ada utang.",
+      "closing_line": "Bulan depan, ulangi caranya."
+    },
+    {
+      "type": "getting_by",
+      "stars": 2,
+      "title": "Pas-pasan",
+      "text": "Sampai juga, walau tipis.",
+      "closing_line": "Sedikit lagi bisa lebih lega."
+    },
+    {
+      "type": "in_debt",
+      "stars": 1,
+      "title": "Terjerat Utang",
+      "text": "Gajian datang, tapi utang lebih dulu menunggu.",
+      "closing_line": "Utang kecil bisa tumbuh cepat."
+    },
+    {
+      "type": "burnout",
+      "stars": 0,
+      "title": "Habis Tenaga",
+      "text": "Kamu terlalu lelah untuk melanjutkan.",
+      "closing_line": "Istirahat juga bagian dari rencana."
+    },
+    {
+      "type": "estranged_family",
+      "stars": 0,
+      "title": "Jauh dari Keluarga",
+      "text": "Rumah terasa makin jauh.",
+      "closing_line": "Kabar kecil untuk keluarga tetap berarti."
+    }
+  ]
+}

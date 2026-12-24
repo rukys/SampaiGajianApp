@@ -1,0 +1,162 @@
+import '../content/content_bundle.dart';
+import '../content/day_phase.dart';
+import '../content/level_definition.dart';
+import '../rng/run_rng.dart';
+import 'card_draw.dart';
+import 'credit_score.dart';
+import 'ending_evaluation.dart';
+import 'game_state.dart';
+import 'player_stats.dart';
+import 'run_log_entry.dart';
+import 'scheduled_follow_up.dart';
+
+const paydayNumber = 1;
+
+PhaseDraw beginDay({
+  required GameState state,
+  required ContentBundle content,
+  required LevelDefinition level,
+  required RunRng rng,
+}) {
+  final dayStartEntries = <RunLogEntry>[RunLogEntry.dayStarted(dayNumber: state.dayNumber)];
+  final moneyState = state.dayNumber == paydayNumber
+      ? _receivePayday(state, level, dayStartEntries)
+      : _accrueDebtCharges(state, dayStartEntries);
+  final morningState = moneyState.copyWith(
+    phase: DayPhase.morning,
+    drawnTodayEventIds: const [],
+    pendingEventIds: const [],
+  );
+  final draw = drawCardsForCurrentPhase(
+    state: morningState,
+    content: content,
+    level: level,
+    rng: rng,
+  );
+  return PhaseDraw(state: draw.state, logEntries: [...dayStartEntries, ...draw.logEntries]);
+}
+
+PhaseDraw enterPhase({
+  required GameState state,
+  required DayPhase phase,
+  required ContentBundle content,
+  required LevelDefinition level,
+  required RunRng rng,
+}) {
+  final settlementEntries = <RunLogEntry>[];
+  final phaseState = phase == DayPhase.night
+      ? _settleDueDebts(state.copyWith(phase: phase), content, settlementEntries)
+      : state.copyWith(phase: phase);
+  final draw = drawCardsForCurrentPhase(
+    state: phaseState,
+    content: content,
+    level: level,
+    rng: rng,
+  );
+  return PhaseDraw(state: draw.state, logEntries: [...settlementEntries, ...draw.logEntries]);
+}
+
+PhaseDraw finishDay({
+  required GameState state,
+  required ContentBundle content,
+  required LevelDefinition level,
+  required RunRng rng,
+}) {
+  final exhaustionEntries = <RunLogEntry>[];
+  final checkedState = _scheduleExhaustionIfNeeded(state, level, exhaustionEntries);
+  final ending = endingAtDayEndOrNull(
+    state: checkedState,
+    rules: content.endingRules,
+    daysPerRun: level.daysPerRun,
+  );
+  if (ending != null) {
+    return PhaseDraw(
+      state: checkedState.copyWith(ending: ending),
+      logEntries: [
+        ...exhaustionEntries,
+        RunLogEntry.runEnded(dayNumber: checkedState.dayNumber, endingType: ending),
+      ],
+    );
+  }
+  final nextDay = beginDay(
+    state: checkedState.copyWith(dayNumber: checkedState.dayNumber + 1),
+    content: content,
+    level: level,
+    rng: rng,
+  );
+  return PhaseDraw(state: nextDay.state, logEntries: [...exhaustionEntries, ...nextDay.logEntries]);
+}
+
+GameState _receivePayday(GameState state, LevelDefinition level, List<RunLogEntry> logEntries) {
+  logEntries.add(
+    RunLogEntry.salaryReceived(dayNumber: state.dayNumber, amountRupiah: state.salaryRupiah),
+  );
+  var moneyRupiah = state.stats.moneyRupiah + state.salaryRupiah;
+  for (final expense in level.fixedExpenses) {
+    final amountRupiah = expense.amountRupiah ?? 0;
+    moneyRupiah -= amountRupiah;
+    logEntries.add(
+      RunLogEntry.fixedExpensePaid(
+        dayNumber: state.dayNumber,
+        expenseId: expense.id,
+        category: expense.category,
+        amountRupiah: amountRupiah,
+      ),
+    );
+  }
+  return state.copyWith(stats: state.stats.copyWith(moneyRupiah: moneyRupiah));
+}
+
+GameState _accrueDebtCharges(GameState state, List<RunLogEntry> logEntries) {
+  final change = state.debtLedger.accrueChargesForDay(state.dayNumber);
+  logEntries.addAll(change.logEntries);
+  return state.copyWith(debtLedger: change.ledger);
+}
+
+GameState _settleDueDebts(GameState state, ContentBundle content, List<RunLogEntry> logEntries) {
+  final change = state.debtLedger.settleDueDebts(
+    dayNumber: state.dayNumber,
+    availableMoneyRupiah: state.stats.moneyRupiah,
+  );
+  final paidStats = state.stats.copyWith(
+    moneyRupiah: state.stats.moneyRupiah + change.moneyChangeRupiah,
+  );
+  final scoreChange = creditScoreAfterMissedPayments(
+    stats: paidStats,
+    rules: content.creditScoreRules,
+    missedPaymentCount: change.newlyMissedDebtCount,
+    dayNumber: state.dayNumber,
+  );
+  logEntries
+    ..addAll(change.logEntries)
+    ..addAll(scoreChange.logEntries);
+  return state.copyWith(debtLedger: change.ledger, stats: scoreChange.stats);
+}
+
+GameState _scheduleExhaustionIfNeeded(
+  GameState state,
+  LevelDefinition level,
+  List<RunLogEntry> logEntries,
+) {
+  final exhaustedEventId = level.exhaustedEventId;
+  final nextDay = state.dayNumber + 1;
+  final isAlreadyScheduled = state.scheduledFollowUps.any(
+    (followUp) => followUp.eventId == exhaustedEventId && followUp.dueDay == nextDay,
+  );
+  if (exhaustedEventId == null || state.stats.energy > minStatValue || isAlreadyScheduled) {
+    return state;
+  }
+  logEntries.add(
+    RunLogEntry.forcedEventScheduled(
+      dayNumber: state.dayNumber,
+      eventId: exhaustedEventId,
+      dueDay: nextDay,
+    ),
+  );
+  return state.copyWith(
+    scheduledFollowUps: [
+      ...state.scheduledFollowUps,
+      ScheduledFollowUp(eventId: exhaustedEventId, dueDay: nextDay),
+    ],
+  );
+}

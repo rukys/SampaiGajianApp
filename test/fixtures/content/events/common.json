@@ -1,0 +1,108 @@
+{
+  "events": [
+    {
+      "id": "fixture_breakfast",
+      "levels": [1],
+      "category": "food",
+      "phase": "morning",
+      "weight": 3,
+      "text": "Perut keroncongan sebelum berangkat.",
+      "choices": [
+        {"label": "Beli nasi uduk", "effects": {"money": -15000, "energy": 10}},
+        {"label": "Tahan lapar", "effects": {"energy": -10, "mood": -5}}
+      ]
+    },
+    {
+      "id": "fixture_ride",
+      "levels": [1],
+      "category": "transport",
+      "phase": "morning",
+      "weight": 2,
+      "text": "Hujan turun dan kantor masih jauh.",
+      "choices": [
+        {"label": "Naik ojek", "effects": {"money": -25000}},
+        {"label": "Jalan sambil berteduh", "effects": {"energy": -15, "mood": -5}}
+      ]
+    },
+    {
+      "id": "fixture_exhausted",
+      "levels": [1],
+      "category": "health",
+      "phase": "morning",
+      "weight": 0,
+      "follow_up_only": true,
+      "text": "Badanmu menolak bangun pagi ini.",
+      "choices": [
+        {"label": "Izin istirahat", "effects": {"money": -50000, "energy": 40, "mood": -5}},
+        {"label": "Paksakan kerja", "effects": {"energy": 15, "mood": -15}}
+      ]
+    },
+    {
+      "id": "fixture_lunch",
+      "levels": [1],
+      "category": "food",
+      "phase": "midday",
+      "weight": 1,
+      "text": "Jam makan siang tiba.",
+      "choices": [
+        {"label": "Makan di warteg", "effects": {"money": -25000, "energy": 10}},
+        {"label": "Buka bekal", "effects": {"money": -10000, "mood": -3}},
+        {"label": "Lewati makan", "effects": {"energy": -15}}
+      ]
+    },
+    {
+      "id": "fixture_treat",
+      "levels": [1],
+      "category": "social",
+      "phase": "events",
+      "weight": 3,
+      "text": "Teman kantor mengajak nongkrong sepulang kerja.",
+      "choices": [
+        {"label": "Ikut", "effects": {"money": -100000, "mood": 15, "energy": -5}},
+        {"label": "Pulang saja", "effects": {"mood": -5, "energy": 5}}
+      ]
+    },
+    {
+      "id": "fixture_flash_sale",
+      "levels": [1],
+      "category": "shopping",
+      "phase": "events",
+      "weight": 2,
+      "text": "Notifikasi diskon besar muncul, tinggal satu jam.",
+      "choices": [
+        {"label": "Checkout sekarang", "effects": {"money": -250000, "mood": 10}},
+        {"label": "Tutup aplikasinya", "effects": {"mood": -3}},
+        {
+          "label": "Bayar nanti saja",
+          "effects": {"mood": 10},
+          "take_loan": "fixture_pay_later",
+          "set_flags": ["used_pay_later"]
+        }
+      ]
+    },
+    {
+      "id": "fixture_family_request",
+      "levels": [1],
+      "category": "family",
+      "phase": "events",
+      "weight": 2,
+      "text": "Ibu mengabari atap rumah bocor.",
+      "choices": [
+        {"label": "Kirim uang", "effects": {"money": -200000, "relationships": 15}},
+        {"label": "Minta maaf belum bisa", "effects": {"relationships": -10, "mood": -5}}
+      ]
+    },
+    {
+      "id": "fixture_night_call",
+      "levels": [1],
+      "category": "family",
+      "phase": "night",
+      "weight": 1,
+      "text": "Sudah lama tidak menelepon rumah.",
+      "choices": [
+        {"label": "Telepon sebentar", "effects": {"relationships": 10, "energy": -5}},
+        {"label": "Langsung tidur", "effects": {"energy": 10, "relationships": -3}}
+      ]
+    }
+  ]
+}

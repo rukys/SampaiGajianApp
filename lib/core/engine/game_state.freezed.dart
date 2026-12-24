@@ -1,0 +1,387 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'game_state.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$GameState {
+
+ LevelId get levelId; int get dayNumber; DayPhase get phase; PlayerStats get stats; int get salaryRupiah; List<String> get flags; DebtLedger get debtLedger; List<ScheduledFollowUp> get scheduledFollowUps; Map<String, int> get occurrencesByEventId; List<EventId> get drawnTodayEventIds; List<EventId> get pendingEventIds; int get rngState; EndingType? get ending;
+/// Create a copy of GameState
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GameStateCopyWith<GameState> get copyWith => _$GameStateCopyWithImpl<GameState>(this as GameState, _$identity);
+
+  /// Serializes this GameState to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as GameState;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameState&&(identical(other.levelId, _this.levelId) || other.levelId == _this.levelId)&&(identical(other.dayNumber, _this.dayNumber) || other.dayNumber == _this.dayNumber)&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.stats, _this.stats) || other.stats == _this.stats)&&(identical(other.salaryRupiah, _this.salaryRupiah) || other.salaryRupiah == _this.salaryRupiah)&&const DeepCollectionEquality().equals(other.flags, _this.flags)&&(identical(other.debtLedger, _this.debtLedger) || other.debtLedger == _this.debtLedger)&&const DeepCollectionEquality().equals(other.scheduledFollowUps, _this.scheduledFollowUps)&&const DeepCollectionEquality().equals(other.occurrencesByEventId, _this.occurrencesByEventId)&&const DeepCollectionEquality().equals(other.drawnTodayEventIds, _this.drawnTodayEventIds)&&const DeepCollectionEquality().equals(other.pendingEventIds, _this.pendingEventIds)&&(identical(other.rngState, _this.rngState) || other.rngState == _this.rngState)&&(identical(other.ending, _this.ending) || other.ending == _this.ending));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as GameState;
+  return Object.hash(runtimeType,_this.levelId,_this.dayNumber,_this.phase,_this.stats,_this.salaryRupiah,const DeepCollectionEquality().hash(_this.flags),_this.debtLedger,const DeepCollectionEquality().hash(_this.scheduledFollowUps),const DeepCollectionEquality().hash(_this.occurrencesByEventId),const DeepCollectionEquality().hash(_this.drawnTodayEventIds),const DeepCollectionEquality().hash(_this.pendingEventIds),_this.rngState,_this.ending);
+}
+
+@override
+String toString() {
+  final _this = this as GameState;
+  return 'GameState(levelId: ${_this.levelId}, dayNumber: ${_this.dayNumber}, phase: ${_this.phase}, stats: ${_this.stats}, salaryRupiah: ${_this.salaryRupiah}, flags: ${_this.flags}, debtLedger: ${_this.debtLedger}, scheduledFollowUps: ${_this.scheduledFollowUps}, occurrencesByEventId: ${_this.occurrencesByEventId}, drawnTodayEventIds: ${_this.drawnTodayEventIds}, pendingEventIds: ${_this.pendingEventIds}, rngState: ${_this.rngState}, ending: ${_this.ending})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $GameStateCopyWith<$Res>  {
+  factory $GameStateCopyWith(GameState value, $Res Function(GameState) _then) = _$GameStateCopyWithImpl;
+@useResult
+$Res call({
+ LevelId levelId, int dayNumber, DayPhase phase, PlayerStats stats, int salaryRupiah, List<String> flags, DebtLedger debtLedger, List<ScheduledFollowUp> scheduledFollowUps, Map<String, int> occurrencesByEventId, List<EventId> drawnTodayEventIds, List<EventId> pendingEventIds, int rngState, EndingType? ending
+});
+
+
+$PlayerStatsCopyWith<$Res> get stats;$DebtLedgerCopyWith<$Res> get debtLedger;
+
+}
+/// @nodoc
+class _$GameStateCopyWithImpl<$Res>
+    implements $GameStateCopyWith<$Res> {
+  _$GameStateCopyWithImpl(this._self, this._then);
+
+  final GameState _self;
+  final $Res Function(GameState) _then;
+
+/// Create a copy of GameState
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? levelId = null,Object? dayNumber = null,Object? phase = null,Object? stats = null,Object? salaryRupiah = null,Object? flags = null,Object? debtLedger = null,Object? scheduledFollowUps = null,Object? occurrencesByEventId = null,Object? drawnTodayEventIds = null,Object? pendingEventIds = null,Object? rngState = null,Object? ending = freezed,}) {
+  return _then(GameState(
+levelId: null == levelId ? _self.levelId : levelId // ignore: cast_nullable_to_non_nullable
+as LevelId,dayNumber: null == dayNumber ? _self.dayNumber : dayNumber // ignore: cast_nullable_to_non_nullable
+as int,phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
+as DayPhase,stats: null == stats ? _self.stats : stats // ignore: cast_nullable_to_non_nullable
+as PlayerStats,salaryRupiah: null == salaryRupiah ? _self.salaryRupiah : salaryRupiah // ignore: cast_nullable_to_non_nullable
+as int,flags: null == flags ? _self.flags : flags // ignore: cast_nullable_to_non_nullable
+as List<String>,debtLedger: null == debtLedger ? _self.debtLedger : debtLedger // ignore: cast_nullable_to_non_nullable
+as DebtLedger,scheduledFollowUps: null == scheduledFollowUps ? _self.scheduledFollowUps : scheduledFollowUps // ignore: cast_nullable_to_non_nullable
+as List<ScheduledFollowUp>,occurrencesByEventId: null == occurrencesByEventId ? _self.occurrencesByEventId : occurrencesByEventId // ignore: cast_nullable_to_non_nullable
+as Map<String, int>,drawnTodayEventIds: null == drawnTodayEventIds ? _self.drawnTodayEventIds : drawnTodayEventIds // ignore: cast_nullable_to_non_nullable
+as List<EventId>,pendingEventIds: null == pendingEventIds ? _self.pendingEventIds : pendingEventIds // ignore: cast_nullable_to_non_nullable
+as List<EventId>,rngState: null == rngState ? _self.rngState : rngState // ignore: cast_nullable_to_non_nullable
+as int,ending: freezed == ending ? _self.ending : ending // ignore: cast_nullable_to_non_nullable
+as EndingType?,
+  ));
+}
+/// Create a copy of GameState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlayerStatsCopyWith<$Res> get stats {
+  
+  return $PlayerStatsCopyWith<$Res>(_self.stats, (value) {
+    return _then(_self.copyWith(stats: value));
+  });
+}/// Create a copy of GameState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$DebtLedgerCopyWith<$Res> get debtLedger {
+  
+  return $DebtLedgerCopyWith<$Res>(_self.debtLedger, (value) {
+    return _then(_self.copyWith(debtLedger: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [GameState].
+extension GameStatePatterns on GameState {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _GameState value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _GameState() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _GameState value)  $default,){
+final _that = this;
+switch (_that) {
+case _GameState():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _GameState value)?  $default,){
+final _that = this;
+switch (_that) {
+case _GameState() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LevelId levelId,  int dayNumber,  DayPhase phase,  PlayerStats stats,  int salaryRupiah,  List<String> flags,  DebtLedger debtLedger,  List<ScheduledFollowUp> scheduledFollowUps,  Map<String, int> occurrencesByEventId,  List<EventId> drawnTodayEventIds,  List<EventId> pendingEventIds,  int rngState,  EndingType? ending)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _GameState() when $default != null:
+return $default(_that.levelId,_that.dayNumber,_that.phase,_that.stats,_that.salaryRupiah,_that.flags,_that.debtLedger,_that.scheduledFollowUps,_that.occurrencesByEventId,_that.drawnTodayEventIds,_that.pendingEventIds,_that.rngState,_that.ending);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LevelId levelId,  int dayNumber,  DayPhase phase,  PlayerStats stats,  int salaryRupiah,  List<String> flags,  DebtLedger debtLedger,  List<ScheduledFollowUp> scheduledFollowUps,  Map<String, int> occurrencesByEventId,  List<EventId> drawnTodayEventIds,  List<EventId> pendingEventIds,  int rngState,  EndingType? ending)  $default,) {final _that = this;
+switch (_that) {
+case _GameState():
+return $default(_that.levelId,_that.dayNumber,_that.phase,_that.stats,_that.salaryRupiah,_that.flags,_that.debtLedger,_that.scheduledFollowUps,_that.occurrencesByEventId,_that.drawnTodayEventIds,_that.pendingEventIds,_that.rngState,_that.ending);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LevelId levelId,  int dayNumber,  DayPhase phase,  PlayerStats stats,  int salaryRupiah,  List<String> flags,  DebtLedger debtLedger,  List<ScheduledFollowUp> scheduledFollowUps,  Map<String, int> occurrencesByEventId,  List<EventId> drawnTodayEventIds,  List<EventId> pendingEventIds,  int rngState,  EndingType? ending)?  $default,) {final _that = this;
+switch (_that) {
+case _GameState() when $default != null:
+return $default(_that.levelId,_that.dayNumber,_that.phase,_that.stats,_that.salaryRupiah,_that.flags,_that.debtLedger,_that.scheduledFollowUps,_that.occurrencesByEventId,_that.drawnTodayEventIds,_that.pendingEventIds,_that.rngState,_that.ending);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _GameState extends GameState {
+  const _GameState({required this.levelId, required this.dayNumber, required this.phase, required this.stats, required this.salaryRupiah,  List<String> flags = const <String>[], this.debtLedger = const DebtLedger(),  List<ScheduledFollowUp> scheduledFollowUps = const <ScheduledFollowUp>[],  Map<String, int> occurrencesByEventId = const <String, int>{},  List<EventId> drawnTodayEventIds = const <EventId>[],  List<EventId> pendingEventIds = const <EventId>[], required this.rngState, this.ending}): _flags = flags,_scheduledFollowUps = scheduledFollowUps,_occurrencesByEventId = occurrencesByEventId,_drawnTodayEventIds = drawnTodayEventIds,_pendingEventIds = pendingEventIds,super._();
+  factory _GameState.fromJson(Map<String, dynamic> json) => _$GameStateFromJson(json);
+
+@override final  LevelId levelId;
+@override final  int dayNumber;
+@override final  DayPhase phase;
+@override final  PlayerStats stats;
+@override final  int salaryRupiah;
+ final  List<String> _flags;
+@override@JsonKey() List<String> get flags {
+  if (_flags is EqualUnmodifiableListView) return _flags;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_flags);
+}
+
+@override@JsonKey() final  DebtLedger debtLedger;
+ final  List<ScheduledFollowUp> _scheduledFollowUps;
+@override@JsonKey() List<ScheduledFollowUp> get scheduledFollowUps {
+  if (_scheduledFollowUps is EqualUnmodifiableListView) return _scheduledFollowUps;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_scheduledFollowUps);
+}
+
+ final  Map<String, int> _occurrencesByEventId;
+@override@JsonKey() Map<String, int> get occurrencesByEventId {
+  if (_occurrencesByEventId is EqualUnmodifiableMapView) return _occurrencesByEventId;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_occurrencesByEventId);
+}
+
+ final  List<EventId> _drawnTodayEventIds;
+@override@JsonKey() List<EventId> get drawnTodayEventIds {
+  if (_drawnTodayEventIds is EqualUnmodifiableListView) return _drawnTodayEventIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_drawnTodayEventIds);
+}
+
+ final  List<EventId> _pendingEventIds;
+@override@JsonKey() List<EventId> get pendingEventIds {
+  if (_pendingEventIds is EqualUnmodifiableListView) return _pendingEventIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_pendingEventIds);
+}
+
+@override final  int rngState;
+@override final  EndingType? ending;
+
+/// Create a copy of GameState
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$GameStateCopyWith<_GameState> get copyWith => __$GameStateCopyWithImpl<_GameState>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$GameStateToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameState&&(identical(other.levelId, levelId) || other.levelId == levelId)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.stats, stats) || other.stats == stats)&&(identical(other.salaryRupiah, salaryRupiah) || other.salaryRupiah == salaryRupiah)&&const DeepCollectionEquality().equals(other.flags, _flags)&&(identical(other.debtLedger, debtLedger) || other.debtLedger == debtLedger)&&const DeepCollectionEquality().equals(other.scheduledFollowUps, _scheduledFollowUps)&&const DeepCollectionEquality().equals(other.occurrencesByEventId, _occurrencesByEventId)&&const DeepCollectionEquality().equals(other.drawnTodayEventIds, _drawnTodayEventIds)&&const DeepCollectionEquality().equals(other.pendingEventIds, _pendingEventIds)&&(identical(other.rngState, rngState) || other.rngState == rngState)&&(identical(other.ending, ending) || other.ending == ending));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,levelId,dayNumber,phase,stats,salaryRupiah,const DeepCollectionEquality().hash(_flags),debtLedger,const DeepCollectionEquality().hash(_scheduledFollowUps),const DeepCollectionEquality().hash(_occurrencesByEventId),const DeepCollectionEquality().hash(_drawnTodayEventIds),const DeepCollectionEquality().hash(_pendingEventIds),rngState,ending);
+}
+
+@override
+String toString() {
+    return 'GameState(levelId: $levelId, dayNumber: $dayNumber, phase: $phase, stats: $stats, salaryRupiah: $salaryRupiah, flags: $flags, debtLedger: $debtLedger, scheduledFollowUps: $scheduledFollowUps, occurrencesByEventId: $occurrencesByEventId, drawnTodayEventIds: $drawnTodayEventIds, pendingEventIds: $pendingEventIds, rngState: $rngState, ending: $ending)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$GameStateCopyWith<$Res> implements $GameStateCopyWith<$Res> {
+  factory _$GameStateCopyWith(_GameState value, $Res Function(_GameState) _then) = __$GameStateCopyWithImpl;
+@override @useResult
+$Res call({
+ LevelId levelId, int dayNumber, DayPhase phase, PlayerStats stats, int salaryRupiah, List<String> flags, DebtLedger debtLedger, List<ScheduledFollowUp> scheduledFollowUps, Map<String, int> occurrencesByEventId, List<EventId> drawnTodayEventIds, List<EventId> pendingEventIds, int rngState, EndingType? ending
+});
+
+
+@override $PlayerStatsCopyWith<$Res> get stats;@override $DebtLedgerCopyWith<$Res> get debtLedger;
+
+}
+/// @nodoc
+class __$GameStateCopyWithImpl<$Res>
+    implements _$GameStateCopyWith<$Res> {
+  __$GameStateCopyWithImpl(this._self, this._then);
+
+  final _GameState _self;
+  final $Res Function(_GameState) _then;
+
+/// Create a copy of GameState
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? levelId = null,Object? dayNumber = null,Object? phase = null,Object? stats = null,Object? salaryRupiah = null,Object? flags = null,Object? debtLedger = null,Object? scheduledFollowUps = null,Object? occurrencesByEventId = null,Object? drawnTodayEventIds = null,Object? pendingEventIds = null,Object? rngState = null,Object? ending = freezed,}) {
+  return _then(_GameState(
+levelId: null == levelId ? _self.levelId : levelId // ignore: cast_nullable_to_non_nullable
+as LevelId,dayNumber: null == dayNumber ? _self.dayNumber : dayNumber // ignore: cast_nullable_to_non_nullable
+as int,phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
+as DayPhase,stats: null == stats ? _self.stats : stats // ignore: cast_nullable_to_non_nullable
+as PlayerStats,salaryRupiah: null == salaryRupiah ? _self.salaryRupiah : salaryRupiah // ignore: cast_nullable_to_non_nullable
+as int,flags: null == flags ? _self._flags : flags // ignore: cast_nullable_to_non_nullable
+as List<String>,debtLedger: null == debtLedger ? _self.debtLedger : debtLedger // ignore: cast_nullable_to_non_nullable
+as DebtLedger,scheduledFollowUps: null == scheduledFollowUps ? _self._scheduledFollowUps : scheduledFollowUps // ignore: cast_nullable_to_non_nullable
+as List<ScheduledFollowUp>,occurrencesByEventId: null == occurrencesByEventId ? _self._occurrencesByEventId : occurrencesByEventId // ignore: cast_nullable_to_non_nullable
+as Map<String, int>,drawnTodayEventIds: null == drawnTodayEventIds ? _self._drawnTodayEventIds : drawnTodayEventIds // ignore: cast_nullable_to_non_nullable
+as List<EventId>,pendingEventIds: null == pendingEventIds ? _self._pendingEventIds : pendingEventIds // ignore: cast_nullable_to_non_nullable
+as List<EventId>,rngState: null == rngState ? _self.rngState : rngState // ignore: cast_nullable_to_non_nullable
+as int,ending: freezed == ending ? _self.ending : ending // ignore: cast_nullable_to_non_nullable
+as EndingType?,
+  ));
+}
+
+/// Create a copy of GameState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$PlayerStatsCopyWith<$Res> get stats {
+  
+  return $PlayerStatsCopyWith<$Res>(_self.stats, (value) {
+    return _then(_self.copyWith(stats: value));
+  });
+}/// Create a copy of GameState
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$DebtLedgerCopyWith<$Res> get debtLedger {
+  
+  return $DebtLedgerCopyWith<$Res>(_self.debtLedger, (value) {
+    return _then(_self.copyWith(debtLedger: value));
+  });
+}
+}
+
+// dart format on

@@ -1,0 +1,30 @@
+{
+  "levels": [
+    {
+      "id": "level_fixture",
+      "number": 1,
+      "character_name": "Tokoh Contoh",
+      "days_per_run": 7,
+      "salary_rupiah": 3000000,
+      "salary_source_id": "fiction_for_tests",
+      "fixed_expenses": [
+        {
+          "id": "rent",
+          "label": "Kos",
+          "category": "housing",
+          "amount_rupiah": 900000,
+          "amount_source_id": "fiction_for_tests"
+        }
+      ],
+      "starting_stats": {"money_rupiah": 0, "energy": 70, "mood": 60, "relationships": 60},
+      "day_plan": {
+        "morning": {"min_random_cards": 0, "max_random_cards": 1},
+        "midday": {"slots": [{"category": "food"}]},
+        "events": {"min_random_cards": 1, "max_random_cards": 2},
+        "night": {"min_random_cards": 0, "max_random_cards": 1}
+      },
+      "exhausted_event_id": "fixture_exhausted",
+      "tuning_notes": "Semua angka di file ini fiksi, khusus untuk pengujian."
+    }
+  ]
+}

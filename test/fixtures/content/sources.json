@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "id": "fiction_for_tests",
+      "title": "Angka fiksi untuk pengujian",
+      "publisher": "Sampai Gajian",
+      "year": 2026,
+      "note": "Bukan data resmi. Hanya dipakai di test/fixtures.",
+      "is_fiction": true
+    }
+  ]
+}

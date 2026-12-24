@@ -1,0 +1,81 @@
+import '../content/content_bundle.dart';
+import '../content/content_ids.dart';
+import '../content/day_phase.dart';
+import '../content/level_definition.dart';
+import '../rng/run_rng.dart';
+import 'day_cycle.dart';
+import 'game_state.dart';
+import 'player_stats.dart';
+import 'run_log_entry.dart';
+
+enum RunStartFailure { levelNotFound, missingOfficialData }
+
+sealed class RunStartResult {
+  const RunStartResult();
+}
+
+final class RunStarted extends RunStartResult {
+  const RunStarted({required this.state, required this.logEntries});
+
+  final GameState state;
+  final List<RunLogEntry> logEntries;
+}
+
+final class RunStartFailed extends RunStartResult {
+  const RunStartFailed(this.reason);
+
+  final RunStartFailure reason;
+}
+
+RunStartResult startRun({
+  required ContentBundle content,
+  required LevelId levelId,
+  required int seed,
+}) {
+  final level = content.levelOrNull(levelId);
+  if (level == null) {
+    return const RunStartFailed(RunStartFailure.levelNotFound);
+  }
+  final salaryRupiah = level.salaryRupiah;
+  if (salaryRupiah == null || _isMissingOfficialData(level, content)) {
+    return const RunStartFailed(RunStartFailure.missingOfficialData);
+  }
+  final rng = RunRng.fromSeed(seed);
+  final firstDay = beginDay(
+    state: _initialState(level, salaryRupiah, rng.state),
+    content: content,
+    level: level,
+    rng: rng,
+  );
+  return RunStarted(
+    state: firstDay.state.copyWith(rngState: rng.state),
+    logEntries: firstDay.logEntries,
+  );
+}
+
+GameState _initialState(LevelDefinition level, int salaryRupiah, int rngState) {
+  final startingStats = level.startingStats;
+  return GameState(
+    levelId: level.id,
+    dayNumber: paydayNumber,
+    phase: DayPhase.morning,
+    stats: PlayerStats(
+      moneyRupiah: startingStats.moneyRupiah,
+      energy: clampStat(startingStats.energy),
+      mood: clampStat(startingStats.mood),
+      relationships: clampStat(startingStats.relationships),
+    ),
+    salaryRupiah: salaryRupiah,
+    flags: level.startingFlags.toSet().toList()..sort(),
+    rngState: rngState,
+  );
+}
+
+bool _isMissingOfficialData(LevelDefinition level, ContentBundle content) {
+  final hasMissingExpense = level.fixedExpenses.any((expense) => expense.amountRupiah == null);
+  final hasMissingLoanRate = content.loanProducts.any(
+    (product) =>
+        product.interestRatePerMillionPerDay == null || product.lateFeeRatePerMillionPerDay == null,
+  );
+  return hasMissingExpense || hasMissingLoanRate;
+}

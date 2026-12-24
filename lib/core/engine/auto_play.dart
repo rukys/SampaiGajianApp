@@ -1,0 +1,86 @@
+import '../content/content_bundle.dart';
+import '../content/day_phase.dart';
+import '../content/event_card.dart';
+import 'game_engine.dart';
+import 'game_state.dart';
+import 'player_action.dart';
+import 'run_log_entry.dart';
+import 'step_result.dart';
+
+typedef ChoicePolicy = int Function(GameState state, EventCard card);
+
+const _maxStepsPerDay = 500;
+
+class Playthrough {
+  const Playthrough({
+    required this.finalState,
+    required this.logEntries,
+    required this.statesBeforeChoices,
+    this.rejection,
+  });
+
+  final GameState finalState;
+  final List<RunLogEntry> logEntries;
+  final List<GameState> statesBeforeChoices;
+  final StepRejection? rejection;
+}
+
+Playthrough playUntilEnd({
+  required GameState state,
+  required ContentBundle content,
+  required ChoicePolicy policy,
+}) {
+  final daysPerRun = content.levelOrNull(state.levelId)?.daysPerRun ?? 0;
+  final maxSteps = (daysPerRun + 1) * _maxStepsPerDay;
+  final logEntries = <RunLogEntry>[];
+  final statesBeforeChoices = <GameState>[];
+  var currentState = withoutUnknownPendingCards(state, content);
+  for (var stepIndex = 0; stepIndex < maxSteps && !currentState.hasEnded; stepIndex++) {
+    final action = _nextAction(currentState, content, policy);
+    if (action is ChoiceSelected) {
+      statesBeforeChoices.add(currentState);
+    }
+    final result = applyAction(currentState, action, content);
+    switch (result) {
+      case StepApplied(:final state, logEntries: final stepEntries):
+        currentState = withoutUnknownPendingCards(state, content);
+        logEntries.addAll(stepEntries);
+      case StepRejected(:final reason):
+        return Playthrough(
+          finalState: currentState,
+          logEntries: logEntries,
+          statesBeforeChoices: statesBeforeChoices,
+          rejection: reason,
+        );
+    }
+  }
+  return Playthrough(
+    finalState: currentState,
+    logEntries: logEntries,
+    statesBeforeChoices: statesBeforeChoices,
+  );
+}
+
+PlayerAction _nextAction(GameState state, ContentBundle content, ChoicePolicy policy) {
+  final eventId = state.currentEventIdOrNull;
+  final card = eventId == null ? null : content.eventCardOrNull(eventId);
+  if (card != null) {
+    return PlayerAction.choiceSelected(choiceIndex: policy(state, card));
+  }
+  if (state.phase == DayPhase.night) {
+    return const PlayerAction.dayEnded();
+  }
+  return const PlayerAction.phaseEnded();
+}
+
+ChoicePolicy recordedChoicePolicy(List<int> choiceIndices, {required ChoicePolicy fallback}) {
+  var nextChoicePosition = 0;
+  return (state, card) {
+    if (nextChoicePosition < choiceIndices.length) {
+      return choiceIndices[nextChoicePosition++];
+    }
+    return fallback(state, card);
+  };
+}
+
+int firstChoicePolicy(GameState state, EventCard card) => 0;

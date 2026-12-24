@@ -1,0 +1,300 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'ending_definition.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$EndingDefinition {
+
+ EndingType get type; int get stars; String get title; String get text; String get closingLine; String? get illustration;
+/// Create a copy of EndingDefinition
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$EndingDefinitionCopyWith<EndingDefinition> get copyWith => _$EndingDefinitionCopyWithImpl<EndingDefinition>(this as EndingDefinition, _$identity);
+
+  /// Serializes this EndingDefinition to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as EndingDefinition;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EndingDefinition&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.stars, _this.stars) || other.stars == _this.stars)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.closingLine, _this.closingLine) || other.closingLine == _this.closingLine)&&(identical(other.illustration, _this.illustration) || other.illustration == _this.illustration));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as EndingDefinition;
+  return Object.hash(runtimeType,_this.type,_this.stars,_this.title,_this.text,_this.closingLine,_this.illustration);
+}
+
+@override
+String toString() {
+  final _this = this as EndingDefinition;
+  return 'EndingDefinition(type: ${_this.type}, stars: ${_this.stars}, title: ${_this.title}, text: ${_this.text}, closingLine: ${_this.closingLine}, illustration: ${_this.illustration})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $EndingDefinitionCopyWith<$Res>  {
+  factory $EndingDefinitionCopyWith(EndingDefinition value, $Res Function(EndingDefinition) _then) = _$EndingDefinitionCopyWithImpl;
+@useResult
+$Res call({
+ EndingType type, int stars, String title, String text, String closingLine, String? illustration
+});
+
+
+
+
+}
+/// @nodoc
+class _$EndingDefinitionCopyWithImpl<$Res>
+    implements $EndingDefinitionCopyWith<$Res> {
+  _$EndingDefinitionCopyWithImpl(this._self, this._then);
+
+  final EndingDefinition _self;
+  final $Res Function(EndingDefinition) _then;
+
+/// Create a copy of EndingDefinition
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? type = null,Object? stars = null,Object? title = null,Object? text = null,Object? closingLine = null,Object? illustration = freezed,}) {
+  return _then(EndingDefinition(
+type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as EndingType,stars: null == stars ? _self.stars : stars // ignore: cast_nullable_to_non_nullable
+as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as String,closingLine: null == closingLine ? _self.closingLine : closingLine // ignore: cast_nullable_to_non_nullable
+as String,illustration: freezed == illustration ? _self.illustration : illustration // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [EndingDefinition].
+extension EndingDefinitionPatterns on EndingDefinition {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _EndingDefinition value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _EndingDefinition() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _EndingDefinition value)  $default,){
+final _that = this;
+switch (_that) {
+case _EndingDefinition():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _EndingDefinition value)?  $default,){
+final _that = this;
+switch (_that) {
+case _EndingDefinition() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( EndingType type,  int stars,  String title,  String text,  String closingLine,  String? illustration)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _EndingDefinition() when $default != null:
+return $default(_that.type,_that.stars,_that.title,_that.text,_that.closingLine,_that.illustration);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( EndingType type,  int stars,  String title,  String text,  String closingLine,  String? illustration)  $default,) {final _that = this;
+switch (_that) {
+case _EndingDefinition():
+return $default(_that.type,_that.stars,_that.title,_that.text,_that.closingLine,_that.illustration);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( EndingType type,  int stars,  String title,  String text,  String closingLine,  String? illustration)?  $default,) {final _that = this;
+switch (_that) {
+case _EndingDefinition() when $default != null:
+return $default(_that.type,_that.stars,_that.title,_that.text,_that.closingLine,_that.illustration);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _EndingDefinition implements EndingDefinition {
+  const _EndingDefinition({required this.type, required this.stars, required this.title, required this.text, required this.closingLine, this.illustration});
+  factory _EndingDefinition.fromJson(Map<String, dynamic> json) => _$EndingDefinitionFromJson(json);
+
+@override final  EndingType type;
+@override final  int stars;
+@override final  String title;
+@override final  String text;
+@override final  String closingLine;
+@override final  String? illustration;
+
+/// Create a copy of EndingDefinition
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$EndingDefinitionCopyWith<_EndingDefinition> get copyWith => __$EndingDefinitionCopyWithImpl<_EndingDefinition>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$EndingDefinitionToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EndingDefinition&&(identical(other.type, type) || other.type == type)&&(identical(other.stars, stars) || other.stars == stars)&&(identical(other.title, title) || other.title == title)&&(identical(other.text, text) || other.text == text)&&(identical(other.closingLine, closingLine) || other.closingLine == closingLine)&&(identical(other.illustration, illustration) || other.illustration == illustration));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,type,stars,title,text,closingLine,illustration);
+}
+
+@override
+String toString() {
+    return 'EndingDefinition(type: $type, stars: $stars, title: $title, text: $text, closingLine: $closingLine, illustration: $illustration)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$EndingDefinitionCopyWith<$Res> implements $EndingDefinitionCopyWith<$Res> {
+  factory _$EndingDefinitionCopyWith(_EndingDefinition value, $Res Function(_EndingDefinition) _then) = __$EndingDefinitionCopyWithImpl;
+@override @useResult
+$Res call({
+ EndingType type, int stars, String title, String text, String closingLine, String? illustration
+});
+
+
+
+
+}
+/// @nodoc
+class __$EndingDefinitionCopyWithImpl<$Res>
+    implements _$EndingDefinitionCopyWith<$Res> {
+  __$EndingDefinitionCopyWithImpl(this._self, this._then);
+
+  final _EndingDefinition _self;
+  final $Res Function(_EndingDefinition) _then;
+
+/// Create a copy of EndingDefinition
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? type = null,Object? stars = null,Object? title = null,Object? text = null,Object? closingLine = null,Object? illustration = freezed,}) {
+  return _then(_EndingDefinition(
+type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
+as EndingType,stars: null == stars ? _self.stars : stars // ignore: cast_nullable_to_non_nullable
+as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as String,closingLine: null == closingLine ? _self.closingLine : closingLine // ignore: cast_nullable_to_non_nullable
+as String,illustration: freezed == illustration ? _self.illustration : illustration // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+// dart format on

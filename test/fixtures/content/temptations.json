@@ -1,0 +1,30 @@
+{
+  "credit_score": {
+    "starting_score": 1,
+    "best_score": 1,
+    "worst_score": 5,
+    "late_payment_increase": 1
+  },
+  "loan_products": [
+    {
+      "id": "fixture_fast_loan",
+      "type": "illegal_online_loan",
+      "lender_name": "Pinjam Kilat",
+      "principal_rupiah": 1000000,
+      "upfront_fee_rupiah": 200000,
+      "interest_rate_per_million_per_day": 10000,
+      "late_fee_rate_per_million_per_day": 20000,
+      "tenor_days": 3
+    },
+    {
+      "id": "fixture_pay_later",
+      "type": "pay_later",
+      "lender_name": "Bayar Nanti",
+      "principal_rupiah": 500000,
+      "interest_rate_per_million_per_day": 1000,
+      "late_fee_rate_per_million_per_day": 5000,
+      "tenor_days": 5
+    }
+  ],
+  "tuning_notes": "Bunga dan denda di file ini fiksi, khusus untuk pengujian."
+}

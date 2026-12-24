@@ -1,0 +1,118 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'game_state.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_GameState _$GameStateFromJson(Map<String, dynamic> json) => $checkedCreate(
+  '_GameState',
+  json,
+  ($checkedConvert) {
+    $checkKeys(
+      json,
+      allowedKeys: const [
+        'level_id',
+        'day_number',
+        'phase',
+        'stats',
+        'salary_rupiah',
+        'flags',
+        'debt_ledger',
+        'scheduled_follow_ups',
+        'occurrences_by_event_id',
+        'drawn_today_event_ids',
+        'pending_event_ids',
+        'rng_state',
+        'ending',
+      ],
+    );
+    final val = _GameState(
+      levelId: $checkedConvert('level_id', (v) => LevelId.fromJson(v as String)),
+      dayNumber: $checkedConvert('day_number', (v) => (v as num).toInt()),
+      phase: $checkedConvert('phase', (v) => $enumDecode(_$DayPhaseEnumMap, v)),
+      stats: $checkedConvert('stats', (v) => PlayerStats.fromJson(v as Map<String, dynamic>)),
+      salaryRupiah: $checkedConvert('salary_rupiah', (v) => (v as num).toInt()),
+      flags: $checkedConvert(
+        'flags',
+        (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? const <String>[],
+      ),
+      debtLedger: $checkedConvert(
+        'debt_ledger',
+        (v) => v == null ? const DebtLedger() : DebtLedger.fromJson(v as Map<String, dynamic>),
+      ),
+      scheduledFollowUps: $checkedConvert(
+        'scheduled_follow_ups',
+        (v) =>
+            (v as List<dynamic>?)
+                ?.map((e) => ScheduledFollowUp.fromJson(e as Map<String, dynamic>))
+                .toList() ??
+            const <ScheduledFollowUp>[],
+      ),
+      occurrencesByEventId: $checkedConvert(
+        'occurrences_by_event_id',
+        (v) =>
+            (v as Map<String, dynamic>?)?.map((k, e) => MapEntry(k, (e as num).toInt())) ??
+            const <String, int>{},
+      ),
+      drawnTodayEventIds: $checkedConvert(
+        'drawn_today_event_ids',
+        (v) =>
+            (v as List<dynamic>?)?.map((e) => EventId.fromJson(e as String)).toList() ??
+            const <EventId>[],
+      ),
+      pendingEventIds: $checkedConvert(
+        'pending_event_ids',
+        (v) =>
+            (v as List<dynamic>?)?.map((e) => EventId.fromJson(e as String)).toList() ??
+            const <EventId>[],
+      ),
+      rngState: $checkedConvert('rng_state', (v) => (v as num).toInt()),
+      ending: $checkedConvert('ending', (v) => $enumDecodeNullable(_$EndingTypeEnumMap, v)),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'levelId': 'level_id',
+    'dayNumber': 'day_number',
+    'salaryRupiah': 'salary_rupiah',
+    'debtLedger': 'debt_ledger',
+    'scheduledFollowUps': 'scheduled_follow_ups',
+    'occurrencesByEventId': 'occurrences_by_event_id',
+    'drawnTodayEventIds': 'drawn_today_event_ids',
+    'pendingEventIds': 'pending_event_ids',
+    'rngState': 'rng_state',
+  },
+);
+
+Map<String, dynamic> _$GameStateToJson(_GameState instance) => <String, dynamic>{
+  'level_id': instance.levelId.toJson(),
+  'day_number': instance.dayNumber,
+  'phase': _$DayPhaseEnumMap[instance.phase]!,
+  'stats': instance.stats.toJson(),
+  'salary_rupiah': instance.salaryRupiah,
+  'flags': instance.flags,
+  'debt_ledger': instance.debtLedger.toJson(),
+  'scheduled_follow_ups': instance.scheduledFollowUps.map((e) => e.toJson()).toList(),
+  'occurrences_by_event_id': instance.occurrencesByEventId,
+  'drawn_today_event_ids': instance.drawnTodayEventIds.map((e) => e.toJson()).toList(),
+  'pending_event_ids': instance.pendingEventIds.map((e) => e.toJson()).toList(),
+  'rng_state': instance.rngState,
+  'ending': _$EndingTypeEnumMap[instance.ending],
+};
+
+const _$DayPhaseEnumMap = {
+  DayPhase.morning: 'morning',
+  DayPhase.midday: 'midday',
+  DayPhase.events: 'events',
+  DayPhase.night: 'night',
+};
+
+const _$EndingTypeEnumMap = {
+  EndingType.secure: 'secure',
+  EndingType.gettingBy: 'getting_by',
+  EndingType.inDebt: 'in_debt',
+  EndingType.burnout: 'burnout',
+  EndingType.estrangedFamily: 'estranged_family',
+};

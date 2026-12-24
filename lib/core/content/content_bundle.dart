@@ -1,0 +1,74 @@
+import 'city.dart';
+import 'content_ids.dart';
+import 'credit_score_rules.dart';
+import 'ending_definition.dart';
+import 'ending_rules.dart';
+import 'ending_type.dart';
+import 'event_card.dart';
+import 'help_contact.dart';
+import 'level_definition.dart';
+import 'loan_product.dart';
+import 'reference_source.dart';
+
+class ContentBundle {
+  ContentBundle({
+    required List<LevelDefinition> levels,
+    required List<EventCard> eventCards,
+    required this.endingRules,
+    required List<EndingDefinition> endings,
+    required this.creditScoreRules,
+    required List<LoanProduct> loanProducts,
+    required List<ReferenceSource> sources,
+    this.city,
+    List<HelpContact> helpContacts = const [],
+  }) : levels = List.unmodifiable(levels),
+       eventCards = List.unmodifiable(_sortedById(eventCards)),
+       endings = List.unmodifiable(endings),
+       loanProducts = List.unmodifiable(loanProducts),
+       sources = List.unmodifiable(sources),
+       helpContacts = List.unmodifiable(helpContacts),
+       _eventCardsById = Map.unmodifiable({for (final card in eventCards) card.id: card}),
+       _loanProductsById = Map.unmodifiable({
+         for (final product in loanProducts) product.id: product,
+       });
+
+  final List<LevelDefinition> levels;
+  final List<EventCard> eventCards;
+  final EndingRules endingRules;
+  final List<EndingDefinition> endings;
+  final CreditScoreRules creditScoreRules;
+  final List<LoanProduct> loanProducts;
+  final List<ReferenceSource> sources;
+  final City? city;
+  final List<HelpContact> helpContacts;
+  final Map<EventId, EventCard> _eventCardsById;
+  final Map<LoanProductId, LoanProduct> _loanProductsById;
+
+  static List<EventCard> _sortedById(List<EventCard> cards) {
+    final sortedCards = List<EventCard>.of(cards);
+    sortedCards.sort((first, second) => first.id.value.compareTo(second.id.value));
+    return sortedCards;
+  }
+
+  EventCard? eventCardOrNull(EventId id) => _eventCardsById[id];
+
+  LoanProduct? loanProductOrNull(LoanProductId id) => _loanProductsById[id];
+
+  LevelDefinition? levelOrNull(LevelId id) {
+    for (final level in levels) {
+      if (level.id == id) {
+        return level;
+      }
+    }
+    return null;
+  }
+
+  EndingDefinition? endingOrNull(EndingType type) {
+    for (final ending in endings) {
+      if (ending.type == type) {
+        return ending;
+      }
+    }
+    return null;
+  }
+}

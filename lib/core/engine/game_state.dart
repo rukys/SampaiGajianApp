@@ -1,0 +1,44 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../content/content_ids.dart';
+import '../content/day_phase.dart';
+import '../content/ending_type.dart';
+import 'debt_ledger.dart';
+import 'player_stats.dart';
+import 'scheduled_follow_up.dart';
+
+part 'game_state.freezed.dart';
+part 'game_state.g.dart';
+
+@freezed
+abstract class GameState with _$GameState {
+  const GameState._();
+
+  const factory GameState({
+    required LevelId levelId,
+    required int dayNumber,
+    required DayPhase phase,
+    required PlayerStats stats,
+    required int salaryRupiah,
+    @Default(<String>[]) List<String> flags,
+    @Default(DebtLedger()) DebtLedger debtLedger,
+    @Default(<ScheduledFollowUp>[]) List<ScheduledFollowUp> scheduledFollowUps,
+    @Default(<String, int>{}) Map<String, int> occurrencesByEventId,
+    @Default(<EventId>[]) List<EventId> drawnTodayEventIds,
+    @Default(<EventId>[]) List<EventId> pendingEventIds,
+    required int rngState,
+    EndingType? ending,
+  }) = _GameState;
+
+  factory GameState.fromJson(Map<String, Object?> json) => _$GameStateFromJson(json);
+
+  bool get hasEnded => ending != null;
+
+  bool get hasPendingCard => pendingEventIds.isNotEmpty;
+
+  EventId? get currentEventIdOrNull => pendingEventIds.isEmpty ? null : pendingEventIds.first;
+
+  bool hasFlag(String flag) => flags.contains(flag);
+
+  int occurrencesOf(EventId eventId) => occurrencesByEventId[eventId.value] ?? 0;
+}
