@@ -1,0 +1,11 @@
+abstract final class RoutePaths {
+  static const menu = '/';
+  static const levelSelect = '/level';
+  static const play = '/main';
+  static const endingGallery = '/galeri';
+  static const sources = '/sumber';
+  static const help = '/bantuan';
+  static const settings = '/pengaturan';
+  static const about = '/tentang';
+  static const assetGallery = '/debug/aset';
+}

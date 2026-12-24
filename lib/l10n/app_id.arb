@@ -1,0 +1,13 @@
+{
+  "@@locale": "id",
+  "appTitle": "Sampai Gajian",
+  "menuScreenTitle": "Menu utama",
+  "levelSelectScreenTitle": "Pilih level",
+  "dayScreenTitle": "Hari",
+  "endingGalleryScreenTitle": "Galeri ending",
+  "sourcesScreenTitle": "Sumber data",
+  "helpScreenTitle": "Butuh bantuan?",
+  "settingsScreenTitle": "Pengaturan",
+  "aboutScreenTitle": "Tentang",
+  "assetGalleryScreenTitle": "Galeri aset"
+}
