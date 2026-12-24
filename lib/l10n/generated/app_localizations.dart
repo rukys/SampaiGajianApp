@@ -643,6 +643,270 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Lainnya'**
   String get categoryOther;
+
+  /// No description provided for @lockedButtonSemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'{label}, belum bisa dipakai'**
+  String lockedButtonSemantics(String label);
+
+  /// No description provided for @statOutOf.
+  ///
+  /// In id, this message translates to:
+  /// **'{label} {value} dari {max}'**
+  String statOutOf(String label, int value, int max);
+
+  /// No description provided for @starsOutOf.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} dari {total} bintang'**
+  String starsOutOf(int count, int total);
+
+  /// No description provided for @appWithBadge.
+  ///
+  /// In id, this message translates to:
+  /// **'{label}, {count} baru'**
+  String appWithBadge(String label, int count);
+
+  /// No description provided for @adLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Iklan'**
+  String get adLabel;
+
+  /// No description provided for @overdueTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlambat'**
+  String get overdueTag;
+
+  /// No description provided for @appChat.
+  ///
+  /// In id, this message translates to:
+  /// **'Chat'**
+  String get appChat;
+
+  /// No description provided for @appWallet.
+  ///
+  /// In id, this message translates to:
+  /// **'Dompet'**
+  String get appWallet;
+
+  /// No description provided for @appNotifications.
+  ///
+  /// In id, this message translates to:
+  /// **'Notifikasi'**
+  String get appNotifications;
+
+  /// No description provided for @appCalendar.
+  ///
+  /// In id, this message translates to:
+  /// **'Kalender'**
+  String get appCalendar;
+
+  /// No description provided for @levelNodeLocked.
+  ///
+  /// In id, this message translates to:
+  /// **'Level {number}, terkunci'**
+  String levelNodeLocked(int number);
+
+  /// No description provided for @levelNodeCompleted.
+  ///
+  /// In id, this message translates to:
+  /// **'Level {number}, {stars} bintang'**
+  String levelNodeCompleted(int number, int stars);
+
+  /// No description provided for @dueOnDay.
+  ///
+  /// In id, this message translates to:
+  /// **'Jatuh tempo hari {day}'**
+  String dueOnDay(int day);
+
+  /// No description provided for @debugStyleSheetNotice.
+  ///
+  /// In id, this message translates to:
+  /// **'Lembar gaya ini belum disetujui. Ikon bertanda garis putus-putus masih menyusul.'**
+  String get debugStyleSheetNotice;
+
+  /// No description provided for @debugScenesSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Adegan'**
+  String get debugScenesSection;
+
+  /// No description provided for @debugComponentsSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Komponen'**
+  String get debugComponentsSection;
+
+  /// No description provided for @debugAssetsSection.
+  ///
+  /// In id, this message translates to:
+  /// **'Aset SVG'**
+  String get debugAssetsSection;
+
+  /// No description provided for @debugSceneDay.
+  ///
+  /// In id, this message translates to:
+  /// **'Siang'**
+  String get debugSceneDay;
+
+  /// No description provided for @debugSceneNight.
+  ///
+  /// In id, this message translates to:
+  /// **'Malam'**
+  String get debugSceneNight;
+
+  /// No description provided for @debugSceneEnding.
+  ///
+  /// In id, this message translates to:
+  /// **'Ending baik'**
+  String get debugSceneEnding;
+
+  /// No description provided for @debugSceneEndingPlain.
+  ///
+  /// In id, this message translates to:
+  /// **'Ending buruk'**
+  String get debugSceneEndingPlain;
+
+  /// No description provided for @debugAssetsEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada aset SVG.'**
+  String get debugAssetsEmpty;
+
+  /// No description provided for @debugPendingIcon.
+  ///
+  /// In id, this message translates to:
+  /// **'Ikon menyusul'**
+  String get debugPendingIcon;
+
+  /// No description provided for @debugSampleDeclineButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tolak ajakan'**
+  String get debugSampleDeclineButton;
+
+  /// No description provided for @debugSampleDangerButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Reset progres'**
+  String get debugSampleDangerButton;
+
+  /// No description provided for @debugSampleNeutralRibbon.
+  ///
+  /// In id, this message translates to:
+  /// **'Terjerat utang'**
+  String get debugSampleNeutralRibbon;
+
+  /// No description provided for @debugSampleCardTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ringkasan hari ini'**
+  String get debugSampleCardTitle;
+
+  /// No description provided for @debugSampleCardLine.
+  ///
+  /// In id, this message translates to:
+  /// **'Makan siang di warteg'**
+  String get debugSampleCardLine;
+
+  /// No description provided for @debugSampleContactName.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayu'**
+  String get debugSampleContactName;
+
+  /// No description provided for @debugSampleContactMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Nanti malam nongkrong di kafe baru, yuk.'**
+  String get debugSampleContactMessage;
+
+  /// No description provided for @debugSamplePlayerMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Gajian masih lama, lain kali ya.'**
+  String get debugSamplePlayerMessage;
+
+  /// No description provided for @debugSampleAdText.
+  ///
+  /// In id, this message translates to:
+  /// **'Cair 5 menit tanpa syarat. Pinjaman sampai Rp1.000.000.'**
+  String get debugSampleAdText;
+
+  /// No description provided for @debugSampleAdAccept.
+  ///
+  /// In id, this message translates to:
+  /// **'Ajukan pinjaman'**
+  String get debugSampleAdAccept;
+
+  /// No description provided for @debugSampleAdDecline.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus pesannya'**
+  String get debugSampleAdDecline;
+
+  /// No description provided for @debugSampleFastLender.
+  ///
+  /// In id, this message translates to:
+  /// **'Cair Kilat'**
+  String get debugSampleFastLender;
+
+  /// No description provided for @debugSamplePayLater.
+  ///
+  /// In id, this message translates to:
+  /// **'NantiAja'**
+  String get debugSamplePayLater;
+
+  /// No description provided for @debugSampleInterest.
+  ///
+  /// In id, this message translates to:
+  /// **'Bunga {amount} per hari'**
+  String debugSampleInterest(String amount);
+
+  /// No description provided for @debugSampleCreditLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'2: Dalam perhatian'**
+  String get debugSampleCreditLabel;
+
+  /// No description provided for @debugSamplePhoneContent.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi aplikasi yang dipilih tampil di sini.'**
+  String get debugSamplePhoneContent;
+
+  /// No description provided for @debugOpenDialogButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Buka dialog'**
+  String get debugOpenDialogButton;
+
+  /// No description provided for @debugOpenSheetButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Buka bottom sheet'**
+  String get debugOpenSheetButton;
+
+  /// No description provided for @debugSampleSheetText.
+  ///
+  /// In id, this message translates to:
+  /// **'Bottom sheet memakai warna sheet dan pegangan di atas.'**
+  String get debugSampleSheetText;
+
+  /// No description provided for @debugReplayStarsButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Putar ulang bintang'**
+  String get debugReplayStarsButton;
+
+  /// No description provided for @debugMoneySemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang {amount}'**
+  String debugMoneySemantics(String amount);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

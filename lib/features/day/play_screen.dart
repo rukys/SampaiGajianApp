@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/route_paths.dart';
 import '../../app/theme/game_scene.dart';
 import '../../app/widgets/game_screen_frame.dart';
-import '../../app/widgets/simple_card.dart';
+import '../../app/widgets/game_card.dart';
 import '../../core/session/session_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../ending/ending_view.dart';
@@ -22,7 +22,7 @@ class PlayScreen extends ConsumerWidget {
     if (contentValue.hasError || sessionValue.hasError) {
       return GameScreenFrame(
         scene: GameScene.day,
-        children: [SimpleCard(child: Text(strings.contentLoadFailed))],
+        children: [GameCard(child: Text(strings.contentLoadFailed))],
       );
     }
     final content = contentValue.value;

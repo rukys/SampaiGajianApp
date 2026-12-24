@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/day/exit_confirmation.dart';
+import '../features/debug/asset_gallery_screen.dart';
 import '../features/day/play_screen.dart';
 import '../features/level_select/level_select_screen.dart';
 import '../features/menu/menu_screen.dart';
@@ -33,7 +34,10 @@ GoRouter buildAppRouter({required bool includeDebugRoutes}) {
       _placeholderRoute(RoutePaths.settings, (strings) => strings.settingsScreenTitle),
       _placeholderRoute(RoutePaths.about, (strings) => strings.aboutScreenTitle),
       if (includeDebugRoutes)
-        _placeholderRoute(RoutePaths.assetGallery, (strings) => strings.assetGalleryScreenTitle),
+        GoRoute(
+          path: RoutePaths.assetGallery,
+          builder: (context, state) => const AssetGalleryScreen(),
+        ),
     ],
   );
 }

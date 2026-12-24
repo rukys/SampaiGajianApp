@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/game_theme_context.dart';
 
-class SimpleCard extends StatelessWidget {
-  const SimpleCard({super.key, required this.child, this.color});
+class GameCard extends StatelessWidget {
+  const GameCard({super.key, required this.child, this.color});
 
   final Widget child;
   final Color? color;

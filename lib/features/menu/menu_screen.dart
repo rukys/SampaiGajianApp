@@ -6,7 +6,7 @@ import '../../app/route_paths.dart';
 import '../../app/theme/game_scene.dart';
 import '../../app/theme/game_theme_context.dart';
 import '../../app/widgets/game_screen_frame.dart';
-import '../../app/widgets/simple_card.dart';
+import '../../app/widgets/game_card.dart';
 import '../../core/session/session_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -29,7 +29,7 @@ class MenuScreen extends ConsumerWidget {
     return GameScreenFrame(
       scene: GameScene.day,
       children: [
-        SimpleCard(
+        GameCard(
           child: Column(
             children: [
               Text(strings.appTitle, style: typography.displayMedium, textAlign: TextAlign.center),
@@ -37,9 +37,9 @@ class MenuScreen extends ConsumerWidget {
             ],
           ),
         ),
-        if (hasContentError) SimpleCard(child: Text(strings.contentLoadFailed)),
+        if (hasContentError) GameCard(child: Text(strings.contentLoadFailed)),
         if (session.value?.savedRunWasDiscarded ?? false)
-          SimpleCard(child: Text(strings.savedRunDiscarded)),
+          GameCard(child: Text(strings.savedRunDiscarded)),
         FilledButton(
           onPressed: () => context.go(RoutePaths.levelSelect),
           child: Text(strings.playButton),

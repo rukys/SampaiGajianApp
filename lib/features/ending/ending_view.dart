@@ -8,7 +8,7 @@ import '../../app/theme/game_scene.dart';
 import '../../app/theme/game_theme_context.dart';
 import '../../app/widgets/game_screen_frame.dart';
 import '../../app/widgets/labeled_amount_row.dart';
-import '../../app/widgets/simple_card.dart';
+import '../../app/widgets/game_card.dart';
 import '../../core/content/content_bundle.dart';
 import '../../core/content/ending_definition.dart';
 import '../../core/engine/run_report.dart';
@@ -40,7 +40,7 @@ class _EndingViewState extends ConsumerState<EndingView> {
     return GameScreenFrame(
       scene: GameScene.ending,
       children: [
-        SimpleCard(
+        GameCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

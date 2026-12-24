@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/formatting/rupiah_format.dart';
 import '../../app/theme/game_theme_context.dart';
-import '../../app/widgets/simple_card.dart';
+import '../../app/widgets/game_card.dart';
 import '../../core/content/content_bundle.dart';
 import '../../core/engine/run_log_entry.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -19,7 +19,7 @@ class ChoiceFeedback extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final spacing = context.gameSpacing;
-    return SimpleCard(
+    return GameCard(
       color: context.gameColors.sheet,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

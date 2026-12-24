@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/formatting/rupiah_format.dart';
 import '../../app/theme/game_theme_context.dart';
 import '../../app/widgets/labeled_amount_row.dart';
-import '../../app/widgets/simple_card.dart';
+import '../../app/widgets/game_card.dart';
 import '../../core/content/content_bundle.dart';
 import '../../core/session/active_run.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -23,7 +23,7 @@ class NightSummaryView extends StatelessWidget {
     final lines = daySummaryLines(run: run, content: content, strings: strings);
     final tomorrow = state.dayNumber + 1;
     final debtsDueTomorrow = state.debtLedger.debts.where((debt) => debt.dueDay == tomorrow);
-    return SimpleCard(
+    return GameCard(
       color: context.gameColors.sceneNightCard,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,

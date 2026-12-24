@@ -8,7 +8,7 @@ import '../../app/theme/game_scene.dart';
 import '../../app/theme/game_theme_context.dart';
 import '../../app/widgets/game_screen_frame.dart';
 import '../../app/widgets/screen_header.dart';
-import '../../app/widgets/simple_card.dart';
+import '../../app/widgets/game_card.dart';
 import '../../core/content/level_definition.dart';
 import '../../core/session/session_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -42,7 +42,7 @@ class _LevelCard extends ConsumerWidget {
     final strings = AppLocalizations.of(context);
     final typography = context.gameTypography;
     final spacing = context.gameSpacing;
-    return SimpleCard(
+    return GameCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

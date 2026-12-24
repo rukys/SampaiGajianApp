@@ -1,1 +1,1 @@
-enum GameScene { day, night, ending }
+enum GameScene { day, night, ending, endingPlain }

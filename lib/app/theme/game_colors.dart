@@ -30,6 +30,8 @@ class GameColors extends ThemeExtension<GameColors> {
     required this.energyBarFill,
     required this.moodBarFill,
     required this.relationshipsBarFill,
+    required this.shine,
+    required this.dimmer,
   });
 
   static const standard = GameColors(
@@ -58,6 +60,8 @@ class GameColors extends ThemeExtension<GameColors> {
     energyBarFill: Color(0xFF8DC666),
     moodBarFill: Color(0xFF2BA7B0),
     relationshipsBarFill: Color(0xFFEC6830),
+    shine: Color(0x59FFFFFF),
+    dimmer: Color(0x9924150A),
   );
 
   final Color ink;
@@ -85,12 +89,15 @@ class GameColors extends ThemeExtension<GameColors> {
   final Color energyBarFill;
   final Color moodBarFill;
   final Color relationshipsBarFill;
+  final Color shine;
+  final Color dimmer;
 
   Color backgroundFor(GameScene scene) {
     return switch (scene) {
       GameScene.day => sceneDay,
       GameScene.night => sceneNight,
       GameScene.ending => sceneEnding,
+      GameScene.endingPlain => sceneEnding,
     };
   }
 
@@ -121,6 +128,8 @@ class GameColors extends ThemeExtension<GameColors> {
     Color? energyBarFill,
     Color? moodBarFill,
     Color? relationshipsBarFill,
+    Color? shine,
+    Color? dimmer,
   }) {
     return GameColors(
       ink: ink ?? this.ink,
@@ -148,6 +157,8 @@ class GameColors extends ThemeExtension<GameColors> {
       energyBarFill: energyBarFill ?? this.energyBarFill,
       moodBarFill: moodBarFill ?? this.moodBarFill,
       relationshipsBarFill: relationshipsBarFill ?? this.relationshipsBarFill,
+      shine: shine ?? this.shine,
+      dimmer: dimmer ?? this.dimmer,
     );
   }
 

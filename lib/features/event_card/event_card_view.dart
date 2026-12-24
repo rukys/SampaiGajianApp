@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/labels/game_labels.dart';
 import '../../app/theme/game_theme_context.dart';
-import '../../app/widgets/simple_card.dart';
+import '../../app/widgets/game_card.dart';
 import '../../core/content/day_phase.dart';
 import '../../core/content/event_card.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -18,7 +18,7 @@ class EventCardView extends StatelessWidget {
   Widget build(BuildContext context) {
     final typography = context.gameTypography;
     final spacing = context.gameSpacing;
-    return SimpleCard(
+    return GameCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

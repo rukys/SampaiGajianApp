@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/game_theme_context.dart';
-import '../../app/widgets/simple_card.dart';
+import '../../app/widgets/game_card.dart';
 import '../../core/engine/player_stats.dart';
 import '../../l10n/generated/app_localizations.dart';
 
@@ -14,7 +14,7 @@ class StatPanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final colors = context.gameColors;
-    return SimpleCard(
+    return GameCard(
       child: Column(
         children: [
           _StatBar(label: strings.statEnergy, value: stats.energy, color: colors.energyBarFill),

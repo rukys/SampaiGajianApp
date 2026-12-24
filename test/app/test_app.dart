@@ -15,8 +15,9 @@ Future<GoRouter> pumpTestApp(
   WidgetTester tester, {
   required MemoryKeyValueStore store,
   bool includeDebugRoutes = true,
+  Size viewSize = _tallViewSize,
 }) async {
-  tester.view.physicalSize = _tallViewSize;
+  tester.view.physicalSize = viewSize;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
   final router = buildAppRouter(includeDebugRoutes: includeDebugRoutes);

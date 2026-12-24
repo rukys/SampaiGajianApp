@@ -42,6 +42,10 @@ flutter:
     - assets/data/
     - assets/data/events/common/
     - assets/data/events/level_1/
+    - assets/svg/characters/
+    - assets/svg/events/
+    - assets/svg/level_icons/
+    - assets/svg/status_icons/
 
   fonts:
     - family: LilitaOne

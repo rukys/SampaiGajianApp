@@ -4,7 +4,7 @@ import '../../app/formatting/rupiah_format.dart';
 import '../../app/labels/game_labels.dart';
 import '../../app/theme/game_theme_context.dart';
 import '../../app/widgets/labeled_amount_row.dart';
-import '../../app/widgets/simple_card.dart';
+import '../../app/widgets/game_card.dart';
 import '../../core/content/content_bundle.dart';
 import '../../core/engine/key_decision.dart';
 import '../../core/engine/run_report.dart';
@@ -23,7 +23,7 @@ class ReportView extends StatelessWidget {
     final spacing = context.gameSpacing;
     final spending = report.spendingRupiahByCategory.entries.toList()
       ..sort((first, second) => second.value.compareTo(first.value));
-    return SimpleCard(
+    return GameCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -39,7 +39,7 @@ class ReportView extends StatelessWidget {
           for (final decision in report.keyDecisions)
             Padding(
               padding: EdgeInsets.only(top: spacing.small),
-              child: SimpleCard(
+              child: GameCard(
                 color: context.gameColors.sheet,
                 child: _KeyDecisionText(decision: decision, content: content),
               ),

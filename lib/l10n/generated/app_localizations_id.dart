@@ -329,4 +329,155 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get categoryOther => 'Lainnya';
+
+  @override
+  String lockedButtonSemantics(String label) {
+    return '$label, belum bisa dipakai';
+  }
+
+  @override
+  String statOutOf(String label, int value, int max) {
+    return '$label $value dari $max';
+  }
+
+  @override
+  String starsOutOf(int count, int total) {
+    return '$count dari $total bintang';
+  }
+
+  @override
+  String appWithBadge(String label, int count) {
+    return '$label, $count baru';
+  }
+
+  @override
+  String get adLabel => 'Iklan';
+
+  @override
+  String get overdueTag => 'Terlambat';
+
+  @override
+  String get appChat => 'Chat';
+
+  @override
+  String get appWallet => 'Dompet';
+
+  @override
+  String get appNotifications => 'Notifikasi';
+
+  @override
+  String get appCalendar => 'Kalender';
+
+  @override
+  String levelNodeLocked(int number) {
+    return 'Level $number, terkunci';
+  }
+
+  @override
+  String levelNodeCompleted(int number, int stars) {
+    return 'Level $number, $stars bintang';
+  }
+
+  @override
+  String dueOnDay(int day) {
+    return 'Jatuh tempo hari $day';
+  }
+
+  @override
+  String get debugStyleSheetNotice =>
+      'Lembar gaya ini belum disetujui. Ikon bertanda garis putus-putus masih menyusul.';
+
+  @override
+  String get debugScenesSection => 'Adegan';
+
+  @override
+  String get debugComponentsSection => 'Komponen';
+
+  @override
+  String get debugAssetsSection => 'Aset SVG';
+
+  @override
+  String get debugSceneDay => 'Siang';
+
+  @override
+  String get debugSceneNight => 'Malam';
+
+  @override
+  String get debugSceneEnding => 'Ending baik';
+
+  @override
+  String get debugSceneEndingPlain => 'Ending buruk';
+
+  @override
+  String get debugAssetsEmpty => 'Belum ada aset SVG.';
+
+  @override
+  String get debugPendingIcon => 'Ikon menyusul';
+
+  @override
+  String get debugSampleDeclineButton => 'Tolak ajakan';
+
+  @override
+  String get debugSampleDangerButton => 'Reset progres';
+
+  @override
+  String get debugSampleNeutralRibbon => 'Terjerat utang';
+
+  @override
+  String get debugSampleCardTitle => 'Ringkasan hari ini';
+
+  @override
+  String get debugSampleCardLine => 'Makan siang di warteg';
+
+  @override
+  String get debugSampleContactName => 'Bayu';
+
+  @override
+  String get debugSampleContactMessage => 'Nanti malam nongkrong di kafe baru, yuk.';
+
+  @override
+  String get debugSamplePlayerMessage => 'Gajian masih lama, lain kali ya.';
+
+  @override
+  String get debugSampleAdText => 'Cair 5 menit tanpa syarat. Pinjaman sampai Rp1.000.000.';
+
+  @override
+  String get debugSampleAdAccept => 'Ajukan pinjaman';
+
+  @override
+  String get debugSampleAdDecline => 'Hapus pesannya';
+
+  @override
+  String get debugSampleFastLender => 'Cair Kilat';
+
+  @override
+  String get debugSamplePayLater => 'NantiAja';
+
+  @override
+  String debugSampleInterest(String amount) {
+    return 'Bunga $amount per hari';
+  }
+
+  @override
+  String get debugSampleCreditLabel => '2: Dalam perhatian';
+
+  @override
+  String get debugSamplePhoneContent => 'Isi aplikasi yang dipilih tampil di sini.';
+
+  @override
+  String get debugOpenDialogButton => 'Buka dialog';
+
+  @override
+  String get debugOpenSheetButton => 'Buka bottom sheet';
+
+  @override
+  String get debugSampleSheetText => 'Bottom sheet memakai warna sheet dan pegangan di atas.';
+
+  @override
+  String get debugReplayStarsButton => 'Putar ulang bintang';
+
+  @override
+  String debugMoneySemantics(String amount) {
+    return 'Uang $amount';
+  }
 }

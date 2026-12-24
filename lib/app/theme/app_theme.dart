@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'game_colors.dart';
 import 'game_shapes.dart';
+import 'game_sizes.dart';
 import 'game_spacing.dart';
 import 'game_typography.dart';
 
@@ -20,6 +21,7 @@ ThemeData buildAppTheme() {
     onSurface: colors.ink,
     outline: colors.ink,
   );
+  const shapes = GameShapes.standard;
   return ThemeData(
     useMaterial3: true,
     colorScheme: colorScheme,
@@ -27,6 +29,17 @@ ThemeData buildAppTheme() {
     fontFamily: GameFontFamilies.body,
     textTheme: typography.toTextTheme(),
     focusColor: colors.info,
-    extensions: [colors, typography, GameShapes.standard, GameSpacing.standard],
+    bottomSheetTheme: BottomSheetThemeData(
+      backgroundColor: colors.sheet,
+      modalBackgroundColor: colors.sheet,
+      modalBarrierColor: colors.dimmer,
+      dragHandleColor: colors.mutedText,
+      showDragHandle: true,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: colors.ink, width: shapes.outlineThick),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(shapes.radiusLarge)),
+      ),
+    ),
+    extensions: [colors, typography, shapes, GameSpacing.standard, GameSizes.standard],
   );
 }

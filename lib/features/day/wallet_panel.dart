@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/formatting/rupiah_format.dart';
 import '../../app/theme/game_theme_context.dart';
-import '../../app/widgets/simple_card.dart';
+import '../../app/widgets/game_card.dart';
 import '../../core/content/content_bundle.dart';
 import '../../core/engine/game_state.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -18,7 +18,7 @@ class WalletPanel extends StatelessWidget {
     final strings = AppLocalizations.of(context);
     final typography = context.gameTypography;
     final creditScore = state.stats.creditScore;
-    return SimpleCard(
+    return GameCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

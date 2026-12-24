@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/game_theme_context.dart';
+import 'chunky_button.dart';
 
 class ScreenHeader extends StatelessWidget {
   const ScreenHeader({
@@ -27,7 +28,7 @@ class ScreenHeader extends StatelessWidget {
         spacing: spacing.small,
         runSpacing: spacing.small,
         children: [
-          OutlinedButton(onPressed: onBack, child: Text(backLabel)),
+          ChunkyButton(label: backLabel, onPressed: onBack),
           Text(title, style: context.gameTypography.titleLarge),
           ?trailing,
         ],
