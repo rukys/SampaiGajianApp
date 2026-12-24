@@ -1,0 +1,37 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:sampai_gajian/app/router.dart';
+import 'package:sampai_gajian/app/sampai_gajian_app.dart';
+import 'package:sampai_gajian/core/session/session_providers.dart';
+
+import '../core/memory_key_value_store.dart';
+
+const testRunSeed = 7;
+const _tallViewSize = Size(480, 3200);
+
+Future<GoRouter> pumpTestApp(
+  WidgetTester tester, {
+  required MemoryKeyValueStore store,
+  bool includeDebugRoutes = true,
+}) async {
+  tester.view.physicalSize = _tallViewSize;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  final router = buildAppRouter(includeDebugRoutes: includeDebugRoutes);
+  addTearDown(router.dispose);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [
+        routerProvider.overrideWithValue(router),
+        assetBundleProvider.overrideWithValue(PlatformAssetBundle()),
+        keyValueStoreProvider.overrideWithValue(store),
+        seedSourceProvider.overrideWithValue(() => testRunSeed),
+      ],
+      child: const SampaiGajianApp(),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return router;
+}

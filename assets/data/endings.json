@@ -1,0 +1,45 @@
+{
+  "rules": {
+    "near_zero_money_max_rupiah": 100000,
+    "debt_limit_rupiah": 1500000,
+    "bad_debt_overdue_days": 3,
+    "tuning_notes": "Angka fiksi prototipe [TUNING]."
+  },
+  "endings": [
+    {
+      "type": "secure",
+      "stars": 3,
+      "title": "Aman Sampai Gajian",
+      "text": "Seminggu lewat dan dompetmu masih bernapas. Tidak ada tagihan yang menunggu.",
+      "closing_line": "Caramu minggu ini bisa dipakai lagi bulan depan."
+    },
+    {
+      "type": "getting_by",
+      "stars": 2,
+      "title": "Pas-pasan",
+      "text": "Kamu sampai juga, walau tipis. Ada yang masih harus dibayar atau dikencangkan.",
+      "closing_line": "Sedikit ruang lagi, dan napasmu akan lebih lega."
+    },
+    {
+      "type": "in_debt",
+      "stars": 1,
+      "title": "Terjerat Utang",
+      "text": "Gajian datang, tapi tagihan sudah antre lebih dulu.",
+      "closing_line": "Utang kecil bisa tumbuh lebih cepat dari gaji."
+    },
+    {
+      "type": "burnout",
+      "stars": 0,
+      "title": "Habis Tenaga",
+      "text": "Kamu terlalu lelah untuk lanjut. Badan dan pikiran minta berhenti dulu.",
+      "closing_line": "Istirahat juga bagian dari rencana."
+    },
+    {
+      "type": "estranged_family",
+      "stars": 0,
+      "title": "Jauh dari Keluarga",
+      "text": "Telepon dari rumah makin jarang kamu angkat, dan teman-teman berhenti mengajak.",
+      "closing_line": "Kabar kecil ke rumah tetap berarti."
+    }
+  ]
+}

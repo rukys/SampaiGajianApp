@@ -145,6 +145,504 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Galeri aset'**
   String get assetGalleryScreenTitle;
+
+  /// No description provided for @prototypeNotice.
+  ///
+  /// In id, this message translates to:
+  /// **'Prototipe. Semua angka di versi ini fiksi.'**
+  String get prototypeNotice;
+
+  /// No description provided for @playButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Main'**
+  String get playButton;
+
+  /// No description provided for @continueButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Lanjutkan'**
+  String get continueButton;
+
+  /// No description provided for @savedRunDiscarded.
+  ///
+  /// In id, this message translates to:
+  /// **'Ronde yang tersimpan tidak bisa dilanjutkan karena datanya rusak atau dari versi lama.'**
+  String get savedRunDiscarded;
+
+  /// No description provided for @contentLoadFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Data game gagal dimuat.'**
+  String get contentLoadFailed;
+
+  /// No description provided for @loadingLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Memuat'**
+  String get loadingLabel;
+
+  /// No description provided for @backToMenuTooltip.
+  ///
+  /// In id, this message translates to:
+  /// **'Kembali ke menu'**
+  String get backToMenuTooltip;
+
+  /// No description provided for @levelLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Level {number}'**
+  String levelLabel(int number);
+
+  /// No description provided for @levelSummary.
+  ///
+  /// In id, this message translates to:
+  /// **'{days} hari sampai gajian. Gaji {salary}.'**
+  String levelSummary(int days, String salary);
+
+  /// No description provided for @startLevelButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Main sebagai {name}'**
+  String startLevelButton(String name);
+
+  /// No description provided for @runStartFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Level ini belum bisa dimainkan karena datanya belum lengkap.'**
+  String get runStartFailed;
+
+  /// No description provided for @replaceRunTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai ronde baru?'**
+  String get replaceRunTitle;
+
+  /// No description provided for @replaceRunMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Ronde yang sedang berjalan akan dihapus.'**
+  String get replaceRunMessage;
+
+  /// No description provided for @replaceRunConfirm.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai ronde baru'**
+  String get replaceRunConfirm;
+
+  /// No description provided for @cancelButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Batal'**
+  String get cancelButton;
+
+  /// No description provided for @dayHeader.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari {day}/{total} · {phase}'**
+  String dayHeader(int day, int total, String phase);
+
+  /// No description provided for @phaseMorning.
+  ///
+  /// In id, this message translates to:
+  /// **'Pagi'**
+  String get phaseMorning;
+
+  /// No description provided for @phaseMidday.
+  ///
+  /// In id, this message translates to:
+  /// **'Siang'**
+  String get phaseMidday;
+
+  /// No description provided for @phaseEvents.
+  ///
+  /// In id, this message translates to:
+  /// **'Kejadian'**
+  String get phaseEvents;
+
+  /// No description provided for @phaseNight.
+  ///
+  /// In id, this message translates to:
+  /// **'Malam'**
+  String get phaseNight;
+
+  /// No description provided for @statMoney.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang'**
+  String get statMoney;
+
+  /// No description provided for @statEnergy.
+  ///
+  /// In id, this message translates to:
+  /// **'Tenaga'**
+  String get statEnergy;
+
+  /// No description provided for @statMood.
+  ///
+  /// In id, this message translates to:
+  /// **'Mental'**
+  String get statMood;
+
+  /// No description provided for @statRelationships.
+  ///
+  /// In id, this message translates to:
+  /// **'Hubungan'**
+  String get statRelationships;
+
+  /// No description provided for @statValue.
+  ///
+  /// In id, this message translates to:
+  /// **'{label} {value}'**
+  String statValue(String label, int value);
+
+  /// No description provided for @statChange.
+  ///
+  /// In id, this message translates to:
+  /// **'{label} {change}'**
+  String statChange(String label, String change);
+
+  /// No description provided for @walletTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Dompet'**
+  String get walletTitle;
+
+  /// No description provided for @creditScoreLine.
+  ///
+  /// In id, this message translates to:
+  /// **'Skor kredit {score} (1 lancar, {worst} macet)'**
+  String creditScoreLine(int score, int worst);
+
+  /// No description provided for @debtLine.
+  ///
+  /// In id, this message translates to:
+  /// **'{lender}: {amount}, jatuh tempo hari {dueDay}'**
+  String debtLine(String lender, String amount, int dueDay);
+
+  /// No description provided for @debtOverdueLine.
+  ///
+  /// In id, this message translates to:
+  /// **'{lender}: {amount}, telat sejak hari {dueDay}'**
+  String debtOverdueLine(String lender, String amount, int dueDay);
+
+  /// No description provided for @startWorkButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Berangkat kerja'**
+  String get startWorkButton;
+
+  /// No description provided for @finishWorkButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesai jam kerja'**
+  String get finishWorkButton;
+
+  /// No description provided for @goHomeButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Pulang ke kos'**
+  String get goHomeButton;
+
+  /// No description provided for @sleepButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidur'**
+  String get sleepButton;
+
+  /// No description provided for @lastChoiceTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Akibat pilihanmu'**
+  String get lastChoiceTitle;
+
+  /// No description provided for @loanReceived.
+  ///
+  /// In id, this message translates to:
+  /// **'Pinjaman {lender} cair {amount}'**
+  String loanReceived(String lender, String amount);
+
+  /// No description provided for @nightSummaryTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ringkasan hari {day}'**
+  String nightSummaryTitle(int day);
+
+  /// No description provided for @summarySalary.
+  ///
+  /// In id, this message translates to:
+  /// **'Gaji masuk'**
+  String get summarySalary;
+
+  /// No description provided for @summaryLoan.
+  ///
+  /// In id, this message translates to:
+  /// **'Pinjaman {lender} cair'**
+  String summaryLoan(String lender);
+
+  /// No description provided for @summaryInterest.
+  ///
+  /// In id, this message translates to:
+  /// **'Bunga {lender}'**
+  String summaryInterest(String lender);
+
+  /// No description provided for @summaryLateFee.
+  ///
+  /// In id, this message translates to:
+  /// **'Denda {lender}'**
+  String summaryLateFee(String lender);
+
+  /// No description provided for @summaryRepaid.
+  ///
+  /// In id, this message translates to:
+  /// **'Bayar utang {lender}'**
+  String summaryRepaid(String lender);
+
+  /// No description provided for @summaryMissed.
+  ///
+  /// In id, this message translates to:
+  /// **'Telat bayar {lender}'**
+  String summaryMissed(String lender);
+
+  /// No description provided for @summaryCreditScore.
+  ///
+  /// In id, this message translates to:
+  /// **'Skor kredit sekarang {score}'**
+  String summaryCreditScore(int score);
+
+  /// No description provided for @summaryNoMoneyChange.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada uang keluar atau masuk hari ini.'**
+  String get summaryNoMoneyChange;
+
+  /// No description provided for @summaryRemaining.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa uang'**
+  String get summaryRemaining;
+
+  /// No description provided for @dueTomorrowTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Jatuh tempo besok'**
+  String get dueTomorrowTitle;
+
+  /// No description provided for @nothingDueTomorrow.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada tagihan besok.'**
+  String get nothingDueTomorrow;
+
+  /// No description provided for @exitToMenuTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Keluar ke menu?'**
+  String get exitToMenuTitle;
+
+  /// No description provided for @exitToMenuMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilihan hari ini belum tersimpan. Saat lanjut nanti, kamu mulai lagi dari pagi hari ini.'**
+  String get exitToMenuMessage;
+
+  /// No description provided for @exitToMenuConfirm.
+  ///
+  /// In id, this message translates to:
+  /// **'Keluar ke menu'**
+  String get exitToMenuConfirm;
+
+  /// No description provided for @stayButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tetap main'**
+  String get stayButton;
+
+  /// No description provided for @endingStars.
+  ///
+  /// In id, this message translates to:
+  /// **'{stars} dari {max} bintang'**
+  String endingStars(int stars, int max);
+
+  /// No description provided for @remainingMoneyLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa uang'**
+  String get remainingMoneyLabel;
+
+  /// No description provided for @remainingDebtLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Sisa utang'**
+  String get remainingDebtLabel;
+
+  /// No description provided for @interestAndFeesLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Bunga dan denda'**
+  String get interestAndFeesLabel;
+
+  /// No description provided for @gamblingLossLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Hilang di judi'**
+  String get gamblingLossLabel;
+
+  /// No description provided for @scamLossLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Hilang di investasi bodong'**
+  String get scamLossLabel;
+
+  /// No description provided for @viewReportButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Lihat rapor'**
+  String get viewReportButton;
+
+  /// No description provided for @hideReportButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tutup rapor'**
+  String get hideReportButton;
+
+  /// No description provided for @playAgainButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Main lagi'**
+  String get playAgainButton;
+
+  /// No description provided for @menuButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ke menu'**
+  String get menuButton;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Rapor'**
+  String get reportTitle;
+
+  /// No description provided for @reportSpendingTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengeluaran per kategori'**
+  String get reportSpendingTitle;
+
+  /// No description provided for @reportKeyDecisionsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Keputusan paling berpengaruh'**
+  String get reportKeyDecisionsTitle;
+
+  /// No description provided for @keyDecisionChosen.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari {day}, kamu memilih \"{choice}\".'**
+  String keyDecisionChosen(int day, String choice);
+
+  /// No description provided for @keyDecisionAlternative.
+  ///
+  /// In id, this message translates to:
+  /// **'Kalau waktu itu kamu memilih \"{choice}\", hasilnya kira-kira: {ending}, sisa uang {money}, sisa utang {debt}.'**
+  String keyDecisionAlternative(String choice, String ending, String money, String debt);
+
+  /// No description provided for @reportNoKeyDecisions.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak ada pilihan yang mengubah hasil akhir.'**
+  String get reportNoKeyDecisions;
+
+  /// No description provided for @reportDisclaimer.
+  ///
+  /// In id, this message translates to:
+  /// **'Angka di prototipe ini fiksi. Game ini bukan saran keuangan.'**
+  String get reportDisclaimer;
+
+  /// No description provided for @reportCalculating.
+  ///
+  /// In id, this message translates to:
+  /// **'Menghitung rapor'**
+  String get reportCalculating;
+
+  /// No description provided for @categoryFood.
+  ///
+  /// In id, this message translates to:
+  /// **'Makan'**
+  String get categoryFood;
+
+  /// No description provided for @categoryTransport.
+  ///
+  /// In id, this message translates to:
+  /// **'Transport'**
+  String get categoryTransport;
+
+  /// No description provided for @categoryHousing.
+  ///
+  /// In id, this message translates to:
+  /// **'Tempat tinggal'**
+  String get categoryHousing;
+
+  /// No description provided for @categoryFamily.
+  ///
+  /// In id, this message translates to:
+  /// **'Keluarga'**
+  String get categoryFamily;
+
+  /// No description provided for @categorySocial.
+  ///
+  /// In id, this message translates to:
+  /// **'Sosial'**
+  String get categorySocial;
+
+  /// No description provided for @categoryWork.
+  ///
+  /// In id, this message translates to:
+  /// **'Kerja'**
+  String get categoryWork;
+
+  /// No description provided for @categoryHealth.
+  ///
+  /// In id, this message translates to:
+  /// **'Kesehatan'**
+  String get categoryHealth;
+
+  /// No description provided for @categoryShopping.
+  ///
+  /// In id, this message translates to:
+  /// **'Belanja'**
+  String get categoryShopping;
+
+  /// No description provided for @categoryTemptation.
+  ///
+  /// In id, this message translates to:
+  /// **'Godaan'**
+  String get categoryTemptation;
+
+  /// No description provided for @categoryDebt.
+  ///
+  /// In id, this message translates to:
+  /// **'Utang'**
+  String get categoryDebt;
+
+  /// No description provided for @categoryGambling.
+  ///
+  /// In id, this message translates to:
+  /// **'Judi'**
+  String get categoryGambling;
+
+  /// No description provided for @categoryInvestmentScam.
+  ///
+  /// In id, this message translates to:
+  /// **'Investasi bodong'**
+  String get categoryInvestmentScam;
+
+  /// No description provided for @categoryOther.
+  ///
+  /// In id, this message translates to:
+  /// **'Lainnya'**
+  String get categoryOther;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

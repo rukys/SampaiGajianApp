@@ -1,0 +1,34 @@
+{
+  "credit_score": {
+    "starting_score": 1,
+    "best_score": 1,
+    "worst_score": 5,
+    "late_payment_increase": 1
+  },
+  "loan_products": [
+    {
+      "id": "fast_cash_loan",
+      "type": "illegal_online_loan",
+      "lender_name": "Cair Kilat",
+      "principal_rupiah": 1000000,
+      "upfront_fee_rupiah": 250000,
+      "interest_rate_per_million_per_day": 20000,
+      "interest_rate_source_id": "prototype_fiction",
+      "late_fee_rate_per_million_per_day": 50000,
+      "late_fee_rate_source_id": "prototype_fiction",
+      "tenor_days": 3
+    },
+    {
+      "id": "pay_later_purchase",
+      "type": "pay_later",
+      "lender_name": "NantiAja",
+      "principal_rupiah": 250000,
+      "interest_rate_per_million_per_day": 1000,
+      "interest_rate_source_id": "prototype_fiction",
+      "late_fee_rate_per_million_per_day": 5000,
+      "late_fee_rate_source_id": "prototype_fiction",
+      "tenor_days": 4
+    }
+  ],
+  "tuning_notes": "Bunga dan denda prototipe fiksi. Pinjol legal mengikuti OJK saat rilis [DATA RESMI]."
+}

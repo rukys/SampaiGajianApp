@@ -2,6 +2,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/day/exit_confirmation.dart';
+import '../features/day/play_screen.dart';
+import '../features/level_select/level_select_screen.dart';
+import '../features/menu/menu_screen.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'route_paths.dart';
 import 'route_placeholder_screen.dart';
@@ -16,9 +20,13 @@ GoRouter buildAppRouter({required bool includeDebugRoutes}) {
   return GoRouter(
     initialLocation: RoutePaths.menu,
     routes: [
-      _placeholderRoute(RoutePaths.menu, (strings) => strings.menuScreenTitle),
-      _placeholderRoute(RoutePaths.levelSelect, (strings) => strings.levelSelectScreenTitle),
-      _placeholderRoute(RoutePaths.play, (strings) => strings.dayScreenTitle),
+      GoRoute(path: RoutePaths.menu, builder: (context, state) => const MenuScreen()),
+      GoRoute(path: RoutePaths.levelSelect, builder: (context, state) => const LevelSelectScreen()),
+      GoRoute(
+        path: RoutePaths.play,
+        builder: (context, state) => const PlayScreen(),
+        onExit: (context, state) => confirmLeavingRun(context),
+      ),
       _placeholderRoute(RoutePaths.endingGallery, (strings) => strings.endingGalleryScreenTitle),
       _placeholderRoute(RoutePaths.sources, (strings) => strings.sourcesScreenTitle),
       _placeholderRoute(RoutePaths.help, (strings) => strings.helpScreenTitle),

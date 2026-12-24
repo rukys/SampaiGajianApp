@@ -38,6 +38,11 @@ flutter:
   uses-material-design: true
   generate: true
 
+  assets:
+    - assets/data/
+    - assets/data/events/common/
+    - assets/data/events/level_1/
+
   fonts:
     - family: LilitaOne
       fonts:

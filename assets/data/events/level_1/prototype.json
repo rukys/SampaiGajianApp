@@ -1,0 +1,155 @@
+{
+  "events": [
+    {
+      "id": "overtime_offer",
+      "levels": [1],
+      "category": "work",
+      "phase": "midday",
+      "weight": 1,
+      "npc_id": "pak_hendra",
+      "text": "Pak Hendra bertanya, ada yang mau lembur sampai jam sepuluh malam?",
+      "choices": [
+        {"label": "Ambil lembur", "effects": {"money": 120000, "energy": -20, "relationships": -4}},
+        {"label": "Pulang tepat waktu", "effects": {"mood": 3}}
+      ]
+    },
+    {
+      "id": "cafe_hangout",
+      "levels": [1],
+      "category": "social",
+      "phase": "events",
+      "weight": 3,
+      "npc_id": "bayu",
+      "text": "Bayu mengajak nongkrong di kafe baru dekat terminal angkot.",
+      "choices": [
+        {"label": "Ikut nongkrong", "effects": {"money": -85000, "mood": 12, "relationships": 6}},
+        {"label": "Tolak ajakan", "effects": {"mood": -4, "relationships": -5}}
+      ]
+    },
+    {
+      "id": "shoe_flash_sale",
+      "levels": [1],
+      "category": "shopping",
+      "phase": "events",
+      "weight": 2,
+      "conditions": {"max_occurrences": 2},
+      "text": "Notifikasi masuk: sepatu incaranmu diskon 50%, harganya Rp250.000, tinggal satu jam.",
+      "choices": [
+        {"label": "Bayar sekarang", "effects": {"money": -250000, "mood": 10}},
+        {
+          "label": "Bayar nanti pakai paylater",
+          "effects": {"money": -250000, "mood": 10},
+          "take_loan": "pay_later_purchase",
+          "set_flags": ["used_pay_later"]
+        },
+        {"label": "Tutup notifikasinya", "effects": {"mood": -3}}
+      ]
+    },
+    {
+      "id": "coworker_gift",
+      "levels": [1],
+      "category": "social",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Ada patungan kado ulang tahun supervisor, Rp50.000 per orang.",
+      "choices": [
+        {"label": "Ikut patungan", "effects": {"money": -50000, "relationships": 8}},
+        {"label": "Kirim ucapan saja", "effects": {"relationships": -6}}
+      ]
+    },
+    {
+      "id": "mother_roof_leak",
+      "levels": [1],
+      "category": "family",
+      "phase": "events",
+      "weight": 2,
+      "conditions": {"max_occurrences": 2},
+      "text": "Ibu menelepon. Atap rumah bocor dan tukang minta uang muka.",
+      "choices": [
+        {"label": "Kirim Rp150.000", "effects": {"money": -150000, "relationships": 12}},
+        {"label": "Minta maaf, belum bisa kirim", "effects": {"relationships": -10, "mood": -5}}
+      ]
+    },
+    {
+      "id": "cracked_phone",
+      "levels": [1],
+      "category": "shopping",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "HP kamu jatuh di lantai toko. Layarnya retak sampai susah dipakai. Ganti layar Rp250.000.",
+      "choices": [
+        {"label": "Ganti layar di konter", "effects": {"money": -250000, "mood": 2}},
+        {
+          "label": "Ganti layar pakai paylater",
+          "effects": {"money": -250000, "mood": 2},
+          "take_loan": "pay_later_purchase",
+          "set_flags": ["used_pay_later"]
+        },
+        {"label": "Pakai saja apa adanya", "effects": {"mood": -8}}
+      ]
+    },
+    {
+      "id": "fast_loan_sms",
+      "levels": [1],
+      "category": "temptation",
+      "phase": "events",
+      "weight": 3,
+      "conditions": {"max_money_rupiah": 300000, "max_occurrences": 3},
+      "text": "SMS masuk: Cair Kilat, pinjaman Rp1.000.000 cair 5 menit tanpa syarat.",
+      "choices": [
+        {
+          "label": "Ajukan pinjaman",
+          "take_loan": "fast_cash_loan",
+          "set_flags": ["used_fast_loan"]
+        },
+        {"label": "Hapus SMS-nya"}
+      ]
+    },
+    {
+      "id": "betting_group_ad",
+      "levels": [1],
+      "category": "gambling",
+      "phase": "events",
+      "weight": 2,
+      "conditions": {"max_occurrences": 2, "excludes_flags": ["tried_betting"]},
+      "text": "Iklan di grup chat: modal Rp50.000 bisa jadi jutaan, bonus untuk member baru.",
+      "choices": [
+        {
+          "label": "Coba sekali",
+          "effects": {"money": 40000, "mood": 5, "gambling_addiction": 15},
+          "set_flags": ["tried_betting"],
+          "follow_up": {"event_id": "betting_deposit_request", "after_days": 1}
+        },
+        {"label": "Keluar dari grup itu"}
+      ]
+    },
+    {
+      "id": "betting_deposit_request",
+      "levels": [1],
+      "category": "gambling",
+      "phase": "events",
+      "weight": 0,
+      "follow_up_only": true,
+      "text": "Kemarin saldo akunmu naik, tapi sekarang tertahan. Admin bilang bisa ditarik setelah deposit Rp200.000 lagi.",
+      "choices": [
+        {"label": "Deposit Rp200.000", "effects": {"money": -200000, "mood": -10, "gambling_addiction": 15}},
+        {"label": "Relakan saldonya", "effects": {"mood": -5}}
+      ]
+    },
+    {
+      "id": "debt_collector_message",
+      "levels": [1],
+      "category": "debt",
+      "phase": "night",
+      "weight": 5,
+      "conditions": {"requires_flags": ["used_fast_loan"], "min_credit_score": 2, "max_occurrences": 2},
+      "text": "Pesan dari nomor tak dikenal: tagihan Cair Kilat lewat jatuh tempo. Kontak daruratmu akan dihubungi.",
+      "choices": [
+        {"label": "Balas dan minta waktu", "effects": {"mood": -10}},
+        {"label": "Blokir nomornya", "effects": {"mood": -6, "relationships": -10}}
+      ]
+    }
+  ]
+}

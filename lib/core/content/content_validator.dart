@@ -6,6 +6,7 @@ import 'content_ids.dart';
 import 'content_problem.dart';
 import 'content_validation_options.dart';
 import 'day_phase.dart';
+import 'ending_definition.dart';
 import 'ending_type.dart';
 import 'event_card.dart';
 import 'event_conditions.dart';
@@ -20,7 +21,6 @@ const _minStatValue = 0;
 const _maxStatValue = 100;
 const _maxChancePercent = 100;
 const _minStars = 0;
-const _maxStars = 3;
 
 List<ContentProblem> validateContent(ContentBundle bundle, ContentValidationOptions options) {
   final validator = _ContentValidator(bundle, options);
@@ -235,8 +235,8 @@ class _ContentValidator {
     }
     for (final ending in bundle.endings) {
       final location = '${ContentFiles.endingsPath} ${ending.type.name}';
-      if (ending.stars < _minStars || ending.stars > _maxStars) {
-        _error(location, 'stars harus $_minStars sampai $_maxStars');
+      if (ending.stars < _minStars || ending.stars > maxEndingStars) {
+        _error(location, 'stars harus $_minStars sampai $maxEndingStars');
       }
       for (final text in [ending.title, ending.text, ending.closingLine]) {
         _validatePlayerText(text, location);

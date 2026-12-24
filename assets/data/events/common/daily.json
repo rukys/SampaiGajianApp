@@ -1,0 +1,68 @@
+{
+  "events": [
+    {
+      "id": "commute",
+      "levels": [1],
+      "category": "transport",
+      "phase": "morning",
+      "weight": 1,
+      "text": "Jam tujuh pagi. Toko buka jam delapan, dan kamu masih di depan kos.",
+      "choices": [
+        {"label": "Pesan ojek online", "effects": {"money": -20000}},
+        {"label": "Naik angkot", "effects": {"money": -6000, "energy": -5}},
+        {"label": "Jalan kaki ke toko", "effects": {"energy": -12, "mood": -3}}
+      ]
+    },
+    {
+      "id": "breakfast",
+      "levels": [1],
+      "category": "food",
+      "phase": "morning",
+      "weight": 1,
+      "text": "Perut mulai keroncongan sebelum berangkat.",
+      "choices": [
+        {"label": "Beli nasi uduk", "effects": {"money": -12000, "energy": 8}},
+        {"label": "Seduh mi instan di kos", "effects": {"money": -4000, "energy": 4, "mood": -2}},
+        {"label": "Tahan lapar sampai siang", "effects": {"energy": -10, "mood": -3}}
+      ]
+    },
+    {
+      "id": "lunch",
+      "levels": [1],
+      "category": "food",
+      "phase": "midday",
+      "weight": 1,
+      "text": "Istirahat siang. Teman-teman toko turun ke warteg.",
+      "choices": [
+        {"label": "Makan di warteg", "effects": {"money": -18000, "energy": 10, "relationships": 2}},
+        {"label": "Makan bekal dari kos", "effects": {"money": -8000, "energy": 6, "mood": -2}},
+        {"label": "Lewati makan siang", "effects": {"energy": -12, "mood": -4}}
+      ]
+    },
+    {
+      "id": "late_scroll",
+      "levels": [1],
+      "category": "other",
+      "phase": "night",
+      "weight": 3,
+      "text": "Sudah jam sebelas malam, tapi video pendek terus bermunculan.",
+      "choices": [
+        {"label": "Scroll sebentar lagi", "effects": {"mood": 4, "energy": -8}},
+        {"label": "Taruh HP dan tidur", "effects": {"energy": 10}}
+      ]
+    },
+    {
+      "id": "sick_day",
+      "levels": [1],
+      "category": "health",
+      "phase": "morning",
+      "weight": 0,
+      "follow_up_only": true,
+      "text": "Badanmu demam dan kepala berat. Tenagamu sudah habis.",
+      "choices": [
+        {"label": "Berobat ke klinik", "effects": {"money": -75000, "energy": 40, "mood": -3}},
+        {"label": "Paksakan masuk kerja", "effects": {"energy": 12, "mood": -12}}
+      ]
+    }
+  ]
+}

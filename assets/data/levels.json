@@ -1,0 +1,44 @@
+{
+  "levels": [
+    {
+      "id": "level_1",
+      "number": 1,
+      "character_name": "Dimas",
+      "days_per_run": 7,
+      "salary_rupiah": 2100000,
+      "salary_source_id": "prototype_fiction",
+      "fixed_expenses": [
+        {
+          "id": "rent",
+          "label": "Kos di Gang Melati",
+          "category": "housing",
+          "amount_rupiah": 900000,
+          "amount_source_id": "prototype_fiction"
+        },
+        {
+          "id": "utilities",
+          "label": "Listrik dan air",
+          "category": "housing",
+          "amount_rupiah": 100000,
+          "amount_source_id": "prototype_fiction"
+        },
+        {
+          "id": "phone_data",
+          "label": "Pulsa dan kuota",
+          "category": "other",
+          "amount_rupiah": 100000,
+          "amount_source_id": "prototype_fiction"
+        }
+      ],
+      "starting_stats": {"money_rupiah": 0, "energy": 70, "mood": 60, "relationships": 60},
+      "day_plan": {
+        "morning": {"slots": [{"category": "transport"}, {"category": "food"}]},
+        "midday": {"slots": [{"category": "food"}], "min_random_cards": 0, "max_random_cards": 1},
+        "events": {"min_random_cards": 1, "max_random_cards": 2},
+        "night": {"min_random_cards": 0, "max_random_cards": 1}
+      },
+      "exhausted_event_id": "sick_day",
+      "tuning_notes": "Prototipe 7 hari. Semua angka fiksi [TUNING]."
+    }
+  ]
+}

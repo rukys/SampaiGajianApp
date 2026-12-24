@@ -1,0 +1,12 @@
+{
+  "sources": [
+    {
+      "id": "prototype_fiction",
+      "title": "Angka fiksi untuk prototipe",
+      "publisher": "Sampai Gajian",
+      "year": 2026,
+      "note": "Bukan data resmi. Gaji, biaya, bunga, dan denda di prototipe dibuat untuk uji main dan akan diganti dengan data resmi sebelum rilis.",
+      "is_fiction": true
+    }
+  ]
+}

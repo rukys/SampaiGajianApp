@@ -5,6 +5,8 @@ import 'ending_type.dart';
 part 'ending_definition.freezed.dart';
 part 'ending_definition.g.dart';
 
+const maxEndingStars = 3;
+
 @freezed
 abstract class EndingDefinition with _$EndingDefinition {
   const factory EndingDefinition({

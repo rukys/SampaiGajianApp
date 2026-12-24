@@ -71,17 +71,14 @@ Map<EventCategory, int> spendingRupiahByCategory(List<RunLogEntry> logEntries) {
     }
   }
 
-  for (final entry in logEntries) {
-    switch (entry) {
-      case ChoiceMade(:final spendingCategory, :final moneyDeltaRupiah):
-        addSpending(spendingCategory, -moneyDeltaRupiah);
-      case FixedExpensePaid(:final category, :final amountRupiah):
-        addSpending(category, amountRupiah);
-      case DebtRepaid(:final amountRupiah):
-        addSpending(EventCategory.debt, amountRupiah);
-      case _:
-        break;
-    }
+  for (final entry in logEntries.whereType<ChoiceMade>()) {
+    addSpending(entry.spendingCategory, -entry.moneyDeltaRupiah);
+  }
+  for (final entry in logEntries.whereType<FixedExpensePaid>()) {
+    addSpending(entry.category, entry.amountRupiah);
+  }
+  for (final entry in logEntries.whereType<DebtRepaid>()) {
+    addSpending(EventCategory.debt, entry.amountRupiah);
   }
   return spending;
 }

@@ -1,14 +1,10 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 import 'package:sampai_gajian/app/route_paths.dart';
-import 'package:sampai_gajian/app/router.dart';
-import 'package:sampai_gajian/app/sampai_gajian_app.dart';
 
-const _titlesByPath = {
-  RoutePaths.menu: 'Menu utama',
-  RoutePaths.levelSelect: 'Pilih level',
-  RoutePaths.play: 'Hari',
+import '../core/memory_key_value_store.dart';
+import 'test_app.dart';
+
+const _placeholderTitlesByPath = {
   RoutePaths.endingGallery: 'Galeri ending',
   RoutePaths.sources: 'Sumber data',
   RoutePaths.help: 'Butuh bantuan?',
@@ -17,30 +13,37 @@ const _titlesByPath = {
   RoutePaths.assetGallery: 'Galeri aset',
 };
 
-Future<GoRouter> _pumpApp(WidgetTester tester, {required bool includeDebugRoutes}) async {
-  final router = buildAppRouter(includeDebugRoutes: includeDebugRoutes);
-  addTearDown(router.dispose);
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [routerProvider.overrideWithValue(router)],
-      child: const SampaiGajianApp(),
-    ),
-  );
-  await tester.pumpAndSettle();
-  return router;
-}
-
 void main() {
   group('app router', () {
     testWidgets('starts at the main menu', (tester) async {
-      await _pumpApp(tester, includeDebugRoutes: false);
+      await pumpTestApp(tester, store: MemoryKeyValueStore(), includeDebugRoutes: false);
 
-      expect(find.text('Menu utama'), findsOneWidget);
+      expect(find.text('Sampai Gajian'), findsOneWidget);
+      expect(find.text('Main'), findsOneWidget);
     });
 
-    for (final MapEntry(key: path, value: title) in _titlesByPath.entries) {
+    testWidgets('shows the level select screen', (tester) async {
+      final router = await pumpTestApp(tester, store: MemoryKeyValueStore());
+
+      router.go(RoutePaths.levelSelect);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Pilih level'), findsOneWidget);
+      expect(find.text('Dimas'), findsOneWidget);
+    });
+
+    testWidgets('sends the play route back to the menu when there is no run', (tester) async {
+      final router = await pumpTestApp(tester, store: MemoryKeyValueStore());
+
+      router.go(RoutePaths.play);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Main'), findsOneWidget);
+    });
+
+    for (final MapEntry(key: path, value: title) in _placeholderTitlesByPath.entries) {
       testWidgets('shows $title at $path', (tester) async {
-        final router = await _pumpApp(tester, includeDebugRoutes: true);
+        final router = await pumpTestApp(tester, store: MemoryKeyValueStore());
 
         router.go(path);
         await tester.pumpAndSettle();
@@ -50,7 +53,11 @@ void main() {
     }
 
     testWidgets('leaves out the asset gallery when debug routes are off', (tester) async {
-      final router = await _pumpApp(tester, includeDebugRoutes: false);
+      final router = await pumpTestApp(
+        tester,
+        store: MemoryKeyValueStore(),
+        includeDebugRoutes: false,
+      );
 
       router.go(RoutePaths.assetGallery);
       await tester.pumpAndSettle();

@@ -1,0 +1,91 @@
+import '../../app/formatting/rupiah_format.dart';
+import '../../core/content/content_bundle.dart';
+import '../../core/content/fixed_expense.dart';
+import '../../core/engine/run_log_entry.dart';
+import '../../core/session/active_run.dart';
+import '../../l10n/generated/app_localizations.dart';
+
+typedef DaySummaryLine = ({String label, String amount});
+
+List<DaySummaryLine> daySummaryLines({
+  required ActiveRun run,
+  required ContentBundle content,
+  required AppLocalizations strings,
+}) {
+  final builder = _SummaryLineBuilder(run: run, content: content, strings: strings);
+  final dayNumber = run.state.dayNumber;
+  return [
+    for (final entry in run.logEntries.where((entry) => entry.dayNumber == dayNumber))
+      ?builder.lineOrNull(entry),
+  ];
+}
+
+class _SummaryLineBuilder {
+  _SummaryLineBuilder({required ActiveRun run, required this.content, required this.strings})
+    : _lenderNames = {
+        for (final entry in run.logEntries.whereType<LoanTaken>())
+          entry.debtNumber:
+              content.loanProductOrNull(entry.loanProductId)?.lenderName ??
+              entry.loanProductId.value,
+      },
+      _expenseLabels = {
+        for (final expense
+            in content.levelOrNull(run.state.levelId)?.fixedExpenses ?? const <FixedExpense>[])
+          expense.id: expense.label,
+      };
+
+  final ContentBundle content;
+  final AppLocalizations strings;
+  final Map<int, String> _lenderNames;
+  final Map<String, String> _expenseLabels;
+
+  String _lenderOf(int debtNumber) => _lenderNames[debtNumber] ?? '';
+
+  DaySummaryLine? lineOrNull(RunLogEntry entry) {
+    return switch (entry) {
+      DayStarted() || CardDrawn() || ForcedEventScheduled() || RunEnded() => null,
+      SalaryReceived(:final amountRupiah) => (
+        label: strings.summarySalary,
+        amount: formatRupiahChange(amountRupiah),
+      ),
+      FixedExpensePaid(:final expenseId, :final amountRupiah) => (
+        label: _expenseLabels[expenseId] ?? expenseId,
+        amount: formatRupiahChange(-amountRupiah),
+      ),
+      ChoiceMade() => _choiceLineOrNull(entry),
+      LoanTaken(:final debtNumber, :final receivedRupiah) => (
+        label: strings.summaryLoan(_lenderOf(debtNumber)),
+        amount: formatRupiahChange(receivedRupiah),
+      ),
+      InterestCharged(:final debtNumber, :final amountRupiah) => (
+        label: strings.summaryInterest(_lenderOf(debtNumber)),
+        amount: formatRupiah(amountRupiah),
+      ),
+      LateFeeCharged(:final debtNumber, :final amountRupiah) => (
+        label: strings.summaryLateFee(_lenderOf(debtNumber)),
+        amount: formatRupiah(amountRupiah),
+      ),
+      DebtRepaid(:final debtNumber, :final amountRupiah) => (
+        label: strings.summaryRepaid(_lenderOf(debtNumber)),
+        amount: formatRupiahChange(-amountRupiah),
+      ),
+      DebtPaymentMissed(:final debtNumber, :final amountDueRupiah) => (
+        label: strings.summaryMissed(_lenderOf(debtNumber)),
+        amount: formatRupiah(amountDueRupiah),
+      ),
+      CreditScoreChanged(:final newScore) => (
+        label: strings.summaryCreditScore(newScore),
+        amount: '',
+      ),
+    };
+  }
+
+  DaySummaryLine? _choiceLineOrNull(ChoiceMade entry) {
+    if (entry.moneyDeltaRupiah == 0) {
+      return null;
+    }
+    final choices = content.eventCardOrNull(entry.eventId)?.choices ?? const [];
+    final label = entry.choiceIndex < choices.length ? choices[entry.choiceIndex].label : '';
+    return (label: label, amount: formatRupiahChange(entry.moneyDeltaRupiah));
+  }
+}
