@@ -87,13 +87,16 @@ class _CalendarCell extends StatelessWidget {
       excludeSemantics: true,
       child: Container(
         constraints: BoxConstraints(minWidth: cellSize, minHeight: cellSize),
-        alignment: Alignment.center,
         decoration: BoxDecoration(
           color: fill,
           borderRadius: BorderRadius.circular(shapes.radiusSmall),
           border: Border.all(color: colors.ink, width: borderWidth),
         ),
-        child: Text('$day', style: context.gameTypography.labelMedium),
+        child: Center(
+          widthFactor: 1,
+          heightFactor: 1,
+          child: Text('$day', style: context.gameTypography.labelMedium),
+        ),
       ),
     );
   }

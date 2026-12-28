@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/assets/svg_assets.dart';
 import '../../app/theme/game_theme_context.dart';
+import '../../app/widgets/character_avatar.dart';
 import '../../app/widgets/game_card.dart';
 import '../../app/widgets/game_svg.dart';
 import '../../app/widgets/stat_bar.dart';
@@ -36,7 +37,7 @@ class StatPanel extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (portrait != null) ...[
-              _Avatar(assetPath: SvgAssets.illustration(portrait)),
+              CharacterAvatar(portrait: portrait, diameter: sizes.avatarLarge),
               SizedBox(width: spacing.mediumSmall),
             ],
             Expanded(
@@ -70,32 +71,6 @@ class StatPanel extends StatelessWidget {
               ),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _Avatar extends StatelessWidget {
-  const _Avatar({required this.assetPath});
-
-  final String assetPath;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.gameColors;
-    final diameter = context.gameSizes.avatarLarge;
-    return ExcludeSemantics(
-      child: Container(
-        width: diameter,
-        height: diameter,
-        decoration: BoxDecoration(
-          color: colors.sheet,
-          shape: BoxShape.circle,
-          border: Border.all(color: colors.ink, width: context.gameShapes.outlineThick),
-        ),
-        child: ClipOval(
-          child: GameSvg(assetPath: assetPath, size: Size.square(diameter)),
         ),
       ),
     );

@@ -12,7 +12,7 @@ Uang selalu berupa rupiah bulat (`int`). Bunga dan denda ditulis per sejuta per 
 | `endings.json` | `rules`, `endings` |
 | `temptations.json` | `credit_score`, `loan_products`, `tuning_notes` (opsional) |
 | `sources.json` | `sources` |
-| `city.json` | satu objek `City`: `id`, `name`, `prices` |
+| `city.json` | satu objek `City`: `id`, `name`, `prices`, `locations`, `characters` |
 | `help.json` | `contacts` |
 | `events/*.json` | `events`, `tuning_notes` (opsional) |
 
@@ -35,6 +35,8 @@ Untuk prototipe, angka boleh fiksi asalkan sumbernya di `sources.json` diberi `"
   "id": "level_1",
   "number": 1,
   "character_name": "...",
+  "character_summary": "...",
+  "portrait": "characters/dimas_neutral",
   "unlock_after_level_id": null,
   "days_per_run": 30,
   "salary_rupiah": null,
@@ -55,6 +57,8 @@ Untuk prototipe, angka boleh fiksi asalkan sumbernya di `sources.json` diberi `"
 }
 ```
 
+`character_summary` dan `portrait` boleh tidak ada. Keduanya tampil di lembar level pada peta kota. `portrait` adalah jalur file di `assets/svg/` tanpa `.svg`, dan filenya wajib ada.
+
 Urutan tarik kartu di setiap fase:
 
 1. Kejadian lanjutan yang sudah jatuh tempo dan milik fase ini.
@@ -62,6 +66,21 @@ Urutan tarik kartu di setiap fase:
 3. Kartu acak sebanyak `min_random_cards` sampai `max_random_cards`, dipilih berdasarkan `weight`.
 
 Satu kartu paling banyak muncul sekali dalam sehari.
+
+## `city.json`
+
+```json
+{
+  "id": "kota_sentosa",
+  "name": "Kota Sentosa",
+  "prices": [{"id": "...", "label": "...", "amount_rupiah": null, "source_id": "pending_official_data"}],
+  "locations": [{"level_number": 1, "name": "Gang Melati"}],
+  "characters": [{"id": "bayu", "name": "Bayu", "portrait": "supporting/bayu"}]
+}
+```
+
+- `locations`: satu lokasi untuk setiap nomor level. Lokasi yang levelnya belum punya konten tetap tampil di peta, terkunci atau "sedang disiapkan".
+- `characters`: tokoh pendukung. `npc_id` di kartu kejadian wajib ada di daftar ini. `portrait` boleh tidak ada.
 
 ## Kartu kejadian
 

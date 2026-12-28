@@ -722,12 +722,6 @@ abstract class AppLocalizations {
   /// **'Belum ada aset SVG.'**
   String get debugAssetsEmpty;
 
-  /// No description provided for @debugPendingIcon.
-  ///
-  /// In id, this message translates to:
-  /// **'Ikon menyusul'**
-  String get debugPendingIcon;
-
   /// No description provided for @debugSampleDeclineButton.
   ///
   /// In id, this message translates to:
@@ -1103,7 +1097,7 @@ abstract class AppLocalizations {
   /// No description provided for @sourcesIntro.
   ///
   /// In id, this message translates to:
-  /// **'Setiap angka di game ini punya acuan. Angka yang belum punya data resmi ditandai fiksi.'**
+  /// **'Gaji, biaya wajib, bunga, dan denda di game ini punya acuan di bawah. Angka yang belum punya data resmi ditandai fiksi. Harga di kartu kejadian hanya perkiraan untuk permainan.'**
   String get sourcesIntro;
 
   /// No description provided for @sourcesCityNote.
@@ -1265,7 +1259,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutPrivacy.
   ///
   /// In id, this message translates to:
-  /// **'Game ini berjalan tanpa internet, tanpa akun, tanpa iklan, dan tanpa analitik. Progresmu hanya tersimpan di perangkat ini.'**
+  /// **'Tanpa akun, tanpa iklan, dan tanpa analitik. Game ini tidak mengirim data apa pun. Progresmu hanya tersimpan di perangkat ini.'**
   String get aboutPrivacy;
 
   /// No description provided for @levelNodePreparing.

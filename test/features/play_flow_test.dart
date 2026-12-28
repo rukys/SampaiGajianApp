@@ -2,13 +2,22 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sampai_gajian/app/widgets/character_avatar.dart';
+import 'package:sampai_gajian/app/widgets/chunky_button.dart';
 import 'package:sampai_gajian/core/save/save_repository.dart';
 import 'package:sampai_gajian/core/session/session_providers.dart';
+import 'package:sampai_gajian/features/day/day_view.dart';
+import 'package:sampai_gajian/features/day/phone/chat_app.dart';
+import 'package:sampai_gajian/features/day/phone/notifications_app.dart';
 import 'package:sampai_gajian/features/event_card/event_card_view.dart';
 
 import '../app/test_app.dart';
 import '../core/memory_key_value_store.dart';
 import 'play_flow_steps.dart';
+
+int _logLength(WidgetTester tester) {
+  return tester.widget<DayView>(find.byType(DayView)).run.logEntries.length;
+}
 
 void main() {
   testWidgets('a new run starts on day 1 in the morning', (tester) async {
@@ -42,6 +51,25 @@ void main() {
     await tester.tap(find.bySemanticsLabel('Kembali ke peta'));
     await tester.pumpAndSettle();
     expect(find.bySemanticsLabel('Level 2, sedang disiapkan'), findsOneWidget);
+    expect(find.byType(CharacterAvatar), findsOneWidget);
+  });
+
+  testWidgets('a quick second tap does not answer the next card', (tester) async {
+    await pumpTestApp(tester, store: MemoryKeyValueStore());
+    await startLevelOne(tester);
+    final choice = find
+        .descendant(of: find.byType(EventCardView), matching: find.byType(ChunkyButton))
+        .first;
+    final position = tester.getCenter(choice);
+
+    await tester.tapAt(position);
+    await tester.pump();
+    final entriesAfterFirstTap = _logLength(tester);
+    await tester.tapAt(position);
+    await tester.pump();
+
+    expect(_logLength(tester), entriesAfterFirstTap);
+    await tester.pumpAndSettle();
   });
 
   testWidgets('the night summary shows the money left before sleeping', (tester) async {
@@ -66,10 +94,11 @@ void main() {
     expect(find.text('Hari 1 dari 7'), findsOneWidget);
     await tester.tap(find.bySemanticsLabel(RegExp('^Notifikasi')));
     await tester.pumpAndSettle();
-    expect(find.byType(Column), findsWidgets);
+    expect(find.byType(NotificationsApp), findsOneWidget);
     await tester.tap(find.bySemanticsLabel(RegExp('^Chat')));
     await tester.pumpAndSettle();
-    expect(find.byType(Column), findsWidgets);
+    expect(find.byType(ChatApp), findsOneWidget);
+    expect(find.text('Saldo'), findsNothing);
   });
 
   testWidgets('a run saved at the end of a day continues after a restart', (tester) async {

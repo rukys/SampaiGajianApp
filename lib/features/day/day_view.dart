@@ -69,6 +69,10 @@ class DayView extends ConsumerWidget {
           : null,
       isContentBlocked: card != null,
       overlay: EventCardOverlay(
+        effects: EffectStrip(
+          key: ValueKey(run.logEntries.length),
+          labels: effectLabelsFor(run.lastStepEntries, content, strings),
+        ),
         card: card == null
             ? null
             : EventCardView(
@@ -85,10 +89,6 @@ class DayView extends ConsumerWidget {
           stats: state.stats,
           characterName: level?.characterName ?? '',
           portrait: level?.portrait,
-        ),
-        EffectStrip(
-          key: ValueKey(run.logEntries.length),
-          labels: effectLabelsFor(run.lastStepEntries, content, strings),
         ),
         if (isNight && card == null) NightSummaryView(run: run, content: content),
         DayPhone(run: run, content: content),

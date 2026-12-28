@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/assets/svg_assets.dart';
 import '../../app/labels/game_labels.dart';
 import '../../app/theme/game_theme_context.dart';
+import '../../app/widgets/character_avatar.dart';
 import '../../app/widgets/chunky_button.dart';
 import '../../app/widgets/game_card.dart';
 import '../../app/widgets/game_svg.dart';
@@ -93,29 +94,11 @@ class _CharacterLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.gameColors;
-    final diameter = context.gameSizes.avatarSmall;
     final portrait = this.portrait;
     return Row(
       children: [
         if (portrait != null) ...[
-          ExcludeSemantics(
-            child: Container(
-              width: diameter,
-              height: diameter,
-              decoration: BoxDecoration(
-                color: colors.sheet,
-                shape: BoxShape.circle,
-                border: Border.all(color: colors.ink, width: context.gameShapes.outlineThin),
-              ),
-              child: ClipOval(
-                child: GameSvg(
-                  assetPath: SvgAssets.illustration(portrait),
-                  size: Size.square(diameter),
-                ),
-              ),
-            ),
-          ),
+          CharacterAvatar(portrait: portrait, diameter: context.gameSizes.avatarSmall),
           SizedBox(width: context.gameSpacing.small),
         ],
         Expanded(

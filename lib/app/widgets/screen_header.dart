@@ -26,29 +26,42 @@ class ScreenHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final spacing = context.gameSpacing;
     final iconSize = Size.square(context.gameSizes.appIcon);
+    final backButton = CircleIconButton(
+      icon: GameSvg(assetPath: SvgAssets.back, size: iconSize),
+      semanticLabel: backLabel,
+      onPressed: onBack,
+    );
+    final ribbon = Center(
+      child: RibbonBanner(text: title, tone: tone),
+    );
+    final trailing = this.trailing;
     return Padding(
       padding: EdgeInsets.only(top: spacing.small),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          CircleIconButton(
-            icon: GameSvg(assetPath: SvgAssets.back, size: iconSize),
-            semanticLabel: backLabel,
-            onPressed: onBack,
-          ),
-          SizedBox(width: spacing.small),
-          Expanded(
-            child: Center(
-              child: RibbonBanner(text: title, tone: tone),
+      child: trailing == null
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                backButton,
+                SizedBox(width: spacing.small),
+                Expanded(child: ribbon),
+                SizedBox(width: spacing.small + context.gameSizes.circleButton),
+              ],
+            )
+          : Column(
+              children: [
+                Row(
+                  children: [
+                    backButton,
+                    SizedBox(width: spacing.small),
+                    Expanded(
+                      child: Align(alignment: Alignment.centerRight, child: trailing),
+                    ),
+                  ],
+                ),
+                SizedBox(height: spacing.extraSmall),
+                ribbon,
+              ],
             ),
-          ),
-          SizedBox(width: spacing.small),
-          if (trailing case final trailing?)
-            Flexible(child: trailing)
-          else
-            SizedBox(width: context.gameSizes.circleButton),
-        ],
-      ),
     );
   }
 }

@@ -325,7 +325,6 @@
   "debugSceneEnding": "Ending baik",
   "debugSceneEndingPlain": "Ending buruk",
   "debugAssetsEmpty": "Belum ada aset SVG.",
-  "debugPendingIcon": "Ikon menyusul",
   "debugSampleDeclineButton": "Tolak ajakan",
   "debugSampleDangerButton": "Reset progres",
   "debugSampleNeutralRibbon": "Terjerat utang",
@@ -561,7 +560,7 @@
     }
   },
   "reportNoSpending": "Belum ada pengeluaran yang tercatat.",
-  "sourcesIntro": "Setiap angka di game ini punya acuan. Angka yang belum punya data resmi ditandai fiksi.",
+  "sourcesIntro": "Gaji, biaya wajib, bunga, dan denda di game ini punya acuan di bawah. Angka yang belum punya data resmi ditandai fiksi. Harga di kartu kejadian hanya perkiraan untuk permainan.",
   "sourcesCityNote": "Kota Sentosa adalah kota fiktif. Semua tokoh, tempat, dan merek di game ini juga fiktif.",
   "sourceFictionTag": "Fiksi",
   "sourcePublisherYear": "{publisher}, {year}",
@@ -640,7 +639,7 @@
   },
   "aboutDescription": "Sampai Gajian adalah game simulasi tentang bertahan sampai gajian berikutnya, sambil menghadapi godaan pinjol, judi online, paylater, dan investasi bodong.",
   "aboutDisclaimer": "Game ini simulasi, bukan saran keuangan.",
-  "aboutPrivacy": "Game ini berjalan tanpa internet, tanpa akun, tanpa iklan, dan tanpa analitik. Progresmu hanya tersimpan di perangkat ini.",
+  "aboutPrivacy": "Tanpa akun, tanpa iklan, dan tanpa analitik. Game ini tidak mengirim data apa pun. Progresmu hanya tersimpan di perangkat ini.",
   "levelNodePreparing": "Level {number}, sedang disiapkan",
   "@levelNodePreparing": {
     "placeholders": {

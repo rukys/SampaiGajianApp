@@ -95,27 +95,6 @@ class _Stack extends StatelessWidget {
   }
 }
 
-class _PendingIcon extends StatelessWidget {
-  const _PendingIcon();
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.gameColors;
-    final iconSize = context.gameSizes.statusIcon;
-    return Semantics(
-      label: AppLocalizations.of(context).debugPendingIcon,
-      child: Container(
-        width: iconSize,
-        height: iconSize,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(color: colors.mutedText, width: context.gameShapes.outlineThin),
-        ),
-      ),
-    );
-  }
-}
-
 class _ButtonSamples extends StatelessWidget {
   const _ButtonSamples();
 
@@ -140,7 +119,7 @@ class _ButtonSamples extends StatelessWidget {
         Align(
           alignment: Alignment.centerLeft,
           child: CircleIconButton(
-            icon: const _PendingIcon(),
+            icon: GameSvg(assetPath: SvgAssets.back, size: Size.square(context.gameSizes.appIcon)),
             semanticLabel: strings.backToMenuTooltip,
             onPressed: noop,
           ),
@@ -194,14 +173,14 @@ class _StatSamples extends StatelessWidget {
           value: _sampleMood,
           maxValue: maxStatValue,
           fillColor: colors.moodBarFill,
-          icon: const _PendingIcon(),
+          icon: GameSvg(assetPath: SvgAssets.mood, size: iconSize),
         ),
         StatBar(
           label: strings.statRelationships,
           value: _sampleRelationships,
           maxValue: maxStatValue,
           fillColor: colors.relationshipsBarFill,
-          icon: const _PendingIcon(),
+          icon: GameSvg(assetPath: SvgAssets.relationships, size: iconSize),
         ),
         Wrap(
           spacing: context.gameSpacing.small,
@@ -312,12 +291,26 @@ class _PhoneSampleState extends State<_PhoneSample> {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    const pendingIcon = _PendingIcon();
+    final iconSize = Size.square(context.gameSizes.appIcon);
     final apps = [
-      PhoneAppTab(label: strings.appChat, icon: pendingIcon, badgeCount: 1),
-      PhoneAppTab(label: strings.appWallet, icon: pendingIcon),
-      PhoneAppTab(label: strings.appNotifications, icon: pendingIcon, badgeCount: 2),
-      PhoneAppTab(label: strings.appCalendar, icon: pendingIcon),
+      PhoneAppTab(
+        label: strings.appChat,
+        icon: GameSvg(assetPath: SvgAssets.chat, size: iconSize),
+        badgeCount: 1,
+      ),
+      PhoneAppTab(
+        label: strings.appWallet,
+        icon: GameSvg(assetPath: SvgAssets.wallet, size: iconSize),
+      ),
+      PhoneAppTab(
+        label: strings.appNotifications,
+        icon: GameSvg(assetPath: SvgAssets.notifications, size: iconSize),
+        badgeCount: 2,
+      ),
+      PhoneAppTab(
+        label: strings.appCalendar,
+        icon: GameSvg(assetPath: SvgAssets.calendar, size: iconSize),
+      ),
     ];
     return PhoneFrame(
       apps: apps,
@@ -328,7 +321,10 @@ class _PhoneSampleState extends State<_PhoneSample> {
           text: strings.debugSampleContactMessage,
           sender: ChatSender.contact,
           senderName: strings.debugSampleContactName,
-          avatar: const _PendingIcon(),
+          avatar: GameSvg(
+            assetPath: SvgAssets.illustration('supporting/bayu'),
+            size: Size.square(context.gameSizes.avatarSmall),
+          ),
         ),
         ChatBubble(text: strings.debugSamplePlayerMessage, sender: ChatSender.player),
         Text(strings.debugSamplePhoneContent, style: context.gameTypography.bodyMedium),

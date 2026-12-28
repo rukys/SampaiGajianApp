@@ -3,7 +3,7 @@
 Tanggal: 24 Desember 2026
 Status: **menunggu persetujuan pemilik produk** (PRD 14.4 langkah 2)
 
-Lembar gaya ini menentukan gaya semua aset SVG berikutnya. Sebelum disetujui, aset lain belum dibuat.
+Lembar gaya ini menentukan gaya semua aset SVG berikutnya. Pada 24 Desember 2026 pemilik mengizinkan SVG baru dibuat sebelum lembar gaya disetujui. Daftarnya ada di `2026-12-28-ikon-dan-tokoh-pendukung.md`.
 
 ## Cara memeriksa
 
@@ -65,7 +65,7 @@ Semua komponen di DESIGN bagian 9 sudah dibuat di `lib/app/widgets/` dan tampil 
 - `GameDialog`, bottom sheet.
 - `SceneBackground` untuk siang, malam, ending baik, dan ending buruk.
 
-Ikon yang belum ada di lembar gaya (wajah, dua orang, Chat, Dompet, Notifikasi, Kalender, kembali, tutup) tampil sebagai lingkaran garis putus-putus di galeri. Ikon itu baru dibuat setelah lembar gaya disetujui.
+Ikon yang sebelumnya tampil sebagai lingkaran kosong di galeri sudah diganti ikon asli.
 
 ## Yang perlu diputuskan pemilik produk
 

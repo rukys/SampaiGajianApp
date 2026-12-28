@@ -61,7 +61,7 @@ class GameScreenFrame extends StatelessWidget {
                     if (footer case final footer?)
                       Padding(
                         padding: EdgeInsets.only(bottom: spacing.medium),
-                        child: footer,
+                        child: SizedBox(width: double.infinity, child: footer),
                       ),
                   ],
                 ),

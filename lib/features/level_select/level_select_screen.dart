@@ -6,6 +6,7 @@ import '../../app/assets/svg_assets.dart';
 import '../../app/route_paths.dart';
 import '../../app/theme/game_scene.dart';
 import '../../app/theme/game_theme_context.dart';
+import '../../app/widgets/character_avatar.dart';
 import '../../app/widgets/content_gate.dart';
 import '../../app/widgets/counter_pill.dart';
 import '../../app/widgets/game_screen_frame.dart';
@@ -85,11 +86,11 @@ class _MapIsland extends StatelessWidget {
     final shapes = context.gameShapes;
     final spacing = context.gameSpacing;
     final nodeState = switch (stop.access) {
-      LevelPlayable() => stop.bestStars > 0 ? LevelNodeState.completed : LevelNodeState.open,
+      LevelPlayable() => stop.isCompleted ? LevelNodeState.completed : LevelNodeState.open,
       LevelLocked() || LevelInPreparation() => LevelNodeState.locked,
     };
     final semanticLabel = switch (stop.access) {
-      LevelPlayable() when stop.bestStars > 0 => strings.levelNodeCompleted(
+      LevelPlayable() when stop.isCompleted => strings.levelNodeCompleted(
         stop.levelNumber,
         stop.bestStars,
       ),
@@ -110,6 +111,10 @@ class _MapIsland extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (stop.lastPlayedPortrait case final portrait?) ...[
+                CharacterAvatar(portrait: portrait, diameter: context.gameSizes.avatarLarge),
+                SizedBox(height: spacing.extraSmall),
+              ],
               LevelNode(
                 levelNumber: stop.levelNumber,
                 state: nodeState,
