@@ -11,7 +11,10 @@ import 'credit_score_rules.dart';
 import 'ending_definition.dart';
 import 'ending_rules.dart';
 import 'event_card.dart';
+import 'gambling_offer.dart';
+import 'gambling_rules.dart';
 import 'help_contact.dart';
+import 'investment_scheme.dart';
 import 'level_definition.dart';
 import 'loan_product.dart';
 import 'reference_source.dart';
@@ -23,6 +26,8 @@ const _endingRulesKey = 'rules';
 const _endingsKey = 'endings';
 const _creditScoreKey = 'credit_score';
 const _loanProductsKey = 'loan_products';
+const _gamblingKey = 'gambling';
+const _investmentSchemesKey = 'investment_schemes';
 const _sourcesKey = 'sources';
 const _helpContactsKey = 'contacts';
 const _eventsKey = 'events';
@@ -56,7 +61,13 @@ ContentLoadResult loadContentBundle(ContentFiles files) {
   final temptationsRoot = reader.decodeObject(
     path: ContentFiles.temptationsPath,
     source: files.temptationsJson,
-    allowedKeys: {_creditScoreKey, _loanProductsKey, _tuningNotesKey},
+    allowedKeys: {
+      _creditScoreKey,
+      _loanProductsKey,
+      _gamblingKey,
+      _investmentSchemesKey,
+      _tuningNotesKey,
+    },
   );
   final creditScoreRules = reader.objectUnder(
     path: ContentFiles.temptationsPath,
@@ -69,6 +80,18 @@ ContentLoadResult loadContentBundle(ContentFiles files) {
     root: temptationsRoot,
     key: _loanProductsKey,
     parse: LoanProduct.fromJson,
+  );
+  final gamblingRules = reader.optionalObjectUnder(
+    path: ContentFiles.temptationsPath,
+    root: temptationsRoot,
+    key: _gamblingKey,
+    parse: GamblingRules.fromJson,
+  );
+  final investmentSchemes = reader.optionalListUnder(
+    path: ContentFiles.temptationsPath,
+    root: temptationsRoot,
+    key: _investmentSchemesKey,
+    parse: InvestmentScheme.fromJson,
   );
   final sources = reader.listInFile(
     path: ContentFiles.sourcesPath,
@@ -103,6 +126,19 @@ ContentLoadResult loadContentBundle(ContentFiles files) {
     ],
   );
   reader.reportDuplicates(
+    kind: 'taruhan',
+    locatedIds: [
+      for (final offer in gamblingRules?.offers ?? const <GamblingOffer>[])
+        (ContentFiles.temptationsPath, offer.id.value),
+    ],
+  );
+  reader.reportDuplicates(
+    kind: 'investasi',
+    locatedIds: [
+      for (final scheme in investmentSchemes) (ContentFiles.temptationsPath, scheme.id.value),
+    ],
+  );
+  reader.reportDuplicates(
     kind: 'sumber',
     locatedIds: [for (final source in sources) (ContentFiles.sourcesPath, source.id.value)],
   );
@@ -118,6 +154,8 @@ ContentLoadResult loadContentBundle(ContentFiles files) {
       endings: endings,
       creditScoreRules: creditScoreRules,
       loanProducts: loanProducts,
+      gamblingRules: gamblingRules ?? const GamblingRules(),
+      investmentSchemes: investmentSchemes,
       sources: sources,
       city: city,
       helpContacts: helpContacts,
@@ -229,6 +267,30 @@ class _ContentReader {
       return null;
     }
     return _parseItem(location: '$path $key', json: root[key], parse: parse);
+  }
+
+  T? optionalObjectUnder<T>({
+    required String path,
+    required JsonObject? root,
+    required String key,
+    required T Function(JsonObject json) parse,
+  }) {
+    if (root == null || !root.containsKey(key)) {
+      return null;
+    }
+    return objectUnder(path: path, root: root, key: key, parse: parse);
+  }
+
+  List<T> optionalListUnder<T>({
+    required String path,
+    required JsonObject? root,
+    required String key,
+    required T Function(JsonObject json) parse,
+  }) {
+    if (root == null || !root.containsKey(key)) {
+      return [];
+    }
+    return listUnder(path: path, root: root, key: key, parse: parse);
   }
 
   T? optionalObjectFile<T>({

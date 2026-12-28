@@ -7,9 +7,11 @@ import 'package:sampai_gajian/core/content/content_validation_options.dart';
 import 'package:sampai_gajian/core/content/content_validator.dart';
 import 'package:sampai_gajian/core/content/day_plan.dart';
 import 'package:sampai_gajian/core/content/event_category.dart';
+import 'package:sampai_gajian/core/content/event_conditions.dart';
 import 'package:sampai_gajian/core/content/follow_up.dart';
 import 'package:sampai_gajian/core/content/phase_plan.dart';
 import 'package:sampai_gajian/core/content/stat_effects.dart';
+import 'package:sampai_gajian/core/content/temptation_type.dart';
 import 'package:test/test.dart';
 
 import '../test_content.dart';
@@ -187,6 +189,123 @@ void main() {
       final level = testLevel().copyWith(salarySourceId: const SourceId('unknown_source'));
       expect(_errorsFor(testBundle(level: level, cards: [testCard('lunch')])), [
         contains('"unknown_source"'),
+      ]);
+    });
+  });
+
+  group('temptations', () {
+    List<String> errorsForChoice(Choice choice, {EventCategory category = EventCategory.gambling}) {
+      return _errorsFor(
+        testBundle(
+          cards: [
+            testCard('ad', category: category, choices: [choice, testChoice()]),
+          ],
+        ),
+      );
+    }
+
+    test('a gambling offer must lose money on average', () {
+      final fairOffer = testGamblingOffer().copyWith(stakeRupiah: 50000, payoutRupiah: 100000);
+      expect(
+        _errorsFor(
+          testBundle(
+            cards: [testCard('lunch')],
+            gamblingOffer: fairOffer.copyWith(winChancePercent: 50),
+          ),
+        ),
+        [contains('nilai harapan')],
+      );
+    });
+
+    test('a bet must raise addiction and count as gambling', () {
+      final bet = testChoice(placeBet: testGamblingOfferId);
+      final addictiveBet = bet.copyWith(effects: const StatEffects(gamblingAddiction: 5));
+      expect(errorsForChoice(bet), [contains('gambling_addiction')]);
+      expect(errorsForChoice(addictiveBet), isEmpty);
+      expect(errorsForChoice(addictiveBet, category: EventCategory.food), [
+        contains('berkategori gambling'),
+      ]);
+    });
+
+    test('unknown bets and schemes are errors', () {
+      const bet = Choice(
+        label: 'Pasang',
+        placeBet: GamblingOfferId('ghost'),
+        effects: StatEffects(gamblingAddiction: 5),
+      );
+      const deposit = Choice(label: 'Setor', investIn: InvestmentSchemeId('ghost'));
+      expect(errorsForChoice(bet), [contains('place_bet "ghost"')]);
+      expect(errorsForChoice(deposit, category: EventCategory.investmentScam), [
+        contains('invest_in "ghost"'),
+      ]);
+    });
+
+    test('a card always keeps a choice that costs nothing', () {
+      final bet = testChoice(
+        placeBet: testGamblingOfferId,
+        effects: const StatEffects(gamblingAddiction: 5),
+      );
+      final bundle = testBundle(
+        cards: [
+          testCard('ad', category: EventCategory.gambling, choices: [bet, bet]),
+        ],
+      );
+      expect(_errorsFor(bundle), [contains('harus ada pilihan tanpa place_bet')]);
+    });
+
+    test('a scheme must collapse before the level ends', () {
+      ContentBundle bundleWithLastDay(int maxDay) {
+        return testBundle(
+          level: testLevel(daysPerRun: 7),
+          cards: [
+            testCard('lunch').copyWith(conditions: const EventConditions()),
+            testCard(
+              'invite',
+              category: EventCategory.investmentScam,
+              conditions: EventConditions(maxDay: maxDay),
+              choices: [
+                testChoice(investIn: testInvestmentSchemeId),
+                testChoice(),
+              ],
+            ),
+          ],
+        );
+      }
+
+      expect(_errorsFor(bundleWithLastDay(4)), isEmpty);
+      expect(_errorsFor(bundleWithLastDay(5)), [contains('dana belum hilang')]);
+    });
+
+    test('an illegal loan must cost more than a legal one', () {
+      final legal = testLoanProduct().copyWith(
+        id: const LoanProductId('legal_test'),
+        type: TemptationType.legalOnlineLoan,
+        interestRateSourceId: testFictionSourceId,
+        lateFeeRateSourceId: testFictionSourceId,
+      );
+      final bundle = testBundle(
+        cards: [testCard('lunch')],
+        loanProducts: [testLoanProduct(), legal],
+      );
+      expect(_errorsFor(bundle), [contains('pinjol ilegal harus lebih tinggi')]);
+    });
+
+    test('a legal loan rate needs a source', () {
+      final legal = testLoanProduct().copyWith(type: TemptationType.legalOnlineLoan);
+      final errors = _errorsFor(testBundle(cards: [testCard('lunch')], loanProducts: [legal]));
+      expect(errors, hasLength(2));
+      expect(errors, everyElement(contains('wajib punya source_id')));
+    });
+
+    test('installments must divide the tenor and the missed payment card must exist', () {
+      final product = testLoanProduct().copyWith(
+        tenorDays: 5,
+        installmentCount: 2,
+        missedPaymentEventId: const EventId('ghost'),
+      );
+      expect(_errorsFor(testBundle(cards: [testCard('lunch')], loanProducts: [product])), [
+        contains('habis dibagi'),
+        contains('missed_payment_event_id "ghost"'),
       ]);
     });
   });

@@ -1,7 +1,11 @@
 import 'package:sampai_gajian/core/content/content_ids.dart';
 import 'package:sampai_gajian/core/content/day_phase.dart';
 import 'package:sampai_gajian/core/content/event_conditions.dart';
+import 'package:sampai_gajian/core/content/temptation_type.dart';
 import 'package:sampai_gajian/core/engine/card_eligibility.dart';
+import 'package:sampai_gajian/core/engine/debt.dart';
+import 'package:sampai_gajian/core/engine/debt_ledger.dart';
+import 'package:sampai_gajian/core/engine/game_state.dart';
 import 'package:sampai_gajian/core/engine/player_stats.dart';
 import 'package:test/test.dart';
 
@@ -76,5 +80,60 @@ void main() {
     final drawnOnce = testState().copyWith(occurrencesByEventId: const {'bonus': 1});
     expect(isCardDrawable(card, testState(), level), isTrue);
     expect(isCardDrawable(card, drawnOnce, level), isFalse);
+  });
+
+  test('a credit score ceiling lets players without a score through', () {
+    final card = testCard('legal_loan', conditions: const EventConditions(maxCreditScore: 2));
+    PlayerStats statsWithScore(int? creditScore) => PlayerStats(
+      moneyRupiah: 0,
+      energy: 50,
+      mood: 50,
+      relationships: 50,
+      creditScore: creditScore,
+    );
+    expect(isCardDrawable(card, testState(stats: statsWithScore(null)), level), isTrue);
+    expect(isCardDrawable(card, testState(stats: statsWithScore(2)), level), isTrue);
+    expect(isCardDrawable(card, testState(stats: statsWithScore(3)), level), isFalse);
+  });
+
+  test('an overdue debt condition checks the debt type', () {
+    final card = testCard(
+      'collector',
+      conditions: const EventConditions(requiresOverdueDebtType: TemptationType.illegalOnlineLoan),
+    );
+    GameState stateWithDebt({required TemptationType type, required bool hasMissedPayment}) {
+      return testState().copyWith(
+        debtLedger: DebtLedger(
+          debts: [
+            Debt(
+              debtNumber: 1,
+              loanProductId: testLoanProductId,
+              type: type,
+              lenderName: 'Pinjam Kilat',
+              principalRupiah: testLoanPrincipalRupiah,
+              ratePerMillionPerDay: 0,
+              lateFeeRatePerMillionPerDay: 0,
+              takenDay: 1,
+              dueDay: 2,
+              hasMissedPayment: hasMissedPayment,
+            ),
+          ],
+        ),
+      );
+    }
+
+    const illegal = TemptationType.illegalOnlineLoan;
+    const payLater = TemptationType.payLater;
+    final overdue = stateWithDebt(type: illegal, hasMissedPayment: true);
+    expect(isCardDrawable(card, testState(), level), isFalse);
+    expect(isCardDrawable(card, overdue, level), isTrue);
+    expect(
+      isCardDrawable(card, stateWithDebt(type: illegal, hasMissedPayment: false), level),
+      isFalse,
+    );
+    expect(
+      isCardDrawable(card, stateWithDebt(type: payLater, hasMissedPayment: true), level),
+      isFalse,
+    );
   });
 }

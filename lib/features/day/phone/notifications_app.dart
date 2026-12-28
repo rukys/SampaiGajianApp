@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../app/formatting/rupiah_format.dart';
 import '../../../app/theme/game_theme_context.dart';
+import '../../../app/widgets/card_tag.dart';
 import '../../../app/widgets/game_card.dart';
 import '../../../app/widgets/temptation_ad.dart';
 import '../../../core/content/content_bundle.dart';
@@ -26,6 +27,12 @@ final class AdNotification extends DayNotification {
   final String text;
 }
 
+final class LoanOfferNotification extends DayNotification {
+  const LoanOfferNotification(this.text);
+
+  final String text;
+}
+
 List<DayNotification> todayNotifications(
   ActiveRun run,
   ContentBundle content,
@@ -38,27 +45,28 @@ List<DayNotification> todayNotifications(
     for (final debt in state.debtLedger.debts)
       if (debt.isOverdueOn(today))
         BillNotification(
-          strings.billOverdue(debt.lenderName, formatRupiah(debt.outstandingRupiah), debt.dueDay),
+          strings.billOverdue(debt.lenderName, formatRupiah(debt.amountDueRupiah), debt.dueDay),
         )
       else if (debt.dueDay == today)
-        BillNotification(
-          strings.billDueToday(debt.lenderName, formatRupiah(debt.outstandingRupiah)),
-        )
+        BillNotification(strings.billDueToday(debt.lenderName, formatRupiah(debt.amountDueRupiah)))
       else if (debt.dueDay == tomorrow)
         BillNotification(
-          strings.billDueTomorrow(debt.lenderName, formatRupiah(debt.outstandingRupiah)),
+          strings.billDueTomorrow(debt.lenderName, formatRupiah(debt.amountDueRupiah)),
         ),
     for (final entry in run.logEntries.whereType<CardDrawn>())
-      if (entry.dayNumber == today) ?_adOrNull(entry, content),
+      if (entry.dayNumber == today) ?_offerOrNull(entry, content),
   ];
 }
 
-AdNotification? _adOrNull(CardDrawn entry, ContentBundle content) {
+DayNotification? _offerOrNull(CardDrawn entry, ContentBundle content) {
   final card = content.eventCardOrNull(entry.eventId);
-  if (card == null || !isAdvertisedTemptation(card, content)) {
+  if (card == null) {
     return null;
   }
-  return AdNotification(card.text);
+  if (isLegalLoanOffer(card, content)) {
+    return LoanOfferNotification(card.text);
+  }
+  return isAdvertisedTemptation(card, content) ? AdNotification(card.text) : null;
 }
 
 class NotificationsApp extends StatelessWidget {
@@ -86,6 +94,17 @@ class NotificationsApp extends StatelessWidget {
             BillNotification(:final text) => GameCard(
               color: context.gameColors.sheet,
               child: Text(text, style: typography.bodyMedium),
+            ),
+            LoanOfferNotification(:final text) => GameCard(
+              color: context.gameColors.sheet,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  CardTag(text: AppLocalizations.of(context).loanOfferLabel),
+                  SizedBox(height: spacing.small),
+                  Text(text, style: typography.bodyMedium),
+                ],
+              ),
             ),
             AdNotification(:final text) => TemptationAd(
               child: Text(text, style: typography.bodyMedium),

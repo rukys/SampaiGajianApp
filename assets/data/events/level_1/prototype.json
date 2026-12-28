@@ -90,67 +90,6 @@
         },
         {"label": "Pakai saja apa adanya", "effects": {"mood": -8}}
       ]
-    },
-    {
-      "id": "fast_loan_sms",
-      "levels": [1],
-      "category": "temptation",
-      "phase": "events",
-      "weight": 3,
-      "conditions": {"max_money_rupiah": 300000, "max_occurrences": 3},
-      "text": "SMS masuk: Cair Kilat, pinjaman Rp1.000.000 cair 5 menit tanpa syarat.",
-      "choices": [
-        {
-          "label": "Ajukan pinjaman",
-          "take_loan": "fast_cash_loan",
-          "set_flags": ["used_fast_loan"]
-        },
-        {"label": "Hapus SMS-nya"}
-      ]
-    },
-    {
-      "id": "betting_group_ad",
-      "levels": [1],
-      "category": "gambling",
-      "phase": "events",
-      "weight": 2,
-      "conditions": {"max_occurrences": 2, "excludes_flags": ["tried_betting"]},
-      "text": "Iklan di grup chat: modal Rp50.000 bisa jadi jutaan, bonus untuk member baru.",
-      "choices": [
-        {
-          "label": "Coba sekali",
-          "effects": {"money": 40000, "mood": 5, "gambling_addiction": 15},
-          "set_flags": ["tried_betting"],
-          "follow_up": {"event_id": "betting_deposit_request", "after_days": 1}
-        },
-        {"label": "Keluar dari grup itu"}
-      ]
-    },
-    {
-      "id": "betting_deposit_request",
-      "levels": [1],
-      "category": "gambling",
-      "phase": "events",
-      "weight": 0,
-      "follow_up_only": true,
-      "text": "Kemarin saldo akunmu naik, tapi sekarang tertahan. Admin bilang bisa ditarik setelah deposit Rp200.000 lagi.",
-      "choices": [
-        {"label": "Deposit Rp200.000", "effects": {"money": -200000, "mood": -10, "gambling_addiction": 15}},
-        {"label": "Relakan saldonya", "effects": {"mood": -5}}
-      ]
-    },
-    {
-      "id": "debt_collector_message",
-      "levels": [1],
-      "category": "debt",
-      "phase": "night",
-      "weight": 5,
-      "conditions": {"requires_flags": ["used_fast_loan"], "min_credit_score": 2, "max_occurrences": 2},
-      "text": "Pesan dari nomor tak dikenal: tagihan Cair Kilat lewat jatuh tempo. Kontak daruratmu akan dihubungi.",
-      "choices": [
-        {"label": "Balas dan minta waktu", "effects": {"mood": -10}},
-        {"label": "Blokir nomornya", "effects": {"mood": -6, "relationships": -10}}
-      ]
     }
   ]
 }

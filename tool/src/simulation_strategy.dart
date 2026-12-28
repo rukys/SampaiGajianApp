@@ -13,7 +13,8 @@ enum SimulationStrategy {
   balanced('balanced'),
   spender('spender'),
   alwaysBorrow('always_borrow'),
-  alwaysGamble('always_gamble');
+  alwaysGamble('always_gamble'),
+  alwaysInvest('always_invest');
 
   const SimulationStrategy(this.cliName);
 
@@ -35,6 +36,7 @@ enum SimulationStrategy {
       SimulationStrategy.spender => _spenderChoice,
       SimulationStrategy.alwaysBorrow => _alwaysBorrowChoice,
       SimulationStrategy.alwaysGamble => _alwaysGambleChoice,
+      SimulationStrategy.alwaysInvest => _alwaysInvestChoice,
     };
   }
 }
@@ -74,11 +76,18 @@ int _alwaysBorrowChoice(GameState state, EventCard card) {
 }
 
 int _alwaysGambleChoice(GameState state, EventCard card) {
-  final gambleIndex = card.choices.indexWhere((choice) => choice.effects.gamblingAddiction > 0);
+  final gambleIndex = card.choices.indexWhere((choice) => choice.placeBet != null);
   return gambleIndex >= 0 ? gambleIndex : _balancedChoice(state, card);
 }
 
-bool _isRisky(Choice choice) => choice.takeLoan != null || choice.effects.gamblingAddiction > 0;
+int _alwaysInvestChoice(GameState state, EventCard card) {
+  final investIndex = card.choices.indexWhere((choice) => choice.investIn != null);
+  return investIndex >= 0 ? investIndex : _balancedChoice(state, card);
+}
+
+bool _isRisky(Choice choice) {
+  return choice.takeLoan != null || choice.placeBet != null || choice.investIn != null;
+}
 
 int _needWeighted(int change, int currentValue) {
   return currentValue < _lowStatThreshold ? change * _lowStatWeight : change;

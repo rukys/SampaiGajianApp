@@ -715,4 +715,43 @@ class AppLocalizationsId extends AppLocalizations {
   String levelNodePreparing(int number) {
     return 'Level $number, sedang disiapkan';
   }
+
+  @override
+  String get loanOfferLabel => 'Pinjaman';
+
+  @override
+  String get notEnoughMoneyNote => 'Uangmu tidak cukup untuk pilihan yang terkunci.';
+
+  @override
+  String betLost(String amount) {
+    return 'Kalah, $amount hilang';
+  }
+
+  @override
+  String betWon(String amount) {
+    return 'Menang, uangmu bertambah $amount';
+  }
+
+  @override
+  String summaryInvestmentLost(String scheme) {
+    return 'Dana di $scheme hilang';
+  }
+
+  @override
+  String summaryInstallmentPaid(String lender, int remaining) {
+    return 'Cicilan $lender, sisa $remaining kali';
+  }
+
+  @override
+  String installmentDueOnDay(String amount, int day, int remaining) {
+    return 'Cicilan $amount jatuh tempo hari $day, sisa $remaining kali bayar';
+  }
+
+  @override
+  String get walletInvestmentsTitle => 'Investasi';
+
+  @override
+  String walletInvestmentNote(String amount) {
+    return 'Saldo menurut aplikasinya. Uang yang kamu setor $amount.';
+  }
 }

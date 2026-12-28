@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$EventConditions {
 
- int? get minDay; int? get maxDay; List<String> get requiresFlags; List<String> get excludesFlags; int? get minMoneyRupiah; int? get maxMoneyRupiah; int? get minEnergy; int? get maxEnergy; int? get minMood; int? get maxMood; int? get minRelationships; int? get maxRelationships; int? get minGamblingAddiction; int? get minCreditScore; int? get maxOccurrences;
+ int? get minDay; int? get maxDay; List<String> get requiresFlags; List<String> get excludesFlags; int? get minMoneyRupiah; int? get maxMoneyRupiah; int? get minEnergy; int? get maxEnergy; int? get minMood; int? get maxMood; int? get minRelationships; int? get maxRelationships; int? get minGamblingAddiction; int? get minCreditScore; int? get maxCreditScore; TemptationType? get requiresOverdueDebtType; int? get maxOccurrences;
 /// Create a copy of EventConditions
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $EventConditionsCopyWith<EventConditions> get copyWith => _$EventConditionsCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as EventConditions;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventConditions&&(identical(other.minDay, _this.minDay) || other.minDay == _this.minDay)&&(identical(other.maxDay, _this.maxDay) || other.maxDay == _this.maxDay)&&const DeepCollectionEquality().equals(other.requiresFlags, _this.requiresFlags)&&const DeepCollectionEquality().equals(other.excludesFlags, _this.excludesFlags)&&(identical(other.minMoneyRupiah, _this.minMoneyRupiah) || other.minMoneyRupiah == _this.minMoneyRupiah)&&(identical(other.maxMoneyRupiah, _this.maxMoneyRupiah) || other.maxMoneyRupiah == _this.maxMoneyRupiah)&&(identical(other.minEnergy, _this.minEnergy) || other.minEnergy == _this.minEnergy)&&(identical(other.maxEnergy, _this.maxEnergy) || other.maxEnergy == _this.maxEnergy)&&(identical(other.minMood, _this.minMood) || other.minMood == _this.minMood)&&(identical(other.maxMood, _this.maxMood) || other.maxMood == _this.maxMood)&&(identical(other.minRelationships, _this.minRelationships) || other.minRelationships == _this.minRelationships)&&(identical(other.maxRelationships, _this.maxRelationships) || other.maxRelationships == _this.maxRelationships)&&(identical(other.minGamblingAddiction, _this.minGamblingAddiction) || other.minGamblingAddiction == _this.minGamblingAddiction)&&(identical(other.minCreditScore, _this.minCreditScore) || other.minCreditScore == _this.minCreditScore)&&(identical(other.maxOccurrences, _this.maxOccurrences) || other.maxOccurrences == _this.maxOccurrences));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventConditions&&(identical(other.minDay, _this.minDay) || other.minDay == _this.minDay)&&(identical(other.maxDay, _this.maxDay) || other.maxDay == _this.maxDay)&&const DeepCollectionEquality().equals(other.requiresFlags, _this.requiresFlags)&&const DeepCollectionEquality().equals(other.excludesFlags, _this.excludesFlags)&&(identical(other.minMoneyRupiah, _this.minMoneyRupiah) || other.minMoneyRupiah == _this.minMoneyRupiah)&&(identical(other.maxMoneyRupiah, _this.maxMoneyRupiah) || other.maxMoneyRupiah == _this.maxMoneyRupiah)&&(identical(other.minEnergy, _this.minEnergy) || other.minEnergy == _this.minEnergy)&&(identical(other.maxEnergy, _this.maxEnergy) || other.maxEnergy == _this.maxEnergy)&&(identical(other.minMood, _this.minMood) || other.minMood == _this.minMood)&&(identical(other.maxMood, _this.maxMood) || other.maxMood == _this.maxMood)&&(identical(other.minRelationships, _this.minRelationships) || other.minRelationships == _this.minRelationships)&&(identical(other.maxRelationships, _this.maxRelationships) || other.maxRelationships == _this.maxRelationships)&&(identical(other.minGamblingAddiction, _this.minGamblingAddiction) || other.minGamblingAddiction == _this.minGamblingAddiction)&&(identical(other.minCreditScore, _this.minCreditScore) || other.minCreditScore == _this.minCreditScore)&&(identical(other.maxCreditScore, _this.maxCreditScore) || other.maxCreditScore == _this.maxCreditScore)&&(identical(other.requiresOverdueDebtType, _this.requiresOverdueDebtType) || other.requiresOverdueDebtType == _this.requiresOverdueDebtType)&&(identical(other.maxOccurrences, _this.maxOccurrences) || other.maxOccurrences == _this.maxOccurrences));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as EventConditions;
-  return Object.hash(runtimeType,_this.minDay,_this.maxDay,const DeepCollectionEquality().hash(_this.requiresFlags),const DeepCollectionEquality().hash(_this.excludesFlags),_this.minMoneyRupiah,_this.maxMoneyRupiah,_this.minEnergy,_this.maxEnergy,_this.minMood,_this.maxMood,_this.minRelationships,_this.maxRelationships,_this.minGamblingAddiction,_this.minCreditScore,_this.maxOccurrences);
+  return Object.hash(runtimeType,_this.minDay,_this.maxDay,const DeepCollectionEquality().hash(_this.requiresFlags),const DeepCollectionEquality().hash(_this.excludesFlags),_this.minMoneyRupiah,_this.maxMoneyRupiah,_this.minEnergy,_this.maxEnergy,_this.minMood,_this.maxMood,_this.minRelationships,_this.maxRelationships,_this.minGamblingAddiction,_this.minCreditScore,_this.maxCreditScore,_this.requiresOverdueDebtType,_this.maxOccurrences);
 }
 
 @override
 String toString() {
   final _this = this as EventConditions;
-  return 'EventConditions(minDay: ${_this.minDay}, maxDay: ${_this.maxDay}, requiresFlags: ${_this.requiresFlags}, excludesFlags: ${_this.excludesFlags}, minMoneyRupiah: ${_this.minMoneyRupiah}, maxMoneyRupiah: ${_this.maxMoneyRupiah}, minEnergy: ${_this.minEnergy}, maxEnergy: ${_this.maxEnergy}, minMood: ${_this.minMood}, maxMood: ${_this.maxMood}, minRelationships: ${_this.minRelationships}, maxRelationships: ${_this.maxRelationships}, minGamblingAddiction: ${_this.minGamblingAddiction}, minCreditScore: ${_this.minCreditScore}, maxOccurrences: ${_this.maxOccurrences})';
+  return 'EventConditions(minDay: ${_this.minDay}, maxDay: ${_this.maxDay}, requiresFlags: ${_this.requiresFlags}, excludesFlags: ${_this.excludesFlags}, minMoneyRupiah: ${_this.minMoneyRupiah}, maxMoneyRupiah: ${_this.maxMoneyRupiah}, minEnergy: ${_this.minEnergy}, maxEnergy: ${_this.maxEnergy}, minMood: ${_this.minMood}, maxMood: ${_this.maxMood}, minRelationships: ${_this.minRelationships}, maxRelationships: ${_this.maxRelationships}, minGamblingAddiction: ${_this.minGamblingAddiction}, minCreditScore: ${_this.minCreditScore}, maxCreditScore: ${_this.maxCreditScore}, requiresOverdueDebtType: ${_this.requiresOverdueDebtType}, maxOccurrences: ${_this.maxOccurrences})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $EventConditionsCopyWith<$Res>  {
   factory $EventConditionsCopyWith(EventConditions value, $Res Function(EventConditions) _then) = _$EventConditionsCopyWithImpl;
 @useResult
 $Res call({
- int? minDay, int? maxDay, List<String> requiresFlags, List<String> excludesFlags, int? minMoneyRupiah, int? maxMoneyRupiah, int? minEnergy, int? maxEnergy, int? minMood, int? maxMood, int? minRelationships, int? maxRelationships, int? minGamblingAddiction, int? minCreditScore, int? maxOccurrences
+ int? minDay, int? maxDay, List<String> requiresFlags, List<String> excludesFlags, int? minMoneyRupiah, int? maxMoneyRupiah, int? minEnergy, int? maxEnergy, int? minMood, int? maxMood, int? minRelationships, int? maxRelationships, int? minGamblingAddiction, int? minCreditScore, int? maxCreditScore, TemptationType? requiresOverdueDebtType, int? maxOccurrences
 });
 
 
@@ -71,7 +71,7 @@ class _$EventConditionsCopyWithImpl<$Res>
 
 /// Create a copy of EventConditions
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? minDay = freezed,Object? maxDay = freezed,Object? requiresFlags = null,Object? excludesFlags = null,Object? minMoneyRupiah = freezed,Object? maxMoneyRupiah = freezed,Object? minEnergy = freezed,Object? maxEnergy = freezed,Object? minMood = freezed,Object? maxMood = freezed,Object? minRelationships = freezed,Object? maxRelationships = freezed,Object? minGamblingAddiction = freezed,Object? minCreditScore = freezed,Object? maxOccurrences = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? minDay = freezed,Object? maxDay = freezed,Object? requiresFlags = null,Object? excludesFlags = null,Object? minMoneyRupiah = freezed,Object? maxMoneyRupiah = freezed,Object? minEnergy = freezed,Object? maxEnergy = freezed,Object? minMood = freezed,Object? maxMood = freezed,Object? minRelationships = freezed,Object? maxRelationships = freezed,Object? minGamblingAddiction = freezed,Object? minCreditScore = freezed,Object? maxCreditScore = freezed,Object? requiresOverdueDebtType = freezed,Object? maxOccurrences = freezed,}) {
   return _then(EventConditions(
 minDay: freezed == minDay ? _self.minDay : minDay // ignore: cast_nullable_to_non_nullable
 as int?,maxDay: freezed == maxDay ? _self.maxDay : maxDay // ignore: cast_nullable_to_non_nullable
@@ -87,7 +87,9 @@ as int?,minRelationships: freezed == minRelationships ? _self.minRelationships :
 as int?,maxRelationships: freezed == maxRelationships ? _self.maxRelationships : maxRelationships // ignore: cast_nullable_to_non_nullable
 as int?,minGamblingAddiction: freezed == minGamblingAddiction ? _self.minGamblingAddiction : minGamblingAddiction // ignore: cast_nullable_to_non_nullable
 as int?,minCreditScore: freezed == minCreditScore ? _self.minCreditScore : minCreditScore // ignore: cast_nullable_to_non_nullable
-as int?,maxOccurrences: freezed == maxOccurrences ? _self.maxOccurrences : maxOccurrences // ignore: cast_nullable_to_non_nullable
+as int?,maxCreditScore: freezed == maxCreditScore ? _self.maxCreditScore : maxCreditScore // ignore: cast_nullable_to_non_nullable
+as int?,requiresOverdueDebtType: freezed == requiresOverdueDebtType ? _self.requiresOverdueDebtType : requiresOverdueDebtType // ignore: cast_nullable_to_non_nullable
+as TemptationType?,maxOccurrences: freezed == maxOccurrences ? _self.maxOccurrences : maxOccurrences // ignore: cast_nullable_to_non_nullable
 as int?,
   ));
 }
@@ -173,10 +175,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? minDay,  int? maxDay,  List<String> requiresFlags,  List<String> excludesFlags,  int? minMoneyRupiah,  int? maxMoneyRupiah,  int? minEnergy,  int? maxEnergy,  int? minMood,  int? maxMood,  int? minRelationships,  int? maxRelationships,  int? minGamblingAddiction,  int? minCreditScore,  int? maxOccurrences)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int? minDay,  int? maxDay,  List<String> requiresFlags,  List<String> excludesFlags,  int? minMoneyRupiah,  int? maxMoneyRupiah,  int? minEnergy,  int? maxEnergy,  int? minMood,  int? maxMood,  int? minRelationships,  int? maxRelationships,  int? minGamblingAddiction,  int? minCreditScore,  int? maxCreditScore,  TemptationType? requiresOverdueDebtType,  int? maxOccurrences)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EventConditions() when $default != null:
-return $default(_that.minDay,_that.maxDay,_that.requiresFlags,_that.excludesFlags,_that.minMoneyRupiah,_that.maxMoneyRupiah,_that.minEnergy,_that.maxEnergy,_that.minMood,_that.maxMood,_that.minRelationships,_that.maxRelationships,_that.minGamblingAddiction,_that.minCreditScore,_that.maxOccurrences);case _:
+return $default(_that.minDay,_that.maxDay,_that.requiresFlags,_that.excludesFlags,_that.minMoneyRupiah,_that.maxMoneyRupiah,_that.minEnergy,_that.maxEnergy,_that.minMood,_that.maxMood,_that.minRelationships,_that.maxRelationships,_that.minGamblingAddiction,_that.minCreditScore,_that.maxCreditScore,_that.requiresOverdueDebtType,_that.maxOccurrences);case _:
   return orElse();
 
 }
@@ -194,10 +196,10 @@ return $default(_that.minDay,_that.maxDay,_that.requiresFlags,_that.excludesFlag
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? minDay,  int? maxDay,  List<String> requiresFlags,  List<String> excludesFlags,  int? minMoneyRupiah,  int? maxMoneyRupiah,  int? minEnergy,  int? maxEnergy,  int? minMood,  int? maxMood,  int? minRelationships,  int? maxRelationships,  int? minGamblingAddiction,  int? minCreditScore,  int? maxOccurrences)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int? minDay,  int? maxDay,  List<String> requiresFlags,  List<String> excludesFlags,  int? minMoneyRupiah,  int? maxMoneyRupiah,  int? minEnergy,  int? maxEnergy,  int? minMood,  int? maxMood,  int? minRelationships,  int? maxRelationships,  int? minGamblingAddiction,  int? minCreditScore,  int? maxCreditScore,  TemptationType? requiresOverdueDebtType,  int? maxOccurrences)  $default,) {final _that = this;
 switch (_that) {
 case _EventConditions():
-return $default(_that.minDay,_that.maxDay,_that.requiresFlags,_that.excludesFlags,_that.minMoneyRupiah,_that.maxMoneyRupiah,_that.minEnergy,_that.maxEnergy,_that.minMood,_that.maxMood,_that.minRelationships,_that.maxRelationships,_that.minGamblingAddiction,_that.minCreditScore,_that.maxOccurrences);case _:
+return $default(_that.minDay,_that.maxDay,_that.requiresFlags,_that.excludesFlags,_that.minMoneyRupiah,_that.maxMoneyRupiah,_that.minEnergy,_that.maxEnergy,_that.minMood,_that.maxMood,_that.minRelationships,_that.maxRelationships,_that.minGamblingAddiction,_that.minCreditScore,_that.maxCreditScore,_that.requiresOverdueDebtType,_that.maxOccurrences);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -214,10 +216,10 @@ return $default(_that.minDay,_that.maxDay,_that.requiresFlags,_that.excludesFlag
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? minDay,  int? maxDay,  List<String> requiresFlags,  List<String> excludesFlags,  int? minMoneyRupiah,  int? maxMoneyRupiah,  int? minEnergy,  int? maxEnergy,  int? minMood,  int? maxMood,  int? minRelationships,  int? maxRelationships,  int? minGamblingAddiction,  int? minCreditScore,  int? maxOccurrences)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int? minDay,  int? maxDay,  List<String> requiresFlags,  List<String> excludesFlags,  int? minMoneyRupiah,  int? maxMoneyRupiah,  int? minEnergy,  int? maxEnergy,  int? minMood,  int? maxMood,  int? minRelationships,  int? maxRelationships,  int? minGamblingAddiction,  int? minCreditScore,  int? maxCreditScore,  TemptationType? requiresOverdueDebtType,  int? maxOccurrences)?  $default,) {final _that = this;
 switch (_that) {
 case _EventConditions() when $default != null:
-return $default(_that.minDay,_that.maxDay,_that.requiresFlags,_that.excludesFlags,_that.minMoneyRupiah,_that.maxMoneyRupiah,_that.minEnergy,_that.maxEnergy,_that.minMood,_that.maxMood,_that.minRelationships,_that.maxRelationships,_that.minGamblingAddiction,_that.minCreditScore,_that.maxOccurrences);case _:
+return $default(_that.minDay,_that.maxDay,_that.requiresFlags,_that.excludesFlags,_that.minMoneyRupiah,_that.maxMoneyRupiah,_that.minEnergy,_that.maxEnergy,_that.minMood,_that.maxMood,_that.minRelationships,_that.maxRelationships,_that.minGamblingAddiction,_that.minCreditScore,_that.maxCreditScore,_that.requiresOverdueDebtType,_that.maxOccurrences);case _:
   return null;
 
 }
@@ -229,7 +231,7 @@ return $default(_that.minDay,_that.maxDay,_that.requiresFlags,_that.excludesFlag
 @JsonSerializable()
 
 class _EventConditions implements EventConditions {
-  const _EventConditions({this.minDay, this.maxDay,  List<String> requiresFlags = const <String>[],  List<String> excludesFlags = const <String>[], this.minMoneyRupiah, this.maxMoneyRupiah, this.minEnergy, this.maxEnergy, this.minMood, this.maxMood, this.minRelationships, this.maxRelationships, this.minGamblingAddiction, this.minCreditScore, this.maxOccurrences}): _requiresFlags = requiresFlags,_excludesFlags = excludesFlags;
+  const _EventConditions({this.minDay, this.maxDay,  List<String> requiresFlags = const <String>[],  List<String> excludesFlags = const <String>[], this.minMoneyRupiah, this.maxMoneyRupiah, this.minEnergy, this.maxEnergy, this.minMood, this.maxMood, this.minRelationships, this.maxRelationships, this.minGamblingAddiction, this.minCreditScore, this.maxCreditScore, this.requiresOverdueDebtType, this.maxOccurrences}): _requiresFlags = requiresFlags,_excludesFlags = excludesFlags;
   factory _EventConditions.fromJson(Map<String, dynamic> json) => _$EventConditionsFromJson(json);
 
 @override final  int? minDay;
@@ -258,6 +260,8 @@ class _EventConditions implements EventConditions {
 @override final  int? maxRelationships;
 @override final  int? minGamblingAddiction;
 @override final  int? minCreditScore;
+@override final  int? maxCreditScore;
+@override final  TemptationType? requiresOverdueDebtType;
 @override final  int? maxOccurrences;
 
 /// Create a copy of EventConditions
@@ -273,18 +277,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventConditions&&(identical(other.minDay, minDay) || other.minDay == minDay)&&(identical(other.maxDay, maxDay) || other.maxDay == maxDay)&&const DeepCollectionEquality().equals(other.requiresFlags, _requiresFlags)&&const DeepCollectionEquality().equals(other.excludesFlags, _excludesFlags)&&(identical(other.minMoneyRupiah, minMoneyRupiah) || other.minMoneyRupiah == minMoneyRupiah)&&(identical(other.maxMoneyRupiah, maxMoneyRupiah) || other.maxMoneyRupiah == maxMoneyRupiah)&&(identical(other.minEnergy, minEnergy) || other.minEnergy == minEnergy)&&(identical(other.maxEnergy, maxEnergy) || other.maxEnergy == maxEnergy)&&(identical(other.minMood, minMood) || other.minMood == minMood)&&(identical(other.maxMood, maxMood) || other.maxMood == maxMood)&&(identical(other.minRelationships, minRelationships) || other.minRelationships == minRelationships)&&(identical(other.maxRelationships, maxRelationships) || other.maxRelationships == maxRelationships)&&(identical(other.minGamblingAddiction, minGamblingAddiction) || other.minGamblingAddiction == minGamblingAddiction)&&(identical(other.minCreditScore, minCreditScore) || other.minCreditScore == minCreditScore)&&(identical(other.maxOccurrences, maxOccurrences) || other.maxOccurrences == maxOccurrences));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventConditions&&(identical(other.minDay, minDay) || other.minDay == minDay)&&(identical(other.maxDay, maxDay) || other.maxDay == maxDay)&&const DeepCollectionEquality().equals(other.requiresFlags, _requiresFlags)&&const DeepCollectionEquality().equals(other.excludesFlags, _excludesFlags)&&(identical(other.minMoneyRupiah, minMoneyRupiah) || other.minMoneyRupiah == minMoneyRupiah)&&(identical(other.maxMoneyRupiah, maxMoneyRupiah) || other.maxMoneyRupiah == maxMoneyRupiah)&&(identical(other.minEnergy, minEnergy) || other.minEnergy == minEnergy)&&(identical(other.maxEnergy, maxEnergy) || other.maxEnergy == maxEnergy)&&(identical(other.minMood, minMood) || other.minMood == minMood)&&(identical(other.maxMood, maxMood) || other.maxMood == maxMood)&&(identical(other.minRelationships, minRelationships) || other.minRelationships == minRelationships)&&(identical(other.maxRelationships, maxRelationships) || other.maxRelationships == maxRelationships)&&(identical(other.minGamblingAddiction, minGamblingAddiction) || other.minGamblingAddiction == minGamblingAddiction)&&(identical(other.minCreditScore, minCreditScore) || other.minCreditScore == minCreditScore)&&(identical(other.maxCreditScore, maxCreditScore) || other.maxCreditScore == maxCreditScore)&&(identical(other.requiresOverdueDebtType, requiresOverdueDebtType) || other.requiresOverdueDebtType == requiresOverdueDebtType)&&(identical(other.maxOccurrences, maxOccurrences) || other.maxOccurrences == maxOccurrences));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,minDay,maxDay,const DeepCollectionEquality().hash(_requiresFlags),const DeepCollectionEquality().hash(_excludesFlags),minMoneyRupiah,maxMoneyRupiah,minEnergy,maxEnergy,minMood,maxMood,minRelationships,maxRelationships,minGamblingAddiction,minCreditScore,maxOccurrences);
+    return Object.hash(runtimeType,minDay,maxDay,const DeepCollectionEquality().hash(_requiresFlags),const DeepCollectionEquality().hash(_excludesFlags),minMoneyRupiah,maxMoneyRupiah,minEnergy,maxEnergy,minMood,maxMood,minRelationships,maxRelationships,minGamblingAddiction,minCreditScore,maxCreditScore,requiresOverdueDebtType,maxOccurrences);
 }
 
 @override
 String toString() {
-    return 'EventConditions(minDay: $minDay, maxDay: $maxDay, requiresFlags: $requiresFlags, excludesFlags: $excludesFlags, minMoneyRupiah: $minMoneyRupiah, maxMoneyRupiah: $maxMoneyRupiah, minEnergy: $minEnergy, maxEnergy: $maxEnergy, minMood: $minMood, maxMood: $maxMood, minRelationships: $minRelationships, maxRelationships: $maxRelationships, minGamblingAddiction: $minGamblingAddiction, minCreditScore: $minCreditScore, maxOccurrences: $maxOccurrences)';
+    return 'EventConditions(minDay: $minDay, maxDay: $maxDay, requiresFlags: $requiresFlags, excludesFlags: $excludesFlags, minMoneyRupiah: $minMoneyRupiah, maxMoneyRupiah: $maxMoneyRupiah, minEnergy: $minEnergy, maxEnergy: $maxEnergy, minMood: $minMood, maxMood: $maxMood, minRelationships: $minRelationships, maxRelationships: $maxRelationships, minGamblingAddiction: $minGamblingAddiction, minCreditScore: $minCreditScore, maxCreditScore: $maxCreditScore, requiresOverdueDebtType: $requiresOverdueDebtType, maxOccurrences: $maxOccurrences)';
 }
 
 
@@ -295,7 +299,7 @@ abstract mixin class _$EventConditionsCopyWith<$Res> implements $EventConditions
   factory _$EventConditionsCopyWith(_EventConditions value, $Res Function(_EventConditions) _then) = __$EventConditionsCopyWithImpl;
 @override @useResult
 $Res call({
- int? minDay, int? maxDay, List<String> requiresFlags, List<String> excludesFlags, int? minMoneyRupiah, int? maxMoneyRupiah, int? minEnergy, int? maxEnergy, int? minMood, int? maxMood, int? minRelationships, int? maxRelationships, int? minGamblingAddiction, int? minCreditScore, int? maxOccurrences
+ int? minDay, int? maxDay, List<String> requiresFlags, List<String> excludesFlags, int? minMoneyRupiah, int? maxMoneyRupiah, int? minEnergy, int? maxEnergy, int? minMood, int? maxMood, int? minRelationships, int? maxRelationships, int? minGamblingAddiction, int? minCreditScore, int? maxCreditScore, TemptationType? requiresOverdueDebtType, int? maxOccurrences
 });
 
 
@@ -312,7 +316,7 @@ class __$EventConditionsCopyWithImpl<$Res>
 
 /// Create a copy of EventConditions
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? minDay = freezed,Object? maxDay = freezed,Object? requiresFlags = null,Object? excludesFlags = null,Object? minMoneyRupiah = freezed,Object? maxMoneyRupiah = freezed,Object? minEnergy = freezed,Object? maxEnergy = freezed,Object? minMood = freezed,Object? maxMood = freezed,Object? minRelationships = freezed,Object? maxRelationships = freezed,Object? minGamblingAddiction = freezed,Object? minCreditScore = freezed,Object? maxOccurrences = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? minDay = freezed,Object? maxDay = freezed,Object? requiresFlags = null,Object? excludesFlags = null,Object? minMoneyRupiah = freezed,Object? maxMoneyRupiah = freezed,Object? minEnergy = freezed,Object? maxEnergy = freezed,Object? minMood = freezed,Object? maxMood = freezed,Object? minRelationships = freezed,Object? maxRelationships = freezed,Object? minGamblingAddiction = freezed,Object? minCreditScore = freezed,Object? maxCreditScore = freezed,Object? requiresOverdueDebtType = freezed,Object? maxOccurrences = freezed,}) {
   return _then(_EventConditions(
 minDay: freezed == minDay ? _self.minDay : minDay // ignore: cast_nullable_to_non_nullable
 as int?,maxDay: freezed == maxDay ? _self.maxDay : maxDay // ignore: cast_nullable_to_non_nullable
@@ -328,7 +332,9 @@ as int?,minRelationships: freezed == minRelationships ? _self.minRelationships :
 as int?,maxRelationships: freezed == maxRelationships ? _self.maxRelationships : maxRelationships // ignore: cast_nullable_to_non_nullable
 as int?,minGamblingAddiction: freezed == minGamblingAddiction ? _self.minGamblingAddiction : minGamblingAddiction // ignore: cast_nullable_to_non_nullable
 as int?,minCreditScore: freezed == minCreditScore ? _self.minCreditScore : minCreditScore // ignore: cast_nullable_to_non_nullable
-as int?,maxOccurrences: freezed == maxOccurrences ? _self.maxOccurrences : maxOccurrences // ignore: cast_nullable_to_non_nullable
+as int?,maxCreditScore: freezed == maxCreditScore ? _self.maxCreditScore : maxCreditScore // ignore: cast_nullable_to_non_nullable
+as int?,requiresOverdueDebtType: freezed == requiresOverdueDebtType ? _self.requiresOverdueDebtType : requiresOverdueDebtType // ignore: cast_nullable_to_non_nullable
+as TemptationType?,maxOccurrences: freezed == maxOccurrences ? _self.maxOccurrences : maxOccurrences // ignore: cast_nullable_to_non_nullable
 as int?,
   ));
 }

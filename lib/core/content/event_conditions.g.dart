@@ -27,6 +27,8 @@ _EventConditions _$EventConditionsFromJson(Map<String, dynamic> json) => $checke
         'max_relationships',
         'min_gambling_addiction',
         'min_credit_score',
+        'max_credit_score',
+        'requires_overdue_debt_type',
         'max_occurrences',
       ],
     );
@@ -51,6 +53,11 @@ _EventConditions _$EventConditionsFromJson(Map<String, dynamic> json) => $checke
       maxRelationships: $checkedConvert('max_relationships', (v) => (v as num?)?.toInt()),
       minGamblingAddiction: $checkedConvert('min_gambling_addiction', (v) => (v as num?)?.toInt()),
       minCreditScore: $checkedConvert('min_credit_score', (v) => (v as num?)?.toInt()),
+      maxCreditScore: $checkedConvert('max_credit_score', (v) => (v as num?)?.toInt()),
+      requiresOverdueDebtType: $checkedConvert(
+        'requires_overdue_debt_type',
+        (v) => $enumDecodeNullable(_$TemptationTypeEnumMap, v),
+      ),
       maxOccurrences: $checkedConvert('max_occurrences', (v) => (v as num?)?.toInt()),
     );
     return val;
@@ -70,6 +77,8 @@ _EventConditions _$EventConditionsFromJson(Map<String, dynamic> json) => $checke
     'maxRelationships': 'max_relationships',
     'minGamblingAddiction': 'min_gambling_addiction',
     'minCreditScore': 'min_credit_score',
+    'maxCreditScore': 'max_credit_score',
+    'requiresOverdueDebtType': 'requires_overdue_debt_type',
     'maxOccurrences': 'max_occurrences',
   },
 );
@@ -89,5 +98,15 @@ Map<String, dynamic> _$EventConditionsToJson(_EventConditions instance) => <Stri
   'max_relationships': instance.maxRelationships,
   'min_gambling_addiction': instance.minGamblingAddiction,
   'min_credit_score': instance.minCreditScore,
+  'max_credit_score': instance.maxCreditScore,
+  'requires_overdue_debt_type': _$TemptationTypeEnumMap[instance.requiresOverdueDebtType],
   'max_occurrences': instance.maxOccurrences,
+};
+
+const _$TemptationTypeEnumMap = {
+  TemptationType.legalOnlineLoan: 'legal_online_loan',
+  TemptationType.illegalOnlineLoan: 'illegal_online_loan',
+  TemptationType.payLater: 'pay_later',
+  TemptationType.onlineGambling: 'online_gambling',
+  TemptationType.investmentScam: 'investment_scam',
 };

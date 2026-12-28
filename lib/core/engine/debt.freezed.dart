@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Debt {
 
- int get debtNumber; LoanProductId get loanProductId; TemptationType get type; String get lenderName; int get principalRupiah; int get interestRupiah; int get lateFeeRupiah; int get ratePerMillionPerDay; int get lateFeeRatePerMillionPerDay; int get takenDay; int get dueDay; bool get hasMissedPayment;
+ int get debtNumber; LoanProductId get loanProductId; TemptationType get type; String get lenderName; int get principalRupiah; int get interestRupiah; int get lateFeeRupiah; int get ratePerMillionPerDay; int get lateFeeRatePerMillionPerDay; int get takenDay; int get dueDay; int get remainingInstallments; int get installmentIntervalDays; bool get hasMissedPayment;
 /// Create a copy of Debt
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $DebtCopyWith<Debt> get copyWith => _$DebtCopyWithImpl<Debt>(this as Debt, _$ide
 @override
 bool operator ==(Object other) {
   final _this = this as Debt;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Debt&&(identical(other.debtNumber, _this.debtNumber) || other.debtNumber == _this.debtNumber)&&(identical(other.loanProductId, _this.loanProductId) || other.loanProductId == _this.loanProductId)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.lenderName, _this.lenderName) || other.lenderName == _this.lenderName)&&(identical(other.principalRupiah, _this.principalRupiah) || other.principalRupiah == _this.principalRupiah)&&(identical(other.interestRupiah, _this.interestRupiah) || other.interestRupiah == _this.interestRupiah)&&(identical(other.lateFeeRupiah, _this.lateFeeRupiah) || other.lateFeeRupiah == _this.lateFeeRupiah)&&(identical(other.ratePerMillionPerDay, _this.ratePerMillionPerDay) || other.ratePerMillionPerDay == _this.ratePerMillionPerDay)&&(identical(other.lateFeeRatePerMillionPerDay, _this.lateFeeRatePerMillionPerDay) || other.lateFeeRatePerMillionPerDay == _this.lateFeeRatePerMillionPerDay)&&(identical(other.takenDay, _this.takenDay) || other.takenDay == _this.takenDay)&&(identical(other.dueDay, _this.dueDay) || other.dueDay == _this.dueDay)&&(identical(other.hasMissedPayment, _this.hasMissedPayment) || other.hasMissedPayment == _this.hasMissedPayment));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Debt&&(identical(other.debtNumber, _this.debtNumber) || other.debtNumber == _this.debtNumber)&&(identical(other.loanProductId, _this.loanProductId) || other.loanProductId == _this.loanProductId)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.lenderName, _this.lenderName) || other.lenderName == _this.lenderName)&&(identical(other.principalRupiah, _this.principalRupiah) || other.principalRupiah == _this.principalRupiah)&&(identical(other.interestRupiah, _this.interestRupiah) || other.interestRupiah == _this.interestRupiah)&&(identical(other.lateFeeRupiah, _this.lateFeeRupiah) || other.lateFeeRupiah == _this.lateFeeRupiah)&&(identical(other.ratePerMillionPerDay, _this.ratePerMillionPerDay) || other.ratePerMillionPerDay == _this.ratePerMillionPerDay)&&(identical(other.lateFeeRatePerMillionPerDay, _this.lateFeeRatePerMillionPerDay) || other.lateFeeRatePerMillionPerDay == _this.lateFeeRatePerMillionPerDay)&&(identical(other.takenDay, _this.takenDay) || other.takenDay == _this.takenDay)&&(identical(other.dueDay, _this.dueDay) || other.dueDay == _this.dueDay)&&(identical(other.remainingInstallments, _this.remainingInstallments) || other.remainingInstallments == _this.remainingInstallments)&&(identical(other.installmentIntervalDays, _this.installmentIntervalDays) || other.installmentIntervalDays == _this.installmentIntervalDays)&&(identical(other.hasMissedPayment, _this.hasMissedPayment) || other.hasMissedPayment == _this.hasMissedPayment));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as Debt;
-  return Object.hash(runtimeType,_this.debtNumber,_this.loanProductId,_this.type,_this.lenderName,_this.principalRupiah,_this.interestRupiah,_this.lateFeeRupiah,_this.ratePerMillionPerDay,_this.lateFeeRatePerMillionPerDay,_this.takenDay,_this.dueDay,_this.hasMissedPayment);
+  return Object.hash(runtimeType,_this.debtNumber,_this.loanProductId,_this.type,_this.lenderName,_this.principalRupiah,_this.interestRupiah,_this.lateFeeRupiah,_this.ratePerMillionPerDay,_this.lateFeeRatePerMillionPerDay,_this.takenDay,_this.dueDay,_this.remainingInstallments,_this.installmentIntervalDays,_this.hasMissedPayment);
 }
 
 @override
 String toString() {
   final _this = this as Debt;
-  return 'Debt(debtNumber: ${_this.debtNumber}, loanProductId: ${_this.loanProductId}, type: ${_this.type}, lenderName: ${_this.lenderName}, principalRupiah: ${_this.principalRupiah}, interestRupiah: ${_this.interestRupiah}, lateFeeRupiah: ${_this.lateFeeRupiah}, ratePerMillionPerDay: ${_this.ratePerMillionPerDay}, lateFeeRatePerMillionPerDay: ${_this.lateFeeRatePerMillionPerDay}, takenDay: ${_this.takenDay}, dueDay: ${_this.dueDay}, hasMissedPayment: ${_this.hasMissedPayment})';
+  return 'Debt(debtNumber: ${_this.debtNumber}, loanProductId: ${_this.loanProductId}, type: ${_this.type}, lenderName: ${_this.lenderName}, principalRupiah: ${_this.principalRupiah}, interestRupiah: ${_this.interestRupiah}, lateFeeRupiah: ${_this.lateFeeRupiah}, ratePerMillionPerDay: ${_this.ratePerMillionPerDay}, lateFeeRatePerMillionPerDay: ${_this.lateFeeRatePerMillionPerDay}, takenDay: ${_this.takenDay}, dueDay: ${_this.dueDay}, remainingInstallments: ${_this.remainingInstallments}, installmentIntervalDays: ${_this.installmentIntervalDays}, hasMissedPayment: ${_this.hasMissedPayment})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $DebtCopyWith<$Res>  {
   factory $DebtCopyWith(Debt value, $Res Function(Debt) _then) = _$DebtCopyWithImpl;
 @useResult
 $Res call({
- int debtNumber, LoanProductId loanProductId, TemptationType type, String lenderName, int principalRupiah, int interestRupiah, int lateFeeRupiah, int ratePerMillionPerDay, int lateFeeRatePerMillionPerDay, int takenDay, int dueDay, bool hasMissedPayment
+ int debtNumber, LoanProductId loanProductId, TemptationType type, String lenderName, int principalRupiah, int interestRupiah, int lateFeeRupiah, int ratePerMillionPerDay, int lateFeeRatePerMillionPerDay, int takenDay, int dueDay, int remainingInstallments, int installmentIntervalDays, bool hasMissedPayment
 });
 
 
@@ -71,7 +71,7 @@ class _$DebtCopyWithImpl<$Res>
 
 /// Create a copy of Debt
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? debtNumber = null,Object? loanProductId = null,Object? type = null,Object? lenderName = null,Object? principalRupiah = null,Object? interestRupiah = null,Object? lateFeeRupiah = null,Object? ratePerMillionPerDay = null,Object? lateFeeRatePerMillionPerDay = null,Object? takenDay = null,Object? dueDay = null,Object? hasMissedPayment = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? debtNumber = null,Object? loanProductId = null,Object? type = null,Object? lenderName = null,Object? principalRupiah = null,Object? interestRupiah = null,Object? lateFeeRupiah = null,Object? ratePerMillionPerDay = null,Object? lateFeeRatePerMillionPerDay = null,Object? takenDay = null,Object? dueDay = null,Object? remainingInstallments = null,Object? installmentIntervalDays = null,Object? hasMissedPayment = null,}) {
   return _then(Debt(
 debtNumber: null == debtNumber ? _self.debtNumber : debtNumber // ignore: cast_nullable_to_non_nullable
 as int,loanProductId: null == loanProductId ? _self.loanProductId : loanProductId // ignore: cast_nullable_to_non_nullable
@@ -84,6 +84,8 @@ as int,ratePerMillionPerDay: null == ratePerMillionPerDay ? _self.ratePerMillion
 as int,lateFeeRatePerMillionPerDay: null == lateFeeRatePerMillionPerDay ? _self.lateFeeRatePerMillionPerDay : lateFeeRatePerMillionPerDay // ignore: cast_nullable_to_non_nullable
 as int,takenDay: null == takenDay ? _self.takenDay : takenDay // ignore: cast_nullable_to_non_nullable
 as int,dueDay: null == dueDay ? _self.dueDay : dueDay // ignore: cast_nullable_to_non_nullable
+as int,remainingInstallments: null == remainingInstallments ? _self.remainingInstallments : remainingInstallments // ignore: cast_nullable_to_non_nullable
+as int,installmentIntervalDays: null == installmentIntervalDays ? _self.installmentIntervalDays : installmentIntervalDays // ignore: cast_nullable_to_non_nullable
 as int,hasMissedPayment: null == hasMissedPayment ? _self.hasMissedPayment : hasMissedPayment // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
@@ -170,10 +172,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int debtNumber,  LoanProductId loanProductId,  TemptationType type,  String lenderName,  int principalRupiah,  int interestRupiah,  int lateFeeRupiah,  int ratePerMillionPerDay,  int lateFeeRatePerMillionPerDay,  int takenDay,  int dueDay,  bool hasMissedPayment)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int debtNumber,  LoanProductId loanProductId,  TemptationType type,  String lenderName,  int principalRupiah,  int interestRupiah,  int lateFeeRupiah,  int ratePerMillionPerDay,  int lateFeeRatePerMillionPerDay,  int takenDay,  int dueDay,  int remainingInstallments,  int installmentIntervalDays,  bool hasMissedPayment)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Debt() when $default != null:
-return $default(_that.debtNumber,_that.loanProductId,_that.type,_that.lenderName,_that.principalRupiah,_that.interestRupiah,_that.lateFeeRupiah,_that.ratePerMillionPerDay,_that.lateFeeRatePerMillionPerDay,_that.takenDay,_that.dueDay,_that.hasMissedPayment);case _:
+return $default(_that.debtNumber,_that.loanProductId,_that.type,_that.lenderName,_that.principalRupiah,_that.interestRupiah,_that.lateFeeRupiah,_that.ratePerMillionPerDay,_that.lateFeeRatePerMillionPerDay,_that.takenDay,_that.dueDay,_that.remainingInstallments,_that.installmentIntervalDays,_that.hasMissedPayment);case _:
   return orElse();
 
 }
@@ -191,10 +193,10 @@ return $default(_that.debtNumber,_that.loanProductId,_that.type,_that.lenderName
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int debtNumber,  LoanProductId loanProductId,  TemptationType type,  String lenderName,  int principalRupiah,  int interestRupiah,  int lateFeeRupiah,  int ratePerMillionPerDay,  int lateFeeRatePerMillionPerDay,  int takenDay,  int dueDay,  bool hasMissedPayment)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int debtNumber,  LoanProductId loanProductId,  TemptationType type,  String lenderName,  int principalRupiah,  int interestRupiah,  int lateFeeRupiah,  int ratePerMillionPerDay,  int lateFeeRatePerMillionPerDay,  int takenDay,  int dueDay,  int remainingInstallments,  int installmentIntervalDays,  bool hasMissedPayment)  $default,) {final _that = this;
 switch (_that) {
 case _Debt():
-return $default(_that.debtNumber,_that.loanProductId,_that.type,_that.lenderName,_that.principalRupiah,_that.interestRupiah,_that.lateFeeRupiah,_that.ratePerMillionPerDay,_that.lateFeeRatePerMillionPerDay,_that.takenDay,_that.dueDay,_that.hasMissedPayment);case _:
+return $default(_that.debtNumber,_that.loanProductId,_that.type,_that.lenderName,_that.principalRupiah,_that.interestRupiah,_that.lateFeeRupiah,_that.ratePerMillionPerDay,_that.lateFeeRatePerMillionPerDay,_that.takenDay,_that.dueDay,_that.remainingInstallments,_that.installmentIntervalDays,_that.hasMissedPayment);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -211,10 +213,10 @@ return $default(_that.debtNumber,_that.loanProductId,_that.type,_that.lenderName
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int debtNumber,  LoanProductId loanProductId,  TemptationType type,  String lenderName,  int principalRupiah,  int interestRupiah,  int lateFeeRupiah,  int ratePerMillionPerDay,  int lateFeeRatePerMillionPerDay,  int takenDay,  int dueDay,  bool hasMissedPayment)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int debtNumber,  LoanProductId loanProductId,  TemptationType type,  String lenderName,  int principalRupiah,  int interestRupiah,  int lateFeeRupiah,  int ratePerMillionPerDay,  int lateFeeRatePerMillionPerDay,  int takenDay,  int dueDay,  int remainingInstallments,  int installmentIntervalDays,  bool hasMissedPayment)?  $default,) {final _that = this;
 switch (_that) {
 case _Debt() when $default != null:
-return $default(_that.debtNumber,_that.loanProductId,_that.type,_that.lenderName,_that.principalRupiah,_that.interestRupiah,_that.lateFeeRupiah,_that.ratePerMillionPerDay,_that.lateFeeRatePerMillionPerDay,_that.takenDay,_that.dueDay,_that.hasMissedPayment);case _:
+return $default(_that.debtNumber,_that.loanProductId,_that.type,_that.lenderName,_that.principalRupiah,_that.interestRupiah,_that.lateFeeRupiah,_that.ratePerMillionPerDay,_that.lateFeeRatePerMillionPerDay,_that.takenDay,_that.dueDay,_that.remainingInstallments,_that.installmentIntervalDays,_that.hasMissedPayment);case _:
   return null;
 
 }
@@ -226,7 +228,7 @@ return $default(_that.debtNumber,_that.loanProductId,_that.type,_that.lenderName
 @JsonSerializable()
 
 class _Debt extends Debt {
-  const _Debt({required this.debtNumber, required this.loanProductId, required this.type, required this.lenderName, required this.principalRupiah, this.interestRupiah = 0, this.lateFeeRupiah = 0, required this.ratePerMillionPerDay, required this.lateFeeRatePerMillionPerDay, required this.takenDay, required this.dueDay, this.hasMissedPayment = false}): super._();
+  const _Debt({required this.debtNumber, required this.loanProductId, required this.type, required this.lenderName, required this.principalRupiah, this.interestRupiah = 0, this.lateFeeRupiah = 0, required this.ratePerMillionPerDay, required this.lateFeeRatePerMillionPerDay, required this.takenDay, required this.dueDay, this.remainingInstallments = 1, this.installmentIntervalDays = 0, this.hasMissedPayment = false}): super._();
   factory _Debt.fromJson(Map<String, dynamic> json) => _$DebtFromJson(json);
 
 @override final  int debtNumber;
@@ -240,6 +242,8 @@ class _Debt extends Debt {
 @override final  int lateFeeRatePerMillionPerDay;
 @override final  int takenDay;
 @override final  int dueDay;
+@override@JsonKey() final  int remainingInstallments;
+@override@JsonKey() final  int installmentIntervalDays;
 @override@JsonKey() final  bool hasMissedPayment;
 
 /// Create a copy of Debt
@@ -255,18 +259,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Debt&&(identical(other.debtNumber, debtNumber) || other.debtNumber == debtNumber)&&(identical(other.loanProductId, loanProductId) || other.loanProductId == loanProductId)&&(identical(other.type, type) || other.type == type)&&(identical(other.lenderName, lenderName) || other.lenderName == lenderName)&&(identical(other.principalRupiah, principalRupiah) || other.principalRupiah == principalRupiah)&&(identical(other.interestRupiah, interestRupiah) || other.interestRupiah == interestRupiah)&&(identical(other.lateFeeRupiah, lateFeeRupiah) || other.lateFeeRupiah == lateFeeRupiah)&&(identical(other.ratePerMillionPerDay, ratePerMillionPerDay) || other.ratePerMillionPerDay == ratePerMillionPerDay)&&(identical(other.lateFeeRatePerMillionPerDay, lateFeeRatePerMillionPerDay) || other.lateFeeRatePerMillionPerDay == lateFeeRatePerMillionPerDay)&&(identical(other.takenDay, takenDay) || other.takenDay == takenDay)&&(identical(other.dueDay, dueDay) || other.dueDay == dueDay)&&(identical(other.hasMissedPayment, hasMissedPayment) || other.hasMissedPayment == hasMissedPayment));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Debt&&(identical(other.debtNumber, debtNumber) || other.debtNumber == debtNumber)&&(identical(other.loanProductId, loanProductId) || other.loanProductId == loanProductId)&&(identical(other.type, type) || other.type == type)&&(identical(other.lenderName, lenderName) || other.lenderName == lenderName)&&(identical(other.principalRupiah, principalRupiah) || other.principalRupiah == principalRupiah)&&(identical(other.interestRupiah, interestRupiah) || other.interestRupiah == interestRupiah)&&(identical(other.lateFeeRupiah, lateFeeRupiah) || other.lateFeeRupiah == lateFeeRupiah)&&(identical(other.ratePerMillionPerDay, ratePerMillionPerDay) || other.ratePerMillionPerDay == ratePerMillionPerDay)&&(identical(other.lateFeeRatePerMillionPerDay, lateFeeRatePerMillionPerDay) || other.lateFeeRatePerMillionPerDay == lateFeeRatePerMillionPerDay)&&(identical(other.takenDay, takenDay) || other.takenDay == takenDay)&&(identical(other.dueDay, dueDay) || other.dueDay == dueDay)&&(identical(other.remainingInstallments, remainingInstallments) || other.remainingInstallments == remainingInstallments)&&(identical(other.installmentIntervalDays, installmentIntervalDays) || other.installmentIntervalDays == installmentIntervalDays)&&(identical(other.hasMissedPayment, hasMissedPayment) || other.hasMissedPayment == hasMissedPayment));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,debtNumber,loanProductId,type,lenderName,principalRupiah,interestRupiah,lateFeeRupiah,ratePerMillionPerDay,lateFeeRatePerMillionPerDay,takenDay,dueDay,hasMissedPayment);
+    return Object.hash(runtimeType,debtNumber,loanProductId,type,lenderName,principalRupiah,interestRupiah,lateFeeRupiah,ratePerMillionPerDay,lateFeeRatePerMillionPerDay,takenDay,dueDay,remainingInstallments,installmentIntervalDays,hasMissedPayment);
 }
 
 @override
 String toString() {
-    return 'Debt(debtNumber: $debtNumber, loanProductId: $loanProductId, type: $type, lenderName: $lenderName, principalRupiah: $principalRupiah, interestRupiah: $interestRupiah, lateFeeRupiah: $lateFeeRupiah, ratePerMillionPerDay: $ratePerMillionPerDay, lateFeeRatePerMillionPerDay: $lateFeeRatePerMillionPerDay, takenDay: $takenDay, dueDay: $dueDay, hasMissedPayment: $hasMissedPayment)';
+    return 'Debt(debtNumber: $debtNumber, loanProductId: $loanProductId, type: $type, lenderName: $lenderName, principalRupiah: $principalRupiah, interestRupiah: $interestRupiah, lateFeeRupiah: $lateFeeRupiah, ratePerMillionPerDay: $ratePerMillionPerDay, lateFeeRatePerMillionPerDay: $lateFeeRatePerMillionPerDay, takenDay: $takenDay, dueDay: $dueDay, remainingInstallments: $remainingInstallments, installmentIntervalDays: $installmentIntervalDays, hasMissedPayment: $hasMissedPayment)';
 }
 
 
@@ -277,7 +281,7 @@ abstract mixin class _$DebtCopyWith<$Res> implements $DebtCopyWith<$Res> {
   factory _$DebtCopyWith(_Debt value, $Res Function(_Debt) _then) = __$DebtCopyWithImpl;
 @override @useResult
 $Res call({
- int debtNumber, LoanProductId loanProductId, TemptationType type, String lenderName, int principalRupiah, int interestRupiah, int lateFeeRupiah, int ratePerMillionPerDay, int lateFeeRatePerMillionPerDay, int takenDay, int dueDay, bool hasMissedPayment
+ int debtNumber, LoanProductId loanProductId, TemptationType type, String lenderName, int principalRupiah, int interestRupiah, int lateFeeRupiah, int ratePerMillionPerDay, int lateFeeRatePerMillionPerDay, int takenDay, int dueDay, int remainingInstallments, int installmentIntervalDays, bool hasMissedPayment
 });
 
 
@@ -294,7 +298,7 @@ class __$DebtCopyWithImpl<$Res>
 
 /// Create a copy of Debt
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? debtNumber = null,Object? loanProductId = null,Object? type = null,Object? lenderName = null,Object? principalRupiah = null,Object? interestRupiah = null,Object? lateFeeRupiah = null,Object? ratePerMillionPerDay = null,Object? lateFeeRatePerMillionPerDay = null,Object? takenDay = null,Object? dueDay = null,Object? hasMissedPayment = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? debtNumber = null,Object? loanProductId = null,Object? type = null,Object? lenderName = null,Object? principalRupiah = null,Object? interestRupiah = null,Object? lateFeeRupiah = null,Object? ratePerMillionPerDay = null,Object? lateFeeRatePerMillionPerDay = null,Object? takenDay = null,Object? dueDay = null,Object? remainingInstallments = null,Object? installmentIntervalDays = null,Object? hasMissedPayment = null,}) {
   return _then(_Debt(
 debtNumber: null == debtNumber ? _self.debtNumber : debtNumber // ignore: cast_nullable_to_non_nullable
 as int,loanProductId: null == loanProductId ? _self.loanProductId : loanProductId // ignore: cast_nullable_to_non_nullable
@@ -307,6 +311,8 @@ as int,ratePerMillionPerDay: null == ratePerMillionPerDay ? _self.ratePerMillion
 as int,lateFeeRatePerMillionPerDay: null == lateFeeRatePerMillionPerDay ? _self.lateFeeRatePerMillionPerDay : lateFeeRatePerMillionPerDay // ignore: cast_nullable_to_non_nullable
 as int,takenDay: null == takenDay ? _self.takenDay : takenDay // ignore: cast_nullable_to_non_nullable
 as int,dueDay: null == dueDay ? _self.dueDay : dueDay // ignore: cast_nullable_to_non_nullable
+as int,remainingInstallments: null == remainingInstallments ? _self.remainingInstallments : remainingInstallments // ignore: cast_nullable_to_non_nullable
+as int,installmentIntervalDays: null == installmentIntervalDays ? _self.installmentIntervalDays : installmentIntervalDays // ignore: cast_nullable_to_non_nullable
 as int,hasMissedPayment: null == hasMissedPayment ? _self.hasMissedPayment : hasMissedPayment // ignore: cast_nullable_to_non_nullable
 as bool,
   ));

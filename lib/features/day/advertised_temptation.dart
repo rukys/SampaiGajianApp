@@ -18,12 +18,18 @@ bool isAdvertisedTemptation(EventCard card, ContentBundle content) {
     EventCategory.debt ||
     EventCategory.other => false,
   };
-  return isAdCategory ||
-      card.choices.any((choice) {
-        final productId = choice.takeLoan;
-        return productId != null &&
-            content.loanProductOrNull(productId)?.type == TemptationType.illegalOnlineLoan;
-      });
+  return isAdCategory || _offersLoanOfType(card, content, TemptationType.illegalOnlineLoan);
+}
+
+bool isLegalLoanOffer(EventCard card, ContentBundle content) {
+  return _offersLoanOfType(card, content, TemptationType.legalOnlineLoan);
+}
+
+bool _offersLoanOfType(EventCard card, ContentBundle content, TemptationType type) {
+  return card.choices.any((choice) {
+    final productId = choice.takeLoan;
+    return productId != null && content.loanProductOrNull(productId)?.type == type;
+  });
 }
 
 bool isGamblingCard(EventCard card) => card.category == EventCategory.gambling;

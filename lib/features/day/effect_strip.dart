@@ -16,9 +16,11 @@ List<EffectLabel> effectLabelsFor(
   AppLocalizations strings,
 ) {
   EffectTone toneOf(int delta) => delta > 0 ? EffectTone.positive : EffectTone.negative;
+  final bets = entries.whereType<BetSettled>().toList();
   return [
+    for (final bet in bets) _betLabel(bet, strings),
     for (final entry in entries.whereType<ChoiceMade>()) ...[
-      if (entry.moneyDeltaRupiah != 0)
+      if (entry.moneyDeltaRupiah != 0 && bets.isEmpty)
         (text: formatRupiahChange(entry.moneyDeltaRupiah), tone: toneOf(entry.moneyDeltaRupiah)),
       if (entry.energyDelta != 0)
         (
@@ -48,6 +50,13 @@ List<EffectLabel> effectLabelsFor(
         tone: EffectTone.negative,
       ),
   ];
+}
+
+EffectLabel _betLabel(BetSettled bet, AppLocalizations strings) {
+  final netRupiah = bet.payoutRupiah - bet.stakeRupiah;
+  return netRupiah < 0
+      ? (text: strings.betLost(formatRupiah(-netRupiah)), tone: EffectTone.negative)
+      : (text: strings.betWon(formatRupiah(netRupiah)), tone: EffectTone.neutral);
 }
 
 class EffectStrip extends StatefulWidget {

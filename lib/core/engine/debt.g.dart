@@ -24,6 +24,8 @@ _Debt _$DebtFromJson(Map<String, dynamic> json) => $checkedCreate(
         'late_fee_rate_per_million_per_day',
         'taken_day',
         'due_day',
+        'remaining_installments',
+        'installment_interval_days',
         'has_missed_payment',
       ],
     );
@@ -42,6 +44,14 @@ _Debt _$DebtFromJson(Map<String, dynamic> json) => $checkedCreate(
       ),
       takenDay: $checkedConvert('taken_day', (v) => (v as num).toInt()),
       dueDay: $checkedConvert('due_day', (v) => (v as num).toInt()),
+      remainingInstallments: $checkedConvert(
+        'remaining_installments',
+        (v) => (v as num?)?.toInt() ?? 1,
+      ),
+      installmentIntervalDays: $checkedConvert(
+        'installment_interval_days',
+        (v) => (v as num?)?.toInt() ?? 0,
+      ),
       hasMissedPayment: $checkedConvert('has_missed_payment', (v) => v as bool? ?? false),
     );
     return val;
@@ -57,6 +67,8 @@ _Debt _$DebtFromJson(Map<String, dynamic> json) => $checkedCreate(
     'lateFeeRatePerMillionPerDay': 'late_fee_rate_per_million_per_day',
     'takenDay': 'taken_day',
     'dueDay': 'due_day',
+    'remainingInstallments': 'remaining_installments',
+    'installmentIntervalDays': 'installment_interval_days',
     'hasMissedPayment': 'has_missed_payment',
   },
 );
@@ -73,6 +85,8 @@ Map<String, dynamic> _$DebtToJson(_Debt instance) => <String, dynamic>{
   'late_fee_rate_per_million_per_day': instance.lateFeeRatePerMillionPerDay,
   'taken_day': instance.takenDay,
   'due_day': instance.dueDay,
+  'remaining_installments': instance.remainingInstallments,
+  'installment_interval_days': instance.installmentIntervalDays,
   'has_missed_payment': instance.hasMissedPayment,
 };
 

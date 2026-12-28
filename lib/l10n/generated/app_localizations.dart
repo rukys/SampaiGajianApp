@@ -1267,6 +1267,60 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Level {number}, sedang disiapkan'**
   String levelNodePreparing(int number);
+
+  /// No description provided for @loanOfferLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Pinjaman'**
+  String get loanOfferLabel;
+
+  /// No description provided for @notEnoughMoneyNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Uangmu tidak cukup untuk pilihan yang terkunci.'**
+  String get notEnoughMoneyNote;
+
+  /// No description provided for @betLost.
+  ///
+  /// In id, this message translates to:
+  /// **'Kalah, {amount} hilang'**
+  String betLost(String amount);
+
+  /// No description provided for @betWon.
+  ///
+  /// In id, this message translates to:
+  /// **'Menang, uangmu bertambah {amount}'**
+  String betWon(String amount);
+
+  /// No description provided for @summaryInvestmentLost.
+  ///
+  /// In id, this message translates to:
+  /// **'Dana di {scheme} hilang'**
+  String summaryInvestmentLost(String scheme);
+
+  /// No description provided for @summaryInstallmentPaid.
+  ///
+  /// In id, this message translates to:
+  /// **'Cicilan {lender}, sisa {remaining} kali'**
+  String summaryInstallmentPaid(String lender, int remaining);
+
+  /// No description provided for @installmentDueOnDay.
+  ///
+  /// In id, this message translates to:
+  /// **'Cicilan {amount} jatuh tempo hari {day}, sisa {remaining} kali bayar'**
+  String installmentDueOnDay(String amount, int day, int remaining);
+
+  /// No description provided for @walletInvestmentsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Investasi'**
+  String get walletInvestmentsTitle;
+
+  /// No description provided for @walletInvestmentNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Saldo menurut aplikasinya. Uang yang kamu setor {amount}.'**
+  String walletInvestmentNote(String amount);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

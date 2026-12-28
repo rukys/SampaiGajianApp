@@ -16,7 +16,9 @@ Future<void> startLevelOne(WidgetTester tester) async {
 Future<void> takeOneStep(WidgetTester tester) async {
   final choiceButtons = find.descendant(
     of: find.byType(EventCardView),
-    matching: find.byType(ChunkyButton),
+    matching: find.byWidgetPredicate(
+      (widget) => widget is ChunkyButton && widget.onPressed != null,
+    ),
   );
   if (choiceButtons.evaluate().isNotEmpty) {
     await tester.tap(choiceButtons.first);

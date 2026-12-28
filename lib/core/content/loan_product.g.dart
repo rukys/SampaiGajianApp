@@ -23,6 +23,8 @@ _LoanProduct _$LoanProductFromJson(Map<String, dynamic> json) => $checkedCreate(
         'late_fee_rate_per_million_per_day',
         'late_fee_rate_source_id',
         'tenor_days',
+        'installment_count',
+        'missed_payment_event_id',
       ],
     );
     final val = _LoanProduct(
@@ -48,6 +50,11 @@ _LoanProduct _$LoanProductFromJson(Map<String, dynamic> json) => $checkedCreate(
         (v) => v == null ? null : SourceId.fromJson(v as String),
       ),
       tenorDays: $checkedConvert('tenor_days', (v) => (v as num).toInt()),
+      installmentCount: $checkedConvert('installment_count', (v) => (v as num?)?.toInt() ?? 1),
+      missedPaymentEventId: $checkedConvert(
+        'missed_payment_event_id',
+        (v) => v == null ? null : EventId.fromJson(v as String),
+      ),
     );
     return val;
   },
@@ -60,6 +67,8 @@ _LoanProduct _$LoanProductFromJson(Map<String, dynamic> json) => $checkedCreate(
     'lateFeeRatePerMillionPerDay': 'late_fee_rate_per_million_per_day',
     'lateFeeRateSourceId': 'late_fee_rate_source_id',
     'tenorDays': 'tenor_days',
+    'installmentCount': 'installment_count',
+    'missedPaymentEventId': 'missed_payment_event_id',
   },
 );
 
@@ -74,6 +83,8 @@ Map<String, dynamic> _$LoanProductToJson(_LoanProduct instance) => <String, dyna
   'late_fee_rate_per_million_per_day': instance.lateFeeRatePerMillionPerDay,
   'late_fee_rate_source_id': instance.lateFeeRateSourceId?.toJson(),
   'tenor_days': instance.tenorDays,
+  'installment_count': instance.installmentCount,
+  'missed_payment_event_id': instance.missedPaymentEventId?.toJson(),
 };
 
 const _$TemptationTypeEnumMap = {

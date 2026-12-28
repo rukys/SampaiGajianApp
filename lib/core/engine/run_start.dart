@@ -8,6 +8,8 @@ import 'game_state.dart';
 import 'player_stats.dart';
 import 'run_log_entry.dart';
 
+const _betSeedOffset = 0x5EED;
+
 enum RunStartFailure { levelNotFound, missingOfficialData }
 
 sealed class RunStartResult {
@@ -42,7 +44,7 @@ RunStartResult startRun({
   }
   final rng = RunRng.fromSeed(seed);
   final firstDay = beginDay(
-    state: _initialState(level, salaryRupiah, rng.state),
+    state: _initialState(level, salaryRupiah, seed),
     content: content,
     level: level,
     rng: rng,
@@ -53,7 +55,7 @@ RunStartResult startRun({
   );
 }
 
-GameState _initialState(LevelDefinition level, int salaryRupiah, int rngState) {
+GameState _initialState(LevelDefinition level, int salaryRupiah, int seed) {
   final startingStats = level.startingStats;
   return GameState(
     levelId: level.id,
@@ -67,7 +69,8 @@ GameState _initialState(LevelDefinition level, int salaryRupiah, int rngState) {
     ),
     salaryRupiah: salaryRupiah,
     flags: level.startingFlags.toSet().toList()..sort(),
-    rngState: rngState,
+    rngState: RunRng.fromSeed(seed).state,
+    betRngState: RunRng.fromSeed(seed + _betSeedOffset).nextUint32(),
   );
 }
 

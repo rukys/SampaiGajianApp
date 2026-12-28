@@ -38,7 +38,9 @@ abstract class DebtLedger with _$DebtLedger {
       ratePerMillionPerDay: ratePerMillionPerDay,
       lateFeeRatePerMillionPerDay: lateFeeRatePerMillionPerDay,
       takenDay: dayNumber,
-      dueDay: dayNumber + product.tenorDays,
+      dueDay: dayNumber + product.installmentIntervalDays,
+      remainingInstallments: product.installmentCount,
+      installmentIntervalDays: product.installmentIntervalDays,
     );
     final receivedRupiah = product.principalRupiah - product.upfrontFeeRupiah;
     return DebtLedgerChange(
@@ -68,27 +70,34 @@ abstract class DebtLedger with _$DebtLedger {
 
   DebtLedgerChange settleDueDebts({required int dayNumber, required int availableMoneyRupiah}) {
     var remainingMoneyRupiah = availableMoneyRupiah;
-    var newlyMissedDebtCount = 0;
+    final newlyMissedDebts = <Debt>[];
     final remainingDebts = <Debt>[];
     final logEntries = <RunLogEntry>[];
     for (final debt in debts) {
-      if (debt.dueDay > dayNumber) {
-        remainingDebts.add(debt);
-      } else if (remainingMoneyRupiah >= debt.outstandingRupiah) {
-        remainingMoneyRupiah -= debt.outstandingRupiah;
-        logEntries.add(_repaidEntry(debt, dayNumber));
-      } else if (debt.hasMissedPayment) {
-        remainingDebts.add(debt);
-      } else {
-        newlyMissedDebtCount++;
-        remainingDebts.add(debt.copyWith(hasMissedPayment: true));
-        logEntries.add(_missedEntry(debt, dayNumber));
+      Debt? openDebt = debt;
+      while (openDebt != null &&
+          openDebt.dueDay <= dayNumber &&
+          remainingMoneyRupiah >= openDebt.amountDueRupiah) {
+        remainingMoneyRupiah -= openDebt.amountDueRupiah;
+        logEntries.add(_repaidEntry(openDebt, dayNumber));
+        openDebt = openDebt.isLastInstallment ? null : openDebt.afterInstallmentPaid();
       }
+      if (openDebt == null) {
+        continue;
+      }
+      if (openDebt.dueDay > dayNumber || openDebt.hasMissedPayment) {
+        remainingDebts.add(openDebt);
+        continue;
+      }
+      final missedDebt = openDebt.copyWith(hasMissedPayment: true);
+      newlyMissedDebts.add(missedDebt);
+      remainingDebts.add(missedDebt);
+      logEntries.add(_missedEntry(missedDebt, dayNumber));
     }
     return DebtLedgerChange(
       ledger: copyWith(debts: remainingDebts),
       moneyChangeRupiah: remainingMoneyRupiah - availableMoneyRupiah,
-      newlyMissedDebtCount: newlyMissedDebtCount,
+      newlyMissedDebts: newlyMissedDebts,
       logEntries: logEntries,
     );
   }
@@ -132,7 +141,8 @@ abstract class DebtLedger with _$DebtLedger {
     return RunLogEntry.debtRepaid(
       dayNumber: dayNumber,
       debtNumber: debt.debtNumber,
-      amountRupiah: debt.outstandingRupiah,
+      amountRupiah: debt.amountDueRupiah,
+      remainingInstallments: debt.remainingInstallments - 1,
     );
   }
 
@@ -140,7 +150,7 @@ abstract class DebtLedger with _$DebtLedger {
     return RunLogEntry.debtPaymentMissed(
       dayNumber: dayNumber,
       debtNumber: debt.debtNumber,
-      amountDueRupiah: debt.outstandingRupiah,
+      amountDueRupiah: debt.amountDueRupiah,
     );
   }
 }

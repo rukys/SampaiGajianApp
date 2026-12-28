@@ -1,6 +1,7 @@
 import '../content/content_bundle.dart';
 import '../content/day_phase.dart';
 import '../content/event_card.dart';
+import 'choice_affordability.dart';
 import 'game_engine.dart';
 import 'game_state.dart';
 import 'player_action.dart';
@@ -65,12 +66,37 @@ PlayerAction _nextAction(GameState state, ContentBundle content, ChoicePolicy po
   final eventId = state.currentEventIdOrNull;
   final card = eventId == null ? null : content.eventCardOrNull(eventId);
   if (card != null) {
-    return PlayerAction.choiceSelected(choiceIndex: policy(state, card));
+    final preferredIndex = policy(state, card);
+    return PlayerAction.choiceSelected(
+      choiceIndex: _affordableChoiceIndex(state, card, preferredIndex, content),
+    );
   }
   if (state.phase == DayPhase.night) {
     return const PlayerAction.dayEnded();
   }
   return const PlayerAction.phaseEnded();
+}
+
+int _affordableChoiceIndex(
+  GameState state,
+  EventCard card,
+  int preferredIndex,
+  ContentBundle content,
+) {
+  bool isAffordable(int index) => canAffordChoice(
+    choice: card.choices[index],
+    moneyRupiah: state.stats.moneyRupiah,
+    content: content,
+  );
+  if (preferredIndex < 0 || preferredIndex >= card.choices.length || isAffordable(preferredIndex)) {
+    return preferredIndex;
+  }
+  for (var index = 0; index < card.choices.length; index++) {
+    if (isAffordable(index)) {
+      return index;
+    }
+  }
+  return preferredIndex;
 }
 
 ChoicePolicy recordedChoicePolicy(List<int> choiceIndices, {required ChoicePolicy fallback}) {

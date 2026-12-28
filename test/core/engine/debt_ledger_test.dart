@@ -82,10 +82,10 @@ void main() {
       dayNumber: dueDay + 1,
       availableMoneyRupiah: 100000,
     );
-    expect(firstMiss.newlyMissedDebtCount, 1);
+    expect(firstMiss.newlyMissedDebts, hasLength(1));
     expect(firstMiss.moneyChangeRupiah, 0);
     expect(firstMiss.ledger.debts.single.hasMissedPayment, isTrue);
-    expect(secondNight.newlyMissedDebtCount, 0);
+    expect(secondNight.newlyMissedDebts, isEmpty);
   });
 
   test('late payment raises credit score by one', () {

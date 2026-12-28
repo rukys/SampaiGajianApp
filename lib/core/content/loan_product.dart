@@ -8,6 +8,8 @@ part 'loan_product.g.dart';
 
 @freezed
 abstract class LoanProduct with _$LoanProduct {
+  const LoanProduct._();
+
   const factory LoanProduct({
     required LoanProductId id,
     required TemptationType type,
@@ -19,7 +21,11 @@ abstract class LoanProduct with _$LoanProduct {
     required int? lateFeeRatePerMillionPerDay,
     SourceId? lateFeeRateSourceId,
     required int tenorDays,
+    @Default(1) int installmentCount,
+    EventId? missedPaymentEventId,
   }) = _LoanProduct;
 
   factory LoanProduct.fromJson(Map<String, Object?> json) => _$LoanProductFromJson(json);
+
+  int get installmentIntervalDays => tenorDays ~/ installmentCount;
 }

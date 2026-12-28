@@ -1,4 +1,5 @@
 const ratePerMillionDenominator = 1000000;
+const _percentScale = 100;
 
 int ratePortionRupiah({required int amountRupiah, required int ratePerMillion}) {
   if (amountRupiah <= 0 || ratePerMillion <= 0) {
@@ -11,3 +12,5 @@ int ratePortionRupiah({required int amountRupiah, required int ratePerMillion}) 
 int dailyInterestRupiah({required int principalRupiah, required int ratePerMillionPerDay}) {
   return ratePortionRupiah(amountRupiah: principalRupiah, ratePerMillion: ratePerMillionPerDay);
 }
+
+int percentOfRupiah(int amountRupiah, int percent) => amountRupiah * percent ~/ _percentScale;

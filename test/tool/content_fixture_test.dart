@@ -1,6 +1,4 @@
 import 'package:sampai_gajian/core/content/content_bundle.dart';
-import 'package:sampai_gajian/core/content/content_load_result.dart';
-import 'package:sampai_gajian/core/content/content_loader.dart';
 import 'package:sampai_gajian/core/content/content_validator.dart';
 import 'package:sampai_gajian/core/engine/auto_play.dart';
 import 'package:sampai_gajian/core/engine/run_log_entry.dart';
@@ -9,23 +7,13 @@ import 'package:sampai_gajian/core/engine/run_start.dart';
 import 'package:test/test.dart';
 
 import '../../tool/src/content_check.dart';
-import '../../tool/src/content_directory.dart';
 import '../../tool/src/simulation_strategy.dart';
+import 'directory_bundle.dart';
 
 const _fixtureRootPath = 'test/fixtures/content';
 const _seedsPerStrategy = 20;
 
-ContentBundle _fixtureBundle() {
-  final files = readContentDirectory(_fixtureRootPath);
-  expect(files, isNotNull);
-  final result = loadContentBundle(files ?? (throw StateError('fixture missing')));
-  return switch (result) {
-    ContentLoaded(:final bundle) => bundle,
-    ContentLoadFailed(:final problems) => throw StateError(
-      problems.map((problem) => problem.describe()).join('\n'),
-    ),
-  };
-}
+ContentBundle _fixtureBundle() => bundleFromDirectory(_fixtureRootPath);
 
 void main() {
   test('the fixture content passes validation without errors', () {

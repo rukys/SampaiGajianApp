@@ -11,12 +11,13 @@ bool isStrongMoment(ActiveRun run, ContentBundle content) {
   return run.lastStepEntries.any(
     (entry) => switch (entry) {
       ChoiceMade() => _isStrongChoice(entry, content),
-      DebtPaymentMissed() => true,
+      DebtPaymentMissed() || InvestmentCollapsed() => true,
       DayStarted() => hasBillDueToday,
       SalaryReceived() ||
       FixedExpensePaid() ||
       CardDrawn() ||
       LoanTaken() ||
+      BetSettled() ||
       InterestCharged() ||
       LateFeeCharged() ||
       DebtRepaid() ||

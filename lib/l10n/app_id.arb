@@ -647,5 +647,65 @@
         "type": "int"
       }
     }
+  },
+  "loanOfferLabel": "Pinjaman",
+  "notEnoughMoneyNote": "Uangmu tidak cukup untuk pilihan yang terkunci.",
+  "betLost": "Kalah, {amount} hilang",
+  "@betLost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "betWon": "Menang, uangmu bertambah {amount}",
+  "@betWon": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryInvestmentLost": "Dana di {scheme} hilang",
+  "@summaryInvestmentLost": {
+    "placeholders": {
+      "scheme": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryInstallmentPaid": "Cicilan {lender}, sisa {remaining} kali",
+  "@summaryInstallmentPaid": {
+    "placeholders": {
+      "lender": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "installmentDueOnDay": "Cicilan {amount} jatuh tempo hari {day}, sisa {remaining} kali bayar",
+  "@installmentDueOnDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "day": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "walletInvestmentsTitle": "Investasi",
+  "walletInvestmentNote": "Saldo menurut aplikasinya. Uang yang kamu setor {amount}.",
+  "@walletInvestmentNote": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

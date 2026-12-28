@@ -5,6 +5,7 @@ enum StepRejection {
   runAlreadyEnded,
   noCardToChoose,
   choiceOutOfRange,
+  notEnoughMoney,
   cardsStillPending,
   actionNotAllowedInPhase,
   currentCardMissingFromContent,

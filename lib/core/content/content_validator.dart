@@ -9,11 +9,14 @@ import 'day_phase.dart';
 import 'ending_definition.dart';
 import 'ending_type.dart';
 import 'event_card.dart';
+import 'event_category.dart';
 import 'event_conditions.dart';
 import 'level_definition.dart';
+import 'loan_product.dart';
 import 'player_text_rules.dart';
 import 'reference_source.dart';
 import 'stat_effects.dart';
+import 'temptation_type.dart';
 
 const _minChoicesPerCard = 2;
 const _maxChoicesPerCard = 3;
@@ -21,6 +24,7 @@ const _minStatValue = 0;
 const _maxStatValue = 100;
 const _maxChancePercent = 100;
 const _minStars = 0;
+const _percentScale = 100;
 
 List<ContentProblem> validateContent(ContentBundle bundle, ContentValidationOptions options) {
   final validator = _ContentValidator(bundle, options);
@@ -28,6 +32,8 @@ List<ContentProblem> validateContent(ContentBundle bundle, ContentValidationOpti
   validator.validateLevels();
   validator.validateEndings();
   validator.validateLoanProducts();
+  validator.validateGambling();
+  validator.validateInvestmentSchemes();
   validator.validateCity();
   validator.validateOfficialData();
   return validator.problems;
@@ -65,7 +71,10 @@ class _ContentValidator {
         _validatePlayerText(choice.label, choiceLocation);
         _validateEffects(choice.effects, choiceLocation);
         _validateChoiceReferences(choice, choiceLocation);
+        _validateWager(card, choice, choiceLocation);
       }
+      _validateFreeChoice(card, location);
+      _validateSchemeFitsLevels(card, location);
     }
   }
 
@@ -93,6 +102,10 @@ class _ContentValidator {
     if (conditions case EventConditions(:final minDay?, :final maxDay?) when minDay > maxDay) {
       _error(location, 'min_day lebih besar dari max_day');
     }
+    if (conditions case EventConditions(:final minCreditScore?, :final maxCreditScore?)
+        when minCreditScore > maxCreditScore) {
+      _error(location, 'min_credit_score lebih besar dari max_credit_score');
+    }
     final maxOccurrences = conditions.maxOccurrences;
     if (maxOccurrences != null && maxOccurrences < 1) {
       _error(location, 'max_occurrences minimal 1');
@@ -111,6 +124,72 @@ class _ContentValidator {
     final takeLoan = choice.takeLoan;
     if (takeLoan != null && bundle.loanProductOrNull(takeLoan) == null) {
       _error(location, 'take_loan "${takeLoan.value}" tidak ada di temptations.json');
+    }
+  }
+
+  void _validateWager(EventCard card, Choice choice, String location) {
+    final offerId = choice.placeBet;
+    final schemeId = choice.investIn;
+    final spendingCategory = choice.spendingCategory ?? card.category;
+    if (offerId != null) {
+      if (bundle.gamblingOfferOrNull(offerId) == null) {
+        _error(location, 'place_bet "${offerId.value}" tidak ada di temptations.json');
+      }
+      if (choice.effects.gamblingAddiction <= 0) {
+        _error(location, 'pilihan dengan place_bet wajib menaikkan gambling_addiction');
+      }
+      if (spendingCategory != EventCategory.gambling) {
+        _error(location, 'pilihan dengan place_bet harus berkategori gambling');
+      }
+    }
+    if (schemeId != null) {
+      if (bundle.investmentSchemeOrNull(schemeId) == null) {
+        _error(location, 'invest_in "${schemeId.value}" tidak ada di temptations.json');
+      }
+      if (spendingCategory != EventCategory.investmentScam) {
+        _error(location, 'pilihan dengan invest_in harus berkategori investment_scam');
+      }
+    }
+    final temptationCount = [offerId, schemeId, choice.takeLoan].nonNulls.length;
+    if (temptationCount > 1) {
+      _error(
+        location,
+        'satu pilihan hanya boleh punya salah satu dari take_loan, place_bet, invest_in',
+      );
+    }
+    if ((offerId != null || schemeId != null) && choice.effects.moneyRupiah != 0) {
+      _error(location, 'efek money harus 0, karena uangnya diatur di temptations.json');
+    }
+  }
+
+  void _validateFreeChoice(EventCard card, String location) {
+    final hasFreeChoice = card.choices.any(
+      (choice) => choice.placeBet == null && choice.investIn == null,
+    );
+    if (!hasFreeChoice) {
+      _error(location, 'harus ada pilihan tanpa place_bet dan invest_in');
+    }
+  }
+
+  void _validateSchemeFitsLevels(EventCard card, String location) {
+    if (card.followUpOnly) {
+      return;
+    }
+    for (final choice in card.choices) {
+      final schemeId = choice.investIn;
+      final scheme = schemeId == null ? null : bundle.investmentSchemeOrNull(schemeId);
+      if (scheme == null) {
+        continue;
+      }
+      for (final level in bundle.levels.where((level) => card.levels.contains(level.number))) {
+        final lastDepositDay = card.conditions.maxDay ?? level.daysPerRun;
+        if (lastDepositDay + scheme.collapseAfterDays > level.daysPerRun) {
+          _error(
+            location,
+            'max_day terlalu besar, dana belum hilang sebelum level ${level.number} selesai',
+          );
+        }
+      }
     }
   }
 
@@ -295,6 +374,80 @@ class _ContentValidator {
       if (product.tenorDays < 1) {
         _error(location, 'tenor_days minimal 1');
       }
+      _validateInstallments(product, location);
+      _validateMissedPaymentEvent(product, location);
+    }
+    _validateIllegalLoansCostMore();
+  }
+
+  void _validateInstallments(LoanProduct product, String location) {
+    if (product.installmentCount < 1) {
+      _error(location, 'installment_count minimal 1');
+    } else if (product.tenorDays % product.installmentCount != 0) {
+      _error(location, 'tenor_days harus habis dibagi installment_count');
+    }
+  }
+
+  void _validateMissedPaymentEvent(LoanProduct product, String location) {
+    final eventId = product.missedPaymentEventId;
+    if (eventId != null && bundle.eventCardOrNull(eventId) == null) {
+      _error(location, 'missed_payment_event_id "${eventId.value}" tidak ada');
+    }
+  }
+
+  void _validateIllegalLoansCostMore() {
+    final legalRates = [
+      for (final product in bundle.loanProducts)
+        if (product.type == TemptationType.legalOnlineLoan) ?product.interestRatePerMillionPerDay,
+    ];
+    for (final product in bundle.loanProducts) {
+      final rate = product.interestRatePerMillionPerDay;
+      if (product.type != TemptationType.illegalOnlineLoan || rate == null) {
+        continue;
+      }
+      if (legalRates.any((legalRate) => legalRate >= rate)) {
+        _error(
+          '${ContentFiles.temptationsPath} ${product.id.value}',
+          'bunga pinjol ilegal harus lebih tinggi dari pinjol legal',
+        );
+      }
+    }
+  }
+
+  void validateGambling() {
+    final rules = bundle.gamblingRules;
+    final extraWeightPoints = rules.addictionPointsPerExtraWeight;
+    if (extraWeightPoints != null && extraWeightPoints < 1) {
+      _error(ContentFiles.temptationsPath, 'addiction_points_per_extra_weight minimal 1');
+    }
+    for (final offer in rules.offers) {
+      final location = '${ContentFiles.temptationsPath} ${offer.id.value}';
+      if (offer.stakeRupiah <= 0 || offer.payoutRupiah <= 0) {
+        _error(location, 'stake_rupiah dan payout_rupiah harus lebih dari 0');
+      }
+      if (offer.winChancePercent < 0 || offer.winChancePercent > _maxChancePercent) {
+        _error(location, 'win_chance_percent harus 0 sampai $_maxChancePercent');
+      }
+      if (offer.payoutRupiah * offer.winChancePercent >= offer.stakeRupiah * _percentScale) {
+        _error(location, 'nilai harapan judi harus negatif');
+      }
+    }
+  }
+
+  void validateInvestmentSchemes() {
+    for (final scheme in bundle.investmentSchemes) {
+      final location = '${ContentFiles.temptationsPath} ${scheme.id.value}';
+      _validatePlayerText(scheme.name, location);
+      if (scheme.depositRupiah <= 0) {
+        _error(location, 'deposit_rupiah harus lebih dari 0');
+      }
+      if (scheme.shownProfitPercent < 1) {
+        _error(location, 'shown_profit_percent minimal 1');
+      }
+      if (scheme.profitShownAfterDays < 1 ||
+          scheme.collapseAfterDays <= scheme.profitShownAfterDays) {
+        _error(location, 'collapse_after_days harus lebih besar dari profit_shown_after_days');
+      }
     }
   }
 
@@ -325,14 +478,14 @@ class _ContentValidator {
         'interest_rate_per_million_per_day',
         product.interestRatePerMillionPerDay,
         product.interestRateSourceId,
-        isSourceRequired: false,
+        isSourceRequired: product.type == TemptationType.legalOnlineLoan,
       );
       _validateOfficialNumber(
         location,
         'late_fee_rate_per_million_per_day',
         product.lateFeeRatePerMillionPerDay,
         product.lateFeeRateSourceId,
-        isSourceRequired: false,
+        isSourceRequired: product.type == TemptationType.legalOnlineLoan,
       );
     }
     for (final price in bundle.city?.prices ?? const <CityPrice>[]) {

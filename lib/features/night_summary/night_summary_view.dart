@@ -50,7 +50,7 @@ class NightSummaryView extends StatelessWidget {
             Text(strings.nothingDueTomorrow, style: typography.bodyMedium),
           for (final debt in debtsDueTomorrow)
             Text(
-              strings.debtLine(debt.lenderName, formatRupiah(debt.outstandingRupiah), debt.dueDay),
+              strings.debtLine(debt.lenderName, formatRupiah(debt.amountDueRupiah), debt.dueDay),
               style: typography.bodyMedium,
             ),
         ],

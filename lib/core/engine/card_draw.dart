@@ -2,6 +2,7 @@ import '../content/card_slot.dart';
 import '../content/content_bundle.dart';
 import '../content/content_ids.dart';
 import '../content/event_card.dart';
+import '../content/event_category.dart';
 import '../content/level_definition.dart';
 import '../rng/run_rng.dart';
 import 'card_eligibility.dart';
@@ -30,7 +31,7 @@ PhaseDraw drawCardsForCurrentPhase({
   final randomCardCount = rng.nextIntInRange(min: plan.minRandomCards, max: plan.maxRandomCards);
   for (var drawIndex = 0; drawIndex < randomCardCount; drawIndex++) {
     final candidates = _drawableCards(drawingState, content, level).toList();
-    drawingState = _queueWeightedPick(drawingState, candidates, rng);
+    drawingState = _queueWeightedPick(drawingState, content, candidates, rng);
   }
   return _withDrawnCardsRecorded(state, drawingState);
 }
@@ -71,24 +72,38 @@ GameState _drawSlotCard(
     content,
     level,
   ).where((card) => card.category == slot.category).toList();
-  return _queueWeightedPick(state, candidates, rng);
+  return _queueWeightedPick(state, content, candidates, rng);
 }
 
 Iterable<EventCard> _drawableCards(GameState state, ContentBundle content, LevelDefinition level) {
   return content.eventCards.where((card) => isCardDrawable(card, state, level));
 }
 
-GameState _queueWeightedPick(GameState state, List<EventCard> candidates, RunRng rng) {
-  final totalWeight = candidates.fold<int>(0, (total, card) => total + card.weight);
+int drawWeightOf(EventCard card, GameState state, ContentBundle content) {
+  final addictionPointsPerExtraWeight = content.gamblingRules.addictionPointsPerExtraWeight;
+  if (card.category != EventCategory.gambling || addictionPointsPerExtraWeight == null) {
+    return card.weight;
+  }
+  return card.weight + state.stats.gamblingAddiction ~/ addictionPointsPerExtraWeight;
+}
+
+GameState _queueWeightedPick(
+  GameState state,
+  ContentBundle content,
+  List<EventCard> candidates,
+  RunRng rng,
+) {
+  final weights = [for (final card in candidates) drawWeightOf(card, state, content)];
+  final totalWeight = weights.fold<int>(0, (total, weight) => total + weight);
   if (totalWeight == 0) {
     return state;
   }
   var remainingRoll = rng.nextIntBelow(totalWeight);
-  for (final card in candidates) {
-    if (remainingRoll < card.weight) {
+  for (final (index, card) in candidates.indexed) {
+    if (remainingRoll < weights[index]) {
       return state.copyWith(pendingEventIds: [...state.pendingEventIds, card.id]);
     }
-    remainingRoll -= card.weight;
+    remainingRoll -= weights[index];
   }
   return state;
 }

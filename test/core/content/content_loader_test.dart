@@ -165,4 +165,37 @@ void main() {
     );
     expect(problems.single.message, startsWith('"category"'));
   });
+
+  test('gambling offers and investment schemes are optional and load when present', () {
+    final withoutTemptations = loadContentBundle(_files()) as ContentLoaded;
+    expect(withoutTemptations.bundle.gamblingRules.offers, isEmpty);
+    expect(withoutTemptations.bundle.investmentSchemes, isEmpty);
+
+    const temptationsJson = '''
+{
+  "credit_score": {},
+  "loan_products": [],
+  "gambling": {
+    "addiction_points_per_extra_weight": 10,
+    "offers": [{"id": "bet", "stake_rupiah": 50000, "payout_rupiah": 80000, "win_chance_percent": 40}]
+  },
+  "investment_schemes": [
+    {
+      "id": "scheme",
+      "name": "Untung Uji",
+      "deposit_rupiah": 300000,
+      "shown_profit_percent": 10,
+      "profit_shown_after_days": 2,
+      "collapse_after_days": 4
+    }
+  ]
+}
+''';
+    final loaded = loadContentBundle(_files(temptationsJson: temptationsJson)) as ContentLoaded;
+    expect(loaded.bundle.gamblingOfferOrNull(const GamblingOfferId('bet'))?.winChancePercent, 40);
+    expect(
+      loaded.bundle.investmentSchemeOrNull(const InvestmentSchemeId('scheme'))?.depositRupiah,
+      300000,
+    );
+  });
 }

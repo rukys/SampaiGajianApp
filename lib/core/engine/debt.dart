@@ -22,12 +22,32 @@ abstract class Debt with _$Debt {
     required int lateFeeRatePerMillionPerDay,
     required int takenDay,
     required int dueDay,
+    @Default(1) int remainingInstallments,
+    @Default(0) int installmentIntervalDays,
     @Default(false) bool hasMissedPayment,
   }) = _Debt;
 
   factory Debt.fromJson(Map<String, Object?> json) => _$DebtFromJson(json);
 
   int get outstandingRupiah => principalRupiah + interestRupiah + lateFeeRupiah;
+
+  int get principalDueRupiah =>
+      remainingInstallments > 1 ? principalRupiah ~/ remainingInstallments : principalRupiah;
+
+  int get amountDueRupiah => principalDueRupiah + interestRupiah + lateFeeRupiah;
+
+  bool get isLastInstallment => remainingInstallments <= 1;
+
+  Debt afterInstallmentPaid() {
+    return copyWith(
+      principalRupiah: principalRupiah - principalDueRupiah,
+      interestRupiah: 0,
+      lateFeeRupiah: 0,
+      dueDay: dueDay + installmentIntervalDays,
+      remainingInstallments: remainingInstallments - 1,
+      hasMissedPayment: false,
+    );
+  }
 
   bool isOverdueOn(int dayNumber) => dayNumber > dueDay;
 

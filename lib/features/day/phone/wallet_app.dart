@@ -50,9 +50,29 @@ class WalletApp extends StatelessWidget {
             interestText: strings.debtInterestSoFar(
               formatRupiah(debt.interestRupiah + debt.lateFeeRupiah),
             ),
-            dueText: strings.dueOnDay(debt.dueDay),
+            dueText: debt.isLastInstallment
+                ? strings.dueOnDay(debt.dueDay)
+                : strings.installmentDueOnDay(
+                    formatRupiah(debt.amountDueRupiah),
+                    debt.dueDay,
+                    debt.remainingInstallments,
+                  ),
             isOverdue: debt.isOverdueOn(state.dayNumber),
           ),
+        ],
+        if (state.investments.isNotEmpty) ...[
+          SizedBox(height: spacing.medium),
+          Text(strings.walletInvestmentsTitle, style: typography.titleMedium),
+          for (final investment in state.investments) ...[
+            LabeledAmountRow(
+              label: investment.schemeName,
+              amount: formatRupiah(investment.shownBalanceRupiahOn(state.dayNumber)),
+            ),
+            Text(
+              strings.walletInvestmentNote(formatRupiah(investment.depositedRupiah)),
+              style: typography.caption.copyWith(color: context.gameColors.mutedText),
+            ),
+          ],
         ],
         SizedBox(height: spacing.medium),
         Text(strings.walletTodayTitle, style: typography.titleMedium),

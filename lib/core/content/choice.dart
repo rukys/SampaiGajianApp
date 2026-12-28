@@ -17,6 +17,8 @@ abstract class Choice with _$Choice {
     @Default(<String>[]) List<String> clearFlags,
     FollowUp? followUp,
     LoanProductId? takeLoan,
+    GamblingOfferId? placeBet,
+    InvestmentSchemeId? investIn,
     EventCategory? spendingCategory,
   }) = _Choice;
 

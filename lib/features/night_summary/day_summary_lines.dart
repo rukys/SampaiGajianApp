@@ -43,7 +43,7 @@ class _SummaryLineBuilder {
 
   DaySummaryLine? lineOrNull(RunLogEntry entry) {
     return switch (entry) {
-      DayStarted() || CardDrawn() || ForcedEventScheduled() || RunEnded() => null,
+      DayStarted() || CardDrawn() || ForcedEventScheduled() || BetSettled() || RunEnded() => null,
       SalaryReceived(:final amountRupiah) => (
         label: strings.summarySalary,
         amount: formatRupiahChange(amountRupiah),
@@ -57,6 +57,12 @@ class _SummaryLineBuilder {
         label: strings.summaryLoan(_lenderOf(debtNumber)),
         amount: formatRupiahChange(receivedRupiah),
       ),
+      InvestmentCollapsed(:final schemeId, :final lostRupiah) => (
+        label: strings.summaryInvestmentLost(
+          content.investmentSchemeOrNull(schemeId)?.name ?? schemeId.value,
+        ),
+        amount: formatRupiah(lostRupiah),
+      ),
       InterestCharged(:final debtNumber, :final amountRupiah) => (
         label: strings.summaryInterest(_lenderOf(debtNumber)),
         amount: formatRupiah(amountRupiah),
@@ -65,8 +71,10 @@ class _SummaryLineBuilder {
         label: strings.summaryLateFee(_lenderOf(debtNumber)),
         amount: formatRupiah(amountRupiah),
       ),
-      DebtRepaid(:final debtNumber, :final amountRupiah) => (
-        label: strings.summaryRepaid(_lenderOf(debtNumber)),
+      DebtRepaid(:final debtNumber, :final amountRupiah, :final remainingInstallments) => (
+        label: remainingInstallments > 0
+            ? strings.summaryInstallmentPaid(_lenderOf(debtNumber), remainingInstallments)
+            : strings.summaryRepaid(_lenderOf(debtNumber)),
         amount: formatRupiahChange(-amountRupiah),
       ),
       DebtPaymentMissed(:final debtNumber, :final amountDueRupiah) => (

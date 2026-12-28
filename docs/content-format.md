@@ -10,7 +10,7 @@ Uang selalu berupa rupiah bulat (`int`). Bunga dan denda ditulis per sejuta per 
 |---|---|
 | `levels.json` | `levels`, `tuning_notes` (opsional) |
 | `endings.json` | `rules`, `endings` |
-| `temptations.json` | `credit_score`, `loan_products`, `tuning_notes` (opsional) |
+| `temptations.json` | `credit_score`, `loan_products`, `gambling` (opsional), `investment_schemes` (opsional), `tuning_notes` (opsional) |
 | `sources.json` | `sources` |
 | `city.json` | satu objek `City`: `id`, `name`, `prices`, `locations`, `characters` |
 | `help.json` | `contacts` |
@@ -98,7 +98,9 @@ Satu kartu paling banyak muncul sekali dalam sehari.
     "min_energy": null, "max_energy": null,
     "min_mood": null, "max_mood": null,
     "min_relationships": null, "max_relationships": null,
-    "min_gambling_addiction": null, "min_credit_score": null,
+    "min_gambling_addiction": null,
+    "min_credit_score": null, "max_credit_score": null,
+    "requires_overdue_debt_type": null,
     "max_occurrences": 2
   },
   "follow_up_only": false,
@@ -113,6 +115,8 @@ Satu kartu paling banyak muncul sekali dalam sehari.
       "set_flags": [], "clear_flags": [],
       "follow_up": {"event_id": "...", "after_days": 2},
       "take_loan": "loan_product_id",
+      "place_bet": "gambling_offer_id",
+      "invest_in": "investment_scheme_id",
       "spending_category": null
     }
   ]
@@ -125,6 +129,11 @@ Satu kartu paling banyak muncul sekali dalam sehari.
 - Setiap kartu punya 2 atau 3 pilihan. Isi `effects` yang tidak ditulis dianggap 0.
 - Status dibatasi 0 sampai 100. Uang tidak dibatasi dan boleh minus.
 - Kartu `follow_up_only: true` hanya muncul lewat `follow_up` dan boleh punya `weight` 0. Kejadian lanjutan muncul tanpa memeriksa `conditions`.
+- `max_credit_score`: pemain yang belum punya skor kredit dianggap memenuhi syarat ini. `min_credit_score` sebaliknya.
+- `requires_overdue_debt_type`: kartu hanya muncul jika ada utang jenis itu yang sedang telat bayar.
+- Satu pilihan paling banyak punya satu dari `take_loan`, `place_bet`, dan `invest_in`.
+- `place_bet` dan `invest_in` mengambil uang sesuai `temptations.json`, jadi `effects.money` harus 0. Pilihannya terkunci jika uang tidak cukup, dan setiap kartu wajib punya pilihan tanpa keduanya.
+- Pilihan dengan `place_bet` wajib menaikkan `gambling_addiction` dan berkategori `gambling`. Pilihan dengan `invest_in` berkategori `investment_scam`.
 - `illustration` adalah path di dalam `assets/svg` tanpa `.svg`, misalnya `events/loan_offer`.
 - Teks untuk pemain tidak boleh kosong, dan tidak boleh memuat em dash, emoji, atau nama dari `tool/banned_terms.txt`.
 
@@ -144,7 +153,25 @@ Satu kartu paling banyak muncul sekali dalam sehari.
       "interest_rate_source_id": "pending_official_data",
       "late_fee_rate_per_million_per_day": null,
       "late_fee_rate_source_id": "pending_official_data",
-      "tenor_days": 7
+      "tenor_days": 7,
+      "installment_count": 1,
+      "missed_payment_event_id": "..."
+    }
+  ],
+  "gambling": {
+    "addiction_points_per_extra_weight": 15,
+    "offers": [
+      {"id": "small_bet", "stake_rupiah": 50000, "payout_rupiah": 80000, "win_chance_percent": 55}
+    ]
+  },
+  "investment_schemes": [
+    {
+      "id": "...",
+      "name": "...",
+      "deposit_rupiah": 300000,
+      "shown_profit_percent": 10,
+      "profit_shown_after_days": 2,
+      "collapse_after_days": 4
     }
   ]
 }
@@ -152,8 +179,14 @@ Satu kartu paling banyak muncul sekali dalam sehari.
 
 - `type`: `legal_online_loan`, `illegal_online_loan`, `pay_later`, `online_gambling`, `investment_scam`.
 - Pemain menerima `principal_rupiah - upfront_fee_rupiah`.
-- Bunga dihitung setiap hari dari pokok. Denda dihitung setiap hari setelah hari pinjam ditambah `tenor_days`.
-- Di malam hari jatuh tempo atau sesudahnya, utang dilunasi penuh secara otomatis jika uang cukup. Jika tidak cukup, skor kredit naik satu kali per utang.
+- Bunga dihitung setiap hari dari sisa pokok. Denda dihitung setiap hari setelah tagihan lewat jatuh tempo.
+- `installment_count` (bawaan 1) membagi pokok menjadi beberapa cicilan dengan jarak hari yang sama. `tenor_days` adalah hari cicilan terakhir dan harus habis dibagi `installment_count`.
+- Di malam hari jatuh tempo atau sesudahnya, cicilan yang jatuh tempo dibayar otomatis bersama bunga dan dendanya jika uang cukup. Jika tidak cukup, skor kredit naik satu kali per cicilan.
+- `missed_payment_event_id` (opsional): kartu yang muncul saat telat bayar. Jika fasenya `night`, kartu muncul malam itu juga. Jika fase lain, kartu muncul hari berikutnya.
+- Bunga pinjol legal wajib punya sumber. Bunga setiap pinjol ilegal harus lebih tinggi dari semua pinjol legal.
+- `gambling.offers`: `payout_rupiah` adalah uang yang kembali jika menang, sudah termasuk `stake_rupiah`. Nilai harapan wajib negatif, artinya `payout_rupiah x win_chance_percent` harus di bawah `stake_rupiah x 100`.
+- `gambling.addiction_points_per_extra_weight` (opsional): setiap kelipatan angka ini di kecanduan menambah `weight` kartu `gambling` sebanyak 1.
+- `investment_schemes`: saldo yang tampil di Dompet naik `shown_profit_percent` setelah `profit_shown_after_days`. Semua dana hilang di pagi hari ke-`collapse_after_days` sejak setoran pertama, tanpa bisa ditarik. Kartu ajakan yang bukan lanjutan wajib punya `max_day` supaya dana hilang sebelum level selesai. Samakan jarak `follow_up` kartunya dengan angka di sini.
 
 ## `endings.json`
 

@@ -4,8 +4,10 @@ import '../content/level_definition.dart';
 import '../rng/run_rng.dart';
 import 'card_draw.dart';
 import 'credit_score.dart';
+import 'debt.dart';
 import 'ending_evaluation.dart';
 import 'game_state.dart';
+import 'investment_ledger.dart';
 import 'player_stats.dart';
 import 'run_log_entry.dart';
 import 'scheduled_follow_up.dart';
@@ -22,7 +24,8 @@ PhaseDraw beginDay({
   final moneyState = state.dayNumber == paydayNumber
       ? _receivePayday(state, level, dayStartEntries)
       : _accrueDebtCharges(state, dayStartEntries);
-  final morningState = moneyState.copyWith(
+  final investmentState = withCollapsedInvestmentsRemoved(moneyState, dayStartEntries);
+  final morningState = investmentState.copyWith(
     phase: DayPhase.morning,
     drawnTodayEventIds: const [],
     pendingEventIds: const [],
@@ -124,13 +127,42 @@ GameState _settleDueDebts(GameState state, ContentBundle content, List<RunLogEnt
   final scoreChange = creditScoreAfterMissedPayments(
     stats: paidStats,
     rules: content.creditScoreRules,
-    missedPaymentCount: change.newlyMissedDebtCount,
+    missedPaymentCount: change.newlyMissedDebts.length,
     dayNumber: state.dayNumber,
   );
   logEntries
     ..addAll(change.logEntries)
     ..addAll(scoreChange.logEntries);
-  return state.copyWith(debtLedger: change.ledger, stats: scoreChange.stats);
+  final settledState = state.copyWith(debtLedger: change.ledger, stats: scoreChange.stats);
+  return _withMissedPaymentEvents(settledState, content, change.newlyMissedDebts, logEntries);
+}
+
+GameState _withMissedPaymentEvents(
+  GameState state,
+  ContentBundle content,
+  List<Debt> missedDebts,
+  List<RunLogEntry> logEntries,
+) {
+  final missedPaymentEventIds = {
+    for (final debt in missedDebts)
+      ?content.loanProductOrNull(debt.loanProductId)?.missedPaymentEventId,
+  };
+  for (final eventId in missedPaymentEventIds) {
+    logEntries.add(
+      RunLogEntry.forcedEventScheduled(
+        dayNumber: state.dayNumber,
+        eventId: eventId,
+        dueDay: state.dayNumber,
+      ),
+    );
+  }
+  return state.copyWith(
+    scheduledFollowUps: [
+      ...state.scheduledFollowUps,
+      for (final eventId in missedPaymentEventIds)
+        ScheduledFollowUp(eventId: eventId, dueDay: state.dayNumber),
+    ],
+  );
 }
 
 GameState _scheduleExhaustionIfNeeded(

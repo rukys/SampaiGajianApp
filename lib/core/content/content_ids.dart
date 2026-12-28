@@ -16,6 +16,18 @@ extension type const LoanProductId(String value) {
   String toJson() => value;
 }
 
+extension type const GamblingOfferId(String value) {
+  factory GamblingOfferId.fromJson(String json) => GamblingOfferId(json);
+
+  String toJson() => value;
+}
+
+extension type const InvestmentSchemeId(String value) {
+  factory InvestmentSchemeId.fromJson(String json) => InvestmentSchemeId(json);
+
+  String toJson() => value;
+}
+
 extension type const SourceId(String value) {
   factory SourceId.fromJson(String json) => SourceId(json);
 

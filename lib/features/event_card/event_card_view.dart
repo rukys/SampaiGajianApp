@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/assets/svg_assets.dart';
 import '../../app/labels/game_labels.dart';
 import '../../app/theme/game_theme_context.dart';
+import '../../app/widgets/card_tag.dart';
 import '../../app/widgets/character_avatar.dart';
 import '../../app/widgets/chunky_button.dart';
 import '../../app/widgets/game_card.dart';
@@ -12,6 +13,7 @@ import '../../app/widgets/temptation_ad.dart';
 import '../../core/content/content_bundle.dart';
 import '../../core/content/day_phase.dart';
 import '../../core/content/event_card.dart';
+import '../../core/engine/choice_affordability.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../day/advertised_temptation.dart';
 
@@ -21,19 +23,26 @@ class EventCardView extends StatelessWidget {
     required this.card,
     required this.phase,
     required this.content,
+    required this.moneyRupiah,
     required this.onChoose,
   });
 
   final EventCard card;
   final DayPhase phase;
   final ContentBundle content;
+  final int moneyRupiah;
   final ValueChanged<int> onChoose;
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final spacing = context.gameSpacing;
-    final body = _EventCardBody(card: card, content: content, onChoose: onChoose);
+    final body = _EventCardBody(
+      card: card,
+      content: content,
+      moneyRupiah: moneyRupiah,
+      onChoose: onChoose,
+    );
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -43,17 +52,35 @@ class EventCardView extends StatelessWidget {
         if (isAdvertisedTemptation(card, content))
           TemptationAd(child: body)
         else
-          GameCard(child: body),
+          GameCard(
+            child: isLegalLoanOffer(card, content)
+                ? Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      CardTag(text: strings.loanOfferLabel),
+                      SizedBox(height: spacing.small),
+                      body,
+                    ],
+                  )
+                : body,
+          ),
       ],
     );
   }
 }
 
 class _EventCardBody extends StatelessWidget {
-  const _EventCardBody({required this.card, required this.content, required this.onChoose});
+  const _EventCardBody({
+    required this.card,
+    required this.content,
+    required this.moneyRupiah,
+    required this.onChoose,
+  });
 
   final EventCard card;
   final ContentBundle content;
+  final int moneyRupiah;
   final ValueChanged<int> onChoose;
 
   @override
@@ -63,6 +90,10 @@ class _EventCardBody extends StatelessWidget {
     final npcId = card.npcId;
     final character = npcId == null ? null : content.city?.characterOrNull(npcId);
     final illustration = card.illustration;
+    final affordableChoices = [
+      for (final choice in card.choices)
+        canAffordChoice(choice: choice, moneyRupiah: moneyRupiah, content: content),
+    ];
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -79,7 +110,14 @@ class _EventCardBody extends StatelessWidget {
         SizedBox(height: spacing.medium),
         for (final (index, choice) in card.choices.indexed) ...[
           if (index > 0) SizedBox(height: spacing.small),
-          ChunkyButton(label: choice.label, onPressed: () => onChoose(index)),
+          ChunkyButton(
+            label: choice.label,
+            onPressed: affordableChoices[index] ? () => onChoose(index) : null,
+          ),
+        ],
+        if (affordableChoices.contains(false)) ...[
+          SizedBox(height: spacing.small),
+          Text(AppLocalizations.of(context).notEnoughMoneyNote, style: typography.caption),
         ],
       ],
     );

@@ -5,7 +5,10 @@ import 'ending_definition.dart';
 import 'ending_rules.dart';
 import 'ending_type.dart';
 import 'event_card.dart';
+import 'gambling_offer.dart';
+import 'gambling_rules.dart';
 import 'help_contact.dart';
+import 'investment_scheme.dart';
 import 'level_definition.dart';
 import 'loan_product.dart';
 import 'reference_source.dart';
@@ -18,6 +21,8 @@ class ContentBundle {
     required List<EndingDefinition> endings,
     required this.creditScoreRules,
     required List<LoanProduct> loanProducts,
+    this.gamblingRules = const GamblingRules(),
+    List<InvestmentScheme> investmentSchemes = const [],
     required List<ReferenceSource> sources,
     this.city,
     List<HelpContact> helpContacts = const [],
@@ -25,6 +30,7 @@ class ContentBundle {
        eventCards = List.unmodifiable(_sortedById(eventCards)),
        endings = List.unmodifiable(endings),
        loanProducts = List.unmodifiable(loanProducts),
+       investmentSchemes = List.unmodifiable(investmentSchemes),
        sources = List.unmodifiable(sources),
        helpContacts = List.unmodifiable(helpContacts),
        _eventCardsById = Map.unmodifiable({for (final card in eventCards) card.id: card}),
@@ -38,6 +44,8 @@ class ContentBundle {
   final List<EndingDefinition> endings;
   final CreditScoreRules creditScoreRules;
   final List<LoanProduct> loanProducts;
+  final GamblingRules gamblingRules;
+  final List<InvestmentScheme> investmentSchemes;
   final List<ReferenceSource> sources;
   final City? city;
   final List<HelpContact> helpContacts;
@@ -53,6 +61,24 @@ class ContentBundle {
   EventCard? eventCardOrNull(EventId id) => _eventCardsById[id];
 
   LoanProduct? loanProductOrNull(LoanProductId id) => _loanProductsById[id];
+
+  GamblingOffer? gamblingOfferOrNull(GamblingOfferId id) {
+    for (final offer in gamblingRules.offers) {
+      if (offer.id == id) {
+        return offer;
+      }
+    }
+    return null;
+  }
+
+  InvestmentScheme? investmentSchemeOrNull(InvestmentSchemeId id) {
+    for (final scheme in investmentSchemes) {
+      if (scheme.id == id) {
+        return scheme;
+      }
+    }
+    return null;
+  }
 
   LevelDefinition? levelOrNull(LevelId id) {
     for (final level in levels) {

@@ -7,6 +7,18 @@
   },
   "loan_products": [
     {
+      "id": "app_cash_loan",
+      "type": "legal_online_loan",
+      "lender_name": "Kas Tengah Bulan",
+      "principal_rupiah": 500000,
+      "interest_rate_per_million_per_day": 4000,
+      "interest_rate_source_id": "prototype_fiction",
+      "late_fee_rate_per_million_per_day": 8000,
+      "late_fee_rate_source_id": "prototype_fiction",
+      "tenor_days": 4,
+      "missed_payment_event_id": "legal_loan_overdue"
+    },
+    {
       "id": "fast_cash_loan",
       "type": "illegal_online_loan",
       "lender_name": "Cair Kilat",
@@ -16,7 +28,8 @@
       "interest_rate_source_id": "prototype_fiction",
       "late_fee_rate_per_million_per_day": 50000,
       "late_fee_rate_source_id": "prototype_fiction",
-      "tenor_days": 3
+      "tenor_days": 3,
+      "missed_payment_event_id": "debt_collector_message"
     },
     {
       "id": "pay_later_purchase",
@@ -27,8 +40,50 @@
       "interest_rate_source_id": "prototype_fiction",
       "late_fee_rate_per_million_per_day": 5000,
       "late_fee_rate_source_id": "prototype_fiction",
-      "tenor_days": 4
+      "tenor_days": 4,
+      "installment_count": 2,
+      "missed_payment_event_id": "pay_later_overdue"
+    },
+    {
+      "id": "pay_later_headset",
+      "type": "pay_later",
+      "lender_name": "NantiAja",
+      "principal_rupiah": 400000,
+      "interest_rate_per_million_per_day": 1000,
+      "interest_rate_source_id": "prototype_fiction",
+      "late_fee_rate_per_million_per_day": 5000,
+      "late_fee_rate_source_id": "prototype_fiction",
+      "tenor_days": 4,
+      "installment_count": 2,
+      "missed_payment_event_id": "pay_later_overdue"
     }
   ],
-  "tuning_notes": "Bunga dan denda prototipe fiksi. Pinjol legal mengikuti OJK saat rilis [DATA RESMI]."
+  "gambling": {
+    "addiction_points_per_extra_weight": 15,
+    "offers": [
+      {
+        "id": "small_bet",
+        "stake_rupiah": 50000,
+        "payout_rupiah": 80000,
+        "win_chance_percent": 55
+      },
+      {
+        "id": "big_bet",
+        "stake_rupiah": 200000,
+        "payout_rupiah": 450000,
+        "win_chance_percent": 30
+      }
+    ]
+  },
+  "investment_schemes": [
+    {
+      "id": "group_profit_scheme",
+      "name": "Untung Bareng",
+      "deposit_rupiah": 300000,
+      "shown_profit_percent": 10,
+      "profit_shown_after_days": 2,
+      "collapse_after_days": 4
+    }
+  ],
+  "tuning_notes": "Semua angka fiksi [TUNING]. Bunga dan denda pinjol legal diganti data OJK saat rilis [DATA RESMI]. Nilai harapan judi selalu negatif. Waktu investasi bodong dipadatkan untuk ronde 7 hari."
 }

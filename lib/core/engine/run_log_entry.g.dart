@@ -245,6 +245,68 @@ const _$TemptationTypeEnumMap = {
   TemptationType.investmentScam: 'investment_scam',
 };
 
+BetSettled _$BetSettledFromJson(Map<String, dynamic> json) => $checkedCreate(
+  'BetSettled',
+  json,
+  ($checkedConvert) {
+    $checkKeys(
+      json,
+      allowedKeys: const ['day_number', 'offer_id', 'stake_rupiah', 'payout_rupiah', 'type'],
+    );
+    final val = BetSettled(
+      dayNumber: $checkedConvert('day_number', (v) => (v as num).toInt()),
+      offerId: $checkedConvert('offer_id', (v) => GamblingOfferId.fromJson(v as String)),
+      stakeRupiah: $checkedConvert('stake_rupiah', (v) => (v as num).toInt()),
+      payoutRupiah: $checkedConvert('payout_rupiah', (v) => (v as num).toInt()),
+      $type: $checkedConvert('type', (v) => v as String?),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'dayNumber': 'day_number',
+    'offerId': 'offer_id',
+    'stakeRupiah': 'stake_rupiah',
+    'payoutRupiah': 'payout_rupiah',
+    r'$type': 'type',
+  },
+);
+
+Map<String, dynamic> _$BetSettledToJson(BetSettled instance) => <String, dynamic>{
+  'day_number': instance.dayNumber,
+  'offer_id': instance.offerId.toJson(),
+  'stake_rupiah': instance.stakeRupiah,
+  'payout_rupiah': instance.payoutRupiah,
+  'type': instance.$type,
+};
+
+InvestmentCollapsed _$InvestmentCollapsedFromJson(Map<String, dynamic> json) => $checkedCreate(
+  'InvestmentCollapsed',
+  json,
+  ($checkedConvert) {
+    $checkKeys(json, allowedKeys: const ['day_number', 'scheme_id', 'lost_rupiah', 'type']);
+    final val = InvestmentCollapsed(
+      dayNumber: $checkedConvert('day_number', (v) => (v as num).toInt()),
+      schemeId: $checkedConvert('scheme_id', (v) => InvestmentSchemeId.fromJson(v as String)),
+      lostRupiah: $checkedConvert('lost_rupiah', (v) => (v as num).toInt()),
+      $type: $checkedConvert('type', (v) => v as String?),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'dayNumber': 'day_number',
+    'schemeId': 'scheme_id',
+    'lostRupiah': 'lost_rupiah',
+    r'$type': 'type',
+  },
+);
+
+Map<String, dynamic> _$InvestmentCollapsedToJson(InvestmentCollapsed instance) => <String, dynamic>{
+  'day_number': instance.dayNumber,
+  'scheme_id': instance.schemeId.toJson(),
+  'lost_rupiah': instance.lostRupiah,
+  'type': instance.$type,
+};
+
 InterestCharged _$InterestChargedFromJson(Map<String, dynamic> json) => $checkedCreate(
   'InterestCharged',
   json,
@@ -305,11 +367,24 @@ DebtRepaid _$DebtRepaidFromJson(Map<String, dynamic> json) => $checkedCreate(
   'DebtRepaid',
   json,
   ($checkedConvert) {
-    $checkKeys(json, allowedKeys: const ['day_number', 'debt_number', 'amount_rupiah', 'type']);
+    $checkKeys(
+      json,
+      allowedKeys: const [
+        'day_number',
+        'debt_number',
+        'amount_rupiah',
+        'remaining_installments',
+        'type',
+      ],
+    );
     final val = DebtRepaid(
       dayNumber: $checkedConvert('day_number', (v) => (v as num).toInt()),
       debtNumber: $checkedConvert('debt_number', (v) => (v as num).toInt()),
       amountRupiah: $checkedConvert('amount_rupiah', (v) => (v as num).toInt()),
+      remainingInstallments: $checkedConvert(
+        'remaining_installments',
+        (v) => (v as num?)?.toInt() ?? 0,
+      ),
       $type: $checkedConvert('type', (v) => v as String?),
     );
     return val;
@@ -318,6 +393,7 @@ DebtRepaid _$DebtRepaidFromJson(Map<String, dynamic> json) => $checkedCreate(
     'dayNumber': 'day_number',
     'debtNumber': 'debt_number',
     'amountRupiah': 'amount_rupiah',
+    'remainingInstallments': 'remaining_installments',
     r'$type': 'type',
   },
 );
@@ -326,6 +402,7 @@ Map<String, dynamic> _$DebtRepaidToJson(DebtRepaid instance) => <String, dynamic
   'day_number': instance.dayNumber,
   'debt_number': instance.debtNumber,
   'amount_rupiah': instance.amountRupiah,
+  'remaining_installments': instance.remainingInstallments,
   'type': instance.$type,
 };
 

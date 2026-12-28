@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'temptation_type.dart';
+
 part 'event_conditions.freezed.dart';
 part 'event_conditions.g.dart';
 
@@ -20,6 +22,8 @@ abstract class EventConditions with _$EventConditions {
     int? maxRelationships,
     int? minGamblingAddiction,
     int? minCreditScore,
+    int? maxCreditScore,
+    TemptationType? requiresOverdueDebtType,
     int? maxOccurrences,
   }) = _EventConditions;
 

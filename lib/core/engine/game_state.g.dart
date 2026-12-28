@@ -20,11 +20,13 @@ _GameState _$GameStateFromJson(Map<String, dynamic> json) => $checkedCreate(
         'salary_rupiah',
         'flags',
         'debt_ledger',
+        'investments',
         'scheduled_follow_ups',
         'occurrences_by_event_id',
         'drawn_today_event_ids',
         'pending_event_ids',
         'rng_state',
+        'bet_rng_state',
         'ending',
       ],
     );
@@ -41,6 +43,14 @@ _GameState _$GameStateFromJson(Map<String, dynamic> json) => $checkedCreate(
       debtLedger: $checkedConvert(
         'debt_ledger',
         (v) => v == null ? const DebtLedger() : DebtLedger.fromJson(v as Map<String, dynamic>),
+      ),
+      investments: $checkedConvert(
+        'investments',
+        (v) =>
+            (v as List<dynamic>?)
+                ?.map((e) => Investment.fromJson(e as Map<String, dynamic>))
+                .toList() ??
+            const <Investment>[],
       ),
       scheduledFollowUps: $checkedConvert(
         'scheduled_follow_ups',
@@ -69,6 +79,7 @@ _GameState _$GameStateFromJson(Map<String, dynamic> json) => $checkedCreate(
             const <EventId>[],
       ),
       rngState: $checkedConvert('rng_state', (v) => (v as num).toInt()),
+      betRngState: $checkedConvert('bet_rng_state', (v) => (v as num?)?.toInt() ?? 0),
       ending: $checkedConvert('ending', (v) => $enumDecodeNullable(_$EndingTypeEnumMap, v)),
     );
     return val;
@@ -83,6 +94,7 @@ _GameState _$GameStateFromJson(Map<String, dynamic> json) => $checkedCreate(
     'drawnTodayEventIds': 'drawn_today_event_ids',
     'pendingEventIds': 'pending_event_ids',
     'rngState': 'rng_state',
+    'betRngState': 'bet_rng_state',
   },
 );
 
@@ -94,11 +106,13 @@ Map<String, dynamic> _$GameStateToJson(_GameState instance) => <String, dynamic>
   'salary_rupiah': instance.salaryRupiah,
   'flags': instance.flags,
   'debt_ledger': instance.debtLedger.toJson(),
+  'investments': instance.investments.map((e) => e.toJson()).toList(),
   'scheduled_follow_ups': instance.scheduledFollowUps.map((e) => e.toJson()).toList(),
   'occurrences_by_event_id': instance.occurrencesByEventId,
   'drawn_today_event_ids': instance.drawnTodayEventIds.map((e) => e.toJson()).toList(),
   'pending_event_ids': instance.pendingEventIds.map((e) => e.toJson()).toList(),
   'rng_state': instance.rngState,
+  'bet_rng_state': instance.betRngState,
   'ending': _$EndingTypeEnumMap[instance.ending],
 };
 

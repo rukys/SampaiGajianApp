@@ -22,7 +22,8 @@ bool _areConditionsMet(EventCard card, GameState state) {
   }
   return _isDayInRange(conditions, state.dayNumber) &&
       _areFlagsMet(conditions, state) &&
-      _areStatsInRange(conditions, state.stats);
+      _areStatsInRange(conditions, state.stats) &&
+      _isOverdueDebtMet(conditions, state);
 }
 
 bool _isDayInRange(EventConditions conditions, int dayNumber) {
@@ -44,7 +45,14 @@ bool _areStatsInRange(EventConditions conditions, PlayerStats stats) {
       _isAtLeast(stats.relationships, conditions.minRelationships) &&
       _isAtMost(stats.relationships, conditions.maxRelationships) &&
       _isAtLeast(stats.gamblingAddiction, conditions.minGamblingAddiction) &&
-      _isCreditScoreAtLeast(stats.creditScore, conditions.minCreditScore);
+      _isCreditScoreAtLeast(stats.creditScore, conditions.minCreditScore) &&
+      _isCreditScoreAtMost(stats.creditScore, conditions.maxCreditScore);
+}
+
+bool _isOverdueDebtMet(EventConditions conditions, GameState state) {
+  final requiredType = conditions.requiresOverdueDebtType;
+  return requiredType == null ||
+      state.debtLedger.debts.any((debt) => debt.type == requiredType && debt.hasMissedPayment);
 }
 
 bool _isCreditScoreAtLeast(int? creditScore, int? minCreditScore) {
@@ -52,6 +60,10 @@ bool _isCreditScoreAtLeast(int? creditScore, int? minCreditScore) {
     return true;
   }
   return creditScore != null && creditScore >= minCreditScore;
+}
+
+bool _isCreditScoreAtMost(int? creditScore, int? maxCreditScore) {
+  return creditScore == null || _isAtMost(creditScore, maxCreditScore);
 }
 
 bool _isAtLeast(int value, int? minimum) => minimum == null || value >= minimum;

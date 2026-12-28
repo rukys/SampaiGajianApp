@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GameState {
 
- LevelId get levelId; int get dayNumber; DayPhase get phase; PlayerStats get stats; int get salaryRupiah; List<String> get flags; DebtLedger get debtLedger; List<ScheduledFollowUp> get scheduledFollowUps; Map<String, int> get occurrencesByEventId; List<EventId> get drawnTodayEventIds; List<EventId> get pendingEventIds; int get rngState; EndingType? get ending;
+ LevelId get levelId; int get dayNumber; DayPhase get phase; PlayerStats get stats; int get salaryRupiah; List<String> get flags; DebtLedger get debtLedger; List<Investment> get investments; List<ScheduledFollowUp> get scheduledFollowUps; Map<String, int> get occurrencesByEventId; List<EventId> get drawnTodayEventIds; List<EventId> get pendingEventIds; int get rngState; int get betRngState; EndingType? get ending;
 /// Create a copy of GameState
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $GameStateCopyWith<GameState> get copyWith => _$GameStateCopyWithImpl<GameState>
 @override
 bool operator ==(Object other) {
   final _this = this as GameState;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameState&&(identical(other.levelId, _this.levelId) || other.levelId == _this.levelId)&&(identical(other.dayNumber, _this.dayNumber) || other.dayNumber == _this.dayNumber)&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.stats, _this.stats) || other.stats == _this.stats)&&(identical(other.salaryRupiah, _this.salaryRupiah) || other.salaryRupiah == _this.salaryRupiah)&&const DeepCollectionEquality().equals(other.flags, _this.flags)&&(identical(other.debtLedger, _this.debtLedger) || other.debtLedger == _this.debtLedger)&&const DeepCollectionEquality().equals(other.scheduledFollowUps, _this.scheduledFollowUps)&&const DeepCollectionEquality().equals(other.occurrencesByEventId, _this.occurrencesByEventId)&&const DeepCollectionEquality().equals(other.drawnTodayEventIds, _this.drawnTodayEventIds)&&const DeepCollectionEquality().equals(other.pendingEventIds, _this.pendingEventIds)&&(identical(other.rngState, _this.rngState) || other.rngState == _this.rngState)&&(identical(other.ending, _this.ending) || other.ending == _this.ending));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameState&&(identical(other.levelId, _this.levelId) || other.levelId == _this.levelId)&&(identical(other.dayNumber, _this.dayNumber) || other.dayNumber == _this.dayNumber)&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.stats, _this.stats) || other.stats == _this.stats)&&(identical(other.salaryRupiah, _this.salaryRupiah) || other.salaryRupiah == _this.salaryRupiah)&&const DeepCollectionEquality().equals(other.flags, _this.flags)&&(identical(other.debtLedger, _this.debtLedger) || other.debtLedger == _this.debtLedger)&&const DeepCollectionEquality().equals(other.investments, _this.investments)&&const DeepCollectionEquality().equals(other.scheduledFollowUps, _this.scheduledFollowUps)&&const DeepCollectionEquality().equals(other.occurrencesByEventId, _this.occurrencesByEventId)&&const DeepCollectionEquality().equals(other.drawnTodayEventIds, _this.drawnTodayEventIds)&&const DeepCollectionEquality().equals(other.pendingEventIds, _this.pendingEventIds)&&(identical(other.rngState, _this.rngState) || other.rngState == _this.rngState)&&(identical(other.betRngState, _this.betRngState) || other.betRngState == _this.betRngState)&&(identical(other.ending, _this.ending) || other.ending == _this.ending));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as GameState;
-  return Object.hash(runtimeType,_this.levelId,_this.dayNumber,_this.phase,_this.stats,_this.salaryRupiah,const DeepCollectionEquality().hash(_this.flags),_this.debtLedger,const DeepCollectionEquality().hash(_this.scheduledFollowUps),const DeepCollectionEquality().hash(_this.occurrencesByEventId),const DeepCollectionEquality().hash(_this.drawnTodayEventIds),const DeepCollectionEquality().hash(_this.pendingEventIds),_this.rngState,_this.ending);
+  return Object.hash(runtimeType,_this.levelId,_this.dayNumber,_this.phase,_this.stats,_this.salaryRupiah,const DeepCollectionEquality().hash(_this.flags),_this.debtLedger,const DeepCollectionEquality().hash(_this.investments),const DeepCollectionEquality().hash(_this.scheduledFollowUps),const DeepCollectionEquality().hash(_this.occurrencesByEventId),const DeepCollectionEquality().hash(_this.drawnTodayEventIds),const DeepCollectionEquality().hash(_this.pendingEventIds),_this.rngState,_this.betRngState,_this.ending);
 }
 
 @override
 String toString() {
   final _this = this as GameState;
-  return 'GameState(levelId: ${_this.levelId}, dayNumber: ${_this.dayNumber}, phase: ${_this.phase}, stats: ${_this.stats}, salaryRupiah: ${_this.salaryRupiah}, flags: ${_this.flags}, debtLedger: ${_this.debtLedger}, scheduledFollowUps: ${_this.scheduledFollowUps}, occurrencesByEventId: ${_this.occurrencesByEventId}, drawnTodayEventIds: ${_this.drawnTodayEventIds}, pendingEventIds: ${_this.pendingEventIds}, rngState: ${_this.rngState}, ending: ${_this.ending})';
+  return 'GameState(levelId: ${_this.levelId}, dayNumber: ${_this.dayNumber}, phase: ${_this.phase}, stats: ${_this.stats}, salaryRupiah: ${_this.salaryRupiah}, flags: ${_this.flags}, debtLedger: ${_this.debtLedger}, investments: ${_this.investments}, scheduledFollowUps: ${_this.scheduledFollowUps}, occurrencesByEventId: ${_this.occurrencesByEventId}, drawnTodayEventIds: ${_this.drawnTodayEventIds}, pendingEventIds: ${_this.pendingEventIds}, rngState: ${_this.rngState}, betRngState: ${_this.betRngState}, ending: ${_this.ending})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $GameStateCopyWith<$Res>  {
   factory $GameStateCopyWith(GameState value, $Res Function(GameState) _then) = _$GameStateCopyWithImpl;
 @useResult
 $Res call({
- LevelId levelId, int dayNumber, DayPhase phase, PlayerStats stats, int salaryRupiah, List<String> flags, DebtLedger debtLedger, List<ScheduledFollowUp> scheduledFollowUps, Map<String, int> occurrencesByEventId, List<EventId> drawnTodayEventIds, List<EventId> pendingEventIds, int rngState, EndingType? ending
+ LevelId levelId, int dayNumber, DayPhase phase, PlayerStats stats, int salaryRupiah, List<String> flags, DebtLedger debtLedger, List<Investment> investments, List<ScheduledFollowUp> scheduledFollowUps, Map<String, int> occurrencesByEventId, List<EventId> drawnTodayEventIds, List<EventId> pendingEventIds, int rngState, int betRngState, EndingType? ending
 });
 
 
@@ -71,7 +71,7 @@ class _$GameStateCopyWithImpl<$Res>
 
 /// Create a copy of GameState
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? levelId = null,Object? dayNumber = null,Object? phase = null,Object? stats = null,Object? salaryRupiah = null,Object? flags = null,Object? debtLedger = null,Object? scheduledFollowUps = null,Object? occurrencesByEventId = null,Object? drawnTodayEventIds = null,Object? pendingEventIds = null,Object? rngState = null,Object? ending = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? levelId = null,Object? dayNumber = null,Object? phase = null,Object? stats = null,Object? salaryRupiah = null,Object? flags = null,Object? debtLedger = null,Object? investments = null,Object? scheduledFollowUps = null,Object? occurrencesByEventId = null,Object? drawnTodayEventIds = null,Object? pendingEventIds = null,Object? rngState = null,Object? betRngState = null,Object? ending = freezed,}) {
   return _then(GameState(
 levelId: null == levelId ? _self.levelId : levelId // ignore: cast_nullable_to_non_nullable
 as LevelId,dayNumber: null == dayNumber ? _self.dayNumber : dayNumber // ignore: cast_nullable_to_non_nullable
@@ -80,11 +80,13 @@ as DayPhase,stats: null == stats ? _self.stats : stats // ignore: cast_nullable_
 as PlayerStats,salaryRupiah: null == salaryRupiah ? _self.salaryRupiah : salaryRupiah // ignore: cast_nullable_to_non_nullable
 as int,flags: null == flags ? _self.flags : flags // ignore: cast_nullable_to_non_nullable
 as List<String>,debtLedger: null == debtLedger ? _self.debtLedger : debtLedger // ignore: cast_nullable_to_non_nullable
-as DebtLedger,scheduledFollowUps: null == scheduledFollowUps ? _self.scheduledFollowUps : scheduledFollowUps // ignore: cast_nullable_to_non_nullable
+as DebtLedger,investments: null == investments ? _self.investments : investments // ignore: cast_nullable_to_non_nullable
+as List<Investment>,scheduledFollowUps: null == scheduledFollowUps ? _self.scheduledFollowUps : scheduledFollowUps // ignore: cast_nullable_to_non_nullable
 as List<ScheduledFollowUp>,occurrencesByEventId: null == occurrencesByEventId ? _self.occurrencesByEventId : occurrencesByEventId // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,drawnTodayEventIds: null == drawnTodayEventIds ? _self.drawnTodayEventIds : drawnTodayEventIds // ignore: cast_nullable_to_non_nullable
 as List<EventId>,pendingEventIds: null == pendingEventIds ? _self.pendingEventIds : pendingEventIds // ignore: cast_nullable_to_non_nullable
 as List<EventId>,rngState: null == rngState ? _self.rngState : rngState // ignore: cast_nullable_to_non_nullable
+as int,betRngState: null == betRngState ? _self.betRngState : betRngState // ignore: cast_nullable_to_non_nullable
 as int,ending: freezed == ending ? _self.ending : ending // ignore: cast_nullable_to_non_nullable
 as EndingType?,
   ));
@@ -189,10 +191,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LevelId levelId,  int dayNumber,  DayPhase phase,  PlayerStats stats,  int salaryRupiah,  List<String> flags,  DebtLedger debtLedger,  List<ScheduledFollowUp> scheduledFollowUps,  Map<String, int> occurrencesByEventId,  List<EventId> drawnTodayEventIds,  List<EventId> pendingEventIds,  int rngState,  EndingType? ending)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LevelId levelId,  int dayNumber,  DayPhase phase,  PlayerStats stats,  int salaryRupiah,  List<String> flags,  DebtLedger debtLedger,  List<Investment> investments,  List<ScheduledFollowUp> scheduledFollowUps,  Map<String, int> occurrencesByEventId,  List<EventId> drawnTodayEventIds,  List<EventId> pendingEventIds,  int rngState,  int betRngState,  EndingType? ending)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GameState() when $default != null:
-return $default(_that.levelId,_that.dayNumber,_that.phase,_that.stats,_that.salaryRupiah,_that.flags,_that.debtLedger,_that.scheduledFollowUps,_that.occurrencesByEventId,_that.drawnTodayEventIds,_that.pendingEventIds,_that.rngState,_that.ending);case _:
+return $default(_that.levelId,_that.dayNumber,_that.phase,_that.stats,_that.salaryRupiah,_that.flags,_that.debtLedger,_that.investments,_that.scheduledFollowUps,_that.occurrencesByEventId,_that.drawnTodayEventIds,_that.pendingEventIds,_that.rngState,_that.betRngState,_that.ending);case _:
   return orElse();
 
 }
@@ -210,10 +212,10 @@ return $default(_that.levelId,_that.dayNumber,_that.phase,_that.stats,_that.sala
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LevelId levelId,  int dayNumber,  DayPhase phase,  PlayerStats stats,  int salaryRupiah,  List<String> flags,  DebtLedger debtLedger,  List<ScheduledFollowUp> scheduledFollowUps,  Map<String, int> occurrencesByEventId,  List<EventId> drawnTodayEventIds,  List<EventId> pendingEventIds,  int rngState,  EndingType? ending)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LevelId levelId,  int dayNumber,  DayPhase phase,  PlayerStats stats,  int salaryRupiah,  List<String> flags,  DebtLedger debtLedger,  List<Investment> investments,  List<ScheduledFollowUp> scheduledFollowUps,  Map<String, int> occurrencesByEventId,  List<EventId> drawnTodayEventIds,  List<EventId> pendingEventIds,  int rngState,  int betRngState,  EndingType? ending)  $default,) {final _that = this;
 switch (_that) {
 case _GameState():
-return $default(_that.levelId,_that.dayNumber,_that.phase,_that.stats,_that.salaryRupiah,_that.flags,_that.debtLedger,_that.scheduledFollowUps,_that.occurrencesByEventId,_that.drawnTodayEventIds,_that.pendingEventIds,_that.rngState,_that.ending);case _:
+return $default(_that.levelId,_that.dayNumber,_that.phase,_that.stats,_that.salaryRupiah,_that.flags,_that.debtLedger,_that.investments,_that.scheduledFollowUps,_that.occurrencesByEventId,_that.drawnTodayEventIds,_that.pendingEventIds,_that.rngState,_that.betRngState,_that.ending);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -230,10 +232,10 @@ return $default(_that.levelId,_that.dayNumber,_that.phase,_that.stats,_that.sala
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LevelId levelId,  int dayNumber,  DayPhase phase,  PlayerStats stats,  int salaryRupiah,  List<String> flags,  DebtLedger debtLedger,  List<ScheduledFollowUp> scheduledFollowUps,  Map<String, int> occurrencesByEventId,  List<EventId> drawnTodayEventIds,  List<EventId> pendingEventIds,  int rngState,  EndingType? ending)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LevelId levelId,  int dayNumber,  DayPhase phase,  PlayerStats stats,  int salaryRupiah,  List<String> flags,  DebtLedger debtLedger,  List<Investment> investments,  List<ScheduledFollowUp> scheduledFollowUps,  Map<String, int> occurrencesByEventId,  List<EventId> drawnTodayEventIds,  List<EventId> pendingEventIds,  int rngState,  int betRngState,  EndingType? ending)?  $default,) {final _that = this;
 switch (_that) {
 case _GameState() when $default != null:
-return $default(_that.levelId,_that.dayNumber,_that.phase,_that.stats,_that.salaryRupiah,_that.flags,_that.debtLedger,_that.scheduledFollowUps,_that.occurrencesByEventId,_that.drawnTodayEventIds,_that.pendingEventIds,_that.rngState,_that.ending);case _:
+return $default(_that.levelId,_that.dayNumber,_that.phase,_that.stats,_that.salaryRupiah,_that.flags,_that.debtLedger,_that.investments,_that.scheduledFollowUps,_that.occurrencesByEventId,_that.drawnTodayEventIds,_that.pendingEventIds,_that.rngState,_that.betRngState,_that.ending);case _:
   return null;
 
 }
@@ -245,7 +247,7 @@ return $default(_that.levelId,_that.dayNumber,_that.phase,_that.stats,_that.sala
 @JsonSerializable()
 
 class _GameState extends GameState {
-  const _GameState({required this.levelId, required this.dayNumber, required this.phase, required this.stats, required this.salaryRupiah,  List<String> flags = const <String>[], this.debtLedger = const DebtLedger(),  List<ScheduledFollowUp> scheduledFollowUps = const <ScheduledFollowUp>[],  Map<String, int> occurrencesByEventId = const <String, int>{},  List<EventId> drawnTodayEventIds = const <EventId>[],  List<EventId> pendingEventIds = const <EventId>[], required this.rngState, this.ending}): _flags = flags,_scheduledFollowUps = scheduledFollowUps,_occurrencesByEventId = occurrencesByEventId,_drawnTodayEventIds = drawnTodayEventIds,_pendingEventIds = pendingEventIds,super._();
+  const _GameState({required this.levelId, required this.dayNumber, required this.phase, required this.stats, required this.salaryRupiah,  List<String> flags = const <String>[], this.debtLedger = const DebtLedger(),  List<Investment> investments = const <Investment>[],  List<ScheduledFollowUp> scheduledFollowUps = const <ScheduledFollowUp>[],  Map<String, int> occurrencesByEventId = const <String, int>{},  List<EventId> drawnTodayEventIds = const <EventId>[],  List<EventId> pendingEventIds = const <EventId>[], required this.rngState, this.betRngState = 0, this.ending}): _flags = flags,_investments = investments,_scheduledFollowUps = scheduledFollowUps,_occurrencesByEventId = occurrencesByEventId,_drawnTodayEventIds = drawnTodayEventIds,_pendingEventIds = pendingEventIds,super._();
   factory _GameState.fromJson(Map<String, dynamic> json) => _$GameStateFromJson(json);
 
 @override final  LevelId levelId;
@@ -261,6 +263,13 @@ class _GameState extends GameState {
 }
 
 @override@JsonKey() final  DebtLedger debtLedger;
+ final  List<Investment> _investments;
+@override@JsonKey() List<Investment> get investments {
+  if (_investments is EqualUnmodifiableListView) return _investments;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_investments);
+}
+
  final  List<ScheduledFollowUp> _scheduledFollowUps;
 @override@JsonKey() List<ScheduledFollowUp> get scheduledFollowUps {
   if (_scheduledFollowUps is EqualUnmodifiableListView) return _scheduledFollowUps;
@@ -290,6 +299,7 @@ class _GameState extends GameState {
 }
 
 @override final  int rngState;
+@override@JsonKey() final  int betRngState;
 @override final  EndingType? ending;
 
 /// Create a copy of GameState
@@ -305,18 +315,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameState&&(identical(other.levelId, levelId) || other.levelId == levelId)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.stats, stats) || other.stats == stats)&&(identical(other.salaryRupiah, salaryRupiah) || other.salaryRupiah == salaryRupiah)&&const DeepCollectionEquality().equals(other.flags, _flags)&&(identical(other.debtLedger, debtLedger) || other.debtLedger == debtLedger)&&const DeepCollectionEquality().equals(other.scheduledFollowUps, _scheduledFollowUps)&&const DeepCollectionEquality().equals(other.occurrencesByEventId, _occurrencesByEventId)&&const DeepCollectionEquality().equals(other.drawnTodayEventIds, _drawnTodayEventIds)&&const DeepCollectionEquality().equals(other.pendingEventIds, _pendingEventIds)&&(identical(other.rngState, rngState) || other.rngState == rngState)&&(identical(other.ending, ending) || other.ending == ending));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameState&&(identical(other.levelId, levelId) || other.levelId == levelId)&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.stats, stats) || other.stats == stats)&&(identical(other.salaryRupiah, salaryRupiah) || other.salaryRupiah == salaryRupiah)&&const DeepCollectionEquality().equals(other.flags, _flags)&&(identical(other.debtLedger, debtLedger) || other.debtLedger == debtLedger)&&const DeepCollectionEquality().equals(other.investments, _investments)&&const DeepCollectionEquality().equals(other.scheduledFollowUps, _scheduledFollowUps)&&const DeepCollectionEquality().equals(other.occurrencesByEventId, _occurrencesByEventId)&&const DeepCollectionEquality().equals(other.drawnTodayEventIds, _drawnTodayEventIds)&&const DeepCollectionEquality().equals(other.pendingEventIds, _pendingEventIds)&&(identical(other.rngState, rngState) || other.rngState == rngState)&&(identical(other.betRngState, betRngState) || other.betRngState == betRngState)&&(identical(other.ending, ending) || other.ending == ending));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,levelId,dayNumber,phase,stats,salaryRupiah,const DeepCollectionEquality().hash(_flags),debtLedger,const DeepCollectionEquality().hash(_scheduledFollowUps),const DeepCollectionEquality().hash(_occurrencesByEventId),const DeepCollectionEquality().hash(_drawnTodayEventIds),const DeepCollectionEquality().hash(_pendingEventIds),rngState,ending);
+    return Object.hash(runtimeType,levelId,dayNumber,phase,stats,salaryRupiah,const DeepCollectionEquality().hash(_flags),debtLedger,const DeepCollectionEquality().hash(_investments),const DeepCollectionEquality().hash(_scheduledFollowUps),const DeepCollectionEquality().hash(_occurrencesByEventId),const DeepCollectionEquality().hash(_drawnTodayEventIds),const DeepCollectionEquality().hash(_pendingEventIds),rngState,betRngState,ending);
 }
 
 @override
 String toString() {
-    return 'GameState(levelId: $levelId, dayNumber: $dayNumber, phase: $phase, stats: $stats, salaryRupiah: $salaryRupiah, flags: $flags, debtLedger: $debtLedger, scheduledFollowUps: $scheduledFollowUps, occurrencesByEventId: $occurrencesByEventId, drawnTodayEventIds: $drawnTodayEventIds, pendingEventIds: $pendingEventIds, rngState: $rngState, ending: $ending)';
+    return 'GameState(levelId: $levelId, dayNumber: $dayNumber, phase: $phase, stats: $stats, salaryRupiah: $salaryRupiah, flags: $flags, debtLedger: $debtLedger, investments: $investments, scheduledFollowUps: $scheduledFollowUps, occurrencesByEventId: $occurrencesByEventId, drawnTodayEventIds: $drawnTodayEventIds, pendingEventIds: $pendingEventIds, rngState: $rngState, betRngState: $betRngState, ending: $ending)';
 }
 
 
@@ -327,7 +337,7 @@ abstract mixin class _$GameStateCopyWith<$Res> implements $GameStateCopyWith<$Re
   factory _$GameStateCopyWith(_GameState value, $Res Function(_GameState) _then) = __$GameStateCopyWithImpl;
 @override @useResult
 $Res call({
- LevelId levelId, int dayNumber, DayPhase phase, PlayerStats stats, int salaryRupiah, List<String> flags, DebtLedger debtLedger, List<ScheduledFollowUp> scheduledFollowUps, Map<String, int> occurrencesByEventId, List<EventId> drawnTodayEventIds, List<EventId> pendingEventIds, int rngState, EndingType? ending
+ LevelId levelId, int dayNumber, DayPhase phase, PlayerStats stats, int salaryRupiah, List<String> flags, DebtLedger debtLedger, List<Investment> investments, List<ScheduledFollowUp> scheduledFollowUps, Map<String, int> occurrencesByEventId, List<EventId> drawnTodayEventIds, List<EventId> pendingEventIds, int rngState, int betRngState, EndingType? ending
 });
 
 
@@ -344,7 +354,7 @@ class __$GameStateCopyWithImpl<$Res>
 
 /// Create a copy of GameState
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? levelId = null,Object? dayNumber = null,Object? phase = null,Object? stats = null,Object? salaryRupiah = null,Object? flags = null,Object? debtLedger = null,Object? scheduledFollowUps = null,Object? occurrencesByEventId = null,Object? drawnTodayEventIds = null,Object? pendingEventIds = null,Object? rngState = null,Object? ending = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? levelId = null,Object? dayNumber = null,Object? phase = null,Object? stats = null,Object? salaryRupiah = null,Object? flags = null,Object? debtLedger = null,Object? investments = null,Object? scheduledFollowUps = null,Object? occurrencesByEventId = null,Object? drawnTodayEventIds = null,Object? pendingEventIds = null,Object? rngState = null,Object? betRngState = null,Object? ending = freezed,}) {
   return _then(_GameState(
 levelId: null == levelId ? _self.levelId : levelId // ignore: cast_nullable_to_non_nullable
 as LevelId,dayNumber: null == dayNumber ? _self.dayNumber : dayNumber // ignore: cast_nullable_to_non_nullable
@@ -353,11 +363,13 @@ as DayPhase,stats: null == stats ? _self.stats : stats // ignore: cast_nullable_
 as PlayerStats,salaryRupiah: null == salaryRupiah ? _self.salaryRupiah : salaryRupiah // ignore: cast_nullable_to_non_nullable
 as int,flags: null == flags ? _self._flags : flags // ignore: cast_nullable_to_non_nullable
 as List<String>,debtLedger: null == debtLedger ? _self.debtLedger : debtLedger // ignore: cast_nullable_to_non_nullable
-as DebtLedger,scheduledFollowUps: null == scheduledFollowUps ? _self._scheduledFollowUps : scheduledFollowUps // ignore: cast_nullable_to_non_nullable
+as DebtLedger,investments: null == investments ? _self._investments : investments // ignore: cast_nullable_to_non_nullable
+as List<Investment>,scheduledFollowUps: null == scheduledFollowUps ? _self._scheduledFollowUps : scheduledFollowUps // ignore: cast_nullable_to_non_nullable
 as List<ScheduledFollowUp>,occurrencesByEventId: null == occurrencesByEventId ? _self._occurrencesByEventId : occurrencesByEventId // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,drawnTodayEventIds: null == drawnTodayEventIds ? _self._drawnTodayEventIds : drawnTodayEventIds // ignore: cast_nullable_to_non_nullable
 as List<EventId>,pendingEventIds: null == pendingEventIds ? _self._pendingEventIds : pendingEventIds // ignore: cast_nullable_to_non_nullable
 as List<EventId>,rngState: null == rngState ? _self.rngState : rngState // ignore: cast_nullable_to_non_nullable
+as int,betRngState: null == betRngState ? _self.betRngState : betRngState // ignore: cast_nullable_to_non_nullable
 as int,ending: freezed == ending ? _self.ending : ending // ignore: cast_nullable_to_non_nullable
 as EndingType?,
   ));

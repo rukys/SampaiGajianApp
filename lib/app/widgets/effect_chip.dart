@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/game_theme_context.dart';
 
-enum EffectTone { positive, negative }
+enum EffectTone { positive, negative, neutral }
 
 class EffectChip extends StatelessWidget {
   const EffectChip({super.key, required this.text, required this.tone});
@@ -20,6 +20,7 @@ class EffectChip extends StatelessWidget {
         color: switch (tone) {
           EffectTone.positive => colors.good,
           EffectTone.negative => colors.accent,
+          EffectTone.neutral => colors.card,
         },
         borderRadius: BorderRadius.circular(shapes.radiusSmall),
         border: Border.all(color: colors.ink, width: shapes.outlineThin),

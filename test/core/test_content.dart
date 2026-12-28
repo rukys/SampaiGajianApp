@@ -11,6 +11,9 @@ import 'package:sampai_gajian/core/content/event_card.dart';
 import 'package:sampai_gajian/core/content/event_category.dart';
 import 'package:sampai_gajian/core/content/event_conditions.dart';
 import 'package:sampai_gajian/core/content/fixed_expense.dart';
+import 'package:sampai_gajian/core/content/gambling_offer.dart';
+import 'package:sampai_gajian/core/content/gambling_rules.dart';
+import 'package:sampai_gajian/core/content/investment_scheme.dart';
 import 'package:sampai_gajian/core/content/level_definition.dart';
 import 'package:sampai_gajian/core/content/loan_product.dart';
 import 'package:sampai_gajian/core/content/phase_plan.dart';
@@ -32,6 +35,13 @@ const testLoanFeeRupiah = 100000;
 const testLoanRatePerMillionPerDay = 4000;
 const testLateFeeRatePerMillionPerDay = 10000;
 const testLoanTenorDays = 2;
+const testGamblingOfferId = GamblingOfferId('bet_test');
+const testStakeRupiah = 50000;
+const testPayoutRupiah = 80000;
+const testWinChancePercent = 40;
+const testAddictionPointsPerExtraWeight = 10;
+const testInvestmentSchemeId = InvestmentSchemeId('scheme_test');
+const testDepositRupiah = 300000;
 const testNearZeroMoneyRupiah = 50000;
 const testDebtLimitRupiah = 2000000;
 const testBadDebtOverdueDays = 3;
@@ -51,6 +61,8 @@ Choice testChoice({
   List<String> clearFlags = const [],
   EventCategory? spendingCategory,
   LoanProductId? takeLoan,
+  GamblingOfferId? placeBet,
+  InvestmentSchemeId? investIn,
 }) {
   return Choice(
     label: label,
@@ -59,6 +71,8 @@ Choice testChoice({
     clearFlags: clearFlags,
     spendingCategory: spendingCategory,
     takeLoan: takeLoan,
+    placeBet: placeBet,
+    investIn: investIn,
   );
 }
 
@@ -135,6 +149,26 @@ LoanProduct testLoanProduct({int? interestRatePerMillionPerDay = testLoanRatePer
   );
 }
 
+GamblingOffer testGamblingOffer() {
+  return const GamblingOffer(
+    id: testGamblingOfferId,
+    stakeRupiah: testStakeRupiah,
+    payoutRupiah: testPayoutRupiah,
+    winChancePercent: testWinChancePercent,
+  );
+}
+
+InvestmentScheme testInvestmentScheme() {
+  return const InvestmentScheme(
+    id: testInvestmentSchemeId,
+    name: 'Untung Uji',
+    depositRupiah: testDepositRupiah,
+    shownProfitPercent: 10,
+    profitShownAfterDays: 1,
+    collapseAfterDays: 3,
+  );
+}
+
 List<EndingDefinition> testEndings() {
   return [
     for (final MapEntry(key: type, value: stars) in testEndingStars.entries)
@@ -152,6 +186,8 @@ ContentBundle testBundle({
   List<EventCard> cards = const [],
   LevelDefinition? level,
   List<LoanProduct>? loanProducts,
+  GamblingOffer? gamblingOffer,
+  InvestmentScheme? investmentScheme,
 }) {
   return ContentBundle(
     levels: [level ?? testLevel()],
@@ -164,6 +200,11 @@ ContentBundle testBundle({
     endings: testEndings(),
     creditScoreRules: const CreditScoreRules(),
     loanProducts: loanProducts ?? [testLoanProduct()],
+    gamblingRules: GamblingRules(
+      addictionPointsPerExtraWeight: testAddictionPointsPerExtraWeight,
+      offers: [gamblingOffer ?? testGamblingOffer()],
+    ),
+    investmentSchemes: [investmentScheme ?? testInvestmentScheme()],
     sources: const [
       ReferenceSource(
         id: testFictionSourceId,

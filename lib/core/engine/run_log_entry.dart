@@ -51,6 +51,19 @@ sealed class RunLogEntry with _$RunLogEntry {
     required int receivedRupiah,
   }) = LoanTaken;
 
+  const factory RunLogEntry.betSettled({
+    required int dayNumber,
+    required GamblingOfferId offerId,
+    required int stakeRupiah,
+    required int payoutRupiah,
+  }) = BetSettled;
+
+  const factory RunLogEntry.investmentCollapsed({
+    required int dayNumber,
+    required InvestmentSchemeId schemeId,
+    required int lostRupiah,
+  }) = InvestmentCollapsed;
+
   const factory RunLogEntry.interestCharged({
     required int dayNumber,
     required int debtNumber,
@@ -67,6 +80,7 @@ sealed class RunLogEntry with _$RunLogEntry {
     required int dayNumber,
     required int debtNumber,
     required int amountRupiah,
+    @Default(0) int remainingInstallments,
   }) = DebtRepaid;
 
   const factory RunLogEntry.debtPaymentMissed({

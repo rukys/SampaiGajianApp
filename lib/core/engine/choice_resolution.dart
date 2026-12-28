@@ -1,8 +1,12 @@
 import '../content/choice.dart';
 import '../content/content_bundle.dart';
 import '../content/event_card.dart';
+import 'bet_settlement.dart';
+import 'choice_affordability.dart';
 import 'credit_score.dart';
 import 'game_state.dart';
+import 'investment.dart';
+import 'investment_ledger.dart';
 import 'run_log_entry.dart';
 import 'scheduled_follow_up.dart';
 import 'stat_changes.dart';
@@ -18,7 +22,15 @@ StepResult resolveChoice({
     return const StepRejected(StepRejection.choiceOutOfRange);
   }
   final choice = card.choices[choiceIndex];
-  final statChange = applyStatEffects(state.stats, choice.effects);
+  if (!canAffordChoice(choice: choice, moneyRupiah: state.stats.moneyRupiah, content: content)) {
+    return const StepRejected(StepRejection.notEnoughMoney);
+  }
+  final bet = _settleBetIfPlaced(state, choice, content);
+  final depositRupiah = _depositRupiahOf(choice, content);
+  final effects = choice.effects.copyWith(
+    moneyRupiah: choice.effects.moneyRupiah + bet.netRupiah - depositRupiah,
+  );
+  final statChange = applyStatEffects(state.stats, effects);
   final choiceEntry = RunLogEntry.choiceMade(
     dayNumber: state.dayNumber,
     phase: state.phase,
@@ -40,10 +52,42 @@ StepResult resolveChoice({
     ),
     scheduledFollowUps: _followUpsAfterChoice(state, choice),
     pendingEventIds: state.pendingEventIds.skip(1).toList(),
+    investments: _investmentsAfterChoice(state, choice, content),
+    betRngState: bet.betRngState,
   );
   final loanEntries = <RunLogEntry>[];
   final finalState = _takeLoanIfChosen(choiceState, choice, content, loanEntries);
-  return StepApplied(state: finalState, logEntries: [choiceEntry, ...loanEntries]);
+  return StepApplied(
+    state: finalState,
+    logEntries: [choiceEntry, ...bet.logEntries, ...loanEntries],
+  );
+}
+
+BetSettlement _settleBetIfPlaced(GameState state, Choice choice, ContentBundle content) {
+  final offerId = choice.placeBet;
+  final offer = offerId == null ? null : content.gamblingOfferOrNull(offerId);
+  if (offer == null) {
+    return BetSettlement(netRupiah: 0, betRngState: state.betRngState);
+  }
+  return settleBet(offer: offer, betRngState: state.betRngState, dayNumber: state.dayNumber);
+}
+
+int _depositRupiahOf(Choice choice, ContentBundle content) {
+  final schemeId = choice.investIn;
+  return schemeId == null ? 0 : content.investmentSchemeOrNull(schemeId)?.depositRupiah ?? 0;
+}
+
+List<Investment> _investmentsAfterChoice(GameState state, Choice choice, ContentBundle content) {
+  final schemeId = choice.investIn;
+  final scheme = schemeId == null ? null : content.investmentSchemeOrNull(schemeId);
+  if (scheme == null) {
+    return state.investments;
+  }
+  return investmentsAfterDeposit(
+    investments: state.investments,
+    scheme: scheme,
+    dayNumber: state.dayNumber,
+  );
 }
 
 List<ScheduledFollowUp> _followUpsAfterChoice(GameState state, Choice choice) {

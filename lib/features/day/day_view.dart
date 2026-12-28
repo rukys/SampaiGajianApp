@@ -80,6 +80,7 @@ class DayView extends ConsumerWidget {
                 card: card,
                 phase: state.phase,
                 content: content,
+                moneyRupiah: state.stats.moneyRupiah,
                 onChoose: (choiceIndex) =>
                     controller.perform(PlayerAction.choiceSelected(choiceIndex: choiceIndex)),
               ),
