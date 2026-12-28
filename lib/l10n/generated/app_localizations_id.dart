@@ -13,13 +13,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get appTitle => 'Sampai Gajian';
 
   @override
-  String get menuScreenTitle => 'Menu utama';
-
-  @override
   String get levelSelectScreenTitle => 'Pilih level';
-
-  @override
-  String get dayScreenTitle => 'Hari';
 
   @override
   String get endingGalleryScreenTitle => 'Galeri ending';
@@ -50,10 +44,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get savedRunDiscarded =>
-      'Ronde yang tersimpan tidak bisa dilanjutkan karena datanya rusak atau dari versi lama.';
+      'Ronde terakhir tidak bisa dilanjutkan karena datanya rusak. Bintang dan level yang sudah terbuka tetap aman.';
 
   @override
-  String get contentLoadFailed => 'Data game gagal dimuat.';
+  String get contentLoadFailed => 'Data game tidak bisa dimuat. Tutup lalu buka lagi game ini.';
 
   @override
   String get loadingLabel => 'Memuat';
@@ -121,31 +115,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get statRelationships => 'Hubungan';
 
   @override
-  String statValue(String label, int value) {
-    return '$label $value';
-  }
-
-  @override
   String statChange(String label, String change) {
     return '$label $change';
   }
 
   @override
-  String get walletTitle => 'Dompet';
-
-  @override
-  String creditScoreLine(int score, int worst) {
-    return 'Skor kredit $score (1 lancar, $worst macet)';
-  }
-
-  @override
   String debtLine(String lender, String amount, int dueDay) {
     return '$lender: $amount, jatuh tempo hari $dueDay';
-  }
-
-  @override
-  String debtOverdueLine(String lender, String amount, int dueDay) {
-    return '$lender: $amount, telat sejak hari $dueDay';
   }
 
   @override
@@ -159,9 +135,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get sleepButton => 'Tidur';
-
-  @override
-  String get lastChoiceTitle => 'Akibat pilihanmu';
 
   @override
   String loanReceived(String lender, String amount) {
@@ -253,12 +226,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get viewReportButton => 'Lihat rapor';
-
-  @override
-  String get hideReportButton => 'Tutup rapor';
-
-  @override
-  String get playAgainButton => 'Main lagi';
 
   @override
   String get menuButton => 'Ke menu';
@@ -479,5 +446,276 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String debugMoneySemantics(String amount) {
     return 'Uang $amount';
+  }
+
+  @override
+  String get retryButton => 'Coba lagi';
+
+  @override
+  String get preparingMonth => 'Menyiapkan bulan baru...';
+
+  @override
+  String get backButton => 'Kembali';
+
+  @override
+  String get closeButton => 'Tutup';
+
+  @override
+  String moneyCounterSemantics(String amount) {
+    return 'Uang $amount';
+  }
+
+  @override
+  String get corruptSaveTitle => 'Ronde rusak';
+
+  @override
+  String get startNewRoundButton => 'Mulai ronde baru';
+
+  @override
+  String totalStarsCounter(int count, int total) {
+    return '$count/$total';
+  }
+
+  @override
+  String locationLevelLabel(int number, String location) {
+    return 'Level $number, $location';
+  }
+
+  @override
+  String levelNodeOpen(int number, String location) {
+    return 'Level $number, $location, terbuka';
+  }
+
+  @override
+  String get bestStarsLabel => 'Bintang terbaik';
+
+  @override
+  String get lockedLevelTitle => 'Masih terkunci';
+
+  @override
+  String lockedLevelMessage(int level, int requiredDay) {
+    return 'Selesaikan level $level sampai hari $requiredDay untuk membuka.';
+  }
+
+  @override
+  String get levelInPreparationTitle => 'Sedang disiapkan';
+
+  @override
+  String get levelInPreparationMessage =>
+      'Level ini sedang disiapkan. Tunggu pembaruan berikutnya.';
+
+  @override
+  String statusPanelSemantics(String name) {
+    return 'Status $name';
+  }
+
+  @override
+  String get chatEmpty => 'Belum ada pesan hari ini.';
+
+  @override
+  String get walletBalanceLabel => 'Saldo';
+
+  @override
+  String get walletTodayTitle => 'Transaksi hari ini';
+
+  @override
+  String get walletDebtsTitle => 'Utang';
+
+  @override
+  String get walletNoDebt => 'Belum ada utang. Pertahankan.';
+
+  @override
+  String get creditScoreLabel => 'Skor kredit';
+
+  @override
+  String debtInterestSoFar(String amount) {
+    return 'Bunga dan denda $amount';
+  }
+
+  @override
+  String get notificationsEmpty => 'Belum ada notifikasi hari ini.';
+
+  @override
+  String billDueToday(String lender, String amount) {
+    return 'Tagihan $lender $amount jatuh tempo hari ini.';
+  }
+
+  @override
+  String billDueTomorrow(String lender, String amount) {
+    return 'Tagihan $lender $amount jatuh tempo besok.';
+  }
+
+  @override
+  String billOverdue(String lender, String amount, int dueDay) {
+    return 'Tagihan $lender $amount telat sejak hari $dueDay.';
+  }
+
+  @override
+  String calendarTitle(int day, int total) {
+    return 'Hari $day dari $total';
+  }
+
+  @override
+  String get calendarToday => 'Hari ini';
+
+  @override
+  String get calendarDue => 'Jatuh tempo';
+
+  @override
+  String calendarPayday(int total) {
+    return 'Gajian berikutnya setelah hari $total.';
+  }
+
+  @override
+  String calendarDaySemantics(int day) {
+    return 'Hari $day';
+  }
+
+  @override
+  String calendarDayTodaySemantics(int day) {
+    return 'Hari $day, hari ini';
+  }
+
+  @override
+  String calendarDayDueSemantics(int day) {
+    return 'Hari $day, ada tagihan jatuh tempo';
+  }
+
+  @override
+  String eventFromCharacter(String name) {
+    return 'Dari $name';
+  }
+
+  @override
+  String endingLevelLine(int number, String location) {
+    return 'Level $number, $location';
+  }
+
+  @override
+  String get retryLevelButton => 'Ulangi';
+
+  @override
+  String get backToMapButton => 'Kembali ke peta';
+
+  @override
+  String get reportTotalsTitle => 'Uang yang hilang';
+
+  @override
+  String reportCategoryBar(String category, String amount) {
+    return '$category $amount';
+  }
+
+  @override
+  String get reportNoSpending => 'Belum ada pengeluaran yang tercatat.';
+
+  @override
+  String get sourcesIntro =>
+      'Setiap angka di game ini punya acuan. Angka yang belum punya data resmi ditandai fiksi.';
+
+  @override
+  String get sourcesCityNote =>
+      'Kota Sentosa adalah kota fiktif. Semua tokoh, tempat, dan merek di game ini juga fiktif.';
+
+  @override
+  String get sourceFictionTag => 'Fiksi';
+
+  @override
+  String sourcePublisherYear(String publisher, String year) {
+    return '$publisher, $year';
+  }
+
+  @override
+  String sourceUsedFor(String items) {
+    return 'Dipakai untuk: $items';
+  }
+
+  @override
+  String sourceUseSalary(int number) {
+    return 'gaji level $number';
+  }
+
+  @override
+  String sourceUseInterest(String lender) {
+    return 'bunga $lender';
+  }
+
+  @override
+  String sourceUseLateFee(String lender) {
+    return 'denda $lender';
+  }
+
+  @override
+  String get helpIntro =>
+      'Kalau kamu atau orang dekatmu sedang terjerat utang pinjol atau judi online, kamu tidak sendirian. Ada lembaga resmi yang bisa dihubungi.';
+
+  @override
+  String get helpContactsPending =>
+      'Daftar kontak resmi sedang diperiksa dan akan ditambahkan sebelum game dirilis.';
+
+  @override
+  String get helpContactPending => 'Kontak resmi sedang diperiksa.';
+
+  @override
+  String helpLastChecked(String date) {
+    return 'Terakhir diperiksa $date';
+  }
+
+  @override
+  String get settingsTextSize => 'Ukuran teks';
+
+  @override
+  String get textSizeSmall => 'Kecil';
+
+  @override
+  String get textSizeNormal => 'Normal';
+
+  @override
+  String get textSizeLarge => 'Besar';
+
+  @override
+  String get settingsSound => 'Suara';
+
+  @override
+  String get settingsSoundPending => 'Efek suara belum tersedia di versi ini.';
+
+  @override
+  String get settingsVibration => 'Getar';
+
+  @override
+  String get settingsResetTitle => 'Reset progres';
+
+  @override
+  String get settingsResetDescription =>
+      'Menghapus bintang, level yang terbuka, dan ronde yang sedang berjalan.';
+
+  @override
+  String get resetProgressConfirmMessage =>
+      'Semua bintang, level yang terbuka, dan ronde yang sedang berjalan akan dihapus. Ini tidak bisa dibatalkan.';
+
+  @override
+  String get resetProgressConfirmButton => 'Hapus progres';
+
+  @override
+  String get resetProgressDone => 'Progres sudah dihapus.';
+
+  @override
+  String aboutVersion(String version) {
+    return 'Versi $version';
+  }
+
+  @override
+  String get aboutDescription =>
+      'Sampai Gajian adalah game simulasi tentang bertahan sampai gajian berikutnya, sambil menghadapi godaan pinjol, judi online, paylater, dan investasi bodong.';
+
+  @override
+  String get aboutDisclaimer => 'Game ini simulasi, bukan saran keuangan.';
+
+  @override
+  String get aboutPrivacy =>
+      'Game ini berjalan tanpa internet, tanpa akun, tanpa iklan, dan tanpa analitik. Progresmu hanya tersimpan di perangkat ini.';
+
+  @override
+  String levelNodePreparing(int number) {
+    return 'Level $number, sedang disiapkan';
   }
 }

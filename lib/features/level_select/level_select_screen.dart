@@ -2,101 +2,133 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/formatting/rupiah_format.dart';
+import '../../app/assets/svg_assets.dart';
 import '../../app/route_paths.dart';
 import '../../app/theme/game_scene.dart';
 import '../../app/theme/game_theme_context.dart';
+import '../../app/widgets/content_gate.dart';
+import '../../app/widgets/counter_pill.dart';
 import '../../app/widgets/game_screen_frame.dart';
+import '../../app/widgets/game_svg.dart';
+import '../../app/widgets/level_node.dart';
 import '../../app/widgets/screen_header.dart';
-import '../../app/widgets/game_card.dart';
-import '../../core/content/level_definition.dart';
+import '../../core/content/ending_definition.dart';
+import '../../core/session/level_access.dart';
+import '../../core/session/loaded_content.dart';
+import '../../core/session/player_progress.dart';
 import '../../core/session/session_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'city_map_path.dart';
+import 'level_sheet.dart';
+import 'map_stop.dart';
 
-class LevelSelectScreen extends ConsumerWidget {
+class LevelSelectScreen extends StatelessWidget {
   const LevelSelectScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return ContentGate(builder: (context, content) => _CityMapView(content: content));
+  }
+}
+
+class _CityMapView extends ConsumerWidget {
+  const _CityMapView({required this.content});
+
+  final LoadedContent content;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
-    final levels = ref.watch(contentProvider).value?.bundle.levels ?? const <LevelDefinition>[];
+    final progress = ref.watch(progressProvider).value ?? const PlayerProgress();
+    final bundle = content.bundle;
+    final stops = mapStopsFor(bundle, progress);
+    final maxStars = stops.length * maxEndingStars;
     return GameScreenFrame(
       scene: GameScene.day,
       header: ScreenHeader(
-        title: strings.levelSelectScreenTitle,
-        backLabel: strings.menuButton,
+        title: bundle.city?.name ?? strings.levelSelectScreenTitle,
+        backLabel: strings.backToMenuTooltip,
         onBack: () => context.go(RoutePaths.menu),
+        trailing: CounterPill(
+          text: strings.totalStarsCounter(progress.totalStars, maxStars),
+          semanticLabel: strings.starsOutOf(progress.totalStars, maxStars),
+          icon: GameSvg(
+            assetPath: SvgAssets.star,
+            size: Size.square(context.gameSizes.statusIcon),
+            currentColor: context.gameColors.primary,
+          ),
+        ),
       ),
-      children: [for (final level in levels) _LevelCard(level: level)],
+      children: [
+        for (final (index, stop) in stops.reversed.indexed) ...[
+          if (index > 0) CityMapPath(isLeftToRight: index.isEven),
+          _MapIsland(
+            stop: stop,
+            alignment: index.isEven ? Alignment.centerRight : Alignment.centerLeft,
+          ),
+        ],
+      ],
     );
   }
 }
 
-class _LevelCard extends ConsumerWidget {
-  const _LevelCard({required this.level});
+class _MapIsland extends StatelessWidget {
+  const _MapIsland({required this.stop, required this.alignment});
 
-  final LevelDefinition level;
+  final MapStop stop;
+  final Alignment alignment;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final typography = context.gameTypography;
+    final colors = context.gameColors;
+    final shapes = context.gameShapes;
     final spacing = context.gameSpacing;
-    return GameCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(strings.levelLabel(level.number), style: typography.caption),
-          Text(level.characterName, style: typography.titleLarge),
-          Text(
-            strings.levelSummary(level.daysPerRun, formatRupiah(level.salaryRupiah ?? 0)),
-            style: typography.bodyMedium,
+    final nodeState = switch (stop.access) {
+      LevelPlayable() => stop.bestStars > 0 ? LevelNodeState.completed : LevelNodeState.open,
+      LevelLocked() || LevelInPreparation() => LevelNodeState.locked,
+    };
+    final semanticLabel = switch (stop.access) {
+      LevelPlayable() when stop.bestStars > 0 => strings.levelNodeCompleted(
+        stop.levelNumber,
+        stop.bestStars,
+      ),
+      LevelPlayable() => strings.levelNodeOpen(stop.levelNumber, stop.locationName),
+      LevelLocked() => strings.levelNodeLocked(stop.levelNumber),
+      LevelInPreparation() => strings.levelNodePreparing(stop.levelNumber),
+    };
+    return Align(
+      alignment: alignment,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: nodeState == LevelNodeState.locked ? colors.sand : colors.good,
+          borderRadius: BorderRadius.circular(shapes.radiusLarge),
+          border: Border.all(color: colors.ink, width: shapes.outlineThick),
+        ),
+        child: Padding(
+          padding: EdgeInsets.all(spacing.medium),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              LevelNode(
+                levelNumber: stop.levelNumber,
+                state: nodeState,
+                bestStars: stop.bestStars,
+                semanticLabel: semanticLabel,
+                onPressed: () => showLevelSheet(context, stop: stop),
+              ),
+              SizedBox(height: spacing.small),
+              ExcludeSemantics(
+                child: Text(
+                  stop.locationName,
+                  style: context.gameTypography.titleMedium,
+                  textAlign: TextAlign.center,
+                ),
+              ),
+            ],
           ),
-          SizedBox(height: spacing.mediumSmall),
-          FilledButton(
-            onPressed: () => _startLevel(context, ref),
-            child: Text(strings.startLevelButton(level.characterName)),
-          ),
-        ],
+        ),
       ),
     );
-  }
-
-  Future<void> _startLevel(BuildContext context, WidgetRef ref) async {
-    final strings = AppLocalizations.of(context);
-    final hasRunInProgress = ref.read(runSessionProvider).value?.hasRunInProgress ?? false;
-    if (hasRunInProgress && !await _confirmReplaceRun(context, strings)) {
-      return;
-    }
-    final isStarted = await ref.read(runSessionProvider.notifier).startNewRun(level.id);
-    if (!context.mounted) {
-      return;
-    }
-    if (isStarted) {
-      context.go(RoutePaths.play);
-      return;
-    }
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(strings.runStartFailed)));
-  }
-
-  Future<bool> _confirmReplaceRun(BuildContext context, AppLocalizations strings) async {
-    final isConfirmed = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(strings.replaceRunTitle),
-        content: Text(strings.replaceRunMessage),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: Text(strings.cancelButton),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: Text(strings.replaceRunConfirm),
-          ),
-        ],
-      ),
-    );
-    return isConfirmed ?? false;
   }
 }

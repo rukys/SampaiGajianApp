@@ -1,0 +1,312 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
+// ignore_for_file: type=lint, type=warning, deprecated_member_use, deprecated_member_use_from_same_package
+// ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
+
+part of 'player_progress.dart';
+
+// **************************************************************************
+// FreezedGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format off
+T _$identity<T>(T value) => value;
+
+/// @nodoc
+mixin _$PlayerProgress {
+
+ Map<String, int> get bestStarsByLevelId; List<String> get finishedLevelIds; List<EndingType> get seenEndings; String? get lastPlayedLevelId;
+/// Create a copy of PlayerProgress
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$PlayerProgressCopyWith<PlayerProgress> get copyWith => _$PlayerProgressCopyWithImpl<PlayerProgress>(this as PlayerProgress, _$identity);
+
+  /// Serializes this PlayerProgress to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  final _this = this as PlayerProgress;
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerProgress&&const DeepCollectionEquality().equals(other.bestStarsByLevelId, _this.bestStarsByLevelId)&&const DeepCollectionEquality().equals(other.finishedLevelIds, _this.finishedLevelIds)&&const DeepCollectionEquality().equals(other.seenEndings, _this.seenEndings)&&(identical(other.lastPlayedLevelId, _this.lastPlayedLevelId) || other.lastPlayedLevelId == _this.lastPlayedLevelId));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+  final _this = this as PlayerProgress;
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.bestStarsByLevelId),const DeepCollectionEquality().hash(_this.finishedLevelIds),const DeepCollectionEquality().hash(_this.seenEndings),_this.lastPlayedLevelId);
+}
+
+@override
+String toString() {
+  final _this = this as PlayerProgress;
+  return 'PlayerProgress(bestStarsByLevelId: ${_this.bestStarsByLevelId}, finishedLevelIds: ${_this.finishedLevelIds}, seenEndings: ${_this.seenEndings}, lastPlayedLevelId: ${_this.lastPlayedLevelId})';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $PlayerProgressCopyWith<$Res>  {
+  factory $PlayerProgressCopyWith(PlayerProgress value, $Res Function(PlayerProgress) _then) = _$PlayerProgressCopyWithImpl;
+@useResult
+$Res call({
+ Map<String, int> bestStarsByLevelId, List<String> finishedLevelIds, List<EndingType> seenEndings, String? lastPlayedLevelId
+});
+
+
+
+
+}
+/// @nodoc
+class _$PlayerProgressCopyWithImpl<$Res>
+    implements $PlayerProgressCopyWith<$Res> {
+  _$PlayerProgressCopyWithImpl(this._self, this._then);
+
+  final PlayerProgress _self;
+  final $Res Function(PlayerProgress) _then;
+
+/// Create a copy of PlayerProgress
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? bestStarsByLevelId = null,Object? finishedLevelIds = null,Object? seenEndings = null,Object? lastPlayedLevelId = freezed,}) {
+  return _then(PlayerProgress(
+bestStarsByLevelId: null == bestStarsByLevelId ? _self.bestStarsByLevelId : bestStarsByLevelId // ignore: cast_nullable_to_non_nullable
+as Map<String, int>,finishedLevelIds: null == finishedLevelIds ? _self.finishedLevelIds : finishedLevelIds // ignore: cast_nullable_to_non_nullable
+as List<String>,seenEndings: null == seenEndings ? _self.seenEndings : seenEndings // ignore: cast_nullable_to_non_nullable
+as List<EndingType>,lastPlayedLevelId: freezed == lastPlayedLevelId ? _self.lastPlayedLevelId : lastPlayedLevelId // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [PlayerProgress].
+extension PlayerProgressPatterns on PlayerProgress {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _PlayerProgress value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _PlayerProgress() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _PlayerProgress value)  $default,){
+final _that = this;
+switch (_that) {
+case _PlayerProgress():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _PlayerProgress value)?  $default,){
+final _that = this;
+switch (_that) {
+case _PlayerProgress() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Map<String, int> bestStarsByLevelId,  List<String> finishedLevelIds,  List<EndingType> seenEndings,  String? lastPlayedLevelId)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _PlayerProgress() when $default != null:
+return $default(_that.bestStarsByLevelId,_that.finishedLevelIds,_that.seenEndings,_that.lastPlayedLevelId);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Map<String, int> bestStarsByLevelId,  List<String> finishedLevelIds,  List<EndingType> seenEndings,  String? lastPlayedLevelId)  $default,) {final _that = this;
+switch (_that) {
+case _PlayerProgress():
+return $default(_that.bestStarsByLevelId,_that.finishedLevelIds,_that.seenEndings,_that.lastPlayedLevelId);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Map<String, int> bestStarsByLevelId,  List<String> finishedLevelIds,  List<EndingType> seenEndings,  String? lastPlayedLevelId)?  $default,) {final _that = this;
+switch (_that) {
+case _PlayerProgress() when $default != null:
+return $default(_that.bestStarsByLevelId,_that.finishedLevelIds,_that.seenEndings,_that.lastPlayedLevelId);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _PlayerProgress extends PlayerProgress {
+  const _PlayerProgress({ Map<String, int> bestStarsByLevelId = const <String, int>{},  List<String> finishedLevelIds = const <String>[],  List<EndingType> seenEndings = const <EndingType>[], this.lastPlayedLevelId}): _bestStarsByLevelId = bestStarsByLevelId,_finishedLevelIds = finishedLevelIds,_seenEndings = seenEndings,super._();
+  factory _PlayerProgress.fromJson(Map<String, dynamic> json) => _$PlayerProgressFromJson(json);
+
+ final  Map<String, int> _bestStarsByLevelId;
+@override@JsonKey() Map<String, int> get bestStarsByLevelId {
+  if (_bestStarsByLevelId is EqualUnmodifiableMapView) return _bestStarsByLevelId;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableMapView(_bestStarsByLevelId);
+}
+
+ final  List<String> _finishedLevelIds;
+@override@JsonKey() List<String> get finishedLevelIds {
+  if (_finishedLevelIds is EqualUnmodifiableListView) return _finishedLevelIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_finishedLevelIds);
+}
+
+ final  List<EndingType> _seenEndings;
+@override@JsonKey() List<EndingType> get seenEndings {
+  if (_seenEndings is EqualUnmodifiableListView) return _seenEndings;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_seenEndings);
+}
+
+@override final  String? lastPlayedLevelId;
+
+/// Create a copy of PlayerProgress
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$PlayerProgressCopyWith<_PlayerProgress> get copyWith => __$PlayerProgressCopyWithImpl<_PlayerProgress>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$PlayerProgressToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerProgress&&const DeepCollectionEquality().equals(other.bestStarsByLevelId, _bestStarsByLevelId)&&const DeepCollectionEquality().equals(other.finishedLevelIds, _finishedLevelIds)&&const DeepCollectionEquality().equals(other.seenEndings, _seenEndings)&&(identical(other.lastPlayedLevelId, lastPlayedLevelId) || other.lastPlayedLevelId == lastPlayedLevelId));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_bestStarsByLevelId),const DeepCollectionEquality().hash(_finishedLevelIds),const DeepCollectionEquality().hash(_seenEndings),lastPlayedLevelId);
+}
+
+@override
+String toString() {
+    return 'PlayerProgress(bestStarsByLevelId: $bestStarsByLevelId, finishedLevelIds: $finishedLevelIds, seenEndings: $seenEndings, lastPlayedLevelId: $lastPlayedLevelId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$PlayerProgressCopyWith<$Res> implements $PlayerProgressCopyWith<$Res> {
+  factory _$PlayerProgressCopyWith(_PlayerProgress value, $Res Function(_PlayerProgress) _then) = __$PlayerProgressCopyWithImpl;
+@override @useResult
+$Res call({
+ Map<String, int> bestStarsByLevelId, List<String> finishedLevelIds, List<EndingType> seenEndings, String? lastPlayedLevelId
+});
+
+
+
+
+}
+/// @nodoc
+class __$PlayerProgressCopyWithImpl<$Res>
+    implements _$PlayerProgressCopyWith<$Res> {
+  __$PlayerProgressCopyWithImpl(this._self, this._then);
+
+  final _PlayerProgress _self;
+  final $Res Function(_PlayerProgress) _then;
+
+/// Create a copy of PlayerProgress
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? bestStarsByLevelId = null,Object? finishedLevelIds = null,Object? seenEndings = null,Object? lastPlayedLevelId = freezed,}) {
+  return _then(_PlayerProgress(
+bestStarsByLevelId: null == bestStarsByLevelId ? _self._bestStarsByLevelId : bestStarsByLevelId // ignore: cast_nullable_to_non_nullable
+as Map<String, int>,finishedLevelIds: null == finishedLevelIds ? _self._finishedLevelIds : finishedLevelIds // ignore: cast_nullable_to_non_nullable
+as List<String>,seenEndings: null == seenEndings ? _self._seenEndings : seenEndings // ignore: cast_nullable_to_non_nullable
+as List<EndingType>,lastPlayedLevelId: freezed == lastPlayedLevelId ? _self.lastPlayedLevelId : lastPlayedLevelId // ignore: cast_nullable_to_non_nullable
+as String?,
+  ));
+}
+
+
+}
+
+// dart format on

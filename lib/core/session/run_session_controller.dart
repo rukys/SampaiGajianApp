@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../content/content_bundle.dart';
 import '../content/content_ids.dart';
 import '../engine/player_action.dart';
 import '../save/run_save_load.dart';
@@ -34,7 +35,20 @@ class RunSessionController extends AsyncNotifier<RunSession> {
         .read(saveRepositoryProvider)
         .saveRun(run.toSave(contentFingerprint: content.fingerprint));
     state = AsyncData(RunSession(run: run));
+    await ref.read(progressProvider.notifier).recordLevelStarted(levelId);
     return true;
+  }
+
+  Future<void> discardRun() async {
+    await ref.read(saveRepositoryProvider).deleteRun();
+    state = const AsyncData(RunSession());
+  }
+
+  void acknowledgeDiscardedRun() {
+    final session = state.value;
+    if (session != null && session.savedRunWasDiscarded) {
+      state = AsyncData(RunSession(run: session.run));
+    }
   }
 
   Future<void> perform(PlayerAction action) async {
@@ -46,6 +60,9 @@ class RunSessionController extends AsyncNotifier<RunSession> {
     switch (advanceRun(run, action, content.bundle)) {
       case RunAdvanced(run: final advancedRun, :final shouldSave):
         state = AsyncData(RunSession(run: advancedRun));
+        if (!run.state.hasEnded && advancedRun.state.hasEnded) {
+          await _recordRunEnded(advancedRun, content.bundle);
+        }
         if (shouldSave) {
           await ref
               .read(saveRepositoryProvider)
@@ -54,5 +71,21 @@ class RunSessionController extends AsyncNotifier<RunSession> {
       case RunAdvanceRejected():
         return;
     }
+  }
+
+  Future<void> _recordRunEnded(ActiveRun run, ContentBundle content) async {
+    final ending = run.state.ending;
+    final level = content.levelOrNull(run.state.levelId);
+    if (ending == null || level == null) {
+      return;
+    }
+    await ref
+        .read(progressProvider.notifier)
+        .recordRunEnded(
+          levelId: level.id,
+          ending: ending,
+          stars: content.endingOrNull(ending)?.stars ?? 0,
+          reachedFinalDay: run.state.dayNumber >= level.daysPerRun,
+        );
   }
 }

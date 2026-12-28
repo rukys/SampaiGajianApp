@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../theme/game_motion.dart';
 import '../theme/game_theme_context.dart';
+import 'game_feedback_scope.dart';
 
 class PressableDepth extends StatefulWidget {
   const PressableDepth({
@@ -34,6 +35,15 @@ class _PressableDepthState extends State<PressableDepth> {
   var _isFocusHighlighted = false;
 
   bool get _isEnabled => widget.onPressed != null;
+
+  void _activate() {
+    final onPressed = widget.onPressed;
+    if (onPressed == null) {
+      return;
+    }
+    GameFeedbackScope.maybeOf(context)?.onButtonPressed();
+    onPressed();
+  }
 
   void _setPressed(bool isPressed) {
     if (_isPressed != isPressed) {
@@ -74,11 +84,12 @@ class _PressableDepthState extends State<PressableDepth> {
       ),
     );
     return Semantics(
+      container: true,
       button: true,
       enabled: _isEnabled,
       selected: widget.isSelected,
       label: widget.semanticLabel,
-      onTap: widget.onPressed,
+      onTap: _isEnabled ? _activate : null,
       excludeSemantics: true,
       child: FocusableActionDetector(
         enabled: _isEnabled,
@@ -87,7 +98,7 @@ class _PressableDepthState extends State<PressableDepth> {
         actions: {
           ActivateIntent: CallbackAction<ActivateIntent>(
             onInvoke: (intent) {
-              widget.onPressed?.call();
+              _activate();
               return null;
             },
           ),
@@ -97,7 +108,7 @@ class _PressableDepthState extends State<PressableDepth> {
           onTapDown: _isEnabled ? (details) => _setPressed(true) : null,
           onTapUp: _isEnabled ? (details) => _setPressed(false) : null,
           onTapCancel: _isEnabled ? () => _setPressed(false) : null,
-          onTap: widget.onPressed,
+          onTap: _isEnabled ? _activate : null,
           child: CustomPaint(
             foregroundPainter: _isFocusHighlighted
                 ? _FocusRingPainter(

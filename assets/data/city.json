@@ -1,0 +1,16 @@
+{
+  "id": "kota_sentosa",
+  "name": "Kota Sentosa",
+  "prices": [],
+  "locations": [
+    {"level_number": 1, "name": "Gang Melati"},
+    {"level_number": 2, "name": "Kawasan Industri Sentosa"},
+    {"level_number": 3, "name": "Gang Kenanga"}
+  ],
+  "characters": [
+    {"id": "pak_hendra", "name": "Pak Hendra", "portrait": "supporting/pak_hendra"},
+    {"id": "bayu", "name": "Bayu", "portrait": "supporting/bayu"},
+    {"id": "bu_ratmi", "name": "Bu Ratmi"},
+    {"id": "mbak_tari", "name": "Mbak Tari"}
+  ]
+}

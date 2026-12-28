@@ -26,6 +26,7 @@ class StatBar extends StatelessWidget {
     final typography = context.gameTypography;
     final fraction = maxValue <= 0 ? 0.0 : (value / maxValue).clamp(0.0, 1.0);
     return Semantics(
+      container: true,
       label: AppLocalizations.of(context).statOutOf(label, value, maxValue),
       excludeSemantics: true,
       child: Padding(

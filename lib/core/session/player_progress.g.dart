@@ -1,0 +1,64 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'player_progress.dart';
+
+// **************************************************************************
+// JsonSerializableGenerator
+// **************************************************************************
+
+_PlayerProgress _$PlayerProgressFromJson(Map<String, dynamic> json) => $checkedCreate(
+  '_PlayerProgress',
+  json,
+  ($checkedConvert) {
+    $checkKeys(
+      json,
+      allowedKeys: const [
+        'best_stars_by_level_id',
+        'finished_level_ids',
+        'seen_endings',
+        'last_played_level_id',
+      ],
+    );
+    final val = _PlayerProgress(
+      bestStarsByLevelId: $checkedConvert(
+        'best_stars_by_level_id',
+        (v) =>
+            (v as Map<String, dynamic>?)?.map((k, e) => MapEntry(k, (e as num).toInt())) ??
+            const <String, int>{},
+      ),
+      finishedLevelIds: $checkedConvert(
+        'finished_level_ids',
+        (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? const <String>[],
+      ),
+      seenEndings: $checkedConvert(
+        'seen_endings',
+        (v) =>
+            (v as List<dynamic>?)?.map((e) => $enumDecode(_$EndingTypeEnumMap, e)).toList() ??
+            const <EndingType>[],
+      ),
+      lastPlayedLevelId: $checkedConvert('last_played_level_id', (v) => v as String?),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'bestStarsByLevelId': 'best_stars_by_level_id',
+    'finishedLevelIds': 'finished_level_ids',
+    'seenEndings': 'seen_endings',
+    'lastPlayedLevelId': 'last_played_level_id',
+  },
+);
+
+Map<String, dynamic> _$PlayerProgressToJson(_PlayerProgress instance) => <String, dynamic>{
+  'best_stars_by_level_id': instance.bestStarsByLevelId,
+  'finished_level_ids': instance.finishedLevelIds,
+  'seen_endings': instance.seenEndings.map((e) => _$EndingTypeEnumMap[e]!).toList(),
+  'last_played_level_id': instance.lastPlayedLevelId,
+};
+
+const _$EndingTypeEnumMap = {
+  EndingType.secure: 'secure',
+  EndingType.gettingBy: 'getting_by',
+  EndingType.inDebt: 'in_debt',
+  EndingType.burnout: 'burnout',
+  EndingType.estrangedFamily: 'estranged_family',
+};

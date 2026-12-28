@@ -1,0 +1,50 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
+import '../content/content_ids.dart';
+import '../content/ending_type.dart';
+
+part 'player_progress.freezed.dart';
+part 'player_progress.g.dart';
+
+@freezed
+abstract class PlayerProgress with _$PlayerProgress {
+  const PlayerProgress._();
+
+  const factory PlayerProgress({
+    @Default(<String, int>{}) Map<String, int> bestStarsByLevelId,
+    @Default(<String>[]) List<String> finishedLevelIds,
+    @Default(<EndingType>[]) List<EndingType> seenEndings,
+    String? lastPlayedLevelId,
+  }) = _PlayerProgress;
+
+  factory PlayerProgress.fromJson(Map<String, Object?> json) => _$PlayerProgressFromJson(json);
+
+  int bestStarsFor(LevelId levelId) => bestStarsByLevelId[levelId.value] ?? 0;
+
+  bool hasFinished(LevelId levelId) => finishedLevelIds.contains(levelId.value);
+
+  int get totalStars =>
+      bestStarsByLevelId.values.fold<int>(0, (int total, int stars) => total + stars);
+
+  PlayerProgress withLevelStarted(LevelId levelId) => copyWith(lastPlayedLevelId: levelId.value);
+
+  PlayerProgress withRunEnded({
+    required LevelId levelId,
+    required EndingType ending,
+    required int stars,
+    required bool reachedFinalDay,
+  }) {
+    final previousBest = bestStarsFor(levelId);
+    return copyWith(
+      bestStarsByLevelId: {
+        ...bestStarsByLevelId,
+        levelId.value: stars > previousBest ? stars : previousBest,
+      },
+      finishedLevelIds: reachedFinalDay && !hasFinished(levelId)
+          ? [...finishedLevelIds, levelId.value]
+          : finishedLevelIds,
+      seenEndings: seenEndings.contains(ending) ? seenEndings : [...seenEndings, ending],
+      lastPlayedLevelId: levelId.value,
+    );
+  }
+}

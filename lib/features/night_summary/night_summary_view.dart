@@ -2,8 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/formatting/rupiah_format.dart';
 import '../../app/theme/game_theme_context.dart';
-import '../../app/widgets/labeled_amount_row.dart';
+import '../../app/widgets/dashed_divider.dart';
 import '../../app/widgets/game_card.dart';
+import '../../app/widgets/labeled_amount_row.dart';
 import '../../core/content/content_bundle.dart';
 import '../../core/session/active_run.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -19,24 +20,31 @@ class NightSummaryView extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final typography = context.gameTypography;
+    final spacing = context.gameSpacing;
     final state = run.state;
     final lines = daySummaryLines(run: run, content: content, strings: strings);
     final tomorrow = state.dayNumber + 1;
     final debtsDueTomorrow = state.debtLedger.debts.where((debt) => debt.dueDay == tomorrow);
     return GameCard(
-      color: context.gameColors.sceneNightCard,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(strings.nightSummaryTitle(state.dayNumber), style: typography.titleMedium),
+          Text(
+            strings.nightSummaryTitle(state.dayNumber),
+            style: typography.titleMedium,
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: spacing.small),
           if (lines.isEmpty) Text(strings.summaryNoMoneyChange, style: typography.bodyMedium),
-          for (final line in lines) LabeledAmountRow(label: line.label, amount: line.amount),
-          const Divider(),
+          for (final line in lines) ...[
+            LabeledAmountRow(label: line.label, amount: line.amount),
+            const DashedDivider(),
+          ],
           LabeledAmountRow(
             label: strings.summaryRemaining,
             amount: formatRupiah(state.stats.moneyRupiah),
           ),
-          SizedBox(height: context.gameSpacing.small),
+          SizedBox(height: spacing.medium),
           Text(strings.dueTomorrowTitle, style: typography.labelMedium),
           if (debtsDueTomorrow.isEmpty)
             Text(strings.nothingDueTomorrow, style: typography.bodyMedium),

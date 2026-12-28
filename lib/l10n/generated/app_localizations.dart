@@ -92,23 +92,11 @@ abstract class AppLocalizations {
   /// **'Sampai Gajian'**
   String get appTitle;
 
-  /// No description provided for @menuScreenTitle.
-  ///
-  /// In id, this message translates to:
-  /// **'Menu utama'**
-  String get menuScreenTitle;
-
   /// No description provided for @levelSelectScreenTitle.
   ///
   /// In id, this message translates to:
   /// **'Pilih level'**
   String get levelSelectScreenTitle;
-
-  /// No description provided for @dayScreenTitle.
-  ///
-  /// In id, this message translates to:
-  /// **'Hari'**
-  String get dayScreenTitle;
 
   /// No description provided for @endingGalleryScreenTitle.
   ///
@@ -167,13 +155,13 @@ abstract class AppLocalizations {
   /// No description provided for @savedRunDiscarded.
   ///
   /// In id, this message translates to:
-  /// **'Ronde yang tersimpan tidak bisa dilanjutkan karena datanya rusak atau dari versi lama.'**
+  /// **'Ronde terakhir tidak bisa dilanjutkan karena datanya rusak. Bintang dan level yang sudah terbuka tetap aman.'**
   String get savedRunDiscarded;
 
   /// No description provided for @contentLoadFailed.
   ///
   /// In id, this message translates to:
-  /// **'Data game gagal dimuat.'**
+  /// **'Data game tidak bisa dimuat. Tutup lalu buka lagi game ini.'**
   String get contentLoadFailed;
 
   /// No description provided for @loadingLabel.
@@ -290,41 +278,17 @@ abstract class AppLocalizations {
   /// **'Hubungan'**
   String get statRelationships;
 
-  /// No description provided for @statValue.
-  ///
-  /// In id, this message translates to:
-  /// **'{label} {value}'**
-  String statValue(String label, int value);
-
   /// No description provided for @statChange.
   ///
   /// In id, this message translates to:
   /// **'{label} {change}'**
   String statChange(String label, String change);
 
-  /// No description provided for @walletTitle.
-  ///
-  /// In id, this message translates to:
-  /// **'Dompet'**
-  String get walletTitle;
-
-  /// No description provided for @creditScoreLine.
-  ///
-  /// In id, this message translates to:
-  /// **'Skor kredit {score} (1 lancar, {worst} macet)'**
-  String creditScoreLine(int score, int worst);
-
   /// No description provided for @debtLine.
   ///
   /// In id, this message translates to:
   /// **'{lender}: {amount}, jatuh tempo hari {dueDay}'**
   String debtLine(String lender, String amount, int dueDay);
-
-  /// No description provided for @debtOverdueLine.
-  ///
-  /// In id, this message translates to:
-  /// **'{lender}: {amount}, telat sejak hari {dueDay}'**
-  String debtOverdueLine(String lender, String amount, int dueDay);
 
   /// No description provided for @startWorkButton.
   ///
@@ -349,12 +313,6 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Tidur'**
   String get sleepButton;
-
-  /// No description provided for @lastChoiceTitle.
-  ///
-  /// In id, this message translates to:
-  /// **'Akibat pilihanmu'**
-  String get lastChoiceTitle;
 
   /// No description provided for @loanReceived.
   ///
@@ -499,18 +457,6 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Lihat rapor'**
   String get viewReportButton;
-
-  /// No description provided for @hideReportButton.
-  ///
-  /// In id, this message translates to:
-  /// **'Tutup rapor'**
-  String get hideReportButton;
-
-  /// No description provided for @playAgainButton.
-  ///
-  /// In id, this message translates to:
-  /// **'Main lagi'**
-  String get playAgainButton;
 
   /// No description provided for @menuButton.
   ///
@@ -907,6 +853,426 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Uang {amount}'**
   String debugMoneySemantics(String amount);
+
+  /// No description provided for @retryButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Coba lagi'**
+  String get retryButton;
+
+  /// No description provided for @preparingMonth.
+  ///
+  /// In id, this message translates to:
+  /// **'Menyiapkan bulan baru...'**
+  String get preparingMonth;
+
+  /// No description provided for @backButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kembali'**
+  String get backButton;
+
+  /// No description provided for @closeButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tutup'**
+  String get closeButton;
+
+  /// No description provided for @moneyCounterSemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang {amount}'**
+  String moneyCounterSemantics(String amount);
+
+  /// No description provided for @corruptSaveTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ronde rusak'**
+  String get corruptSaveTitle;
+
+  /// No description provided for @startNewRoundButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai ronde baru'**
+  String get startNewRoundButton;
+
+  /// No description provided for @totalStarsCounter.
+  ///
+  /// In id, this message translates to:
+  /// **'{count}/{total}'**
+  String totalStarsCounter(int count, int total);
+
+  /// No description provided for @locationLevelLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Level {number}, {location}'**
+  String locationLevelLabel(int number, String location);
+
+  /// No description provided for @levelNodeOpen.
+  ///
+  /// In id, this message translates to:
+  /// **'Level {number}, {location}, terbuka'**
+  String levelNodeOpen(int number, String location);
+
+  /// No description provided for @bestStarsLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Bintang terbaik'**
+  String get bestStarsLabel;
+
+  /// No description provided for @lockedLevelTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Masih terkunci'**
+  String get lockedLevelTitle;
+
+  /// No description provided for @lockedLevelMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Selesaikan level {level} sampai hari {requiredDay} untuk membuka.'**
+  String lockedLevelMessage(int level, int requiredDay);
+
+  /// No description provided for @levelInPreparationTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Sedang disiapkan'**
+  String get levelInPreparationTitle;
+
+  /// No description provided for @levelInPreparationMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Level ini sedang disiapkan. Tunggu pembaruan berikutnya.'**
+  String get levelInPreparationMessage;
+
+  /// No description provided for @statusPanelSemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'Status {name}'**
+  String statusPanelSemantics(String name);
+
+  /// No description provided for @chatEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada pesan hari ini.'**
+  String get chatEmpty;
+
+  /// No description provided for @walletBalanceLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Saldo'**
+  String get walletBalanceLabel;
+
+  /// No description provided for @walletTodayTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Transaksi hari ini'**
+  String get walletTodayTitle;
+
+  /// No description provided for @walletDebtsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Utang'**
+  String get walletDebtsTitle;
+
+  /// No description provided for @walletNoDebt.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada utang. Pertahankan.'**
+  String get walletNoDebt;
+
+  /// No description provided for @creditScoreLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Skor kredit'**
+  String get creditScoreLabel;
+
+  /// No description provided for @debtInterestSoFar.
+  ///
+  /// In id, this message translates to:
+  /// **'Bunga dan denda {amount}'**
+  String debtInterestSoFar(String amount);
+
+  /// No description provided for @notificationsEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada notifikasi hari ini.'**
+  String get notificationsEmpty;
+
+  /// No description provided for @billDueToday.
+  ///
+  /// In id, this message translates to:
+  /// **'Tagihan {lender} {amount} jatuh tempo hari ini.'**
+  String billDueToday(String lender, String amount);
+
+  /// No description provided for @billDueTomorrow.
+  ///
+  /// In id, this message translates to:
+  /// **'Tagihan {lender} {amount} jatuh tempo besok.'**
+  String billDueTomorrow(String lender, String amount);
+
+  /// No description provided for @billOverdue.
+  ///
+  /// In id, this message translates to:
+  /// **'Tagihan {lender} {amount} telat sejak hari {dueDay}.'**
+  String billOverdue(String lender, String amount, int dueDay);
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari {day} dari {total}'**
+  String calendarTitle(int day, int total);
+
+  /// No description provided for @calendarToday.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari ini'**
+  String get calendarToday;
+
+  /// No description provided for @calendarDue.
+  ///
+  /// In id, this message translates to:
+  /// **'Jatuh tempo'**
+  String get calendarDue;
+
+  /// No description provided for @calendarPayday.
+  ///
+  /// In id, this message translates to:
+  /// **'Gajian berikutnya setelah hari {total}.'**
+  String calendarPayday(int total);
+
+  /// No description provided for @calendarDaySemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari {day}'**
+  String calendarDaySemantics(int day);
+
+  /// No description provided for @calendarDayTodaySemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari {day}, hari ini'**
+  String calendarDayTodaySemantics(int day);
+
+  /// No description provided for @calendarDayDueSemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari {day}, ada tagihan jatuh tempo'**
+  String calendarDayDueSemantics(int day);
+
+  /// No description provided for @eventFromCharacter.
+  ///
+  /// In id, this message translates to:
+  /// **'Dari {name}'**
+  String eventFromCharacter(String name);
+
+  /// No description provided for @endingLevelLine.
+  ///
+  /// In id, this message translates to:
+  /// **'Level {number}, {location}'**
+  String endingLevelLine(int number, String location);
+
+  /// No description provided for @retryLevelButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Ulangi'**
+  String get retryLevelButton;
+
+  /// No description provided for @backToMapButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Kembali ke peta'**
+  String get backToMapButton;
+
+  /// No description provided for @reportTotalsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang yang hilang'**
+  String get reportTotalsTitle;
+
+  /// No description provided for @reportCategoryBar.
+  ///
+  /// In id, this message translates to:
+  /// **'{category} {amount}'**
+  String reportCategoryBar(String category, String amount);
+
+  /// No description provided for @reportNoSpending.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada pengeluaran yang tercatat.'**
+  String get reportNoSpending;
+
+  /// No description provided for @sourcesIntro.
+  ///
+  /// In id, this message translates to:
+  /// **'Setiap angka di game ini punya acuan. Angka yang belum punya data resmi ditandai fiksi.'**
+  String get sourcesIntro;
+
+  /// No description provided for @sourcesCityNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Kota Sentosa adalah kota fiktif. Semua tokoh, tempat, dan merek di game ini juga fiktif.'**
+  String get sourcesCityNote;
+
+  /// No description provided for @sourceFictionTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Fiksi'**
+  String get sourceFictionTag;
+
+  /// No description provided for @sourcePublisherYear.
+  ///
+  /// In id, this message translates to:
+  /// **'{publisher}, {year}'**
+  String sourcePublisherYear(String publisher, String year);
+
+  /// No description provided for @sourceUsedFor.
+  ///
+  /// In id, this message translates to:
+  /// **'Dipakai untuk: {items}'**
+  String sourceUsedFor(String items);
+
+  /// No description provided for @sourceUseSalary.
+  ///
+  /// In id, this message translates to:
+  /// **'gaji level {number}'**
+  String sourceUseSalary(int number);
+
+  /// No description provided for @sourceUseInterest.
+  ///
+  /// In id, this message translates to:
+  /// **'bunga {lender}'**
+  String sourceUseInterest(String lender);
+
+  /// No description provided for @sourceUseLateFee.
+  ///
+  /// In id, this message translates to:
+  /// **'denda {lender}'**
+  String sourceUseLateFee(String lender);
+
+  /// No description provided for @helpIntro.
+  ///
+  /// In id, this message translates to:
+  /// **'Kalau kamu atau orang dekatmu sedang terjerat utang pinjol atau judi online, kamu tidak sendirian. Ada lembaga resmi yang bisa dihubungi.'**
+  String get helpIntro;
+
+  /// No description provided for @helpContactsPending.
+  ///
+  /// In id, this message translates to:
+  /// **'Daftar kontak resmi sedang diperiksa dan akan ditambahkan sebelum game dirilis.'**
+  String get helpContactsPending;
+
+  /// No description provided for @helpContactPending.
+  ///
+  /// In id, this message translates to:
+  /// **'Kontak resmi sedang diperiksa.'**
+  String get helpContactPending;
+
+  /// No description provided for @helpLastChecked.
+  ///
+  /// In id, this message translates to:
+  /// **'Terakhir diperiksa {date}'**
+  String helpLastChecked(String date);
+
+  /// No description provided for @settingsTextSize.
+  ///
+  /// In id, this message translates to:
+  /// **'Ukuran teks'**
+  String get settingsTextSize;
+
+  /// No description provided for @textSizeSmall.
+  ///
+  /// In id, this message translates to:
+  /// **'Kecil'**
+  String get textSizeSmall;
+
+  /// No description provided for @textSizeNormal.
+  ///
+  /// In id, this message translates to:
+  /// **'Normal'**
+  String get textSizeNormal;
+
+  /// No description provided for @textSizeLarge.
+  ///
+  /// In id, this message translates to:
+  /// **'Besar'**
+  String get textSizeLarge;
+
+  /// No description provided for @settingsSound.
+  ///
+  /// In id, this message translates to:
+  /// **'Suara'**
+  String get settingsSound;
+
+  /// No description provided for @settingsSoundPending.
+  ///
+  /// In id, this message translates to:
+  /// **'Efek suara belum tersedia di versi ini.'**
+  String get settingsSoundPending;
+
+  /// No description provided for @settingsVibration.
+  ///
+  /// In id, this message translates to:
+  /// **'Getar'**
+  String get settingsVibration;
+
+  /// No description provided for @settingsResetTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Reset progres'**
+  String get settingsResetTitle;
+
+  /// No description provided for @settingsResetDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Menghapus bintang, level yang terbuka, dan ronde yang sedang berjalan.'**
+  String get settingsResetDescription;
+
+  /// No description provided for @resetProgressConfirmMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Semua bintang, level yang terbuka, dan ronde yang sedang berjalan akan dihapus. Ini tidak bisa dibatalkan.'**
+  String get resetProgressConfirmMessage;
+
+  /// No description provided for @resetProgressConfirmButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus progres'**
+  String get resetProgressConfirmButton;
+
+  /// No description provided for @resetProgressDone.
+  ///
+  /// In id, this message translates to:
+  /// **'Progres sudah dihapus.'**
+  String get resetProgressDone;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In id, this message translates to:
+  /// **'Versi {version}'**
+  String aboutVersion(String version);
+
+  /// No description provided for @aboutDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Sampai Gajian adalah game simulasi tentang bertahan sampai gajian berikutnya, sambil menghadapi godaan pinjol, judi online, paylater, dan investasi bodong.'**
+  String get aboutDescription;
+
+  /// No description provided for @aboutDisclaimer.
+  ///
+  /// In id, this message translates to:
+  /// **'Game ini simulasi, bukan saran keuangan.'**
+  String get aboutDisclaimer;
+
+  /// No description provided for @aboutPrivacy.
+  ///
+  /// In id, this message translates to:
+  /// **'Game ini berjalan tanpa internet, tanpa akun, tanpa iklan, dan tanpa analitik. Progresmu hanya tersimpan di perangkat ini.'**
+  String get aboutPrivacy;
+
+  /// No description provided for @levelNodePreparing.
+  ///
+  /// In id, this message translates to:
+  /// **'Level {number}, sedang disiapkan'**
+  String levelNodePreparing(int number);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

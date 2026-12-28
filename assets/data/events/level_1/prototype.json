@@ -77,6 +77,7 @@
       "category": "shopping",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/cracked_phone",
       "conditions": {"max_occurrences": 1},
       "text": "HP kamu jatuh di lantai toko. Layarnya retak sampai susah dipakai. Ganti layar Rp250.000.",
       "choices": [

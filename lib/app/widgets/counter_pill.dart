@@ -15,6 +15,7 @@ class CounterPill extends StatelessWidget {
     final shapes = context.gameShapes;
     final spacing = context.gameSpacing;
     return Semantics(
+      container: true,
       label: semanticLabel,
       excludeSemantics: true,
       child: DecoratedBox(

@@ -1,0 +1,45 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../content/content_ids.dart';
+import '../content/ending_type.dart';
+import 'player_progress.dart';
+import 'session_providers.dart';
+
+class ProgressController extends AsyncNotifier<PlayerProgress> {
+  @override
+  Future<PlayerProgress> build() async {
+    return await ref.read(progressStoreProvider).load() ?? const PlayerProgress();
+  }
+
+  Future<void> recordLevelStarted(LevelId levelId) async {
+    final current = await future;
+    await _store(current.withLevelStarted(levelId));
+  }
+
+  Future<void> recordRunEnded({
+    required LevelId levelId,
+    required EndingType ending,
+    required int stars,
+    required bool reachedFinalDay,
+  }) async {
+    final current = await future;
+    await _store(
+      current.withRunEnded(
+        levelId: levelId,
+        ending: ending,
+        stars: stars,
+        reachedFinalDay: reachedFinalDay,
+      ),
+    );
+  }
+
+  Future<void> reset() async {
+    await ref.read(progressStoreProvider).delete();
+    state = const AsyncData(PlayerProgress());
+  }
+
+  Future<void> _store(PlayerProgress progress) async {
+    state = AsyncData(progress);
+    await ref.read(progressStoreProvider).save(progress);
+  }
+}

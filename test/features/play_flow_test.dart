@@ -1,117 +1,111 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sampai_gajian/core/save/save_repository.dart';
+import 'package:sampai_gajian/core/session/session_providers.dart';
 import 'package:sampai_gajian/features/event_card/event_card_view.dart';
 
 import '../app/test_app.dart';
 import '../core/memory_key_value_store.dart';
-
-const _maxTaps = 400;
-
-Future<void> _startLevelOne(WidgetTester tester) async {
-  await tester.tap(find.text('Main'));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('Main sebagai Dimas'));
-  await tester.pumpAndSettle();
-}
-
-Future<void> _takeOneStep(WidgetTester tester) async {
-  final choiceButtons = find.descendant(
-    of: find.byType(EventCardView),
-    matching: find.byType(OutlinedButton),
-  );
-  if (choiceButtons.evaluate().isNotEmpty) {
-    await tester.tap(choiceButtons.first);
-  } else {
-    await tester.tap(find.byType(FilledButton));
-  }
-  await tester.pumpAndSettle();
-}
-
-Future<void> _playUntilEnding(WidgetTester tester) async {
-  for (var tap = 0; tap < _maxTaps && find.text('Lihat rapor').evaluate().isEmpty; tap++) {
-    await _takeOneStep(tester);
-  }
-}
-
-Future<void> _finishFirstDay(WidgetTester tester) async {
-  for (var tap = 0; tap < _maxTaps && find.textContaining('Hari 2/7').evaluate().isEmpty; tap++) {
-    await _takeOneStep(tester);
-  }
-}
+import 'play_flow_steps.dart';
 
 void main() {
   testWidgets('a new run starts on day 1 in the morning', (tester) async {
     final store = MemoryKeyValueStore();
     await pumpTestApp(tester, store: store);
 
-    await _startLevelOne(tester);
+    await startLevelOne(tester);
 
-    expect(find.text('Hari 1/7 · Pagi'), findsOneWidget);
+    expect(find.bySemanticsLabel('Hari 1/7 · Pagi'), findsOneWidget);
     expect(find.byType(EventCardView), findsOneWidget);
     expect(store.values[runSaveKey], isNotNull);
+    expect(store.values[progressKey], contains('level_1'));
   });
 
-  testWidgets('a whole run reaches an ending and shows the report', (tester) async {
-    await pumpTestApp(tester, store: MemoryKeyValueStore());
-    await _startLevelOne(tester);
+  testWidgets('a whole run reaches an ending, records stars and shows the report', (tester) async {
+    final store = MemoryKeyValueStore();
+    await pumpTestApp(tester, store: store);
+    await startLevelOne(tester);
 
-    await _playUntilEnding(tester);
-    expect(find.text('Lihat rapor'), findsOneWidget);
+    await playUntil(tester, find.bySemanticsLabel('Lihat rapor'));
+    expect(find.bySemanticsLabel('Lihat rapor'), findsOneWidget);
+    final progress = jsonDecode(store.values[progressKey] ?? '{}') as Map<String, Object?>;
+    final progressData = progress['data'] as Map<String, Object?>?;
+    expect(progressData?['finished_level_ids'], ['level_1']);
 
-    await tester.tap(find.text('Lihat rapor'));
+    await tester.tap(find.bySemanticsLabel('Lihat rapor'));
     await tester.pumpAndSettle();
-    expect(find.text('Rapor'), findsOneWidget);
+    expect(find.bySemanticsLabel('Rapor'), findsOneWidget);
     expect(find.text('Pengeluaran per kategori'), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Kembali ke peta'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Level 2, sedang disiapkan'), findsOneWidget);
   });
 
   testWidgets('the night summary shows the money left before sleeping', (tester) async {
     await pumpTestApp(tester, store: MemoryKeyValueStore());
-    await _startLevelOne(tester);
+    await startLevelOne(tester);
 
-    for (var tap = 0; tap < _maxTaps && find.text('Tidur').evaluate().isEmpty; tap++) {
-      await _takeOneStep(tester);
-    }
+    await playUntil(tester, find.bySemanticsLabel('Tidur'));
 
     expect(find.text('Ringkasan hari 1'), findsOneWidget);
-    expect(find.text('Gaji masuk'), findsOneWidget);
+    expect(find.text('Gaji masuk'), findsWidgets);
     expect(find.text('Sisa uang'), findsOneWidget);
+  });
+
+  testWidgets('the phone switches between its four apps', (tester) async {
+    await pumpTestApp(tester, store: MemoryKeyValueStore());
+    await startLevelOne(tester);
+    await playUntil(tester, find.bySemanticsLabel('Tidur'));
+
+    expect(find.text('Saldo'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel(RegExp('^Kalender')));
+    await tester.pumpAndSettle();
+    expect(find.text('Hari 1 dari 7'), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel(RegExp('^Notifikasi')));
+    await tester.pumpAndSettle();
+    expect(find.byType(Column), findsWidgets);
+    await tester.tap(find.bySemanticsLabel(RegExp('^Chat')));
+    await tester.pumpAndSettle();
+    expect(find.byType(Column), findsWidgets);
   });
 
   testWidgets('a run saved at the end of a day continues after a restart', (tester) async {
     final store = MemoryKeyValueStore();
     await pumpTestApp(tester, store: store);
-    await _startLevelOne(tester);
-    await _finishFirstDay(tester);
+    await startLevelOne(tester);
+    await playUntil(tester, find.bySemanticsLabel(RegExp('^Hari 2/7')));
     final savedAfterFirstDay = store.values[runSaveKey];
 
     await tester.pumpWidget(const SizedBox());
     await pumpTestApp(tester, store: store);
-    expect(find.text('Lanjutkan'), findsOneWidget);
+    expect(find.bySemanticsLabel('Lanjutkan'), findsOneWidget);
 
-    await tester.tap(find.text('Lanjutkan'));
+    await tester.tap(find.bySemanticsLabel('Lanjutkan'));
     await tester.pumpAndSettle();
-    expect(find.text('Hari 2/7 · Pagi'), findsOneWidget);
+    expect(find.bySemanticsLabel('Hari 2/7 · Pagi'), findsOneWidget);
     expect(store.values[runSaveKey], savedAfterFirstDay);
   });
 
   testWidgets('leaving a run asks first', (tester) async {
     await pumpTestApp(tester, store: MemoryKeyValueStore());
-    await _startLevelOne(tester);
+    await startLevelOne(tester);
 
-    await tester.tap(find.text('Ke menu'));
+    await tester.tap(find.bySemanticsLabel('Kembali ke menu'));
     await tester.pumpAndSettle();
-    expect(find.text('Keluar ke menu?'), findsOneWidget);
+    expect(find.bySemanticsLabel('Keluar ke menu?'), findsOneWidget);
 
-    await tester.tap(find.text('Tetap main'));
+    await tester.tap(find.bySemanticsLabel('Tetap main'));
     await tester.pumpAndSettle();
-    expect(find.text('Hari 1/7 · Pagi'), findsOneWidget);
+    expect(find.bySemanticsLabel('Hari 1/7 · Pagi'), findsOneWidget);
 
-    await tester.tap(find.text('Ke menu'));
+    await tester.tap(find.bySemanticsLabel('Kembali ke menu'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Keluar ke menu'));
+    await tester.tap(find.bySemanticsLabel('Keluar ke menu'));
     await tester.pumpAndSettle();
-    expect(find.text('Lanjutkan'), findsOneWidget);
+    expect(find.bySemanticsLabel('Lanjutkan'), findsOneWidget);
   });
 
   testWidgets('a corrupted save is reported on the menu', (tester) async {
@@ -119,6 +113,10 @@ void main() {
     await pumpTestApp(tester, store: store);
 
     expect(find.textContaining('tidak bisa dilanjutkan'), findsOneWidget);
-    expect(find.text('Lanjutkan'), findsNothing);
+    expect(find.bySemanticsLabel('Lanjutkan'), findsNothing);
+
+    await tester.tap(find.bySemanticsLabel('Mulai ronde baru'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('tidak bisa dilanjutkan'), findsNothing);
   });
 }

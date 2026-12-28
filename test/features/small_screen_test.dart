@@ -4,9 +4,19 @@ import 'package:sampai_gajian/app/route_paths.dart';
 
 import '../app/test_app.dart';
 import '../core/memory_key_value_store.dart';
+import 'play_flow_steps.dart';
 
 const _smallPhone = Size(360, 12000);
 const _largestTextScale = 2.0;
+
+const _titlesByPath = {
+  RoutePaths.assetGallery: 'Galeri aset',
+  RoutePaths.levelSelect: 'Kota Sentosa',
+  RoutePaths.sources: 'Sumber data',
+  RoutePaths.help: 'Butuh bantuan?',
+  RoutePaths.settings: 'Pengaturan',
+  RoutePaths.about: 'Tentang',
+};
 
 void main() {
   group('a 360 dp screen with text at 200%', () {
@@ -19,24 +29,42 @@ void main() {
       TestWidgetsFlutterBinding.instance.platformDispatcher.clearTextScaleFactorTestValue();
     });
 
-    testWidgets('the asset gallery lays out without overflow', (tester) async {
-      final router = await pumpTestApp(tester, store: MemoryKeyValueStore(), viewSize: _smallPhone);
+    testWidgets('the menu lays out without overflow', (tester) async {
+      await pumpTestApp(tester, store: MemoryKeyValueStore(), viewSize: _smallPhone);
 
-      router.go(RoutePaths.assetGallery);
-      await tester.pumpAndSettle();
-
-      expect(find.text('Galeri aset'), findsOneWidget);
+      expect(find.bySemanticsLabel('Main'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('the menu and level select lay out without overflow', (tester) async {
-      final router = await pumpTestApp(tester, store: MemoryKeyValueStore(), viewSize: _smallPhone);
+    for (final MapEntry(key: path, value: title) in _titlesByPath.entries) {
+      testWidgets('$title lays out without overflow', (tester) async {
+        final router = await pumpTestApp(
+          tester,
+          store: MemoryKeyValueStore(),
+          viewSize: _smallPhone,
+        );
+
+        router.go(path);
+        await tester.pumpAndSettle();
+
+        expect(find.bySemanticsLabel(title), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
+
+    testWidgets('a whole run lays out without overflow', (tester) async {
+      await pumpTestApp(tester, store: MemoryKeyValueStore(), viewSize: _smallPhone);
+
+      await startLevelOne(tester);
+      expect(tester.takeException(), isNull);
+      await playUntil(tester, find.bySemanticsLabel('Tidur'));
+      expect(tester.takeException(), isNull);
+      await playUntil(tester, find.bySemanticsLabel('Lihat rapor'));
       expect(tester.takeException(), isNull);
 
-      router.go(RoutePaths.levelSelect);
+      await tester.tap(find.bySemanticsLabel('Lihat rapor'));
       await tester.pumpAndSettle();
-
-      expect(find.text('Dimas'), findsOneWidget);
+      expect(find.bySemanticsLabel('Rapor'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

@@ -36,6 +36,7 @@ class RibbonBanner extends StatelessWidget {
       RibbonTone.neutral => (colors.sceneNightCard, colors.ink),
     };
     return Semantics(
+      container: true,
       header: true,
       label: text,
       excludeSemantics: true,

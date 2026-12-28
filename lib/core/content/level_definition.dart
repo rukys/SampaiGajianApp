@@ -14,6 +14,8 @@ abstract class LevelDefinition with _$LevelDefinition {
     required LevelId id,
     required int number,
     required String characterName,
+    String? characterSummary,
+    String? portrait,
     LevelId? unlockAfterLevelId,
     required int daysPerRun,
     required int? salaryRupiah,

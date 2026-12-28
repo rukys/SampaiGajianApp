@@ -28,6 +28,7 @@ List<ContentProblem> validateContent(ContentBundle bundle, ContentValidationOpti
   validator.validateLevels();
   validator.validateEndings();
   validator.validateLoanProducts();
+  validator.validateCity();
   validator.validateOfficialData();
   return validator.problems;
 }
@@ -57,6 +58,7 @@ class _ContentValidator {
       _validateCardShape(card, location);
       _validatePlayerText(card.text, location);
       _validateIllustration(card.illustration, location);
+      _validateNpc(card.npcId, location);
       _validateCardConditions(card, location);
       for (final (index, choice) in card.choices.indexed) {
         final choiceLocation = '$location choices[$index]';
@@ -135,6 +137,37 @@ class _ContentValidator {
     }
   }
 
+  void _validateNpc(String? npcId, String location) {
+    final city = bundle.city;
+    if (npcId == null || city == null) {
+      return;
+    }
+    if (city.characterOrNull(npcId) == null) {
+      _error(location, 'npc_id "$npcId" tidak ada di city.json');
+    }
+  }
+
+  void validateCity() {
+    final city = bundle.city;
+    if (city == null) {
+      return;
+    }
+    final location = ContentFiles.cityPath;
+    _validatePlayerText(city.name, location);
+    final seenLevelNumbers = <int>{};
+    for (final mapLocation in city.locations) {
+      _validatePlayerText(mapLocation.name, location);
+      if (!seenLevelNumbers.add(mapLocation.levelNumber)) {
+        _error(location, 'lokasi level ${mapLocation.levelNumber} ditulis dua kali');
+      }
+    }
+    for (final character in city.characters) {
+      final characterLocation = '$location ${character.id}';
+      _validatePlayerText(character.name, characterLocation);
+      _validateIllustration(character.portrait, characterLocation);
+    }
+  }
+
   void _validateIllustration(String? illustration, String location) {
     final existingIllustrations = options.existingIllustrations;
     if (illustration == null || existingIllustrations == null) {
@@ -149,6 +182,10 @@ class _ContentValidator {
     for (final level in bundle.levels) {
       final location = '${ContentFiles.levelsPath} ${level.id.value}';
       _validatePlayerText(level.characterName, location);
+      if (level.characterSummary case final summary?) {
+        _validatePlayerText(summary, location);
+      }
+      _validateIllustration(level.portrait, location);
       _validateLevelReferences(level, location);
       _validateStartingStats(level, location);
       for (final phase in DayPhase.values) {

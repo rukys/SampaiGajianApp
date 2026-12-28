@@ -11,12 +11,16 @@ class GameScreenFrame extends StatelessWidget {
     required this.children,
     this.header,
     this.footer,
+    this.overlay,
+    this.isContentBlocked = false,
   });
 
   final GameScene scene;
   final Widget? header;
   final List<Widget> children;
   final Widget? footer;
+  final Widget? overlay;
+  final bool isContentBlocked;
 
   @override
   Widget build(BuildContext context) {
@@ -35,13 +39,22 @@ class GameScreenFrame extends StatelessWidget {
                   children: [
                     ?header,
                     Expanded(
-                      child: ListView(
-                        padding: EdgeInsets.symmetric(vertical: spacing.medium),
+                      child: Stack(
+                        fit: StackFit.expand,
                         children: [
-                          for (final (index, child) in children.indexed) ...[
-                            if (index > 0) SizedBox(height: spacing.gapBetweenCards),
-                            child,
-                          ],
+                          ExcludeSemantics(
+                            excluding: isContentBlocked,
+                            child: ListView(
+                              padding: EdgeInsets.symmetric(vertical: spacing.medium),
+                              children: [
+                                for (final (index, child) in children.indexed) ...[
+                                  if (index > 0) SizedBox(height: spacing.gapBetweenCards),
+                                  child,
+                                ],
+                              ],
+                            ),
+                          ),
+                          ?overlay,
                         ],
                       ),
                     ),

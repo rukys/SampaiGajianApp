@@ -69,6 +69,7 @@ class _StarRowState extends State<StarRow> with SingleTickerProviderStateMixin {
     final baseSize = widget.starSize ?? sizes.star;
     const centerIndex = maxEndingStars ~/ 2;
     return Semantics(
+      container: true,
       label: AppLocalizations.of(context).starsOutOf(widget.filledCount, maxEndingStars),
       excludeSemantics: true,
       child: Row(

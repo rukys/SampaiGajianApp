@@ -19,6 +19,7 @@ class CreditScoreMeter extends StatelessWidget {
   Widget build(BuildContext context) {
     final spacing = context.gameSpacing;
     return Semantics(
+      container: true,
       label: label,
       excludeSemantics: true,
       child: Column(

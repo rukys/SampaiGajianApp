@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LevelDefinition {
 
- LevelId get id; int get number; String get characterName; LevelId? get unlockAfterLevelId; int get daysPerRun; int? get salaryRupiah; SourceId? get salarySourceId; List<FixedExpense> get fixedExpenses; StartingStats get startingStats; List<String> get startingFlags; DayPlan get dayPlan; EventId? get exhaustedEventId; String? get tuningNotes;
+ LevelId get id; int get number; String get characterName; String? get characterSummary; String? get portrait; LevelId? get unlockAfterLevelId; int get daysPerRun; int? get salaryRupiah; SourceId? get salarySourceId; List<FixedExpense> get fixedExpenses; StartingStats get startingStats; List<String> get startingFlags; DayPlan get dayPlan; EventId? get exhaustedEventId; String? get tuningNotes;
 /// Create a copy of LevelDefinition
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $LevelDefinitionCopyWith<LevelDefinition> get copyWith => _$LevelDefinitionCopyW
 @override
 bool operator ==(Object other) {
   final _this = this as LevelDefinition;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LevelDefinition&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.number, _this.number) || other.number == _this.number)&&(identical(other.characterName, _this.characterName) || other.characterName == _this.characterName)&&(identical(other.unlockAfterLevelId, _this.unlockAfterLevelId) || other.unlockAfterLevelId == _this.unlockAfterLevelId)&&(identical(other.daysPerRun, _this.daysPerRun) || other.daysPerRun == _this.daysPerRun)&&(identical(other.salaryRupiah, _this.salaryRupiah) || other.salaryRupiah == _this.salaryRupiah)&&(identical(other.salarySourceId, _this.salarySourceId) || other.salarySourceId == _this.salarySourceId)&&const DeepCollectionEquality().equals(other.fixedExpenses, _this.fixedExpenses)&&(identical(other.startingStats, _this.startingStats) || other.startingStats == _this.startingStats)&&const DeepCollectionEquality().equals(other.startingFlags, _this.startingFlags)&&(identical(other.dayPlan, _this.dayPlan) || other.dayPlan == _this.dayPlan)&&(identical(other.exhaustedEventId, _this.exhaustedEventId) || other.exhaustedEventId == _this.exhaustedEventId)&&(identical(other.tuningNotes, _this.tuningNotes) || other.tuningNotes == _this.tuningNotes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LevelDefinition&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.number, _this.number) || other.number == _this.number)&&(identical(other.characterName, _this.characterName) || other.characterName == _this.characterName)&&(identical(other.characterSummary, _this.characterSummary) || other.characterSummary == _this.characterSummary)&&(identical(other.portrait, _this.portrait) || other.portrait == _this.portrait)&&(identical(other.unlockAfterLevelId, _this.unlockAfterLevelId) || other.unlockAfterLevelId == _this.unlockAfterLevelId)&&(identical(other.daysPerRun, _this.daysPerRun) || other.daysPerRun == _this.daysPerRun)&&(identical(other.salaryRupiah, _this.salaryRupiah) || other.salaryRupiah == _this.salaryRupiah)&&(identical(other.salarySourceId, _this.salarySourceId) || other.salarySourceId == _this.salarySourceId)&&const DeepCollectionEquality().equals(other.fixedExpenses, _this.fixedExpenses)&&(identical(other.startingStats, _this.startingStats) || other.startingStats == _this.startingStats)&&const DeepCollectionEquality().equals(other.startingFlags, _this.startingFlags)&&(identical(other.dayPlan, _this.dayPlan) || other.dayPlan == _this.dayPlan)&&(identical(other.exhaustedEventId, _this.exhaustedEventId) || other.exhaustedEventId == _this.exhaustedEventId)&&(identical(other.tuningNotes, _this.tuningNotes) || other.tuningNotes == _this.tuningNotes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as LevelDefinition;
-  return Object.hash(runtimeType,_this.id,_this.number,_this.characterName,_this.unlockAfterLevelId,_this.daysPerRun,_this.salaryRupiah,_this.salarySourceId,const DeepCollectionEquality().hash(_this.fixedExpenses),_this.startingStats,const DeepCollectionEquality().hash(_this.startingFlags),_this.dayPlan,_this.exhaustedEventId,_this.tuningNotes);
+  return Object.hash(runtimeType,_this.id,_this.number,_this.characterName,_this.characterSummary,_this.portrait,_this.unlockAfterLevelId,_this.daysPerRun,_this.salaryRupiah,_this.salarySourceId,const DeepCollectionEquality().hash(_this.fixedExpenses),_this.startingStats,const DeepCollectionEquality().hash(_this.startingFlags),_this.dayPlan,_this.exhaustedEventId,_this.tuningNotes);
 }
 
 @override
 String toString() {
   final _this = this as LevelDefinition;
-  return 'LevelDefinition(id: ${_this.id}, number: ${_this.number}, characterName: ${_this.characterName}, unlockAfterLevelId: ${_this.unlockAfterLevelId}, daysPerRun: ${_this.daysPerRun}, salaryRupiah: ${_this.salaryRupiah}, salarySourceId: ${_this.salarySourceId}, fixedExpenses: ${_this.fixedExpenses}, startingStats: ${_this.startingStats}, startingFlags: ${_this.startingFlags}, dayPlan: ${_this.dayPlan}, exhaustedEventId: ${_this.exhaustedEventId}, tuningNotes: ${_this.tuningNotes})';
+  return 'LevelDefinition(id: ${_this.id}, number: ${_this.number}, characterName: ${_this.characterName}, characterSummary: ${_this.characterSummary}, portrait: ${_this.portrait}, unlockAfterLevelId: ${_this.unlockAfterLevelId}, daysPerRun: ${_this.daysPerRun}, salaryRupiah: ${_this.salaryRupiah}, salarySourceId: ${_this.salarySourceId}, fixedExpenses: ${_this.fixedExpenses}, startingStats: ${_this.startingStats}, startingFlags: ${_this.startingFlags}, dayPlan: ${_this.dayPlan}, exhaustedEventId: ${_this.exhaustedEventId}, tuningNotes: ${_this.tuningNotes})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $LevelDefinitionCopyWith<$Res>  {
   factory $LevelDefinitionCopyWith(LevelDefinition value, $Res Function(LevelDefinition) _then) = _$LevelDefinitionCopyWithImpl;
 @useResult
 $Res call({
- LevelId id, int number, String characterName, LevelId? unlockAfterLevelId, int daysPerRun, int? salaryRupiah, SourceId? salarySourceId, List<FixedExpense> fixedExpenses, StartingStats startingStats, List<String> startingFlags, DayPlan dayPlan, EventId? exhaustedEventId, String? tuningNotes
+ LevelId id, int number, String characterName, String? characterSummary, String? portrait, LevelId? unlockAfterLevelId, int daysPerRun, int? salaryRupiah, SourceId? salarySourceId, List<FixedExpense> fixedExpenses, StartingStats startingStats, List<String> startingFlags, DayPlan dayPlan, EventId? exhaustedEventId, String? tuningNotes
 });
 
 
@@ -71,12 +71,14 @@ class _$LevelDefinitionCopyWithImpl<$Res>
 
 /// Create a copy of LevelDefinition
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? number = null,Object? characterName = null,Object? unlockAfterLevelId = freezed,Object? daysPerRun = null,Object? salaryRupiah = freezed,Object? salarySourceId = freezed,Object? fixedExpenses = null,Object? startingStats = null,Object? startingFlags = null,Object? dayPlan = null,Object? exhaustedEventId = freezed,Object? tuningNotes = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? number = null,Object? characterName = null,Object? characterSummary = freezed,Object? portrait = freezed,Object? unlockAfterLevelId = freezed,Object? daysPerRun = null,Object? salaryRupiah = freezed,Object? salarySourceId = freezed,Object? fixedExpenses = null,Object? startingStats = null,Object? startingFlags = null,Object? dayPlan = null,Object? exhaustedEventId = freezed,Object? tuningNotes = freezed,}) {
   return _then(LevelDefinition(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as LevelId,number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
 as int,characterName: null == characterName ? _self.characterName : characterName // ignore: cast_nullable_to_non_nullable
-as String,unlockAfterLevelId: freezed == unlockAfterLevelId ? _self.unlockAfterLevelId : unlockAfterLevelId // ignore: cast_nullable_to_non_nullable
+as String,characterSummary: freezed == characterSummary ? _self.characterSummary : characterSummary // ignore: cast_nullable_to_non_nullable
+as String?,portrait: freezed == portrait ? _self.portrait : portrait // ignore: cast_nullable_to_non_nullable
+as String?,unlockAfterLevelId: freezed == unlockAfterLevelId ? _self.unlockAfterLevelId : unlockAfterLevelId // ignore: cast_nullable_to_non_nullable
 as LevelId?,daysPerRun: null == daysPerRun ? _self.daysPerRun : daysPerRun // ignore: cast_nullable_to_non_nullable
 as int,salaryRupiah: freezed == salaryRupiah ? _self.salaryRupiah : salaryRupiah // ignore: cast_nullable_to_non_nullable
 as int?,salarySourceId: freezed == salarySourceId ? _self.salarySourceId : salarySourceId // ignore: cast_nullable_to_non_nullable
@@ -189,10 +191,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LevelId id,  int number,  String characterName,  LevelId? unlockAfterLevelId,  int daysPerRun,  int? salaryRupiah,  SourceId? salarySourceId,  List<FixedExpense> fixedExpenses,  StartingStats startingStats,  List<String> startingFlags,  DayPlan dayPlan,  EventId? exhaustedEventId,  String? tuningNotes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( LevelId id,  int number,  String characterName,  String? characterSummary,  String? portrait,  LevelId? unlockAfterLevelId,  int daysPerRun,  int? salaryRupiah,  SourceId? salarySourceId,  List<FixedExpense> fixedExpenses,  StartingStats startingStats,  List<String> startingFlags,  DayPlan dayPlan,  EventId? exhaustedEventId,  String? tuningNotes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LevelDefinition() when $default != null:
-return $default(_that.id,_that.number,_that.characterName,_that.unlockAfterLevelId,_that.daysPerRun,_that.salaryRupiah,_that.salarySourceId,_that.fixedExpenses,_that.startingStats,_that.startingFlags,_that.dayPlan,_that.exhaustedEventId,_that.tuningNotes);case _:
+return $default(_that.id,_that.number,_that.characterName,_that.characterSummary,_that.portrait,_that.unlockAfterLevelId,_that.daysPerRun,_that.salaryRupiah,_that.salarySourceId,_that.fixedExpenses,_that.startingStats,_that.startingFlags,_that.dayPlan,_that.exhaustedEventId,_that.tuningNotes);case _:
   return orElse();
 
 }
@@ -210,10 +212,10 @@ return $default(_that.id,_that.number,_that.characterName,_that.unlockAfterLevel
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LevelId id,  int number,  String characterName,  LevelId? unlockAfterLevelId,  int daysPerRun,  int? salaryRupiah,  SourceId? salarySourceId,  List<FixedExpense> fixedExpenses,  StartingStats startingStats,  List<String> startingFlags,  DayPlan dayPlan,  EventId? exhaustedEventId,  String? tuningNotes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( LevelId id,  int number,  String characterName,  String? characterSummary,  String? portrait,  LevelId? unlockAfterLevelId,  int daysPerRun,  int? salaryRupiah,  SourceId? salarySourceId,  List<FixedExpense> fixedExpenses,  StartingStats startingStats,  List<String> startingFlags,  DayPlan dayPlan,  EventId? exhaustedEventId,  String? tuningNotes)  $default,) {final _that = this;
 switch (_that) {
 case _LevelDefinition():
-return $default(_that.id,_that.number,_that.characterName,_that.unlockAfterLevelId,_that.daysPerRun,_that.salaryRupiah,_that.salarySourceId,_that.fixedExpenses,_that.startingStats,_that.startingFlags,_that.dayPlan,_that.exhaustedEventId,_that.tuningNotes);case _:
+return $default(_that.id,_that.number,_that.characterName,_that.characterSummary,_that.portrait,_that.unlockAfterLevelId,_that.daysPerRun,_that.salaryRupiah,_that.salarySourceId,_that.fixedExpenses,_that.startingStats,_that.startingFlags,_that.dayPlan,_that.exhaustedEventId,_that.tuningNotes);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -230,10 +232,10 @@ return $default(_that.id,_that.number,_that.characterName,_that.unlockAfterLevel
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LevelId id,  int number,  String characterName,  LevelId? unlockAfterLevelId,  int daysPerRun,  int? salaryRupiah,  SourceId? salarySourceId,  List<FixedExpense> fixedExpenses,  StartingStats startingStats,  List<String> startingFlags,  DayPlan dayPlan,  EventId? exhaustedEventId,  String? tuningNotes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( LevelId id,  int number,  String characterName,  String? characterSummary,  String? portrait,  LevelId? unlockAfterLevelId,  int daysPerRun,  int? salaryRupiah,  SourceId? salarySourceId,  List<FixedExpense> fixedExpenses,  StartingStats startingStats,  List<String> startingFlags,  DayPlan dayPlan,  EventId? exhaustedEventId,  String? tuningNotes)?  $default,) {final _that = this;
 switch (_that) {
 case _LevelDefinition() when $default != null:
-return $default(_that.id,_that.number,_that.characterName,_that.unlockAfterLevelId,_that.daysPerRun,_that.salaryRupiah,_that.salarySourceId,_that.fixedExpenses,_that.startingStats,_that.startingFlags,_that.dayPlan,_that.exhaustedEventId,_that.tuningNotes);case _:
+return $default(_that.id,_that.number,_that.characterName,_that.characterSummary,_that.portrait,_that.unlockAfterLevelId,_that.daysPerRun,_that.salaryRupiah,_that.salarySourceId,_that.fixedExpenses,_that.startingStats,_that.startingFlags,_that.dayPlan,_that.exhaustedEventId,_that.tuningNotes);case _:
   return null;
 
 }
@@ -245,12 +247,14 @@ return $default(_that.id,_that.number,_that.characterName,_that.unlockAfterLevel
 @JsonSerializable()
 
 class _LevelDefinition implements LevelDefinition {
-  const _LevelDefinition({required this.id, required this.number, required this.characterName, this.unlockAfterLevelId, required this.daysPerRun, required this.salaryRupiah, this.salarySourceId,  List<FixedExpense> fixedExpenses = const <FixedExpense>[], required this.startingStats,  List<String> startingFlags = const <String>[], required this.dayPlan, this.exhaustedEventId, this.tuningNotes}): _fixedExpenses = fixedExpenses,_startingFlags = startingFlags;
+  const _LevelDefinition({required this.id, required this.number, required this.characterName, this.characterSummary, this.portrait, this.unlockAfterLevelId, required this.daysPerRun, required this.salaryRupiah, this.salarySourceId,  List<FixedExpense> fixedExpenses = const <FixedExpense>[], required this.startingStats,  List<String> startingFlags = const <String>[], required this.dayPlan, this.exhaustedEventId, this.tuningNotes}): _fixedExpenses = fixedExpenses,_startingFlags = startingFlags;
   factory _LevelDefinition.fromJson(Map<String, dynamic> json) => _$LevelDefinitionFromJson(json);
 
 @override final  LevelId id;
 @override final  int number;
 @override final  String characterName;
+@override final  String? characterSummary;
+@override final  String? portrait;
 @override final  LevelId? unlockAfterLevelId;
 @override final  int daysPerRun;
 @override final  int? salaryRupiah;
@@ -287,18 +291,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LevelDefinition&&(identical(other.id, id) || other.id == id)&&(identical(other.number, number) || other.number == number)&&(identical(other.characterName, characterName) || other.characterName == characterName)&&(identical(other.unlockAfterLevelId, unlockAfterLevelId) || other.unlockAfterLevelId == unlockAfterLevelId)&&(identical(other.daysPerRun, daysPerRun) || other.daysPerRun == daysPerRun)&&(identical(other.salaryRupiah, salaryRupiah) || other.salaryRupiah == salaryRupiah)&&(identical(other.salarySourceId, salarySourceId) || other.salarySourceId == salarySourceId)&&const DeepCollectionEquality().equals(other.fixedExpenses, _fixedExpenses)&&(identical(other.startingStats, startingStats) || other.startingStats == startingStats)&&const DeepCollectionEquality().equals(other.startingFlags, _startingFlags)&&(identical(other.dayPlan, dayPlan) || other.dayPlan == dayPlan)&&(identical(other.exhaustedEventId, exhaustedEventId) || other.exhaustedEventId == exhaustedEventId)&&(identical(other.tuningNotes, tuningNotes) || other.tuningNotes == tuningNotes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _LevelDefinition&&(identical(other.id, id) || other.id == id)&&(identical(other.number, number) || other.number == number)&&(identical(other.characterName, characterName) || other.characterName == characterName)&&(identical(other.characterSummary, characterSummary) || other.characterSummary == characterSummary)&&(identical(other.portrait, portrait) || other.portrait == portrait)&&(identical(other.unlockAfterLevelId, unlockAfterLevelId) || other.unlockAfterLevelId == unlockAfterLevelId)&&(identical(other.daysPerRun, daysPerRun) || other.daysPerRun == daysPerRun)&&(identical(other.salaryRupiah, salaryRupiah) || other.salaryRupiah == salaryRupiah)&&(identical(other.salarySourceId, salarySourceId) || other.salarySourceId == salarySourceId)&&const DeepCollectionEquality().equals(other.fixedExpenses, _fixedExpenses)&&(identical(other.startingStats, startingStats) || other.startingStats == startingStats)&&const DeepCollectionEquality().equals(other.startingFlags, _startingFlags)&&(identical(other.dayPlan, dayPlan) || other.dayPlan == dayPlan)&&(identical(other.exhaustedEventId, exhaustedEventId) || other.exhaustedEventId == exhaustedEventId)&&(identical(other.tuningNotes, tuningNotes) || other.tuningNotes == tuningNotes));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,number,characterName,unlockAfterLevelId,daysPerRun,salaryRupiah,salarySourceId,const DeepCollectionEquality().hash(_fixedExpenses),startingStats,const DeepCollectionEquality().hash(_startingFlags),dayPlan,exhaustedEventId,tuningNotes);
+    return Object.hash(runtimeType,id,number,characterName,characterSummary,portrait,unlockAfterLevelId,daysPerRun,salaryRupiah,salarySourceId,const DeepCollectionEquality().hash(_fixedExpenses),startingStats,const DeepCollectionEquality().hash(_startingFlags),dayPlan,exhaustedEventId,tuningNotes);
 }
 
 @override
 String toString() {
-    return 'LevelDefinition(id: $id, number: $number, characterName: $characterName, unlockAfterLevelId: $unlockAfterLevelId, daysPerRun: $daysPerRun, salaryRupiah: $salaryRupiah, salarySourceId: $salarySourceId, fixedExpenses: $fixedExpenses, startingStats: $startingStats, startingFlags: $startingFlags, dayPlan: $dayPlan, exhaustedEventId: $exhaustedEventId, tuningNotes: $tuningNotes)';
+    return 'LevelDefinition(id: $id, number: $number, characterName: $characterName, characterSummary: $characterSummary, portrait: $portrait, unlockAfterLevelId: $unlockAfterLevelId, daysPerRun: $daysPerRun, salaryRupiah: $salaryRupiah, salarySourceId: $salarySourceId, fixedExpenses: $fixedExpenses, startingStats: $startingStats, startingFlags: $startingFlags, dayPlan: $dayPlan, exhaustedEventId: $exhaustedEventId, tuningNotes: $tuningNotes)';
 }
 
 
@@ -309,7 +313,7 @@ abstract mixin class _$LevelDefinitionCopyWith<$Res> implements $LevelDefinition
   factory _$LevelDefinitionCopyWith(_LevelDefinition value, $Res Function(_LevelDefinition) _then) = __$LevelDefinitionCopyWithImpl;
 @override @useResult
 $Res call({
- LevelId id, int number, String characterName, LevelId? unlockAfterLevelId, int daysPerRun, int? salaryRupiah, SourceId? salarySourceId, List<FixedExpense> fixedExpenses, StartingStats startingStats, List<String> startingFlags, DayPlan dayPlan, EventId? exhaustedEventId, String? tuningNotes
+ LevelId id, int number, String characterName, String? characterSummary, String? portrait, LevelId? unlockAfterLevelId, int daysPerRun, int? salaryRupiah, SourceId? salarySourceId, List<FixedExpense> fixedExpenses, StartingStats startingStats, List<String> startingFlags, DayPlan dayPlan, EventId? exhaustedEventId, String? tuningNotes
 });
 
 
@@ -326,12 +330,14 @@ class __$LevelDefinitionCopyWithImpl<$Res>
 
 /// Create a copy of LevelDefinition
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? number = null,Object? characterName = null,Object? unlockAfterLevelId = freezed,Object? daysPerRun = null,Object? salaryRupiah = freezed,Object? salarySourceId = freezed,Object? fixedExpenses = null,Object? startingStats = null,Object? startingFlags = null,Object? dayPlan = null,Object? exhaustedEventId = freezed,Object? tuningNotes = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? number = null,Object? characterName = null,Object? characterSummary = freezed,Object? portrait = freezed,Object? unlockAfterLevelId = freezed,Object? daysPerRun = null,Object? salaryRupiah = freezed,Object? salarySourceId = freezed,Object? fixedExpenses = null,Object? startingStats = null,Object? startingFlags = null,Object? dayPlan = null,Object? exhaustedEventId = freezed,Object? tuningNotes = freezed,}) {
   return _then(_LevelDefinition(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as LevelId,number: null == number ? _self.number : number // ignore: cast_nullable_to_non_nullable
 as int,characterName: null == characterName ? _self.characterName : characterName // ignore: cast_nullable_to_non_nullable
-as String,unlockAfterLevelId: freezed == unlockAfterLevelId ? _self.unlockAfterLevelId : unlockAfterLevelId // ignore: cast_nullable_to_non_nullable
+as String,characterSummary: freezed == characterSummary ? _self.characterSummary : characterSummary // ignore: cast_nullable_to_non_nullable
+as String?,portrait: freezed == portrait ? _self.portrait : portrait // ignore: cast_nullable_to_non_nullable
+as String?,unlockAfterLevelId: freezed == unlockAfterLevelId ? _self.unlockAfterLevelId : unlockAfterLevelId // ignore: cast_nullable_to_non_nullable
 as LevelId?,daysPerRun: null == daysPerRun ? _self.daysPerRun : daysPerRun // ignore: cast_nullable_to_non_nullable
 as int,salaryRupiah: freezed == salaryRupiah ? _self.salaryRupiah : salaryRupiah // ignore: cast_nullable_to_non_nullable
 as int?,salarySourceId: freezed == salarySourceId ? _self.salarySourceId : salarySourceId // ignore: cast_nullable_to_non_nullable

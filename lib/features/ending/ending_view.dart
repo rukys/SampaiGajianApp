@@ -2,61 +2,106 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/assets/svg_assets.dart';
 import '../../app/formatting/rupiah_format.dart';
 import '../../app/route_paths.dart';
 import '../../app/theme/game_scene.dart';
 import '../../app/theme/game_theme_context.dart';
-import '../../app/widgets/game_screen_frame.dart';
-import '../../app/widgets/labeled_amount_row.dart';
+import '../../app/widgets/chunky_button.dart';
+import '../../app/widgets/dashed_divider.dart';
 import '../../app/widgets/game_card.dart';
+import '../../app/widgets/game_screen_frame.dart';
+import '../../app/widgets/game_svg.dart';
+import '../../app/widgets/labeled_amount_row.dart';
+import '../../app/widgets/ribbon_banner.dart';
+import '../../app/widgets/star_row.dart';
 import '../../core/content/content_bundle.dart';
-import '../../core/content/ending_definition.dart';
+import '../../core/content/ending_type.dart';
 import '../../core/engine/run_report.dart';
 import '../../core/session/active_run.dart';
 import '../../core/session/session_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../report/report_view.dart';
 
-class EndingView extends ConsumerStatefulWidget {
+bool isCelebratedEnding(EndingType? ending) {
+  return switch (ending) {
+    EndingType.secure || EndingType.gettingBy => true,
+    EndingType.inDebt || EndingType.burnout || EndingType.estrangedFamily || null => false,
+  };
+}
+
+class EndingView extends ConsumerWidget {
   const EndingView({super.key, required this.run, required this.content});
 
   final ActiveRun run;
   final ContentBundle content;
 
   @override
-  ConsumerState<EndingView> createState() => _EndingViewState();
-}
-
-class _EndingViewState extends ConsumerState<EndingView> {
-  bool _isReportVisible = false;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final strings = AppLocalizations.of(context);
     final typography = context.gameTypography;
-    final ending = widget.run.state.ending;
-    final definition = ending == null ? null : widget.content.endingOrNull(ending);
+    final spacing = context.gameSpacing;
+    final ending = run.state.ending;
+    final definition = ending == null ? null : content.endingOrNull(ending);
+    final level = content.levelOrNull(run.state.levelId);
+    final isCelebrated = isCelebratedEnding(ending);
     final report = ref.watch(runReportProvider);
+    final illustration = definition?.illustration;
     return GameScreenFrame(
-      scene: GameScene.ending,
+      scene: isCelebrated ? GameScene.ending : GameScene.endingPlain,
+      footer: Row(
+        children: [
+          Expanded(
+            child: ChunkyButton(
+              label: strings.retryLevelButton,
+              onPressed: () => ref.read(runSessionProvider.notifier).startNewRun(run.state.levelId),
+            ),
+          ),
+          SizedBox(width: spacing.small),
+          Expanded(
+            child: ChunkyButton(
+              label: strings.viewReportButton,
+              variant: ChunkyButtonVariant.primary,
+              onPressed: () => context.go(RoutePaths.report),
+            ),
+          ),
+        ],
+      ),
       children: [
+        SizedBox(height: spacing.medium),
+        Center(
+          child: RibbonBanner(
+            text: definition?.title ?? '',
+            tone: isCelebrated ? RibbonTone.accent : RibbonTone.neutral,
+            size: RibbonSize.display,
+          ),
+        ),
         GameCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text(
-                definition?.title ?? '',
-                style: typography.displayMedium,
-                textAlign: TextAlign.center,
-              ),
-              Text(
-                strings.endingStars(definition?.stars ?? 0, maxEndingStars),
-                style: typography.titleMedium,
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(height: context.gameSpacing.small),
+              if (level != null)
+                Text(
+                  strings.endingLevelLine(
+                    level.number,
+                    content.city?.locationNameFor(level.number) ?? '',
+                  ),
+                  style: typography.labelMedium,
+                  textAlign: TextAlign.center,
+                ),
+              SizedBox(height: spacing.small),
+              Center(child: StarRow(filledCount: definition?.stars ?? 0, animatesEntrance: true)),
+              if (illustration != null) ...[
+                SizedBox(height: spacing.mediumSmall),
+                Center(
+                  child: GameSvg(
+                    assetPath: SvgAssets.illustration(illustration),
+                    size: Size.square(context.gameSizes.portrait),
+                  ),
+                ),
+              ],
+              SizedBox(height: spacing.mediumSmall),
               Text(definition?.text ?? '', style: typography.bodyLarge),
-              const Divider(),
+              SizedBox(height: spacing.mediumSmall),
               if (report == null)
                 Text(strings.reportCalculating, style: typography.bodyMedium)
               else
@@ -64,17 +109,6 @@ class _EndingViewState extends ConsumerState<EndingView> {
             ],
           ),
         ),
-        if (_isReportVisible && report != null) ReportView(report: report, content: widget.content),
-        OutlinedButton(
-          onPressed: () => setState(() => _isReportVisible = !_isReportVisible),
-          child: Text(_isReportVisible ? strings.hideReportButton : strings.viewReportButton),
-        ),
-        FilledButton(
-          onPressed: () =>
-              ref.read(runSessionProvider.notifier).startNewRun(widget.run.state.levelId),
-          child: Text(strings.playAgainButton),
-        ),
-        TextButton(onPressed: () => context.go(RoutePaths.menu), child: Text(strings.menuButton)),
       ],
     );
   }
@@ -89,28 +123,23 @@ class _OutcomeRows extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final outcome = report.outcome;
+    final rows = [
+      (label: strings.remainingMoneyLabel, amount: outcome.finalMoneyRupiah),
+      (label: strings.remainingDebtLabel, amount: outcome.outstandingDebtRupiah),
+      (
+        label: strings.interestAndFeesLabel,
+        amount: report.totalInterestRupiah + report.totalLateFeeRupiah,
+      ),
+      (label: strings.gamblingLossLabel, amount: report.gamblingLossRupiah),
+      (label: strings.scamLossLabel, amount: report.investmentScamLossRupiah),
+    ];
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        LabeledAmountRow(
-          label: strings.remainingMoneyLabel,
-          amount: formatRupiah(outcome.finalMoneyRupiah),
-        ),
-        LabeledAmountRow(
-          label: strings.remainingDebtLabel,
-          amount: formatRupiah(outcome.outstandingDebtRupiah),
-        ),
-        LabeledAmountRow(
-          label: strings.interestAndFeesLabel,
-          amount: formatRupiah(report.totalInterestRupiah + report.totalLateFeeRupiah),
-        ),
-        LabeledAmountRow(
-          label: strings.gamblingLossLabel,
-          amount: formatRupiah(report.gamblingLossRupiah),
-        ),
-        LabeledAmountRow(
-          label: strings.scamLossLabel,
-          amount: formatRupiah(report.investmentScamLossRupiah),
-        ),
+        for (final (index, row) in rows.indexed) ...[
+          if (index > 0) const DashedDivider(),
+          LabeledAmountRow(label: row.label, amount: formatRupiah(row.amount)),
+        ],
       ],
     );
   }

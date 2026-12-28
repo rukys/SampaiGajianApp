@@ -4,6 +4,8 @@
       "id": "level_1",
       "number": 1,
       "character_name": "Dimas",
+      "character_summary": "23 tahun, pramuniaga toko ritel, ngekos di Gang Melati. Belum punya tanggungan.",
+      "portrait": "characters/dimas_neutral",
       "days_per_run": 7,
       "salary_rupiah": 2100000,
       "salary_source_id": "prototype_fiction",

@@ -23,6 +23,10 @@ class GameSizes extends ThemeExtension<GameSizes> {
     required this.ribbonDrop,
     required this.ribbonNotch,
     required this.chatTail,
+    required this.portrait,
+    required this.eventIllustrationAspect,
+    required this.calendarCell,
+    required this.categoryBarHeight,
   });
 
   static const standard = GameSizes(
@@ -46,6 +50,10 @@ class GameSizes extends ThemeExtension<GameSizes> {
     ribbonDrop: 8,
     ribbonNotch: 10,
     chatTail: 10,
+    portrait: 128,
+    eventIllustrationAspect: 1.5,
+    calendarCell: 40,
+    categoryBarHeight: 12,
   );
 
   final double touchTarget;
@@ -68,6 +76,10 @@ class GameSizes extends ThemeExtension<GameSizes> {
   final double ribbonDrop;
   final double ribbonNotch;
   final double chatTail;
+  final double portrait;
+  final double eventIllustrationAspect;
+  final double calendarCell;
+  final double categoryBarHeight;
 
   @override
   GameSizes copyWith({
@@ -91,6 +103,10 @@ class GameSizes extends ThemeExtension<GameSizes> {
     double? ribbonDrop,
     double? ribbonNotch,
     double? chatTail,
+    double? portrait,
+    double? eventIllustrationAspect,
+    double? calendarCell,
+    double? categoryBarHeight,
   }) {
     return GameSizes(
       touchTarget: touchTarget ?? this.touchTarget,
@@ -113,6 +129,10 @@ class GameSizes extends ThemeExtension<GameSizes> {
       ribbonDrop: ribbonDrop ?? this.ribbonDrop,
       ribbonNotch: ribbonNotch ?? this.ribbonNotch,
       chatTail: chatTail ?? this.chatTail,
+      portrait: portrait ?? this.portrait,
+      eventIllustrationAspect: eventIllustrationAspect ?? this.eventIllustrationAspect,
+      calendarCell: calendarCell ?? this.calendarCell,
+      categoryBarHeight: categoryBarHeight ?? this.categoryBarHeight,
     );
   }
 

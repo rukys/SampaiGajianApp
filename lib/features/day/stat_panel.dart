@@ -1,64 +1,101 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/assets/svg_assets.dart';
 import '../../app/theme/game_theme_context.dart';
 import '../../app/widgets/game_card.dart';
+import '../../app/widgets/game_svg.dart';
+import '../../app/widgets/stat_bar.dart';
 import '../../core/engine/player_stats.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 class StatPanel extends StatelessWidget {
-  const StatPanel({super.key, required this.stats});
+  const StatPanel({
+    super.key,
+    required this.stats,
+    required this.characterName,
+    required this.portrait,
+  });
 
   final PlayerStats stats;
+  final String characterName;
+  final String? portrait;
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final colors = context.gameColors;
-    return GameCard(
-      child: Column(
-        children: [
-          _StatBar(label: strings.statEnergy, value: stats.energy, color: colors.energyBarFill),
-          _StatBar(label: strings.statMood, value: stats.mood, color: colors.moodBarFill),
-          _StatBar(
-            label: strings.statRelationships,
-            value: stats.relationships,
-            color: colors.relationshipsBarFill,
-          ),
-        ],
+    final sizes = context.gameSizes;
+    final spacing = context.gameSpacing;
+    final iconSize = Size.square(sizes.statusIcon);
+    final portrait = this.portrait;
+    return Semantics(
+      container: true,
+      label: strings.statusPanelSemantics(characterName),
+      child: GameCard(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (portrait != null) ...[
+              _Avatar(assetPath: SvgAssets.illustration(portrait)),
+              SizedBox(width: spacing.mediumSmall),
+            ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  StatBar(
+                    label: strings.statEnergy,
+                    value: stats.energy,
+                    maxValue: maxStatValue,
+                    fillColor: colors.energyBarFill,
+                    icon: GameSvg(assetPath: SvgAssets.energy, size: iconSize),
+                  ),
+                  SizedBox(height: spacing.small),
+                  StatBar(
+                    label: strings.statMood,
+                    value: stats.mood,
+                    maxValue: maxStatValue,
+                    fillColor: colors.moodBarFill,
+                    icon: GameSvg(assetPath: SvgAssets.mood, size: iconSize),
+                  ),
+                  SizedBox(height: spacing.small),
+                  StatBar(
+                    label: strings.statRelationships,
+                    value: stats.relationships,
+                    maxValue: maxStatValue,
+                    fillColor: colors.relationshipsBarFill,
+                    icon: GameSvg(assetPath: SvgAssets.relationships, size: iconSize),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
 }
 
-class _StatBar extends StatelessWidget {
-  const _StatBar({required this.label, required this.value, required this.color});
+class _Avatar extends StatelessWidget {
+  const _Avatar({required this.assetPath});
 
-  final String label;
-  final int value;
-  final Color color;
+  final String assetPath;
 
   @override
   Widget build(BuildContext context) {
-    final spacing = context.gameSpacing;
-    final description = AppLocalizations.of(context).statValue(label, value);
-    return Semantics(
-      label: description,
-      excludeSemantics: true,
-      child: Padding(
-        padding: EdgeInsets.symmetric(vertical: spacing.extraSmall),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(description, style: context.gameTypography.labelMedium),
-            SizedBox(height: spacing.extraSmall),
-            LinearProgressIndicator(
-              value: value / maxStatValue,
-              color: color,
-              backgroundColor: context.gameColors.sheet,
-              minHeight: spacing.mediumSmall,
-              borderRadius: BorderRadius.circular(context.gameShapes.radiusSmall),
-            ),
-          ],
+    final colors = context.gameColors;
+    final diameter = context.gameSizes.avatarLarge;
+    return ExcludeSemantics(
+      child: Container(
+        width: diameter,
+        height: diameter,
+        decoration: BoxDecoration(
+          color: colors.sheet,
+          shape: BoxShape.circle,
+          border: Border.all(color: colors.ink, width: context.gameShapes.outlineThick),
+        ),
+        child: ClipOval(
+          child: GameSvg(assetPath: assetPath, size: Size.square(diameter)),
         ),
       ),
     );

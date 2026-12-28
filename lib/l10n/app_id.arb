@@ -1,9 +1,7 @@
 {
   "@@locale": "id",
   "appTitle": "Sampai Gajian",
-  "menuScreenTitle": "Menu utama",
   "levelSelectScreenTitle": "Pilih level",
-  "dayScreenTitle": "Hari",
   "endingGalleryScreenTitle": "Galeri ending",
   "sourcesScreenTitle": "Sumber data",
   "helpScreenTitle": "Butuh bantuan?",
@@ -13,23 +11,56 @@
   "prototypeNotice": "Prototipe. Semua angka di versi ini fiksi.",
   "playButton": "Main",
   "continueButton": "Lanjutkan",
-  "savedRunDiscarded": "Ronde yang tersimpan tidak bisa dilanjutkan karena datanya rusak atau dari versi lama.",
-  "contentLoadFailed": "Data game gagal dimuat.",
+  "savedRunDiscarded": "Ronde terakhir tidak bisa dilanjutkan karena datanya rusak. Bintang dan level yang sudah terbuka tetap aman.",
+  "contentLoadFailed": "Data game tidak bisa dimuat. Tutup lalu buka lagi game ini.",
   "loadingLabel": "Memuat",
   "backToMenuTooltip": "Kembali ke menu",
   "levelLabel": "Level {number}",
-  "@levelLabel": {"placeholders": {"number": {"type": "int"}}},
+  "@levelLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "levelSummary": "{days} hari sampai gajian. Gaji {salary}.",
-  "@levelSummary": {"placeholders": {"days": {"type": "int"}, "salary": {"type": "String"}}},
+  "@levelSummary": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      },
+      "salary": {
+        "type": "String"
+      }
+    }
+  },
   "startLevelButton": "Main sebagai {name}",
-  "@startLevelButton": {"placeholders": {"name": {"type": "String"}}},
+  "@startLevelButton": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "runStartFailed": "Level ini belum bisa dimainkan karena datanya belum lengkap.",
   "replaceRunTitle": "Mulai ronde baru?",
   "replaceRunMessage": "Ronde yang sedang berjalan akan dihapus.",
   "replaceRunConfirm": "Mulai ronde baru",
   "cancelButton": "Batal",
   "dayHeader": "Hari {day}/{total} · {phase}",
-  "@dayHeader": {"placeholders": {"day": {"type": "int"}, "total": {"type": "int"}, "phase": {"type": "String"}}},
+  "@dayHeader": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "phase": {
+        "type": "String"
+      }
+    }
+  },
   "phaseMorning": "Pagi",
   "phaseMidday": "Siang",
   "phaseEvents": "Kejadian",
@@ -38,39 +69,103 @@
   "statEnergy": "Tenaga",
   "statMood": "Mental",
   "statRelationships": "Hubungan",
-  "statValue": "{label} {value}",
-  "@statValue": {"placeholders": {"label": {"type": "String"}, "value": {"type": "int"}}},
   "statChange": "{label} {change}",
-  "@statChange": {"placeholders": {"label": {"type": "String"}, "change": {"type": "String"}}},
-  "walletTitle": "Dompet",
-  "creditScoreLine": "Skor kredit {score} (1 lancar, {worst} macet)",
-  "@creditScoreLine": {"placeholders": {"score": {"type": "int"}, "worst": {"type": "int"}}},
+  "@statChange": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "change": {
+        "type": "String"
+      }
+    }
+  },
   "debtLine": "{lender}: {amount}, jatuh tempo hari {dueDay}",
-  "@debtLine": {"placeholders": {"lender": {"type": "String"}, "amount": {"type": "String"}, "dueDay": {"type": "int"}}},
-  "debtOverdueLine": "{lender}: {amount}, telat sejak hari {dueDay}",
-  "@debtOverdueLine": {"placeholders": {"lender": {"type": "String"}, "amount": {"type": "String"}, "dueDay": {"type": "int"}}},
+  "@debtLine": {
+    "placeholders": {
+      "lender": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "dueDay": {
+        "type": "int"
+      }
+    }
+  },
   "startWorkButton": "Berangkat kerja",
   "finishWorkButton": "Selesai jam kerja",
   "goHomeButton": "Pulang ke kos",
   "sleepButton": "Tidur",
-  "lastChoiceTitle": "Akibat pilihanmu",
   "loanReceived": "Pinjaman {lender} cair {amount}",
-  "@loanReceived": {"placeholders": {"lender": {"type": "String"}, "amount": {"type": "String"}}},
+  "@loanReceived": {
+    "placeholders": {
+      "lender": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "nightSummaryTitle": "Ringkasan hari {day}",
-  "@nightSummaryTitle": {"placeholders": {"day": {"type": "int"}}},
+  "@nightSummaryTitle": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "summarySalary": "Gaji masuk",
   "summaryLoan": "Pinjaman {lender} cair",
-  "@summaryLoan": {"placeholders": {"lender": {"type": "String"}}},
+  "@summaryLoan": {
+    "placeholders": {
+      "lender": {
+        "type": "String"
+      }
+    }
+  },
   "summaryInterest": "Bunga {lender}",
-  "@summaryInterest": {"placeholders": {"lender": {"type": "String"}}},
+  "@summaryInterest": {
+    "placeholders": {
+      "lender": {
+        "type": "String"
+      }
+    }
+  },
   "summaryLateFee": "Denda {lender}",
-  "@summaryLateFee": {"placeholders": {"lender": {"type": "String"}}},
+  "@summaryLateFee": {
+    "placeholders": {
+      "lender": {
+        "type": "String"
+      }
+    }
+  },
   "summaryRepaid": "Bayar utang {lender}",
-  "@summaryRepaid": {"placeholders": {"lender": {"type": "String"}}},
+  "@summaryRepaid": {
+    "placeholders": {
+      "lender": {
+        "type": "String"
+      }
+    }
+  },
   "summaryMissed": "Telat bayar {lender}",
-  "@summaryMissed": {"placeholders": {"lender": {"type": "String"}}},
+  "@summaryMissed": {
+    "placeholders": {
+      "lender": {
+        "type": "String"
+      }
+    }
+  },
   "summaryCreditScore": "Skor kredit sekarang {score}",
-  "@summaryCreditScore": {"placeholders": {"score": {"type": "int"}}},
+  "@summaryCreditScore": {
+    "placeholders": {
+      "score": {
+        "type": "int"
+      }
+    }
+  },
   "summaryNoMoneyChange": "Tidak ada uang keluar atau masuk hari ini.",
   "summaryRemaining": "Sisa uang",
   "dueTomorrowTitle": "Jatuh tempo besok",
@@ -80,23 +175,54 @@
   "exitToMenuConfirm": "Keluar ke menu",
   "stayButton": "Tetap main",
   "endingStars": "{stars} dari {max} bintang",
-  "@endingStars": {"placeholders": {"stars": {"type": "int"}, "max": {"type": "int"}}},
+  "@endingStars": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "remainingMoneyLabel": "Sisa uang",
   "remainingDebtLabel": "Sisa utang",
   "interestAndFeesLabel": "Bunga dan denda",
   "gamblingLossLabel": "Hilang di judi",
   "scamLossLabel": "Hilang di investasi bodong",
   "viewReportButton": "Lihat rapor",
-  "hideReportButton": "Tutup rapor",
-  "playAgainButton": "Main lagi",
   "menuButton": "Ke menu",
   "reportTitle": "Rapor",
   "reportSpendingTitle": "Pengeluaran per kategori",
   "reportKeyDecisionsTitle": "Keputusan paling berpengaruh",
   "keyDecisionChosen": "Hari {day}, kamu memilih \"{choice}\".",
-  "@keyDecisionChosen": {"placeholders": {"day": {"type": "int"}, "choice": {"type": "String"}}},
+  "@keyDecisionChosen": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "choice": {
+        "type": "String"
+      }
+    }
+  },
   "keyDecisionAlternative": "Kalau waktu itu kamu memilih \"{choice}\", hasilnya kira-kira: {ending}, sisa uang {money}, sisa utang {debt}.",
-  "@keyDecisionAlternative": {"placeholders": {"choice": {"type": "String"}, "ending": {"type": "String"}, "money": {"type": "String"}, "debt": {"type": "String"}}},
+  "@keyDecisionAlternative": {
+    "placeholders": {
+      "choice": {
+        "type": "String"
+      },
+      "ending": {
+        "type": "String"
+      },
+      "money": {
+        "type": "String"
+      },
+      "debt": {
+        "type": "String"
+      }
+    }
+  },
   "reportNoKeyDecisions": "Tidak ada pilihan yang mengubah hasil akhir.",
   "reportDisclaimer": "Angka di prototipe ini fiksi. Game ini bukan saran keuangan.",
   "reportCalculating": "Menghitung rapor",
@@ -114,13 +240,49 @@
   "categoryInvestmentScam": "Investasi bodong",
   "categoryOther": "Lainnya",
   "lockedButtonSemantics": "{label}, belum bisa dipakai",
-  "@lockedButtonSemantics": {"placeholders": {"label": {"type": "String"}}},
+  "@lockedButtonSemantics": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
   "statOutOf": "{label} {value} dari {max}",
-  "@statOutOf": {"placeholders": {"label": {"type": "String"}, "value": {"type": "int"}, "max": {"type": "int"}}},
+  "@statOutOf": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
   "starsOutOf": "{count} dari {total} bintang",
-  "@starsOutOf": {"placeholders": {"count": {"type": "int"}, "total": {"type": "int"}}},
+  "@starsOutOf": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "appWithBadge": "{label}, {count} baru",
-  "@appWithBadge": {"placeholders": {"label": {"type": "String"}, "count": {"type": "int"}}},
+  "@appWithBadge": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "adLabel": "Iklan",
   "overdueTag": "Terlambat",
   "appChat": "Chat",
@@ -128,11 +290,32 @@
   "appNotifications": "Notifikasi",
   "appCalendar": "Kalender",
   "levelNodeLocked": "Level {number}, terkunci",
-  "@levelNodeLocked": {"placeholders": {"number": {"type": "int"}}},
+  "@levelNodeLocked": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
   "levelNodeCompleted": "Level {number}, {stars} bintang",
-  "@levelNodeCompleted": {"placeholders": {"number": {"type": "int"}, "stars": {"type": "int"}}},
+  "@levelNodeCompleted": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "stars": {
+        "type": "int"
+      }
+    }
+  },
   "dueOnDay": "Jatuh tempo hari {day}",
-  "@dueOnDay": {"placeholders": {"day": {"type": "int"}}},
+  "@dueOnDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "debugStyleSheetNotice": "Lembar gaya ini belum disetujui. Ikon bertanda garis putus-putus masih menyusul.",
   "debugScenesSection": "Adegan",
   "debugComponentsSection": "Komponen",
@@ -157,7 +340,13 @@
   "debugSampleFastLender": "Cair Kilat",
   "debugSamplePayLater": "NantiAja",
   "debugSampleInterest": "Bunga {amount} per hari",
-  "@debugSampleInterest": {"placeholders": {"amount": {"type": "String"}}},
+  "@debugSampleInterest": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "debugSampleCreditLabel": "2: Dalam perhatian",
   "debugSamplePhoneContent": "Isi aplikasi yang dipilih tampil di sini.",
   "debugOpenDialogButton": "Buka dialog",
@@ -165,5 +354,299 @@
   "debugSampleSheetText": "Bottom sheet memakai warna sheet dan pegangan di atas.",
   "debugReplayStarsButton": "Putar ulang bintang",
   "debugMoneySemantics": "Uang {amount}",
-  "@debugMoneySemantics": {"placeholders": {"amount": {"type": "String"}}}
+  "@debugMoneySemantics": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "retryButton": "Coba lagi",
+  "preparingMonth": "Menyiapkan bulan baru...",
+  "backButton": "Kembali",
+  "closeButton": "Tutup",
+  "moneyCounterSemantics": "Uang {amount}",
+  "@moneyCounterSemantics": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "corruptSaveTitle": "Ronde rusak",
+  "startNewRoundButton": "Mulai ronde baru",
+  "totalStarsCounter": "{count}/{total}",
+  "@totalStarsCounter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "locationLevelLabel": "Level {number}, {location}",
+  "@locationLevelLabel": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "levelNodeOpen": "Level {number}, {location}, terbuka",
+  "@levelNodeOpen": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "bestStarsLabel": "Bintang terbaik",
+  "lockedLevelTitle": "Masih terkunci",
+  "lockedLevelMessage": "Selesaikan level {level} sampai hari {requiredDay} untuk membuka.",
+  "@lockedLevelMessage": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      },
+      "requiredDay": {
+        "type": "int"
+      }
+    }
+  },
+  "levelInPreparationTitle": "Sedang disiapkan",
+  "levelInPreparationMessage": "Level ini sedang disiapkan. Tunggu pembaruan berikutnya.",
+  "statusPanelSemantics": "Status {name}",
+  "@statusPanelSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "chatEmpty": "Belum ada pesan hari ini.",
+  "walletBalanceLabel": "Saldo",
+  "walletTodayTitle": "Transaksi hari ini",
+  "walletDebtsTitle": "Utang",
+  "walletNoDebt": "Belum ada utang. Pertahankan.",
+  "creditScoreLabel": "Skor kredit",
+  "debtInterestSoFar": "Bunga dan denda {amount}",
+  "@debtInterestSoFar": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsEmpty": "Belum ada notifikasi hari ini.",
+  "billDueToday": "Tagihan {lender} {amount} jatuh tempo hari ini.",
+  "@billDueToday": {
+    "placeholders": {
+      "lender": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billDueTomorrow": "Tagihan {lender} {amount} jatuh tempo besok.",
+  "@billDueTomorrow": {
+    "placeholders": {
+      "lender": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "billOverdue": "Tagihan {lender} {amount} telat sejak hari {dueDay}.",
+  "@billOverdue": {
+    "placeholders": {
+      "lender": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "dueDay": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarTitle": "Hari {day} dari {total}",
+  "@calendarTitle": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarToday": "Hari ini",
+  "calendarDue": "Jatuh tempo",
+  "calendarPayday": "Gajian berikutnya setelah hari {total}.",
+  "@calendarPayday": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDaySemantics": "Hari {day}",
+  "@calendarDaySemantics": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDayTodaySemantics": "Hari {day}, hari ini",
+  "@calendarDayTodaySemantics": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "calendarDayDueSemantics": "Hari {day}, ada tagihan jatuh tempo",
+  "@calendarDayDueSemantics": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "eventFromCharacter": "Dari {name}",
+  "@eventFromCharacter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "endingLevelLine": "Level {number}, {location}",
+  "@endingLevelLine": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "retryLevelButton": "Ulangi",
+  "backToMapButton": "Kembali ke peta",
+  "reportTotalsTitle": "Uang yang hilang",
+  "reportCategoryBar": "{category} {amount}",
+  "@reportCategoryBar": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportNoSpending": "Belum ada pengeluaran yang tercatat.",
+  "sourcesIntro": "Setiap angka di game ini punya acuan. Angka yang belum punya data resmi ditandai fiksi.",
+  "sourcesCityNote": "Kota Sentosa adalah kota fiktif. Semua tokoh, tempat, dan merek di game ini juga fiktif.",
+  "sourceFictionTag": "Fiksi",
+  "sourcePublisherYear": "{publisher}, {year}",
+  "@sourcePublisherYear": {
+    "placeholders": {
+      "publisher": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceUsedFor": "Dipakai untuk: {items}",
+  "@sourceUsedFor": {
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceUseSalary": "gaji level {number}",
+  "@sourceUseSalary": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "sourceUseInterest": "bunga {lender}",
+  "@sourceUseInterest": {
+    "placeholders": {
+      "lender": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceUseLateFee": "denda {lender}",
+  "@sourceUseLateFee": {
+    "placeholders": {
+      "lender": {
+        "type": "String"
+      }
+    }
+  },
+  "helpIntro": "Kalau kamu atau orang dekatmu sedang terjerat utang pinjol atau judi online, kamu tidak sendirian. Ada lembaga resmi yang bisa dihubungi.",
+  "helpContactsPending": "Daftar kontak resmi sedang diperiksa dan akan ditambahkan sebelum game dirilis.",
+  "helpContactPending": "Kontak resmi sedang diperiksa.",
+  "helpLastChecked": "Terakhir diperiksa {date}",
+  "@helpLastChecked": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTextSize": "Ukuran teks",
+  "textSizeSmall": "Kecil",
+  "textSizeNormal": "Normal",
+  "textSizeLarge": "Besar",
+  "settingsSound": "Suara",
+  "settingsSoundPending": "Efek suara belum tersedia di versi ini.",
+  "settingsVibration": "Getar",
+  "settingsResetTitle": "Reset progres",
+  "settingsResetDescription": "Menghapus bintang, level yang terbuka, dan ronde yang sedang berjalan.",
+  "resetProgressConfirmMessage": "Semua bintang, level yang terbuka, dan ronde yang sedang berjalan akan dihapus. Ini tidak bisa dibatalkan.",
+  "resetProgressConfirmButton": "Hapus progres",
+  "resetProgressDone": "Progres sudah dihapus.",
+  "aboutVersion": "Versi {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutDescription": "Sampai Gajian adalah game simulasi tentang bertahan sampai gajian berikutnya, sambil menghadapi godaan pinjol, judi online, paylater, dan investasi bodong.",
+  "aboutDisclaimer": "Game ini simulasi, bukan saran keuangan.",
+  "aboutPrivacy": "Game ini berjalan tanpa internet, tanpa akun, tanpa iklan, dan tanpa analitik. Progresmu hanya tersimpan di perangkat ini.",
+  "levelNodePreparing": "Level {number}, sedang disiapkan",
+  "@levelNodePreparing": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  }
 }

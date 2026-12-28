@@ -10,15 +10,20 @@ import '../engine/run_report.dart';
 import '../engine/run_report_builder.dart';
 import '../platform/content_assets.dart';
 import '../platform/shared_preferences_store.dart';
+import '../save/json_document_store.dart';
 import '../save/key_value_store.dart';
 import '../save/save_repository.dart';
 import 'loaded_content.dart';
+import 'player_progress.dart';
+import 'progress_controller.dart';
 import 'run_session.dart';
 import 'run_session_controller.dart';
 
 typedef SeedSource = int Function();
 
 const _seedRange = 0x100000000;
+const progressKey = 'progress_v1';
+const currentProgressSchemaVersion = 1;
 
 final assetBundleProvider = Provider<AssetBundle>((ref) => rootBundle);
 
@@ -39,6 +44,20 @@ final keyValueStoreProvider = Provider<KeyValueStore>((ref) => SharedPreferences
 
 final saveRepositoryProvider = Provider<SaveRepository>(
   (ref) => SaveRepository(ref.watch(keyValueStoreProvider)),
+);
+
+final progressStoreProvider = Provider<JsonDocumentStore<PlayerProgress>>(
+  (ref) => JsonDocumentStore(
+    store: ref.watch(keyValueStoreProvider),
+    key: progressKey,
+    schemaVersion: currentProgressSchemaVersion,
+    fromJson: PlayerProgress.fromJson,
+    toJson: (progress) => progress.toJson(),
+  ),
+);
+
+final progressProvider = AsyncNotifierProvider<ProgressController, PlayerProgress>(
+  ProgressController.new,
 );
 
 final seedSourceProvider = Provider<SeedSource>((ref) {
