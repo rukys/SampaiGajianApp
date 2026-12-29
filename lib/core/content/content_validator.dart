@@ -265,6 +265,11 @@ class _ContentValidator {
         _validatePlayerText(summary, location);
       }
       _validateIllustration(level.portrait, location);
+      if (level.expressions case final expressions?) {
+        _validateIllustration(expressions.happy, location);
+        _validateIllustration(expressions.stressed, location);
+        _validateIllustration(expressions.sick, location);
+      }
       _validateLevelReferences(level, location);
       _validateStartingStats(level, location);
       for (final phase in DayPhase.values) {

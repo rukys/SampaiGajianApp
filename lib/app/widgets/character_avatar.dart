@@ -13,6 +13,10 @@ class CharacterAvatar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.gameColors;
+    final picture = GameSvg(
+      assetPath: SvgAssets.illustration(portrait),
+      size: Size.square(diameter),
+    );
     return ExcludeSemantics(
       child: Container(
         width: diameter,
@@ -23,7 +27,13 @@ class CharacterAvatar extends StatelessWidget {
           border: Border.all(color: colors.ink, width: context.gameShapes.outlineThin),
         ),
         child: ClipOval(
-          child: GameSvg(assetPath: SvgAssets.illustration(portrait), size: Size.square(diameter)),
+          child: SvgAssets.isFullBody(portrait)
+              ? Transform.scale(
+                  scale: context.gameSizes.avatarFaceScale,
+                  alignment: Alignment.topCenter,
+                  child: picture,
+                )
+              : picture,
         ),
       ),
     );

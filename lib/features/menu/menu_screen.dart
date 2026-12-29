@@ -15,6 +15,7 @@ import '../../app/widgets/game_svg.dart';
 import '../../app/widgets/ribbon_banner.dart';
 import '../../core/session/session_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'city_panorama.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
@@ -47,6 +48,7 @@ class _MenuViewState extends ConsumerState<_MenuView> {
     final iconSize = Size.square(context.gameSizes.appIcon);
     return GameScreenFrame(
       scene: GameScene.day,
+      backdrop: const CityPanorama(),
       header: Padding(
         padding: EdgeInsets.only(top: spacing.small),
         child: Row(

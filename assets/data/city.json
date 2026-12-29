@@ -23,10 +23,11 @@
   "characters": [
     {"id": "pak_hendra", "name": "Pak Hendra", "portrait": "supporting/pak_hendra"},
     {"id": "bayu", "name": "Bayu", "portrait": "supporting/bayu"},
-    {"id": "bu_ratmi", "name": "Bu Ratmi"},
-    {"id": "mbak_tari", "name": "Mbak Tari"},
-    {"id": "ibu", "name": "Ibu"},
-    {"id": "bapak", "name": "Bapak"},
-    {"id": "wulan", "name": "Wulan"}
+    {"id": "bu_ratmi", "name": "Bu Ratmi", "portrait": "supporting/bu_ratmi"},
+    {"id": "mbak_tari", "name": "Mbak Tari", "portrait": "supporting/mbak_tari"},
+    {"id": "ibu", "name": "Ibu", "portrait": "supporting/ibu"},
+    {"id": "bapak", "name": "Bapak", "portrait": "supporting/bapak"},
+    {"id": "wulan", "name": "Wulan", "portrait": "supporting/wulan"},
+    {"id": "kinan", "name": "Kinan", "portrait": "supporting/kinan"}
   ]
 }

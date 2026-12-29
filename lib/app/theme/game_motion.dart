@@ -17,4 +17,6 @@ abstract final class GameMotion {
   static const starAppear = Duration(milliseconds: 250);
   static const starGap = Duration(milliseconds: 150);
   static const starAppearCurve = Curves.easeOutBack;
+  static const angkotPass = Duration(milliseconds: 2400);
+  static const angkotPassCurve = Curves.easeInOut;
 }

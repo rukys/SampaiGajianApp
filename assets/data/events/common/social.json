@@ -6,6 +6,7 @@
       "category": "social",
       "phase": "events",
       "weight": 2,
+      "illustration": "events/cafe_hangout",
       "npc_id": "bayu",
       "conditions": {"max_occurrences": 3},
       "text": "Bayu mengajak nongkrong di kafe baru dekat terminal angkot. Sekali duduk biasanya habis Rp60.000.",
@@ -27,6 +28,7 @@
       "category": "social",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/coworker_gift",
       "conditions": {"max_occurrences": 1},
       "text": "Ada patungan kado untuk teman kerja yang baru melahirkan, Rp50.000 per orang.",
       "choices": [
@@ -44,6 +46,7 @@
       "category": "social",
       "phase": "events",
       "weight": 2,
+      "illustration": "events/wedding_invitation",
       "conditions": {"max_occurrences": 1},
       "text": "Undangan nikah teman lama datang. Acaranya hari Minggu ini.",
       "choices": [
@@ -61,6 +64,7 @@
       "category": "family",
       "phase": "events",
       "weight": 2,
+      "illustration": "events/sibling_loan",
       "npc_id": "mbak_tari",
       "conditions": {"min_money_rupiah": 250000, "max_occurrences": 1},
       "text": "Mbak Tari mau pinjam Rp200.000. Katanya minggu depan dikembalikan.",
@@ -83,6 +87,7 @@
       "category": "family",
       "phase": "events",
       "weight": 0,
+      "illustration": "events/sibling_loan",
       "follow_up_only": true,
       "npc_id": "mbak_tari",
       "text": "Mbak Tari mengirim Rp150.000. Sisanya minta waktu sampai bulan depan.",
@@ -103,6 +108,7 @@
       "category": "social",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/birthday_treat",
       "conditions": {"min_day": 4, "max_occurrences": 1},
       "text": "Hari ini ulang tahunmu. Teman-teman bercanda minta ditraktir.",
       "choices": [
@@ -123,6 +129,7 @@
       "category": "social",
       "phase": "events",
       "weight": 2,
+      "illustration": "events/futsal_invite",
       "conditions": {"max_occurrences": 2},
       "text": "Grup tetangga kurang satu orang untuk main futsal nanti malam. Patungan lapangan Rp25.000.",
       "choices": [
@@ -140,6 +147,7 @@
       "category": "social",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/neighbor_moving",
       "conditions": {"max_occurrences": 1},
       "text": "Tetangga sebelah pindahan dan mengangkat lemari sendirian.",
       "choices": [
@@ -160,6 +168,7 @@
       "category": "social",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/neighborhood_dues",
       "conditions": {"max_occurrences": 2},
       "text": "Ketua RT menagih iuran kebersihan Rp20.000.",
       "choices": [
@@ -173,6 +182,7 @@
       "category": "social",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/friend_laid_off",
       "conditions": {"max_occurrences": 1},
       "text": "Teman dekatmu baru kena PHK dan ingin cerita malam ini.",
       "choices": [
@@ -193,6 +203,7 @@
       "category": "social",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/school_reunion",
       "conditions": {"max_occurrences": 1},
       "text": "Grup sekolah mengadakan reuni. Iurannya Rp150.000 per orang.",
       "choices": [
@@ -213,6 +224,7 @@
       "category": "family",
       "phase": "events",
       "weight": 2,
+      "illustration": "events/mother_roof_leak",
       "npc_id": "ibu",
       "conditions": {"max_occurrences": 1},
       "text": "Ibu menelepon. Atap rumah bocor dan tukang minta uang muka Rp150.000.",
@@ -231,6 +243,7 @@
       "category": "social",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/neighbor_donation",
       "conditions": {"max_occurrences": 1},
       "text": "Warga mengumpulkan uang untuk tetangga yang sedang dirawat di rumah sakit.",
       "choices": [
@@ -245,6 +258,7 @@
       "category": "social",
       "phase": "events",
       "weight": 2,
+      "illustration": "events/landlady_soup",
       "npc_id": "bu_ratmi",
       "conditions": {"max_occurrences": 2},
       "text": "Bu Ratmi memasak sayur asem kebanyakan dan mengetuk pintu kamarmu.",

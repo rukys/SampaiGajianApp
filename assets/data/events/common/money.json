@@ -6,6 +6,7 @@
       "category": "shopping",
       "phase": "events",
       "weight": 2,
+      "illustration": "events/shoe_flash_sale",
       "conditions": {"max_occurrences": 2},
       "text": "Notifikasi masuk: sepatu incaranmu diskon 50%, harganya Rp250.000, tinggal satu jam.",
       "choices": [
@@ -45,6 +46,7 @@
       "category": "shopping",
       "phase": "events",
       "weight": 2,
+      "illustration": "events/free_shipping_cart",
       "conditions": {"max_occurrences": 2},
       "text": "Belanja online kurang Rp55.000 lagi supaya gratis ongkir. Yang kamu butuhkan cuma sabun dan sampo Rp45.000.",
       "choices": [
@@ -62,6 +64,7 @@
       "category": "shopping",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/subscription_renewal",
       "conditions": {"max_occurrences": 1},
       "text": "Langganan film Rp55.000 akan diperpanjang otomatis besok.",
       "choices": [
@@ -75,6 +78,7 @@
       "category": "other",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/old_jacket_buyer",
       "conditions": {"max_occurrences": 1},
       "text": "Ada yang menawar jaket lamamu Rp80.000 di grup jual beli.",
       "choices": [
@@ -88,6 +92,7 @@
       "category": "other",
       "phase": "events",
       "weight": 4,
+      "illustration": "events/emergency_savings",
       "conditions": {
         "max_day": 14,
         "min_money_rupiah": 500000,
@@ -110,6 +115,7 @@
       "category": "other",
       "phase": "events",
       "weight": 10,
+      "illustration": "events/emergency_savings",
       "conditions": {
         "requires_flags": ["has_emergency_savings"],
         "max_money_rupiah": 250000,
@@ -131,6 +137,7 @@
       "category": "other",
       "phase": "events",
       "weight": 8,
+      "illustration": "events/emergency_savings",
       "conditions": {
         "requires_flags": ["has_emergency_savings"],
         "min_day": 25,
@@ -152,6 +159,7 @@
       "category": "social",
       "phase": "events",
       "weight": 4,
+      "illustration": "events/arisan_invite",
       "conditions": {"max_day": 8, "max_occurrences": 1},
       "text": "Ibu-ibu gang membuka arisan kecil: 4 orang, setor Rp100.000 tiap minggu.",
       "choices": [
@@ -169,6 +177,7 @@
       "category": "social",
       "phase": "events",
       "weight": 0,
+      "illustration": "events/arisan_invite",
       "follow_up_only": true,
       "text": "Arisan minggu kedua. Namamu belum keluar, dan waktunya setor Rp100.000 lagi.",
       "choices": [
@@ -189,6 +198,7 @@
       "category": "social",
       "phase": "events",
       "weight": 0,
+      "illustration": "events/arisan_invite",
       "follow_up_only": true,
       "text": "Namamu keluar di arisan minggu ini. Kamu menerima Rp400.000, dipotong setoran minggu ini Rp100.000.",
       "choices": [
@@ -210,6 +220,7 @@
       "category": "social",
       "phase": "events",
       "weight": 0,
+      "illustration": "events/arisan_invite",
       "follow_up_only": true,
       "text": "Minggu terakhir arisan. Giliranmu sudah lewat, tapi setoran terakhir Rp100.000 tetap ditunggu.",
       "choices": [
@@ -226,6 +237,7 @@
       "category": "other",
       "phase": "events",
       "weight": 10,
+      "illustration": "events/empty_wallet",
       "conditions": {"max_money_rupiah": 30000, "max_occurrences": 3},
       "text": "Saldo di rekening tidak cukup untuk besok.",
       "choices": [
@@ -243,6 +255,7 @@
       "category": "work",
       "phase": "events",
       "weight": 2,
+      "illustration": "events/weekend_side_job",
       "conditions": {"max_occurrences": 2},
       "text": "Toko online di dekat rumah butuh orang untuk mengepak barang akhir pekan. Bayarannya Rp90.000.",
       "choices": [

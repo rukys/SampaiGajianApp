@@ -46,8 +46,12 @@ flutter:
     - assets/data/events/level_3/
     - assets/svg/app_icons/
     - assets/svg/characters/
+    - assets/svg/endings/
     - assets/svg/events/
+    - assets/svg/landmarks/
     - assets/svg/level_icons/
+    - assets/svg/report_icons/
+    - assets/svg/scenery/
     - assets/svg/status_icons/
     - assets/svg/supporting/
 

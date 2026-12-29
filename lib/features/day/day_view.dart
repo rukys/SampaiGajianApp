@@ -24,6 +24,7 @@ import '../event_card/event_card_view.dart';
 import '../night_summary/night_summary_view.dart';
 import 'effect_strip.dart';
 import 'phone/day_phone.dart';
+import 'portrait_for_stats.dart';
 import 'stat_panel.dart';
 
 class DayView extends ConsumerWidget {
@@ -89,7 +90,7 @@ class DayView extends ConsumerWidget {
         StatPanel(
           stats: state.stats,
           characterName: level?.characterName ?? '',
-          portrait: level?.portrait,
+          portrait: level == null ? null : portraitForStats(level, state.stats),
         ),
         if (isNight && card == null) NightSummaryView(run: run, content: content),
         DayPhone(run: run, content: content),

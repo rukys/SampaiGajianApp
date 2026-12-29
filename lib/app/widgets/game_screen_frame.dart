@@ -12,6 +12,7 @@ class GameScreenFrame extends StatelessWidget {
     this.header,
     this.footer,
     this.overlay,
+    this.backdrop,
     this.isContentBlocked = false,
   });
 
@@ -20,6 +21,7 @@ class GameScreenFrame extends StatelessWidget {
   final List<Widget> children;
   final Widget? footer;
   final Widget? overlay;
+  final Widget? backdrop;
   final bool isContentBlocked;
 
   @override
@@ -29,45 +31,52 @@ class GameScreenFrame extends StatelessWidget {
       backgroundColor: context.gameColors.backgroundFor(scene),
       body: SceneBackground(
         scene: scene,
-        child: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(maxWidth: spacing.maxContentWidth),
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: spacing.screenEdgePhone),
-                child: Column(
-                  children: [
-                    ?header,
-                    Expanded(
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          ExcludeSemantics(
-                            excluding: isContentBlocked,
-                            child: ListView(
-                              padding: EdgeInsets.symmetric(vertical: spacing.medium),
-                              children: [
-                                for (final (index, child) in children.indexed) ...[
-                                  if (index > 0) SizedBox(height: spacing.gapBetweenCards),
-                                  child,
-                                ],
-                              ],
-                            ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (backdrop case final backdrop?)
+              Align(alignment: Alignment.bottomCenter, child: backdrop),
+            SafeArea(
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: spacing.maxContentWidth),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: spacing.screenEdgePhone),
+                    child: Column(
+                      children: [
+                        ?header,
+                        Expanded(
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              ExcludeSemantics(
+                                excluding: isContentBlocked,
+                                child: ListView(
+                                  padding: EdgeInsets.symmetric(vertical: spacing.medium),
+                                  children: [
+                                    for (final (index, child) in children.indexed) ...[
+                                      if (index > 0) SizedBox(height: spacing.gapBetweenCards),
+                                      child,
+                                    ],
+                                  ],
+                                ),
+                              ),
+                              ?overlay,
+                            ],
                           ),
-                          ?overlay,
-                        ],
-                      ),
+                        ),
+                        if (footer case final footer?)
+                          Padding(
+                            padding: EdgeInsets.only(bottom: spacing.medium),
+                            child: SizedBox(width: double.infinity, child: footer),
+                          ),
+                      ],
                     ),
-                    if (footer case final footer?)
-                      Padding(
-                        padding: EdgeInsets.only(bottom: spacing.medium),
-                        child: SizedBox(width: double.infinity, child: footer),
-                      ),
-                  ],
+                  ),
                 ),
               ),
             ),
-          ),
+          ],
         ),
       ),
     );

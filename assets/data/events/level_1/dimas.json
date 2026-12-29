@@ -6,6 +6,7 @@
       "category": "transport",
       "phase": "morning",
       "weight": 4,
+      "illustration": "events/commute",
       "text": "Jam tujuh pagi. Toko buka jam delapan, dan kamu masih di depan kos.",
       "choices": [
         {"label": "Pesan ojek online", "effects": {"money": -18000, "energy": 1}},
@@ -19,6 +20,7 @@
       "category": "work",
       "phase": "midday",
       "weight": 2,
+      "illustration": "events/overtime_offer",
       "npc_id": "pak_hendra",
       "conditions": {"max_occurrences": 5},
       "text": "Pak Hendra bertanya, ada yang mau lembur sampai jam sepuluh malam? Uang lemburnya Rp80.000.",
@@ -36,6 +38,7 @@
       "category": "work",
       "phase": "midday",
       "weight": 2,
+      "illustration": "events/angry_customer",
       "conditions": {"max_occurrences": 2},
       "text": "Pelanggan marah karena harga di rak beda dengan harga di kasir.",
       "choices": [
@@ -49,6 +52,7 @@
       "category": "work",
       "phase": "midday",
       "weight": 1,
+      "illustration": "events/cash_shortage",
       "conditions": {"max_occurrences": 1},
       "text": "Uang di laci kasirmu kurang Rp60.000 saat dihitung.",
       "choices": [
@@ -65,6 +69,7 @@
       "category": "work",
       "phase": "midday",
       "weight": 1,
+      "illustration": "events/stock_count_night",
       "conditions": {"max_occurrences": 2},
       "text": "Malam ini ada penghitungan stok. Yang ikut dapat tambahan Rp75.000.",
       "choices": [
@@ -78,6 +83,7 @@
       "category": "work",
       "phase": "midday",
       "weight": 1,
+      "illustration": "events/shift_swap",
       "conditions": {"max_occurrences": 2},
       "text": "Teman satu toko minta tukar sif karena anaknya sakit. Sifmu jadi lebih panjang.",
       "choices": [
@@ -91,6 +97,7 @@
       "category": "work",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/saturday_alone",
       "npc_id": "pak_hendra",
       "conditions": {"max_occurrences": 2},
       "text": "Pak Hendra minta kamu jaga toko di hari liburmu. Bayarannya Rp100.000.",
@@ -111,6 +118,7 @@
       "category": "shopping",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/staff_discount",
       "conditions": {"max_occurrences": 2},
       "text": "Karyawan dapat potongan harga khusus minggu ini. Kemeja yang kamu suka jadi Rp120.000.",
       "choices": [
@@ -124,6 +132,7 @@
       "category": "housing",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/shared_wifi",
       "conditions": {"max_day": 12, "max_occurrences": 1},
       "text": "Anak-anak kos mau patungan wifi, Rp40.000 per orang untuk sebulan.",
       "choices": [
@@ -137,6 +146,7 @@
       "category": "shopping",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/torn_uniform",
       "conditions": {"max_occurrences": 1},
       "text": "Lengan seragam tokomu sobek kena rak. Seragam pengganti dipotong Rp65.000.",
       "choices": [
@@ -151,6 +161,7 @@
       "category": "social",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/concert_ticket",
       "npc_id": "bayu",
       "conditions": {"max_occurrences": 1},
       "text": "Bayu dapat info tiket konser band kesukaanmu, Rp250.000 per orang.",
@@ -172,6 +183,7 @@
       "category": "housing",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/broken_fan",
       "conditions": {"max_occurrences": 1},
       "text": "Kipas angin di kamar kos mati total. Malam-malam ini panas sekali.",
       "choices": [
@@ -186,6 +198,7 @@
       "category": "other",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/free_evening_class",
       "conditions": {"max_occurrences": 1},
       "text": "Balai warga membuka kelas komputer gratis setiap sore selama seminggu.",
       "choices": [
@@ -199,6 +212,7 @@
       "category": "shopping",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/gym_promo",
       "conditions": {"max_occurrences": 1},
       "text": "Tempat kebugaran di seberang toko membuka promo Rp150.000 sebulan.",
       "choices": [
@@ -213,6 +227,7 @@
       "category": "social",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/beach_trip",
       "npc_id": "bayu",
       "conditions": {"max_occurrences": 1},
       "text": "Bayu mengajak ke pantai naik motor hari Minggu. Patungannya Rp110.000.",

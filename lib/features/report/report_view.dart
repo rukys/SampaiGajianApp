@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/assets/category_icons.dart';
 import '../../app/formatting/rupiah_format.dart';
 import '../../app/labels/game_labels.dart';
 import '../../app/theme/game_theme_context.dart';
@@ -43,6 +44,7 @@ class ReportView extends StatelessWidget {
           if (spending.isEmpty) Text(strings.reportNoSpending, style: typography.bodyMedium),
           for (final MapEntry(key: category, value: amount) in spending) ...[
             CategoryBar(
+              iconPath: categoryIconPath(category),
               label: strings.categoryLabel(category),
               amount: formatRupiah(amount),
               fraction: largestSpending == 0 ? 0 : amount / largestSpending,

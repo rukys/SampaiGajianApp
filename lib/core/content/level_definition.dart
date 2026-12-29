@@ -1,5 +1,6 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import 'character_expressions.dart';
 import 'content_ids.dart';
 import 'day_plan.dart';
 import 'fixed_expense.dart';
@@ -16,6 +17,7 @@ abstract class LevelDefinition with _$LevelDefinition {
     required String characterName,
     String? characterSummary,
     String? portrait,
+    CharacterExpressions? expressions,
     LevelId? unlockAfterLevelId,
     required int daysPerRun,
     required int? salaryRupiah,

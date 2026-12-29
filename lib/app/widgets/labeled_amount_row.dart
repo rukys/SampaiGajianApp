@@ -1,26 +1,38 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/game_theme_context.dart';
+import 'game_svg.dart';
 
 class LabeledAmountRow extends StatelessWidget {
-  const LabeledAmountRow({super.key, required this.label, required this.amount});
+  const LabeledAmountRow({super.key, required this.label, required this.amount, this.iconPath});
 
   final String label;
   final String amount;
+  final String? iconPath;
 
   @override
   Widget build(BuildContext context) {
     final typography = context.gameTypography;
+    final row = Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      spacing: context.gameSpacing.small,
+      children: [
+        Text(label, style: typography.bodyMedium),
+        Text(amount, style: typography.titleMedium, textAlign: TextAlign.end),
+      ],
+    );
+    final iconPath = this.iconPath;
     return Padding(
       padding: EdgeInsets.symmetric(vertical: context.gameSpacing.extraSmall),
-      child: Wrap(
-        alignment: WrapAlignment.spaceBetween,
-        spacing: context.gameSpacing.small,
-        children: [
-          Text(label, style: typography.bodyMedium),
-          Text(amount, style: typography.titleMedium, textAlign: TextAlign.end),
-        ],
-      ),
+      child: iconPath == null
+          ? row
+          : Row(
+              children: [
+                GameSvg(assetPath: iconPath, size: Size.square(context.gameSizes.statusIcon)),
+                SizedBox(width: context.gameSpacing.small),
+                Expanded(child: row),
+              ],
+            ),
     );
   }
 }

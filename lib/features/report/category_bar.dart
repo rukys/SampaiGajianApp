@@ -1,10 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/game_theme_context.dart';
+import '../../app/widgets/game_svg.dart';
 import '../../l10n/generated/app_localizations.dart';
 
 class CategoryBar extends StatelessWidget {
-  const CategoryBar({super.key, required this.label, required this.amount, required this.fraction});
+  const CategoryBar({
+    super.key,
+    required this.iconPath,
+    required this.label,
+    required this.amount,
+    required this.fraction,
+  });
+
+  final String iconPath;
 
   final String label;
   final String amount;
@@ -22,12 +31,20 @@ class CategoryBar extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Wrap(
-            alignment: WrapAlignment.spaceBetween,
-            spacing: context.gameSpacing.small,
+          Row(
             children: [
-              Text(label, style: typography.bodyMedium),
-              Text(amount, style: typography.labelMedium),
+              GameSvg(assetPath: iconPath, size: Size.square(context.gameSizes.statusIcon)),
+              SizedBox(width: context.gameSpacing.small),
+              Expanded(
+                child: Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  spacing: context.gameSpacing.small,
+                  children: [
+                    Text(label, style: typography.bodyMedium),
+                    Text(amount, style: typography.labelMedium),
+                  ],
+                ),
+              ),
             ],
           ),
           SizedBox(height: context.gameSpacing.extraSmall),

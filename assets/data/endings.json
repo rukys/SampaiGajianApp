@@ -10,6 +10,7 @@
       "type": "secure",
       "stars": 3,
       "title": "Aman Sampai Gajian",
+      "illustration": "endings/secure",
       "text": "Tiga puluh hari lewat. Masih ada uang di rekening, dan tidak ada tagihan yang menunggu besok.",
       "closing_line": "Bulan depan gajinya sama, tapi kamu mulai dari tempat yang lebih lega."
     },
@@ -17,6 +18,7 @@
       "type": "getting_by",
       "stars": 2,
       "title": "Pas-pasan",
+      "illustration": "endings/getting_by",
       "text": "Kamu sampai di hari gajian dengan sisa yang tipis. Sebagian gaji besok sudah ada tujuannya.",
       "closing_line": "Bertahan sebulan dengan ruang sesempit ini juga bukan hal kecil."
     },
@@ -24,6 +26,7 @@
       "type": "in_debt",
       "stars": 1,
       "title": "Terjerat Utang",
+      "illustration": "endings/in_debt",
       "text": "Gaji besok masuk, dan tagihan sudah antre lebih dulu. Bulan depan dimulai dari angka minus.",
       "closing_line": "Jumlah yang dipinjam terasa kecil. Yang tumbuh adalah bunga dan dendanya."
     },
@@ -31,6 +34,7 @@
       "type": "burnout",
       "stars": 0,
       "title": "Habis Tenaga",
+      "illustration": "endings/burnout",
       "text": "Pagi itu kamu duduk di tepi kasur dan tidak sanggup berangkat. Bulan ini berhenti di sini.",
       "closing_line": "Istirahat dan hal kecil yang menyenangkan juga butuh tempat di anggaran."
     },
@@ -38,6 +42,7 @@
       "type": "estranged_family",
       "stars": 0,
       "title": "Jauh dari Keluarga",
+      "illustration": "endings/estranged_family",
       "text": "Pesanmu makin jarang dibalas. Orang-orang terdekat berhenti bertanya kabar, dan kamu melewati sisa bulan sendirian.",
       "closing_line": "Uangnya mungkin cukup, tapi tidak ada yang bisa ditelepon malam ini."
     }

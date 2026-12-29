@@ -27,6 +27,14 @@ class GameSizes extends ThemeExtension<GameSizes> {
     required this.eventIllustrationAspect,
     required this.calendarCell,
     required this.categoryBarHeight,
+    required this.buntingHeight,
+    required this.avatarFaceScale,
+    required this.loadingIllustrationWidth,
+    required this.panoramaWidth,
+    required this.mapVehicle,
+    required this.mapLandmark,
+    required this.endingIllustrationAspect,
+    required this.endingIllustrationWidth,
   });
 
   static const standard = GameSizes(
@@ -54,6 +62,14 @@ class GameSizes extends ThemeExtension<GameSizes> {
     eventIllustrationAspect: 1.5,
     calendarCell: 40,
     categoryBarHeight: 12,
+    buntingHeight: 40,
+    avatarFaceScale: 1.9,
+    loadingIllustrationWidth: 240,
+    panoramaWidth: 420,
+    mapVehicle: 48,
+    mapLandmark: 64,
+    endingIllustrationAspect: 0.75,
+    endingIllustrationWidth: 180,
   );
 
   final double touchTarget;
@@ -80,6 +96,14 @@ class GameSizes extends ThemeExtension<GameSizes> {
   final double eventIllustrationAspect;
   final double calendarCell;
   final double categoryBarHeight;
+  final double buntingHeight;
+  final double avatarFaceScale;
+  final double loadingIllustrationWidth;
+  final double panoramaWidth;
+  final double mapVehicle;
+  final double mapLandmark;
+  final double endingIllustrationAspect;
+  final double endingIllustrationWidth;
 
   @override
   GameSizes copyWith({
@@ -107,6 +131,14 @@ class GameSizes extends ThemeExtension<GameSizes> {
     double? eventIllustrationAspect,
     double? calendarCell,
     double? categoryBarHeight,
+    double? buntingHeight,
+    double? avatarFaceScale,
+    double? loadingIllustrationWidth,
+    double? panoramaWidth,
+    double? mapVehicle,
+    double? mapLandmark,
+    double? endingIllustrationAspect,
+    double? endingIllustrationWidth,
   }) {
     return GameSizes(
       touchTarget: touchTarget ?? this.touchTarget,
@@ -133,6 +165,14 @@ class GameSizes extends ThemeExtension<GameSizes> {
       eventIllustrationAspect: eventIllustrationAspect ?? this.eventIllustrationAspect,
       calendarCell: calendarCell ?? this.calendarCell,
       categoryBarHeight: categoryBarHeight ?? this.categoryBarHeight,
+      buntingHeight: buntingHeight ?? this.buntingHeight,
+      avatarFaceScale: avatarFaceScale ?? this.avatarFaceScale,
+      loadingIllustrationWidth: loadingIllustrationWidth ?? this.loadingIllustrationWidth,
+      panoramaWidth: panoramaWidth ?? this.panoramaWidth,
+      mapVehicle: mapVehicle ?? this.mapVehicle,
+      mapLandmark: mapLandmark ?? this.mapLandmark,
+      endingIllustrationAspect: endingIllustrationAspect ?? this.endingIllustrationAspect,
+      endingIllustrationWidth: endingIllustrationWidth ?? this.endingIllustrationWidth,
     );
   }
 

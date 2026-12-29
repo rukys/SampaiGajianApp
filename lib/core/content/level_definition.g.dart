@@ -18,6 +18,7 @@ _LevelDefinition _$LevelDefinitionFromJson(Map<String, dynamic> json) => $checke
         'character_name',
         'character_summary',
         'portrait',
+        'expressions',
         'unlock_after_level_id',
         'days_per_run',
         'salary_rupiah',
@@ -36,6 +37,10 @@ _LevelDefinition _$LevelDefinitionFromJson(Map<String, dynamic> json) => $checke
       characterName: $checkedConvert('character_name', (v) => v as String),
       characterSummary: $checkedConvert('character_summary', (v) => v as String?),
       portrait: $checkedConvert('portrait', (v) => v as String?),
+      expressions: $checkedConvert(
+        'expressions',
+        (v) => v == null ? null : CharacterExpressions.fromJson(v as Map<String, dynamic>),
+      ),
       unlockAfterLevelId: $checkedConvert(
         'unlock_after_level_id',
         (v) => v == null ? null : LevelId.fromJson(v as String),
@@ -93,6 +98,7 @@ Map<String, dynamic> _$LevelDefinitionToJson(_LevelDefinition instance) => <Stri
   'character_name': instance.characterName,
   'character_summary': instance.characterSummary,
   'portrait': instance.portrait,
+  'expressions': instance.expressions?.toJson(),
   'unlock_after_level_id': instance.unlockAfterLevelId?.toJson(),
   'days_per_run': instance.daysPerRun,
   'salary_rupiah': instance.salaryRupiah,

@@ -1,11 +1,14 @@
+import '../../app/assets/category_icons.dart';
+import '../../app/assets/svg_assets.dart';
 import '../../app/formatting/rupiah_format.dart';
 import '../../core/content/content_bundle.dart';
+import '../../core/content/event_category.dart';
 import '../../core/content/fixed_expense.dart';
 import '../../core/engine/run_log_entry.dart';
 import '../../core/session/active_run.dart';
 import '../../l10n/generated/app_localizations.dart';
 
-typedef DaySummaryLine = ({String label, String amount});
+typedef DaySummaryLine = ({String label, String amount, String iconPath});
 
 List<DaySummaryLine> daySummaryLines({
   required ActiveRun run,
@@ -47,43 +50,52 @@ class _SummaryLineBuilder {
       SalaryReceived(:final amountRupiah) => (
         label: strings.summarySalary,
         amount: formatRupiahChange(amountRupiah),
+        iconPath: SvgAssets.money,
       ),
-      FixedExpensePaid(:final expenseId, :final amountRupiah) => (
+      FixedExpensePaid(:final expenseId, :final category, :final amountRupiah) => (
         label: _expenseLabels[expenseId] ?? expenseId,
         amount: formatRupiahChange(-amountRupiah),
+        iconPath: categoryIconPath(category),
       ),
       ChoiceMade() => _choiceLineOrNull(entry),
       LoanTaken(:final debtNumber, :final receivedRupiah) => (
         label: strings.summaryLoan(_lenderOf(debtNumber)),
         amount: formatRupiahChange(receivedRupiah),
+        iconPath: categoryIconPath(EventCategory.debt),
       ),
       InvestmentCollapsed(:final schemeId, :final lostRupiah) => (
         label: strings.summaryInvestmentLost(
           content.investmentSchemeOrNull(schemeId)?.name ?? schemeId.value,
         ),
         amount: formatRupiah(lostRupiah),
+        iconPath: categoryIconPath(EventCategory.investmentScam),
       ),
       InterestCharged(:final debtNumber, :final amountRupiah) => (
         label: strings.summaryInterest(_lenderOf(debtNumber)),
         amount: formatRupiah(amountRupiah),
+        iconPath: categoryIconPath(EventCategory.debt),
       ),
       LateFeeCharged(:final debtNumber, :final amountRupiah) => (
         label: strings.summaryLateFee(_lenderOf(debtNumber)),
         amount: formatRupiah(amountRupiah),
+        iconPath: categoryIconPath(EventCategory.debt),
       ),
       DebtRepaid(:final debtNumber, :final amountRupiah, :final remainingInstallments) => (
         label: remainingInstallments > 0
             ? strings.summaryInstallmentPaid(_lenderOf(debtNumber), remainingInstallments)
             : strings.summaryRepaid(_lenderOf(debtNumber)),
         amount: formatRupiahChange(-amountRupiah),
+        iconPath: categoryIconPath(EventCategory.debt),
       ),
       DebtPaymentMissed(:final debtNumber, :final amountDueRupiah) => (
         label: strings.summaryMissed(_lenderOf(debtNumber)),
         amount: formatRupiah(amountDueRupiah),
+        iconPath: categoryIconPath(EventCategory.debt),
       ),
       CreditScoreChanged(:final newScore) => (
         label: strings.summaryCreditScore(newScore),
         amount: '',
+        iconPath: categoryIconPath(EventCategory.debt),
       ),
     };
   }
@@ -94,6 +106,10 @@ class _SummaryLineBuilder {
     }
     final choices = content.eventCardOrNull(entry.eventId)?.choices ?? const [];
     final label = entry.choiceIndex < choices.length ? choices[entry.choiceIndex].label : '';
-    return (label: label, amount: formatRupiahChange(entry.moneyDeltaRupiah));
+    return (
+      label: label,
+      amount: formatRupiahChange(entry.moneyDeltaRupiah),
+      iconPath: categoryIconPath(entry.spendingCategory),
+    );
   }
 }

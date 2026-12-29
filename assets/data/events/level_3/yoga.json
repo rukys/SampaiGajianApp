@@ -6,6 +6,7 @@
       "category": "transport",
       "phase": "morning",
       "weight": 4,
+      "illustration": "events/courier_fuel",
       "text": "Paket hari ini sudah dimuat. Jarum bensin motormu hampir di garis merah.",
       "choices": [
         {"label": "Isi untuk seharian", "effects": {"money": -16000, "energy": -3}},
@@ -25,6 +26,7 @@
       "category": "food",
       "phase": "morning",
       "weight": 3,
+      "illustration": "events/family_groceries",
       "text": "Wulan menanyakan belanja dapur hari ini untuk kalian bertiga.",
       "choices": [
         {
@@ -41,6 +43,7 @@
       "category": "food",
       "phase": "morning",
       "weight": 1,
+      "illustration": "events/family_leftovers",
       "text": "Masih ada nasi dan sayur sisa kemarin. Cukup untuk sarapan, tapi belum untuk makan siang.",
       "choices": [
         {"label": "Tambah telur untuk siang", "effects": {"money": -15000, "energy": 4}},
@@ -56,6 +59,7 @@
       "category": "food",
       "phase": "midday",
       "weight": 3,
+      "illustration": "events/route_lunch",
       "text": "Sudah lewat jam makan siang dan masih ada belasan paket di tas.",
       "choices": [
         {"label": "Berhenti di warteg", "effects": {"money": -16000, "energy": 7}},
@@ -72,6 +76,7 @@
       "category": "work",
       "phase": "midday",
       "weight": 4,
+      "illustration": "events/delivery_bonus",
       "conditions": {"max_occurrences": 6},
       "text": "Kantor memberi bonus Rp75.000 kalau kamu mengantar 60 paket hari ini.",
       "choices": [
@@ -88,6 +93,7 @@
       "category": "transport",
       "phase": "midday",
       "weight": 2,
+      "illustration": "events/flat_tire",
       "conditions": {"max_occurrences": 2},
       "text": "Ban motormu bocor di tengah rute, dan sore masih ada paket.",
       "choices": [
@@ -102,6 +108,7 @@
       "category": "work",
       "phase": "midday",
       "weight": 2,
+      "illustration": "events/cash_on_delivery_refused",
       "conditions": {"max_occurrences": 2},
       "text": "Pelanggan menolak membayar paketnya, padahal barang sudah dibuka.",
       "choices": [
@@ -119,6 +126,7 @@
       "category": "work",
       "phase": "midday",
       "weight": 1,
+      "illustration": "events/heavy_rain_route",
       "conditions": {"max_occurrences": 2},
       "text": "Hujan deras turun saat paketmu masih separuh.",
       "choices": [
@@ -135,6 +143,7 @@
       "category": "family",
       "phase": "events",
       "weight": 5,
+      "illustration": "events/milk_runs_out",
       "npc_id": "wulan",
       "conditions": {"max_occurrences": 4},
       "text": "Susu dan popok Kinan tinggal untuk dua hari.",
@@ -156,6 +165,7 @@
       "category": "family",
       "phase": "events",
       "weight": 3,
+      "illustration": "events/kinan_fever",
       "npc_id": "wulan",
       "conditions": {"max_occurrences": 1},
       "text": "Badan Kinan panas sejak siang. Dia rewel dan tidak mau makan.",
@@ -181,6 +191,7 @@
       "category": "family",
       "phase": "night",
       "weight": 0,
+      "illustration": "events/kinan_fever_returns",
       "follow_up_only": true,
       "npc_id": "wulan",
       "text": "Tengah malam panas Kinan naik lagi. Klinik 24 jam meminta biaya Rp190.000.",
@@ -201,6 +212,7 @@
       "category": "family",
       "phase": "events",
       "weight": 3,
+      "illustration": "events/wulan_interview",
       "npc_id": "wulan",
       "conditions": {"max_day": 22, "max_occurrences": 1},
       "text": "Wulan dapat panggilan wawancara kerja. Dia butuh ongkos dan biaya cetak berkas.",
@@ -224,6 +236,7 @@
       "category": "family",
       "phase": "events",
       "weight": 0,
+      "illustration": "events/wulan_interview",
       "follow_up_only": true,
       "npc_id": "wulan",
       "text": "Kabar dari wawancara Wulan: belum diterima, tapi berkasnya disimpan untuk lowongan berikutnya.",
@@ -244,6 +257,7 @@
       "category": "family",
       "phase": "night",
       "weight": 3,
+      "illustration": "events/bedtime_story",
       "conditions": {"max_occurrences": 6},
       "text": "Kinan membawa buku gambarnya dan minta dibacakan cerita.",
       "choices": [
@@ -263,6 +277,7 @@
       "category": "housing",
       "phase": "events",
       "weight": 2,
+      "illustration": "events/rented_house_leak",
       "conditions": {"max_occurrences": 1},
       "text": "Atap kontrakan bocor tepat di atas kasur.",
       "choices": [
@@ -286,6 +301,7 @@
       "category": "transport",
       "phase": "events",
       "weight": 4,
+      "illustration": "events/motorbike_service",
       "conditions": {"max_day": 20, "max_occurrences": 1},
       "text": "Rem motormu mulai bunyi dan oli sudah waktunya diganti. Biayanya Rp85.000.",
       "choices": [
@@ -303,6 +319,7 @@
       "category": "transport",
       "phase": "midday",
       "weight": 0,
+      "illustration": "events/motorbike_breakdown",
       "follow_up_only": true,
       "text": "Motormu mogok di tengah rute. Bengkel menyebut biaya Rp230.000.",
       "choices": [
@@ -319,6 +336,7 @@
       "category": "work",
       "phase": "events",
       "weight": 3,
+      "illustration": "events/evening_delivery",
       "conditions": {"max_occurrences": 4},
       "text": "Gudang butuh kurir tambahan sampai jam sembilan malam. Bayarannya Rp70.000.",
       "choices": [

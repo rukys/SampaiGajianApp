@@ -23,6 +23,11 @@ import 'city_map_path.dart';
 import 'level_sheet.dart';
 import 'map_stop.dart';
 
+const _landmarks = <MapLandmarks>[
+  (upper: SvgAssets.factory, lower: SvgAssets.baksoCart),
+  (upper: SvgAssets.waterTower, lower: SvgAssets.market),
+];
+
 class LevelSelectScreen extends StatelessWidget {
   const LevelSelectScreen({super.key});
 
@@ -62,7 +67,12 @@ class _CityMapView extends ConsumerWidget {
       ),
       children: [
         for (final (index, stop) in stops.reversed.indexed) ...[
-          if (index > 0) CityMapPath(isLeftToRight: index.isEven),
+          if (index > 0)
+            CityMapPath(
+              isLeftToRight: index.isEven,
+              landmarks: _landmarks[index % _landmarks.length],
+              hasPassingAngkot: index == stops.length - 1,
+            ),
           _MapIsland(
             stop: stop,
             alignment: index.isEven ? Alignment.centerRight : Alignment.centerLeft,

@@ -6,6 +6,11 @@
       "character_name": "Dimas",
       "character_summary": "23 tahun, pramuniaga toko ritel, ngekos di Gang Melati. Belum punya tanggungan.",
       "portrait": "characters/dimas_neutral",
+      "expressions": {
+        "happy": "characters/dimas_happy",
+        "stressed": "characters/dimas_stressed",
+        "sick": "characters/dimas_sick"
+      },
       "days_per_run": 30,
       "salary_rupiah": 2796417,
       "salary_source_id": "umk_surakarta_2027",
@@ -40,6 +45,12 @@
       "number": 2,
       "character_name": "Sri",
       "character_summary": "26 tahun, operator jahit di pabrik garmen dengan kontrak yang hampir habis. Setiap bulan mengirim uang ke Ibu dan Bapak di kampung.",
+      "portrait": "characters/sri_neutral",
+      "expressions": {
+        "happy": "characters/sri_happy",
+        "stressed": "characters/sri_stressed",
+        "sick": "characters/sri_sick"
+      },
       "unlock_after_level_id": "level_1",
       "days_per_run": 30,
       "salary_rupiah": 2796417,
@@ -82,6 +93,12 @@
       "number": 3,
       "character_name": "Yoga",
       "character_summary": "29 tahun, kurir ekspedisi, ngontrak di Gang Kenanga bersama Wulan dan Kinan yang berumur 3 tahun. Wulan baru kena PHK dan sedang mencari kerja.",
+      "portrait": "characters/yoga_neutral",
+      "expressions": {
+        "happy": "characters/yoga_happy",
+        "stressed": "characters/yoga_stressed",
+        "sick": "characters/yoga_sick"
+      },
       "unlock_after_level_id": "level_2",
       "days_per_run": 30,
       "salary_rupiah": 2796417,

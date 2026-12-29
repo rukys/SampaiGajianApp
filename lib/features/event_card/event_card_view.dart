@@ -1,13 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/assets/svg_assets.dart';
 import '../../app/labels/game_labels.dart';
 import '../../app/theme/game_theme_context.dart';
 import '../../app/widgets/card_tag.dart';
 import '../../app/widgets/character_avatar.dart';
 import '../../app/widgets/chunky_button.dart';
+import '../../app/widgets/framed_illustration.dart';
 import '../../app/widgets/game_card.dart';
-import '../../app/widgets/game_svg.dart';
 import '../../app/widgets/ribbon_banner.dart';
 import '../../app/widgets/temptation_ad.dart';
 import '../../core/content/content_bundle.dart';
@@ -103,7 +102,10 @@ class _EventCardBody extends StatelessWidget {
           SizedBox(height: spacing.small),
         ],
         if (illustration != null) ...[
-          _IllustrationFrame(assetPath: SvgAssets.illustration(illustration)),
+          FramedIllustration(
+            illustration: illustration,
+            aspectRatio: context.gameSizes.eventIllustrationAspect,
+          ),
           SizedBox(height: spacing.mediumSmall),
         ],
         Text(card.text, style: typography.bodyLarge),
@@ -146,41 +148,6 @@ class _CharacterLine extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-}
-
-class _IllustrationFrame extends StatelessWidget {
-  const _IllustrationFrame({required this.assetPath});
-
-  final String assetPath;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = context.gameColors;
-    final shapes = context.gameShapes;
-    final innerRadius = BorderRadius.circular(shapes.radiusMedium - shapes.outlineThick);
-    return ExcludeSemantics(
-      child: AspectRatio(
-        aspectRatio: context.gameSizes.eventIllustrationAspect,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            color: colors.sheet,
-            borderRadius: BorderRadius.circular(shapes.radiusMedium),
-            border: Border.all(color: colors.ink, width: shapes.outlineThick),
-          ),
-          child: Padding(
-            padding: EdgeInsets.all(shapes.outlineThick),
-            child: ClipRRect(
-              borderRadius: innerRadius,
-              child: LayoutBuilder(
-                builder: (context, constraints) =>
-                    GameSvg(assetPath: assetPath, size: constraints.biggest),
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }

@@ -37,7 +37,7 @@ class NightSummaryView extends StatelessWidget {
           SizedBox(height: spacing.small),
           if (lines.isEmpty) Text(strings.summaryNoMoneyChange, style: typography.bodyMedium),
           for (final line in lines) ...[
-            LabeledAmountRow(label: line.label, amount: line.amount),
+            LabeledAmountRow(label: line.label, amount: line.amount, iconPath: line.iconPath),
             const DashedDivider(),
           ],
           LabeledAmountRow(

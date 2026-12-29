@@ -6,6 +6,7 @@
       "category": "transport",
       "phase": "morning",
       "weight": 1,
+      "illustration": "events/rainy_morning",
       "conditions": {"max_occurrences": 3},
       "text": "Hujan deras sejak subuh. Jam masuk kerja tidak ikut mundur.",
       "choices": [
@@ -26,6 +27,7 @@
       "category": "transport",
       "phase": "morning",
       "weight": 1,
+      "illustration": "events/flooded_street",
       "conditions": {"min_day": 5, "max_occurrences": 2},
       "text": "Jalan di depan gang tergenang setinggi betis.",
       "choices": [
@@ -39,6 +41,7 @@
       "category": "health",
       "phase": "events",
       "weight": 2,
+      "illustration": "events/mild_flu",
       "conditions": {"max_occurrences": 2},
       "text": "Hidung mampet dan badan pegal sejak bangun tidur.",
       "choices": [
@@ -56,6 +59,7 @@
       "category": "health",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/toothache",
       "conditions": {"max_day": 20, "max_occurrences": 1},
       "text": "Gigi gerahammu ngilu setiap kali minum dingin. Tambal di puskesmas Rp60.000.",
       "choices": [
@@ -78,6 +82,7 @@
       "category": "health",
       "phase": "events",
       "weight": 0,
+      "illustration": "events/toothache",
       "follow_up_only": true,
       "text": "Gigimu bengkak dan kamu susah makan. Dokter gigi menyebut biaya Rp200.000.",
       "choices": [
@@ -91,6 +96,7 @@
       "category": "health",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/free_health_check",
       "conditions": {"max_occurrences": 1},
       "text": "Puskesmas membuka cek kesehatan gratis sampai siang. Antreannya panjang.",
       "choices": [
@@ -104,6 +110,7 @@
       "category": "other",
       "phase": "events",
       "weight": 2,
+      "illustration": "events/afternoon_walk",
       "conditions": {"max_occurrences": 3},
       "text": "Sore ini cerah. Lapangan dekat pasar ramai orang jalan-jalan.",
       "choices": [
@@ -124,6 +131,7 @@
       "category": "other",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/messy_room",
       "conditions": {"max_occurrences": 2},
       "text": "Kamar berantakan dan cucian menumpuk.",
       "choices": [
@@ -138,6 +146,7 @@
       "category": "social",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/community_cleanup",
       "conditions": {"max_occurrences": 1},
       "text": "Minggu pagi ada kerja bakti. Yang tidak datang diminta iuran Rp15.000.",
       "choices": [
@@ -155,6 +164,7 @@
       "category": "other",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/lost_wallet",
       "conditions": {"max_occurrences": 1},
       "text": "Dompetmu tidak ada di tas. Isinya Rp50.000, KTP, dan kartu ATM.",
       "choices": [
@@ -174,6 +184,7 @@
       "category": "other",
       "phase": "night",
       "weight": 2,
+      "illustration": "events/sleepless_worry",
       "conditions": {"max_mood": 50, "max_occurrences": 3},
       "text": "Kamu susah tidur karena menghitung sisa uang sampai akhir bulan.",
       "choices": [
@@ -188,6 +199,7 @@
       "category": "other",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/prize_phone_call",
       "conditions": {"min_money_rupiah": 250000, "max_occurrences": 1},
       "text": "Penelepon bilang kamu menang undian Rp10.000.000. Kamu diminta membacakan kode yang baru masuk ke HP.",
       "choices": [
@@ -201,6 +213,7 @@
       "category": "other",
       "phase": "events",
       "weight": 1,
+      "illustration": "events/wrong_transfer",
       "conditions": {"max_day": 24, "max_occurrences": 1},
       "text": "Ada Rp150.000 masuk ke rekeningmu dari nama yang tidak kamu kenal.",
       "choices": [
@@ -218,6 +231,7 @@
       "category": "other",
       "phase": "events",
       "weight": 0,
+      "illustration": "events/wrong_transfer",
       "follow_up_only": true,
       "text": "Pihak bank menghubungimu. Pengirim Rp150.000 itu salah nomor rekening dan minta uangnya kembali.",
       "choices": [

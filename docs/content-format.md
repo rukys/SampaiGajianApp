@@ -48,6 +48,11 @@ Angka yang tidak punya sumber resmi (pulsa, kiriman keluarga, bunga paylater dan
   "character_name": "...",
   "character_summary": "...",
   "portrait": "characters/dimas_neutral",
+  "expressions": {
+    "happy": "characters/dimas_happy",
+    "stressed": "characters/dimas_stressed",
+    "sick": "characters/dimas_sick"
+  },
   "unlock_after_level_id": null,
   "days_per_run": 30,
   "salary_rupiah": null,
@@ -68,7 +73,7 @@ Angka yang tidak punya sumber resmi (pulsa, kiriman keluarga, bunga paylater dan
 }
 ```
 
-`character_summary` dan `portrait` boleh tidak ada. Keduanya tampil di lembar level pada peta kota. `portrait` adalah jalur file di `assets/svg/` tanpa `.svg`, dan filenya wajib ada.
+`character_summary` dan `portrait` boleh tidak ada. Keduanya tampil di lembar level pada peta kota. `portrait` adalah jalur file di `assets/svg/` tanpa `.svg`, dan filenya wajib ada. `expressions` juga boleh tidak ada. Isinya potret pengganti saat status pemain sangat baik atau buruk.
 
 Urutan tarik kartu di setiap fase:
 
@@ -145,7 +150,7 @@ Satu kartu paling banyak muncul sekali dalam sehari.
 - Satu pilihan paling banyak punya satu dari `take_loan`, `place_bet`, dan `invest_in`.
 - `place_bet` dan `invest_in` mengambil uang sesuai `temptations.json`, jadi `effects.money` harus 0. Pilihannya terkunci jika uang tidak cukup, dan setiap kartu wajib punya pilihan tanpa keduanya.
 - Pilihan dengan `place_bet` wajib menaikkan `gambling_addiction` dan berkategori `gambling`. Pilihan dengan `invest_in` berkategori `investment_scam`.
-- `illustration` adalah path di dalam `assets/svg` tanpa `.svg`, misalnya `events/loan_offer`.
+- `illustration` adalah path di dalam `assets/svg` tanpa `.svg`, misalnya `events/loan_offer`. Setiap kartu di `assets/data/` wajib punya ilustrasi. Kartu dalam cerita yang sama boleh memakai gambar yang sama. Kartu untuk beberapa level tidak boleh menampilkan tokoh pemain.
 - Teks untuk pemain tidak boleh kosong, dan tidak boleh memuat em dash, emoji, atau nama dari `tool/banned_terms.txt`.
 
 ## `temptations.json`

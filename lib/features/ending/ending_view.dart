@@ -2,16 +2,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/assets/svg_assets.dart';
 import '../../app/formatting/rupiah_format.dart';
 import '../../app/route_paths.dart';
 import '../../app/theme/game_scene.dart';
 import '../../app/theme/game_theme_context.dart';
+import '../../app/widgets/bunting_flags.dart';
 import '../../app/widgets/chunky_button.dart';
 import '../../app/widgets/dashed_divider.dart';
+import '../../app/widgets/framed_illustration.dart';
 import '../../app/widgets/game_card.dart';
 import '../../app/widgets/game_screen_frame.dart';
-import '../../app/widgets/game_svg.dart';
 import '../../app/widgets/labeled_amount_row.dart';
 import '../../app/widgets/ribbon_banner.dart';
 import '../../app/widgets/star_row.dart';
@@ -67,7 +67,7 @@ class EndingView extends ConsumerWidget {
         ],
       ),
       children: [
-        SizedBox(height: spacing.medium),
+        if (isCelebrated) const BuntingFlags() else SizedBox(height: spacing.medium),
         Center(
           child: RibbonBanner(
             text: definition?.title ?? '',
@@ -93,9 +93,12 @@ class EndingView extends ConsumerWidget {
               if (illustration != null) ...[
                 SizedBox(height: spacing.mediumSmall),
                 Center(
-                  child: GameSvg(
-                    assetPath: SvgAssets.illustration(illustration),
-                    size: Size.square(context.gameSizes.portrait),
+                  child: SizedBox(
+                    width: context.gameSizes.endingIllustrationWidth,
+                    child: FramedIllustration(
+                      illustration: illustration,
+                      aspectRatio: context.gameSizes.endingIllustrationAspect,
+                    ),
                   ),
                 ),
               ],

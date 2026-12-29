@@ -4,11 +4,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/session/loaded_content.dart';
 import '../../core/session/session_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../assets/svg_assets.dart';
 import '../theme/game_scene.dart';
 import '../theme/game_theme_context.dart';
 import 'chunky_button.dart';
 import 'game_card.dart';
 import 'game_screen_frame.dart';
+import 'game_svg.dart';
 import 'ribbon_banner.dart';
 
 class ContentGate extends ConsumerWidget {
@@ -43,6 +45,16 @@ class LoadingScreen extends StatelessWidget {
         SizedBox(height: spacing.huge),
         Center(
           child: RibbonBanner(text: strings.appTitle, size: RibbonSize.display),
+        ),
+        Center(
+          child: GameSvg(
+            assetPath: SvgAssets.newMonth,
+            size: Size(
+              context.gameSizes.loadingIllustrationWidth,
+              context.gameSizes.loadingIllustrationWidth /
+                  context.gameSizes.eventIllustrationAspect,
+            ),
+          ),
         ),
         Center(
           child: CircularProgressIndicator(
