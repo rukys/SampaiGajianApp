@@ -34,7 +34,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get assetGalleryScreenTitle => 'Galeri aset';
 
   @override
-  String get prototypeNotice => 'Prototipe. Semua angka di versi ini fiksi.';
+  String get prototypeNotice => 'Versi uji. Sebagian angka masih fiksi, lihat Sumber data.';
 
   @override
   String get playButton => 'Main';
@@ -253,7 +253,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get reportNoKeyDecisions => 'Tidak ada pilihan yang mengubah hasil akhir.';
 
   @override
-  String get reportDisclaimer => 'Angka di prototipe ini fiksi. Game ini bukan saran keuangan.';
+  String get reportDisclaimer =>
+      'Game ini simulasi, bukan saran keuangan. Sebagian angka di versi uji ini masih fiksi.';
 
   @override
   String get reportCalculating => 'Menghitung rapor';

@@ -6,30 +6,23 @@
       "character_name": "Dimas",
       "character_summary": "23 tahun, pramuniaga toko ritel, ngekos di Gang Melati. Belum punya tanggungan.",
       "portrait": "characters/dimas_neutral",
-      "days_per_run": 7,
-      "salary_rupiah": 2100000,
-      "salary_source_id": "prototype_fiction",
+      "days_per_run": 30,
+      "salary_rupiah": 2796417,
+      "salary_source_id": "umk_surakarta_2027",
       "fixed_expenses": [
         {
           "id": "rent",
-          "label": "Kos di Gang Melati",
+          "label": "Kos, listrik, dan air",
           "category": "housing",
-          "amount_rupiah": 900000,
-          "amount_source_id": "prototype_fiction"
-        },
-        {
-          "id": "utilities",
-          "label": "Listrik dan air",
-          "category": "housing",
-          "amount_rupiah": 100000,
-          "amount_source_id": "prototype_fiction"
+          "amount_rupiah": 883000,
+          "amount_source_id": "bps_susenas_2026"
         },
         {
           "id": "phone_data",
           "label": "Pulsa dan kuota",
           "category": "other",
           "amount_rupiah": 100000,
-          "amount_source_id": "prototype_fiction"
+          "amount_source_id": "game_design_numbers"
         }
       ],
       "starting_stats": {"money_rupiah": 0, "energy": 70, "mood": 60, "relationships": 60},
@@ -40,7 +33,84 @@
         "night": {"min_random_cards": 0, "max_random_cards": 1}
       },
       "exhausted_event_id": "sick_day",
-      "tuning_notes": "Prototipe 7 hari. Semua angka fiksi [TUNING]."
+      "tuning_notes": "Status awal dan pulsa [TUNING]."
+    },
+    {
+      "id": "level_2",
+      "number": 2,
+      "character_name": "Sri",
+      "character_summary": "26 tahun, operator jahit di pabrik garmen dengan kontrak yang hampir habis. Setiap bulan mengirim uang ke Ibu dan Bapak di kampung.",
+      "unlock_after_level_id": "level_1",
+      "days_per_run": 30,
+      "salary_rupiah": 2796417,
+      "salary_source_id": "umk_surakarta_2027",
+      "fixed_expenses": [
+        {
+          "id": "rent",
+          "label": "Kos, listrik, dan air",
+          "category": "housing",
+          "amount_rupiah": 883000,
+          "amount_source_id": "bps_susenas_2026"
+        },
+        {
+          "id": "parents_transfer",
+          "label": "Kiriman untuk Ibu dan Bapak",
+          "category": "family",
+          "amount_rupiah": 500000,
+          "amount_source_id": "game_design_numbers"
+        },
+        {
+          "id": "phone_data",
+          "label": "Pulsa dan kuota",
+          "category": "other",
+          "amount_rupiah": 75000,
+          "amount_source_id": "game_design_numbers"
+        }
+      ],
+      "starting_stats": {"money_rupiah": 0, "energy": 65, "mood": 60, "relationships": 60},
+      "day_plan": {
+        "morning": {"slots": [{"category": "transport"}, {"category": "food"}]},
+        "midday": {"slots": [{"category": "food"}], "min_random_cards": 0, "max_random_cards": 1},
+        "events": {"min_random_cards": 1, "max_random_cards": 2},
+        "night": {"min_random_cards": 0, "max_random_cards": 1}
+      },
+      "exhausted_event_id": "sick_day",
+      "tuning_notes": "Status awal, kiriman, dan pulsa [TUNING]."
+    },
+    {
+      "id": "level_3",
+      "number": 3,
+      "character_name": "Yoga",
+      "character_summary": "29 tahun, kurir ekspedisi, ngontrak di Gang Kenanga bersama Wulan dan Kinan yang berumur 3 tahun. Wulan baru kena PHK dan sedang mencari kerja.",
+      "unlock_after_level_id": "level_2",
+      "days_per_run": 30,
+      "salary_rupiah": 2796417,
+      "salary_source_id": "umk_surakarta_2027",
+      "fixed_expenses": [
+        {
+          "id": "rent",
+          "label": "Kontrakan, listrik, dan air",
+          "category": "housing",
+          "amount_rupiah": 577000,
+          "amount_source_id": "bps_susenas_2026"
+        },
+        {
+          "id": "phone_data",
+          "label": "Pulsa dan kuota berdua",
+          "category": "other",
+          "amount_rupiah": 100000,
+          "amount_source_id": "game_design_numbers"
+        }
+      ],
+      "starting_stats": {"money_rupiah": 0, "energy": 65, "mood": 55, "relationships": 65},
+      "day_plan": {
+        "morning": {"slots": [{"category": "transport"}, {"category": "food"}]},
+        "midday": {"slots": [{"category": "food"}], "min_random_cards": 0, "max_random_cards": 1},
+        "events": {"min_random_cards": 1, "max_random_cards": 2},
+        "night": {"min_random_cards": 0, "max_random_cards": 1}
+      },
+      "exhausted_event_id": "sick_day",
+      "tuning_notes": "Status awal dan pulsa [TUNING]."
     }
   ]
 }

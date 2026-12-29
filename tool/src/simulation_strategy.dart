@@ -3,10 +3,19 @@ import 'package:sampai_gajian/core/content/event_card.dart';
 import 'package:sampai_gajian/core/engine/auto_play.dart';
 import 'package:sampai_gajian/core/engine/game_state.dart';
 
-const _rupiahPerStatPoint = 10000;
 const _riskyChoiceScore = -1000000000;
+const _scoreScale = 1000;
+const _comfortableMoneyRupiah = 800000;
+const _tightMoneyRupiah = 300000;
+const _rupiahPerPointWhenComfortable = 10000;
+const _rupiahPerPointWhenCareful = 5000;
+const _rupiahPerPointWhenTight = 2500;
 const _lowStatThreshold = 30;
-const _lowStatWeight = 2;
+const _highStatThreshold = 70;
+const _lowStatPercent = 250;
+const _normalStatPercent = 100;
+const _highStatPercent = 40;
+const _percentScale = 100;
 
 enum SimulationStrategy {
   frugal('frugal'),
@@ -43,7 +52,7 @@ enum SimulationStrategy {
 
 int _frugalChoice(GameState state, EventCard card) {
   return _bestChoiceIndex(card, (choice) {
-    if (_isRisky(choice)) {
+    if (isRiskyChoice(choice)) {
       return _riskyChoiceScore;
     }
     return choice.effects.moneyRupiah;
@@ -52,14 +61,14 @@ int _frugalChoice(GameState state, EventCard card) {
 
 int _balancedChoice(GameState state, EventCard card) {
   return _bestChoiceIndex(card, (choice) {
-    if (_isRisky(choice)) {
+    if (isRiskyChoice(choice)) {
       return _riskyChoiceScore;
     }
     final effects = choice.effects;
-    return effects.moneyRupiah ~/ _rupiahPerStatPoint +
-        _needWeighted(effects.energy, state.stats.energy) +
-        _needWeighted(effects.mood, state.stats.mood) +
-        _needWeighted(effects.relationships, state.stats.relationships);
+    return effects.moneyRupiah * _scoreScale ~/ _rupiahPerPoint(state.stats.moneyRupiah) +
+        _statScore(effects.energy, state.stats.energy) +
+        _statScore(effects.mood, state.stats.mood) +
+        _statScore(effects.relationships, state.stats.relationships);
   });
 }
 
@@ -85,12 +94,22 @@ int _alwaysInvestChoice(GameState state, EventCard card) {
   return investIndex >= 0 ? investIndex : _balancedChoice(state, card);
 }
 
-bool _isRisky(Choice choice) {
-  return choice.takeLoan != null || choice.placeBet != null || choice.investIn != null;
+int _rupiahPerPoint(int moneyRupiah) {
+  if (moneyRupiah < _tightMoneyRupiah) {
+    return _rupiahPerPointWhenTight;
+  }
+  return moneyRupiah < _comfortableMoneyRupiah
+      ? _rupiahPerPointWhenCareful
+      : _rupiahPerPointWhenComfortable;
 }
 
-int _needWeighted(int change, int currentValue) {
-  return currentValue < _lowStatThreshold ? change * _lowStatWeight : change;
+int _statScore(int change, int currentValue) {
+  final percent = switch (currentValue) {
+    < _lowStatThreshold => _lowStatPercent,
+    > _highStatThreshold => _highStatPercent,
+    _ => _normalStatPercent,
+  };
+  return change * _scoreScale * percent ~/ _percentScale;
 }
 
 int _bestChoiceIndex(EventCard card, int Function(Choice choice) scoreOf) {

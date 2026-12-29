@@ -1,59 +1,150 @@
 {
   "events": [
     {
-      "id": "commute",
-      "levels": [1],
-      "category": "transport",
+      "id": "breakfast",
+      "levels": [1, 2],
+      "category": "food",
       "phase": "morning",
-      "weight": 1,
-      "text": "Jam tujuh pagi. Toko buka jam delapan, dan kamu masih di depan kos.",
+      "weight": 3,
+      "text": "Perut mulai keroncongan sebelum berangkat.",
       "choices": [
-        {"label": "Pesan ojek online", "effects": {"money": -20000}},
-        {"label": "Naik angkot", "effects": {"money": -6000, "energy": -5}},
-        {"label": "Jalan kaki ke toko", "effects": {"energy": -12, "mood": -3}}
+        {"label": "Beli nasi uduk", "effects": {"money": -12000, "energy": 6}},
+        {"label": "Seduh mi instan di kos", "effects": {"money": -4000, "energy": 3, "mood": -2}},
+        {"label": "Tahan lapar sampai siang", "effects": {"energy": -12, "mood": -3}}
       ]
     },
     {
-      "id": "breakfast",
-      "levels": [1],
+      "id": "breakfast_porridge",
+      "levels": [1, 2],
       "category": "food",
       "phase": "morning",
-      "weight": 1,
-      "text": "Perut mulai keroncongan sebelum berangkat.",
+      "weight": 2,
+      "text": "Gerobak bubur berhenti di depan kos. Di kamar masih ada nasi dan telur.",
       "choices": [
-        {"label": "Beli nasi uduk", "effects": {"money": -12000, "energy": 8}},
-        {"label": "Seduh mi instan di kos", "effects": {"money": -4000, "energy": 4, "mood": -2}},
-        {"label": "Tahan lapar sampai siang", "effects": {"energy": -10, "mood": -3}}
+        {"label": "Beli bubur ayam", "effects": {"money": -10000, "energy": 5, "mood": 1}},
+        {"label": "Goreng telur sendiri", "effects": {"money": -4000, "energy": 4, "mood": -1}},
+        {"label": "Minum kopi saja", "effects": {"money": -3000, "energy": -7, "mood": 1}}
       ]
     },
     {
       "id": "lunch",
-      "levels": [1],
+      "levels": [1, 2],
+      "category": "food",
+      "phase": "midday",
+      "weight": 3,
+      "text": "Istirahat siang. Teman-teman kerja turun ke warteg.",
+      "choices": [
+        {"label": "Makan di warteg", "effects": {"money": -16000, "energy": 7, "relationships": 1}},
+        {"label": "Makan bekal dari kos", "effects": {"money": -8000, "energy": 4, "mood": -2}},
+        {"label": "Lewati makan siang", "effects": {"energy": -14, "mood": -5}}
+      ]
+    },
+    {
+      "id": "lunch_group_order",
+      "levels": [1, 2, 3],
       "category": "food",
       "phase": "midday",
       "weight": 1,
-      "text": "Istirahat siang. Teman-teman toko turun ke warteg.",
+      "text": "Ada yang mengajak pesan nasi kotak ramai-ramai, Rp25.000 per orang.",
       "choices": [
-        {"label": "Makan di warteg", "effects": {"money": -18000, "energy": 10, "relationships": 2}},
-        {"label": "Makan bekal dari kos", "effects": {"money": -8000, "energy": 6, "mood": -2}},
-        {"label": "Lewati makan siang", "effects": {"energy": -12, "mood": -4}}
+        {
+          "label": "Ikut pesan",
+          "effects": {"money": -25000, "energy": 8, "mood": 1, "relationships": 3}
+        },
+        {
+          "label": "Cari makan sendiri",
+          "effects": {"money": -14000, "energy": 6, "relationships": -1}
+        },
+        {"label": "Bilang masih kenyang", "effects": {"energy": -12, "mood": -3}}
+      ]
+    },
+    {
+      "id": "lunch_leftovers",
+      "levels": [1, 2],
+      "category": "food",
+      "phase": "midday",
+      "weight": 1,
+      "text": "Ada sisa nasi kotak dari acara di tempat kerja. Siapa saja boleh ambil.",
+      "choices": [
+        {"label": "Ambil satu kotak", "effects": {"energy": 6, "mood": 1}},
+        {"label": "Bawa pulang untuk makan malam", "effects": {"energy": -5, "mood": 2}}
       ]
     },
     {
       "id": "late_scroll",
-      "levels": [1],
+      "levels": [1, 2, 3],
       "category": "other",
       "phase": "night",
       "weight": 3,
       "text": "Sudah jam sebelas malam, tapi video pendek terus bermunculan.",
       "choices": [
-        {"label": "Scroll sebentar lagi", "effects": {"mood": 4, "energy": -8}},
-        {"label": "Taruh HP dan tidur", "effects": {"energy": 10}}
+        {"label": "Scroll sebentar lagi", "effects": {"energy": -9, "mood": 3}},
+        {"label": "Taruh HP dan tidur", "effects": {"energy": 7}}
+      ]
+    },
+    {
+      "id": "power_outage",
+      "levels": [1, 2, 3],
+      "category": "housing",
+      "phase": "night",
+      "weight": 1,
+      "conditions": {"max_occurrences": 2},
+      "text": "Listrik padam satu gang. Udara di kamar mulai panas.",
+      "choices": [
+        {
+          "label": "Ngobrol dengan tetangga di luar",
+          "effects": {"energy": -5, "mood": 2, "relationships": 4}
+        },
+        {"label": "Tidur lebih awal", "effects": {"energy": 6, "mood": -2}}
+      ]
+    },
+    {
+      "id": "noisy_neighbor",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "night",
+      "weight": 1,
+      "conditions": {"max_occurrences": 2},
+      "text": "Tetangga menyetel musik keras. Sudah lewat jam sepuluh malam.",
+      "choices": [
+        {"label": "Minta tolong dikecilkan", "effects": {"energy": 4, "relationships": -3}},
+        {"label": "Tutup telinga pakai bantal", "effects": {"energy": -8, "mood": -3}},
+        {
+          "label": "Ikut duduk sebentar di sana",
+          "effects": {"energy": -9, "mood": 4, "relationships": 4}
+        }
+      ]
+    },
+    {
+      "id": "night_snack",
+      "levels": [1, 2, 3],
+      "category": "food",
+      "phase": "night",
+      "weight": 2,
+      "conditions": {"max_occurrences": 5},
+      "text": "Gerobak nasi goreng lewat. Baunya sampai ke kamar.",
+      "choices": [
+        {"label": "Beli satu porsi", "effects": {"money": -15000, "energy": 2, "mood": 4}},
+        {"label": "Minum air putih lalu tidur", "effects": {"energy": 4, "mood": -2}}
+      ]
+    },
+    {
+      "id": "call_from_mother",
+      "levels": [1, 2, 3],
+      "category": "family",
+      "phase": "night",
+      "weight": 2,
+      "npc_id": "ibu",
+      "conditions": {"max_occurrences": 4},
+      "text": "Ibu menelepon, cuma mau tahu kabarmu hari ini.",
+      "choices": [
+        {"label": "Angkat dan ngobrol", "effects": {"energy": -3, "mood": 3, "relationships": 4}},
+        {"label": "Balas besok pagi", "effects": {"energy": 2, "mood": -1, "relationships": -5}}
       ]
     },
     {
       "id": "sick_day",
-      "levels": [1],
+      "levels": [1, 2, 3],
       "category": "health",
       "phase": "morning",
       "weight": 0,
@@ -64,5 +155,6 @@
         {"label": "Paksakan masuk kerja", "effects": {"energy": 12, "mood": -12}}
       ]
     }
-  ]
+  ],
+  "tuning_notes": "Rutinitas harian semua level. Angka efek [TUNING]."
 }

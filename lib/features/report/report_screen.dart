@@ -21,10 +21,11 @@ class ReportScreen extends StatelessWidget {
       builder: (context, content) => Consumer(
         builder: (context, ref, child) {
           final strings = AppLocalizations.of(context);
-          final report = ref.watch(runReportProvider);
-          final isSessionLoading = ref.watch(runSessionProvider).isLoading;
+          final reportState = ref.watch(runReportProvider);
+          final report = reportState.value;
+          final isStillLoading = reportState.isLoading || ref.watch(runSessionProvider).isLoading;
           if (report == null) {
-            if (isSessionLoading) {
+            if (isStillLoading) {
               return const LoadingScreen();
             }
             WidgetsBinding.instance.addPostFrameCallback((_) {

@@ -26,7 +26,7 @@ void main() {
 
     await startLevelOne(tester);
 
-    expect(find.bySemanticsLabel('Hari 1/7 · Pagi'), findsOneWidget);
+    expect(find.bySemanticsLabel('Hari 1/30 · Pagi'), findsOneWidget);
     expect(find.byType(EventCardView), findsOneWidget);
     expect(store.values[runSaveKey], isNotNull);
     expect(store.values[progressKey], contains('level_1'));
@@ -50,7 +50,7 @@ void main() {
 
     await tester.tap(find.bySemanticsLabel('Kembali ke peta'));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsLabel('Level 2, sedang disiapkan'), findsOneWidget);
+    expect(find.bySemanticsLabel('Level 2, Kawasan Industri Sentosa, terbuka'), findsOneWidget);
     expect(find.byType(CharacterAvatar), findsOneWidget);
   });
 
@@ -91,7 +91,7 @@ void main() {
     expect(find.text('Saldo'), findsOneWidget);
     await tester.tap(find.bySemanticsLabel(RegExp('^Kalender')));
     await tester.pumpAndSettle();
-    expect(find.text('Hari 1 dari 7'), findsOneWidget);
+    expect(find.text('Hari 1 dari 30'), findsOneWidget);
     await tester.tap(find.bySemanticsLabel(RegExp('^Notifikasi')));
     await tester.pumpAndSettle();
     expect(find.byType(NotificationsApp), findsOneWidget);
@@ -105,7 +105,7 @@ void main() {
     final store = MemoryKeyValueStore();
     await pumpTestApp(tester, store: store);
     await startLevelOne(tester);
-    await playUntil(tester, find.bySemanticsLabel(RegExp('^Hari 2/7')));
+    await playUntil(tester, find.bySemanticsLabel(RegExp('^Hari 2/30')));
     final savedAfterFirstDay = store.values[runSaveKey];
 
     await tester.pumpWidget(const SizedBox());
@@ -114,7 +114,7 @@ void main() {
 
     await tester.tap(find.bySemanticsLabel('Lanjutkan'));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsLabel('Hari 2/7 · Pagi'), findsOneWidget);
+    expect(find.bySemanticsLabel('Hari 2/30 · Pagi'), findsOneWidget);
     expect(store.values[runSaveKey], savedAfterFirstDay);
   });
 
@@ -128,7 +128,7 @@ void main() {
 
     await tester.tap(find.bySemanticsLabel('Tetap main'));
     await tester.pumpAndSettle();
-    expect(find.bySemanticsLabel('Hari 1/7 · Pagi'), findsOneWidget);
+    expect(find.bySemanticsLabel('Hari 1/30 · Pagi'), findsOneWidget);
 
     await tester.tap(find.bySemanticsLabel('Kembali ke menu'));
     await tester.pumpAndSettle();

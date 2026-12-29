@@ -3,43 +3,43 @@
     "near_zero_money_max_rupiah": 100000,
     "debt_limit_rupiah": 1500000,
     "bad_debt_overdue_days": 3,
-    "tuning_notes": "Angka fiksi prototipe [TUNING]."
+    "tuning_notes": "Semua batas [TUNING]."
   },
   "endings": [
     {
       "type": "secure",
       "stars": 3,
       "title": "Aman Sampai Gajian",
-      "text": "Seminggu lewat dan dompetmu masih bernapas. Tidak ada tagihan yang menunggu.",
-      "closing_line": "Caramu minggu ini bisa dipakai lagi bulan depan."
+      "text": "Tiga puluh hari lewat. Masih ada uang di rekening, dan tidak ada tagihan yang menunggu besok.",
+      "closing_line": "Bulan depan gajinya sama, tapi kamu mulai dari tempat yang lebih lega."
     },
     {
       "type": "getting_by",
       "stars": 2,
       "title": "Pas-pasan",
-      "text": "Kamu sampai juga, walau tipis. Ada yang masih harus dibayar atau dikencangkan.",
-      "closing_line": "Sedikit ruang lagi, dan napasmu akan lebih lega."
+      "text": "Kamu sampai di hari gajian dengan sisa yang tipis. Sebagian gaji besok sudah ada tujuannya.",
+      "closing_line": "Bertahan sebulan dengan ruang sesempit ini juga bukan hal kecil."
     },
     {
       "type": "in_debt",
       "stars": 1,
       "title": "Terjerat Utang",
-      "text": "Gajian datang, tapi tagihan sudah antre lebih dulu.",
-      "closing_line": "Utang kecil bisa tumbuh lebih cepat dari gaji."
+      "text": "Gaji besok masuk, dan tagihan sudah antre lebih dulu. Bulan depan dimulai dari angka minus.",
+      "closing_line": "Jumlah yang dipinjam terasa kecil. Yang tumbuh adalah bunga dan dendanya."
     },
     {
       "type": "burnout",
       "stars": 0,
       "title": "Habis Tenaga",
-      "text": "Kamu terlalu lelah untuk lanjut. Badan dan pikiran minta berhenti dulu.",
-      "closing_line": "Istirahat juga bagian dari rencana."
+      "text": "Pagi itu kamu duduk di tepi kasur dan tidak sanggup berangkat. Bulan ini berhenti di sini.",
+      "closing_line": "Istirahat dan hal kecil yang menyenangkan juga butuh tempat di anggaran."
     },
     {
       "type": "estranged_family",
       "stars": 0,
       "title": "Jauh dari Keluarga",
-      "text": "Telepon dari rumah makin jarang kamu angkat, dan teman-teman berhenti mengajak.",
-      "closing_line": "Kabar kecil ke rumah tetap berarti."
+      "text": "Pesanmu makin jarang dibalas. Orang-orang terdekat berhenti bertanya kabar, dan kamu melewati sisa bulan sendirian.",
+      "closing_line": "Uangnya mungkin cukup, tapi tidak ada yang bisa ditelepon malam ini."
     }
   ]
 }

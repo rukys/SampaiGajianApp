@@ -1,0 +1,44 @@
+{
+  "contacts": [
+    {
+      "id": "ojk_157",
+      "name": "Kontak OJK 157",
+      "description": "Mengecek izin pinjaman online, bertanya, atau mengadukan layanan keuangan.",
+      "contact": "Telepon 157 atau email konsumen@ojk.go.id",
+      "source_id": "ojk_contact_page",
+      "last_checked_on": "29 Desember 2026"
+    },
+    {
+      "id": "satgas_pasti",
+      "name": "Satgas PASTI",
+      "description": "Melaporkan pinjol ilegal dan investasi bodong.",
+      "contact": "WhatsApp 081157157157 atau email satgaspasti@ojk.go.id",
+      "source_id": "ojk_contact_page",
+      "last_checked_on": "29 Desember 2026"
+    },
+    {
+      "id": "anti_scam_centre",
+      "name": "Indonesia Anti-Scam Centre",
+      "description": "Melaporkan penipuan setelah uang terlanjur dikirim.",
+      "contact": "iasc.ojk.go.id",
+      "source_id": "ojk_contact_page",
+      "last_checked_on": "29 Desember 2026"
+    },
+    {
+      "id": "aduan_konten",
+      "name": "Aduan Konten",
+      "description": "Melaporkan situs, akun, dan iklan judi online ke Kementerian Komunikasi dan Digital.",
+      "contact": "aduankonten.id",
+      "source_id": "infopublik_komdigi",
+      "last_checked_on": "29 Desember 2026"
+    },
+    {
+      "id": "healing119",
+      "name": "Healing119",
+      "description": "Teman bicara dari Kementerian Kesehatan kalau kamu sangat tertekan atau terpikir untuk mengakhiri hidup.",
+      "contact": "Telepon 119 ekstensi 8 atau buka healing119.id",
+      "source_id": "healing119_page",
+      "last_checked_on": "29 Desember 2026"
+    }
+  ]
+}

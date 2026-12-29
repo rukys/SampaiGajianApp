@@ -29,28 +29,97 @@ RunReport? reportForRun({
   required int seed,
   required List<int> choiceIndices,
 }) {
-  final start = startRun(content: content, levelId: levelId, seed: seed);
-  if (start is! RunStarted) {
+  final calculation = RunReportCalculation.startOrNull(
+    content: content,
+    levelId: levelId,
+    seed: seed,
+    choiceIndices: choiceIndices,
+  );
+  if (calculation == null) {
     return null;
   }
-  final replay = playUntilEnd(
-    state: start.state,
-    content: content,
-    policy: recordedChoicePolicy(choiceIndices, fallback: firstChoicePolicy),
-  );
-  final logEntries = [...start.logEntries, ...replay.logEntries];
-  final actualOutcome = outcomeOf(replay.finalState, content);
-  final ending = replay.finalState.ending;
-  return RunReport(
-    outcome: actualOutcome,
-    spendingRupiahByCategory: spendingRupiahByCategory(logEntries),
-    totalInterestRupiah: _sumAmounts<InterestCharged>(logEntries, (entry) => entry.amountRupiah),
-    totalLateFeeRupiah: _sumAmounts<LateFeeCharged>(logEntries, (entry) => entry.amountRupiah),
-    gamblingLossRupiah: netLossRupiah(logEntries, EventCategory.gambling),
-    investmentScamLossRupiah: netLossRupiah(logEntries, EventCategory.investmentScam),
-    keyDecisions: _keyDecisions(replay, logEntries, actualOutcome, content),
-    closingLine: ending == null ? null : content.endingOrNull(ending)?.closingLine,
-  );
+  while (!calculation.isFinished) {
+    calculation.evaluateNextChoice();
+  }
+  return calculation.report();
+}
+
+class RunReportCalculation {
+  RunReportCalculation._({
+    required this._content,
+    required this._replay,
+    required this._logEntries,
+    required this._choiceEntries,
+  }) : _actualOutcome = outcomeOf(_replay.finalState, _content),
+       _continuationPolicy = alternativeReplayPolicy(_choiceEntries);
+
+  static RunReportCalculation? startOrNull({
+    required ContentBundle content,
+    required LevelId levelId,
+    required int seed,
+    required List<int> choiceIndices,
+  }) {
+    final start = startRun(content: content, levelId: levelId, seed: seed);
+    if (start is! RunStarted) {
+      return null;
+    }
+    final replay = playUntilEnd(
+      state: start.state,
+      content: content,
+      policy: recordedChoicePolicy(choiceIndices, fallback: firstChoicePolicy),
+    );
+    final logEntries = [...start.logEntries, ...replay.logEntries];
+    return RunReportCalculation._(
+      content: content,
+      replay: replay,
+      logEntries: logEntries,
+      choiceEntries: logEntries.whereType<ChoiceMade>().toList(),
+    );
+  }
+
+  final ContentBundle _content;
+  final Playthrough _replay;
+  final List<RunLogEntry> _logEntries;
+  final List<ChoiceMade> _choiceEntries;
+  final RunOutcome _actualOutcome;
+  final ChoicePolicy _continuationPolicy;
+  final List<KeyDecision> _candidates = [];
+  int _nextChoicePosition = 0;
+
+  bool get isFinished =>
+      _nextChoicePosition >= _choiceEntries.length ||
+      _nextChoicePosition >= _replay.statesBeforeChoices.length;
+
+  void evaluateNextChoice() {
+    if (isFinished) {
+      return;
+    }
+    final decision = _strongestAlternativeOrNull(
+      stateBeforeChoice: _replay.statesBeforeChoices[_nextChoicePosition],
+      choiceEntry: _choiceEntries[_nextChoicePosition],
+      actualOutcome: _actualOutcome,
+      content: _content,
+      continuationPolicy: _continuationPolicy,
+    );
+    _nextChoicePosition++;
+    if (decision != null && decision.impactScore > 0) {
+      _candidates.add(decision);
+    }
+  }
+
+  RunReport report() {
+    final ending = _replay.finalState.ending;
+    return RunReport(
+      outcome: _actualOutcome,
+      spendingRupiahByCategory: spendingRupiahByCategory(_logEntries),
+      totalInterestRupiah: _sumAmounts<InterestCharged>(_logEntries, (entry) => entry.amountRupiah),
+      totalLateFeeRupiah: _sumAmounts<LateFeeCharged>(_logEntries, (entry) => entry.amountRupiah),
+      gamblingLossRupiah: netLossRupiah(_logEntries, EventCategory.gambling),
+      investmentScamLossRupiah: netLossRupiah(_logEntries, EventCategory.investmentScam),
+      keyDecisions: _strongestDecisions(_candidates),
+      closingLine: ending == null ? null : _content.endingOrNull(ending)?.closingLine,
+    );
+  }
 }
 
 RunOutcome outcomeOf(GameState state, ContentBundle content) {
@@ -98,35 +167,13 @@ int _sumAmounts<T extends RunLogEntry>(
   return logEntries.whereType<T>().fold<int>(0, (total, entry) => total + amountOf(entry));
 }
 
-List<KeyDecision> _keyDecisions(
-  Playthrough replay,
-  List<RunLogEntry> logEntries,
-  RunOutcome actualOutcome,
-  ContentBundle content,
-) {
-  final choiceEntries = logEntries.whereType<ChoiceMade>().toList();
-  final continuationPolicy = _originalChoiceOrFirstPolicy(choiceEntries);
-  final candidates = <KeyDecision>[];
-  for (final (index, stateBeforeChoice) in replay.statesBeforeChoices.indexed) {
-    if (index >= choiceEntries.length) {
-      break;
-    }
-    final decision = _strongestAlternativeOrNull(
-      stateBeforeChoice: stateBeforeChoice,
-      choiceEntry: choiceEntries[index],
-      actualOutcome: actualOutcome,
-      content: content,
-      continuationPolicy: continuationPolicy,
-    );
-    if (decision != null && decision.impactScore > 0) {
-      candidates.add(decision);
-    }
-  }
-  candidates.sort((first, second) {
-    final byImpact = second.impactScore.compareTo(first.impactScore);
-    return byImpact != 0 ? byImpact : first.dayNumber.compareTo(second.dayNumber);
-  });
-  return candidates.take(keyDecisionCount).toList();
+List<KeyDecision> _strongestDecisions(List<KeyDecision> candidates) {
+  final sortedCandidates = List<KeyDecision>.of(candidates)
+    ..sort((first, second) {
+      final byImpact = second.impactScore.compareTo(first.impactScore);
+      return byImpact != 0 ? byImpact : first.dayNumber.compareTo(second.dayNumber);
+    });
+  return sortedCandidates.take(keyDecisionCount).toList();
 }
 
 KeyDecision? _strongestAlternativeOrNull({
@@ -198,13 +245,18 @@ int _impactScore(RunOutcome actual, RunOutcome alternative) {
   return starDifference * starImpactRupiah + netWorthDifference;
 }
 
-ChoicePolicy _originalChoiceOrFirstPolicy(List<ChoiceMade> originalChoices) {
+ChoicePolicy alternativeReplayPolicy(List<ChoiceMade> originalChoices) {
   final choiceIndexByDayAndEvent = {
     for (final entry in originalChoices)
       _dayEventKey(entry.dayNumber, entry.eventId): entry.choiceIndex,
   };
+  final latestChoiceIndexByEvent = {
+    for (final entry in originalChoices) entry.eventId: entry.choiceIndex,
+  };
   return (GameState state, EventCard card) =>
-      choiceIndexByDayAndEvent[_dayEventKey(state.dayNumber, card.id)] ?? 0;
+      choiceIndexByDayAndEvent[_dayEventKey(state.dayNumber, card.id)] ??
+      latestChoiceIndexByEvent[card.id] ??
+      firstSafeChoicePolicy(state, card);
 }
 
 String _dayEventKey(int dayNumber, EventId eventId) => '$dayNumber:${eventId.value}';

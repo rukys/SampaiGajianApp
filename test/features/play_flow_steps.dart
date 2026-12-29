@@ -1,8 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sampai_gajian/app/widgets/chunky_button.dart';
+import 'package:sampai_gajian/features/day/day_view.dart';
 import 'package:sampai_gajian/features/event_card/event_card_view.dart';
 
-const maxPlayTaps = 400;
+import '../../tool/src/simulation_strategy.dart';
+
+const maxPlayTaps = 1200;
 
 Future<void> startLevelOne(WidgetTester tester) async {
   await tester.tap(find.bySemanticsLabel('Main'));
@@ -14,14 +17,25 @@ Future<void> startLevelOne(WidgetTester tester) async {
 }
 
 Future<void> takeOneStep(WidgetTester tester) async {
-  final choiceButtons = find.descendant(
-    of: find.byType(EventCardView),
-    matching: find.byWidgetPredicate(
-      (widget) => widget is ChunkyButton && widget.onPressed != null,
-    ),
-  );
-  if (choiceButtons.evaluate().isNotEmpty) {
-    await tester.tap(choiceButtons.first);
+  final eventCards = find.byType(EventCardView);
+  if (eventCards.evaluate().isNotEmpty) {
+    final run = tester.widget<DayView>(find.byType(DayView)).run;
+    final card = tester.widget<EventCardView>(eventCards).card;
+    final choiceButtons = find.descendant(of: eventCards, matching: find.byType(ChunkyButton));
+    final preferredButton = choiceButtons.at(SimulationStrategy.balanced.policy(run.state, card));
+    final isPreferredEnabled = tester.widget<ChunkyButton>(preferredButton).onPressed != null;
+    await tester.tap(
+      isPreferredEnabled
+          ? preferredButton
+          : find
+                .descendant(
+                  of: eventCards,
+                  matching: find.byWidgetPredicate(
+                    (widget) => widget is ChunkyButton && widget.onPressed != null,
+                  ),
+                )
+                .first,
+    );
   } else {
     await tester.tap(
       find.byWidgetPredicate(

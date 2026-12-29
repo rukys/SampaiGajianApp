@@ -44,7 +44,7 @@ class EndingView extends ConsumerWidget {
     final definition = ending == null ? null : content.endingOrNull(ending);
     final level = content.levelOrNull(run.state.levelId);
     final isCelebrated = isCelebratedEnding(ending);
-    final report = ref.watch(runReportProvider);
+    final report = ref.watch(runReportProvider).value;
     final illustration = definition?.illustration;
     return GameScreenFrame(
       scene: isCelebrated ? GameScene.ending : GameScene.endingPlain,

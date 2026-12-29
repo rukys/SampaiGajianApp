@@ -2,8 +2,10 @@ import 'package:sampai_gajian/core/content/content_bundle.dart';
 import 'package:sampai_gajian/core/content/content_ids.dart';
 import 'package:sampai_gajian/core/content/ending_type.dart';
 import 'package:sampai_gajian/core/content/event_category.dart';
+import 'package:sampai_gajian/core/content/event_conditions.dart';
 import 'package:sampai_gajian/core/content/stat_effects.dart';
 import 'package:sampai_gajian/core/engine/auto_play.dart';
+import 'package:sampai_gajian/core/engine/run_log_entry.dart';
 import 'package:sampai_gajian/core/engine/run_report.dart';
 import 'package:sampai_gajian/core/engine/run_report_builder.dart';
 import 'package:sampai_gajian/core/engine/run_start.dart';
@@ -118,6 +120,55 @@ void main() {
     expect(report.spendingRupiahByCategory[EventCategory.debt], testLoanPrincipalRupiah + 8000);
     expect(report.outcome.ending, EndingType.inDebt);
     expect(report.outcome.outstandingDebtRupiah, 2 * testLoanPrincipalRupiah + 4000);
+  });
+
+  test('an alternative does not blame the player for offers they never saw', () {
+    final content = testBundle(
+      cards: [
+        testCard(
+          'group_invite',
+          conditions: const EventConditions(excludesFlags: ['joined']),
+          choices: [
+            testChoice(
+              label: 'Gabung',
+              effects: const StatEffects(moneyRupiah: -_betLossRupiah),
+              setFlags: const ['joined'],
+            ),
+            testChoice(label: 'Abaikan'),
+          ],
+        ),
+        testCard(
+          'loan_offer',
+          category: EventCategory.temptation,
+          conditions: const EventConditions(requiresFlags: ['joined']),
+          choices: [
+            testChoice(label: 'Pinjam', takeLoan: testLoanProductId),
+            testChoice(label: 'Tolak'),
+          ],
+        ),
+      ],
+    );
+    final report = _reportFor(content, const [1, 1, 1]);
+    expect(report.keyDecisions, isNotEmpty);
+    for (final decision in report.keyDecisions) {
+      expect(decision.alternativeOutcome.outstandingDebtRupiah, 0);
+      expect(decision.impactScore, _betLossRupiah);
+    }
+  });
+
+  test('a card drawn on another day gets the answer the player gave before', () {
+    final content = _loanBundle();
+    final start = startRun(content: content, levelId: testLevelId, seed: 1) as RunStarted;
+    final playthrough = playUntilEnd(
+      state: start.state,
+      content: content,
+      policy: (state, card) => state.dayNumber == 1 ? 0 : 1,
+    );
+    final policy = alternativeReplayPolicy(playthrough.logEntries.whereType<ChoiceMade>().toList());
+    final card = content.eventCards.first;
+    expect(policy(testState(dayNumber: 1), card), 0);
+    expect(policy(testState(dayNumber: 2), card), 1);
+    expect(policy(testState(dayNumber: 9), card), 1);
   });
 
   test('a level that cannot start gives no report', () {

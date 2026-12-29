@@ -137,7 +137,7 @@ abstract class AppLocalizations {
   /// No description provided for @prototypeNotice.
   ///
   /// In id, this message translates to:
-  /// **'Prototipe. Semua angka di versi ini fiksi.'**
+  /// **'Versi uji. Sebagian angka masih fiksi, lihat Sumber data.'**
   String get prototypeNotice;
 
   /// No description provided for @playButton.
@@ -503,7 +503,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportDisclaimer.
   ///
   /// In id, this message translates to:
-  /// **'Angka di prototipe ini fiksi. Game ini bukan saran keuangan.'**
+  /// **'Game ini simulasi, bukan saran keuangan. Sebagian angka di versi uji ini masih fiksi.'**
   String get reportDisclaimer;
 
   /// No description provided for @reportCalculating.

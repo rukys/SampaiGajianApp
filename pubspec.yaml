@@ -42,6 +42,8 @@ flutter:
     - assets/data/
     - assets/data/events/common/
     - assets/data/events/level_1/
+    - assets/data/events/level_2/
+    - assets/data/events/level_3/
     - assets/svg/app_icons/
     - assets/svg/characters/
     - assets/svg/events/

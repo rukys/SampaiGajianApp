@@ -1,0 +1,233 @@
+{
+  "events": [
+    {
+      "id": "commute",
+      "levels": [1],
+      "category": "transport",
+      "phase": "morning",
+      "weight": 4,
+      "text": "Jam tujuh pagi. Toko buka jam delapan, dan kamu masih di depan kos.",
+      "choices": [
+        {"label": "Pesan ojek online", "effects": {"money": -18000, "energy": 1}},
+        {"label": "Naik angkot", "effects": {"money": -6000, "energy": -6}},
+        {"label": "Jalan kaki ke toko", "effects": {"energy": -13, "mood": -1}}
+      ]
+    },
+    {
+      "id": "overtime_offer",
+      "levels": [1],
+      "category": "work",
+      "phase": "midday",
+      "weight": 2,
+      "npc_id": "pak_hendra",
+      "conditions": {"max_occurrences": 5},
+      "text": "Pak Hendra bertanya, ada yang mau lembur sampai jam sepuluh malam? Uang lemburnya Rp80.000.",
+      "choices": [
+        {
+          "label": "Ambil lembur",
+          "effects": {"money": 80000, "energy": -22, "mood": -3, "relationships": -3}
+        },
+        {"label": "Pulang tepat waktu", "effects": {"energy": 1, "mood": 2}}
+      ]
+    },
+    {
+      "id": "angry_customer",
+      "levels": [1],
+      "category": "work",
+      "phase": "midday",
+      "weight": 2,
+      "conditions": {"max_occurrences": 2},
+      "text": "Pelanggan marah karena harga di rak beda dengan harga di kasir.",
+      "choices": [
+        {"label": "Layani dengan sabar", "effects": {"energy": -5, "mood": -7, "relationships": 1}},
+        {"label": "Panggil Pak Hendra", "effects": {"mood": -2, "relationships": -3}}
+      ]
+    },
+    {
+      "id": "cash_shortage",
+      "levels": [1],
+      "category": "work",
+      "phase": "midday",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Uang di laci kasirmu kurang Rp60.000 saat dihitung.",
+      "choices": [
+        {"label": "Ganti dari uang sendiri", "effects": {"money": -60000, "mood": -5}},
+        {
+          "label": "Minta hitung ulang bersama",
+          "effects": {"energy": -9, "mood": -3, "relationships": -2}
+        }
+      ]
+    },
+    {
+      "id": "stock_count_night",
+      "levels": [1],
+      "category": "work",
+      "phase": "midday",
+      "weight": 1,
+      "conditions": {"max_occurrences": 2},
+      "text": "Malam ini ada penghitungan stok. Yang ikut dapat tambahan Rp75.000.",
+      "choices": [
+        {"label": "Ikut hitung stok", "effects": {"money": 75000, "energy": -18, "mood": -2}},
+        {"label": "Pulang duluan", "effects": {"energy": 1, "mood": 1, "relationships": -2}}
+      ]
+    },
+    {
+      "id": "shift_swap",
+      "levels": [1],
+      "category": "work",
+      "phase": "midday",
+      "weight": 1,
+      "conditions": {"max_occurrences": 2},
+      "text": "Teman satu toko minta tukar sif karena anaknya sakit. Sifmu jadi lebih panjang.",
+      "choices": [
+        {"label": "Ambil sifnya", "effects": {"energy": -15, "mood": -1, "relationships": 6}},
+        {"label": "Bilang tidak bisa", "effects": {"mood": -2, "relationships": -7}}
+      ]
+    },
+    {
+      "id": "saturday_alone",
+      "levels": [1],
+      "category": "work",
+      "phase": "events",
+      "weight": 1,
+      "npc_id": "pak_hendra",
+      "conditions": {"max_occurrences": 2},
+      "text": "Pak Hendra minta kamu jaga toko di hari liburmu. Bayarannya Rp100.000.",
+      "choices": [
+        {
+          "label": "Terima",
+          "effects": {"money": 100000, "energy": -20, "mood": -6, "relationships": -2}
+        },
+        {
+          "label": "Pertahankan hari libur",
+          "effects": {"energy": 6, "mood": 4, "relationships": -3}
+        }
+      ]
+    },
+    {
+      "id": "staff_discount",
+      "levels": [1],
+      "category": "shopping",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 2},
+      "text": "Karyawan dapat potongan harga khusus minggu ini. Kemeja yang kamu suka jadi Rp120.000.",
+      "choices": [
+        {"label": "Beli kemejanya", "effects": {"money": -120000, "mood": 6}},
+        {"label": "Taruh lagi di rak", "effects": {"mood": -2}}
+      ]
+    },
+    {
+      "id": "shared_wifi",
+      "levels": [1],
+      "category": "housing",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_day": 12, "max_occurrences": 1},
+      "text": "Anak-anak kos mau patungan wifi, Rp40.000 per orang untuk sebulan.",
+      "choices": [
+        {"label": "Ikut patungan", "effects": {"money": -40000, "mood": 5, "relationships": 3}},
+        {"label": "Tetap pakai kuota sendiri", "effects": {"mood": -3, "relationships": -2}}
+      ]
+    },
+    {
+      "id": "torn_uniform",
+      "levels": [1],
+      "category": "shopping",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Lengan seragam tokomu sobek kena rak. Seragam pengganti dipotong Rp65.000.",
+      "choices": [
+        {"label": "Ambil seragam baru", "effects": {"money": -65000, "mood": 1}},
+        {"label": "Jahit sendiri malam ini", "effects": {"energy": -7, "mood": 1}},
+        {"label": "Pakai dulu, sobekannya dilipat", "effects": {"mood": -5, "relationships": -1}}
+      ]
+    },
+    {
+      "id": "concert_ticket",
+      "levels": [1],
+      "category": "social",
+      "phase": "events",
+      "weight": 1,
+      "npc_id": "bayu",
+      "conditions": {"max_occurrences": 1},
+      "text": "Bayu dapat info tiket konser band kesukaanmu, Rp250.000 per orang.",
+      "choices": [
+        {
+          "label": "Beli tiketnya",
+          "effects": {"money": -250000, "energy": -9, "mood": 13, "relationships": 4}
+        },
+        {
+          "label": "Nonton siaran langsungnya di kos",
+          "effects": {"money": -25000, "energy": -3, "mood": 6, "relationships": 3}
+        },
+        {"label": "Lewatkan kali ini", "effects": {"mood": -6, "relationships": -5}}
+      ]
+    },
+    {
+      "id": "broken_fan",
+      "levels": [1],
+      "category": "housing",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Kipas angin di kamar kos mati total. Malam-malam ini panas sekali.",
+      "choices": [
+        {"label": "Beli kipas baru", "effects": {"money": -130000, "energy": 3, "mood": 3}},
+        {"label": "Servis di tukang elektronik", "effects": {"money": -45000, "mood": 1}},
+        {"label": "Tidur dengan jendela terbuka", "effects": {"energy": -14, "mood": -5}}
+      ]
+    },
+    {
+      "id": "free_evening_class",
+      "levels": [1],
+      "category": "other",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Balai warga membuka kelas komputer gratis setiap sore selama seminggu.",
+      "choices": [
+        {"label": "Daftar dan ikut", "effects": {"energy": -13, "mood": 6, "relationships": 2}},
+        {"label": "Lewatkan", "effects": {"energy": 1, "mood": -1}}
+      ]
+    },
+    {
+      "id": "gym_promo",
+      "levels": [1],
+      "category": "shopping",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Tempat kebugaran di seberang toko membuka promo Rp150.000 sebulan.",
+      "choices": [
+        {"label": "Daftar sebulan", "effects": {"money": -150000, "energy": 6, "mood": 5}},
+        {"label": "Lari sore di lapangan", "effects": {"energy": 2, "mood": 4}},
+        {"label": "Tolak brosurnya"}
+      ]
+    },
+    {
+      "id": "beach_trip",
+      "levels": [1],
+      "category": "social",
+      "phase": "events",
+      "weight": 1,
+      "npc_id": "bayu",
+      "conditions": {"max_occurrences": 1},
+      "text": "Bayu mengajak ke pantai naik motor hari Minggu. Patungannya Rp110.000.",
+      "choices": [
+        {
+          "label": "Ikut ke pantai",
+          "effects": {"money": -110000, "energy": -9, "mood": 11, "relationships": 5}
+        },
+        {
+          "label": "Ajak piknik di taman kota saja",
+          "effects": {"money": -20000, "energy": -5, "mood": 6, "relationships": 3}
+        },
+        {"label": "Tidur seharian", "effects": {"energy": 10, "mood": 1, "relationships": -5}}
+      ]
+    }
+  ],
+  "tuning_notes": "Khusus level 1. Angka efek [TUNING]."
+}

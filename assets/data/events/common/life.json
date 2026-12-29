@@ -1,0 +1,233 @@
+{
+  "events": [
+    {
+      "id": "rainy_morning",
+      "levels": [1, 2],
+      "category": "transport",
+      "phase": "morning",
+      "weight": 1,
+      "conditions": {"max_occurrences": 3},
+      "text": "Hujan deras sejak subuh. Jam masuk kerja tidak ikut mundur.",
+      "choices": [
+        {"label": "Pesan mobil online", "effects": {"money": -28000, "energy": 1}},
+        {
+          "label": "Naik angkot sambil basah sedikit",
+          "effects": {"money": -6000, "energy": -9, "mood": -2}
+        },
+        {
+          "label": "Tunggu reda, datang terlambat",
+          "effects": {"energy": 2, "mood": -3, "relationships": -5}
+        }
+      ]
+    },
+    {
+      "id": "flooded_street",
+      "levels": [1, 2],
+      "category": "transport",
+      "phase": "morning",
+      "weight": 1,
+      "conditions": {"min_day": 5, "max_occurrences": 2},
+      "text": "Jalan di depan gang tergenang setinggi betis.",
+      "choices": [
+        {"label": "Naik ojek lewat jalan memutar", "effects": {"money": -22000, "energy": -2}},
+        {"label": "Gulung celana dan jalan terus", "effects": {"energy": -13, "mood": -3}}
+      ]
+    },
+    {
+      "id": "mild_flu",
+      "levels": [1, 2, 3],
+      "category": "health",
+      "phase": "events",
+      "weight": 2,
+      "conditions": {"max_occurrences": 2},
+      "text": "Hidung mampet dan badan pegal sejak bangun tidur.",
+      "choices": [
+        {"label": "Beli obat dan vitamin", "effects": {"money": -25000, "energy": 6}},
+        {
+          "label": "Minum jahe hangat lalu tidur cepat",
+          "effects": {"money": -6000, "energy": 4, "relationships": -2}
+        },
+        {"label": "Biarkan, nanti juga sembuh", "effects": {"energy": -14, "mood": -3}}
+      ]
+    },
+    {
+      "id": "toothache",
+      "levels": [1, 2, 3],
+      "category": "health",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_day": 20, "max_occurrences": 1},
+      "text": "Gigi gerahammu ngilu setiap kali minum dingin. Tambal di puskesmas Rp60.000.",
+      "choices": [
+        {"label": "Tambal sekarang", "effects": {"money": -60000, "energy": -3, "mood": 2}},
+        {
+          "label": "Beli obat pereda nyeri",
+          "effects": {"money": -10000, "mood": -2},
+          "follow_up": {"event_id": "toothache_returns", "after_days": 8}
+        },
+        {
+          "label": "Tahan dulu",
+          "effects": {"energy": -3, "mood": -7},
+          "follow_up": {"event_id": "toothache_returns", "after_days": 8}
+        }
+      ]
+    },
+    {
+      "id": "toothache_returns",
+      "levels": [1, 2, 3],
+      "category": "health",
+      "phase": "events",
+      "weight": 0,
+      "follow_up_only": true,
+      "text": "Gigimu bengkak dan kamu susah makan. Dokter gigi menyebut biaya Rp200.000.",
+      "choices": [
+        {"label": "Rawat sampai selesai", "effects": {"money": -200000, "energy": -5, "mood": 2}},
+        {"label": "Minum obat lagi", "effects": {"money": -15000, "energy": -14, "mood": -12}}
+      ]
+    },
+    {
+      "id": "free_health_check",
+      "levels": [1, 2, 3],
+      "category": "health",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Puskesmas membuka cek kesehatan gratis sampai siang. Antreannya panjang.",
+      "choices": [
+        {"label": "Antre dan periksa", "effects": {"energy": -5, "mood": 5}},
+        {"label": "Pulang saja", "effects": {"energy": 2, "mood": -1}}
+      ]
+    },
+    {
+      "id": "afternoon_walk",
+      "levels": [1, 2, 3],
+      "category": "other",
+      "phase": "events",
+      "weight": 2,
+      "conditions": {"max_occurrences": 3},
+      "text": "Sore ini cerah. Lapangan dekat pasar ramai orang jalan-jalan.",
+      "choices": [
+        {
+          "label": "Jalan santai keliling lapangan",
+          "effects": {"energy": -5, "mood": 6, "relationships": 1}
+        },
+        {
+          "label": "Jajan sambil duduk-duduk",
+          "effects": {"money": -18000, "mood": 7, "relationships": 1}
+        },
+        {"label": "Rebahan di rumah", "effects": {"energy": 5, "mood": 1}}
+      ]
+    },
+    {
+      "id": "messy_room",
+      "levels": [1, 2, 3],
+      "category": "other",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 2},
+      "text": "Kamar berantakan dan cucian menumpuk.",
+      "choices": [
+        {"label": "Bereskan sampai rapi", "effects": {"energy": -9, "mood": 6}},
+        {"label": "Titip ke laundry kiloan", "effects": {"money": -24000, "mood": 4}},
+        {"label": "Tunda ke minggu depan", "effects": {"energy": 1, "mood": -5}}
+      ]
+    },
+    {
+      "id": "community_cleanup",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Minggu pagi ada kerja bakti. Yang tidak datang diminta iuran Rp15.000.",
+      "choices": [
+        {"label": "Ikut kerja bakti", "effects": {"energy": -10, "mood": 2, "relationships": 5}},
+        {"label": "Bayar iurannya", "effects": {"money": -15000, "energy": 1, "relationships": -1}},
+        {
+          "label": "Tidak ikut dua-duanya",
+          "effects": {"energy": 2, "mood": -1, "relationships": -7}
+        }
+      ]
+    },
+    {
+      "id": "lost_wallet",
+      "levels": [1, 2, 3],
+      "category": "other",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Dompetmu tidak ada di tas. Isinya Rp50.000, KTP, dan kartu ATM.",
+      "choices": [
+        {
+          "label": "Urus semua surat yang hilang",
+          "effects": {"money": -75000, "energy": -9, "mood": -6}
+        },
+        {
+          "label": "Telusuri jalan yang tadi dilewati",
+          "effects": {"money": -50000, "energy": -16, "mood": -3}
+        }
+      ]
+    },
+    {
+      "id": "sleepless_worry",
+      "levels": [1, 2, 3],
+      "category": "other",
+      "phase": "night",
+      "weight": 2,
+      "conditions": {"max_mood": 50, "max_occurrences": 3},
+      "text": "Kamu susah tidur karena menghitung sisa uang sampai akhir bulan.",
+      "choices": [
+        {"label": "Catat pengeluaran di buku", "effects": {"energy": -5, "mood": 4}},
+        {"label": "Tonton video sampai mengantuk", "effects": {"energy": -10, "mood": 2}},
+        {"label": "Pejamkan mata saja", "effects": {"energy": 1, "mood": -5}}
+      ]
+    },
+    {
+      "id": "prize_phone_call",
+      "levels": [1, 2, 3],
+      "category": "other",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"min_money_rupiah": 250000, "max_occurrences": 1},
+      "text": "Penelepon bilang kamu menang undian Rp10.000.000. Kamu diminta membacakan kode yang baru masuk ke HP.",
+      "choices": [
+        {"label": "Bacakan kodenya", "effects": {"money": -250000, "mood": -16}},
+        {"label": "Tutup teleponnya"}
+      ]
+    },
+    {
+      "id": "wrong_transfer",
+      "levels": [1, 2, 3],
+      "category": "other",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_day": 24, "max_occurrences": 1},
+      "text": "Ada Rp150.000 masuk ke rekeningmu dari nama yang tidak kamu kenal.",
+      "choices": [
+        {"label": "Lapor ke bank dan tunggu kabar", "effects": {"energy": -3, "mood": 1}},
+        {
+          "label": "Pakai uangnya",
+          "effects": {"money": 150000, "mood": -2},
+          "follow_up": {"event_id": "wrong_transfer_claim", "after_days": 5}
+        }
+      ]
+    },
+    {
+      "id": "wrong_transfer_claim",
+      "levels": [1, 2, 3],
+      "category": "other",
+      "phase": "events",
+      "weight": 0,
+      "follow_up_only": true,
+      "text": "Pihak bank menghubungimu. Pengirim Rp150.000 itu salah nomor rekening dan minta uangnya kembali.",
+      "choices": [
+        {"label": "Kembalikan hari ini", "effects": {"money": -150000, "mood": -5}},
+        {
+          "label": "Kembalikan dan minta maaf ke pengirimnya",
+          "effects": {"money": -150000, "energy": -2, "mood": -1}
+        }
+      ]
+    }
+  ],
+  "tuning_notes": "Kesehatan, cuaca, dan kejadian sehari-hari. Angka efek [TUNING]."
+}

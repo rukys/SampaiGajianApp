@@ -1,3 +1,4 @@
+import '../content/choice.dart';
 import '../content/content_bundle.dart';
 import '../content/day_phase.dart';
 import '../content/event_card.dart';
@@ -110,3 +111,12 @@ ChoicePolicy recordedChoicePolicy(List<int> choiceIndices, {required ChoicePolic
 }
 
 int firstChoicePolicy(GameState state, EventCard card) => 0;
+
+int firstSafeChoicePolicy(GameState state, EventCard card) {
+  final safeIndex = card.choices.indexWhere((choice) => !isRiskyChoice(choice));
+  return safeIndex >= 0 ? safeIndex : 0;
+}
+
+bool isRiskyChoice(Choice choice) {
+  return choice.takeLoan != null || choice.placeBet != null || choice.investIn != null;
+}

@@ -11,11 +11,11 @@
       "type": "legal_online_loan",
       "lender_name": "Kas Tengah Bulan",
       "principal_rupiah": 500000,
-      "interest_rate_per_million_per_day": 4000,
-      "interest_rate_source_id": "prototype_fiction",
-      "late_fee_rate_per_million_per_day": 8000,
-      "late_fee_rate_source_id": "prototype_fiction",
-      "tenor_days": 4,
+      "interest_rate_per_million_per_day": 3000,
+      "interest_rate_source_id": "seojk_19_2025",
+      "late_fee_rate_per_million_per_day": 3000,
+      "late_fee_rate_source_id": "seojk_19_2025",
+      "tenor_days": 14,
       "missed_payment_event_id": "legal_loan_overdue"
     },
     {
@@ -25,10 +25,10 @@
       "principal_rupiah": 1000000,
       "upfront_fee_rupiah": 250000,
       "interest_rate_per_million_per_day": 20000,
-      "interest_rate_source_id": "prototype_fiction",
+      "interest_rate_source_id": "game_design_numbers",
       "late_fee_rate_per_million_per_day": 50000,
-      "late_fee_rate_source_id": "prototype_fiction",
-      "tenor_days": 3,
+      "late_fee_rate_source_id": "game_design_numbers",
+      "tenor_days": 7,
       "missed_payment_event_id": "debt_collector_message"
     },
     {
@@ -37,10 +37,10 @@
       "lender_name": "NantiAja",
       "principal_rupiah": 250000,
       "interest_rate_per_million_per_day": 1000,
-      "interest_rate_source_id": "prototype_fiction",
+      "interest_rate_source_id": "game_design_numbers",
       "late_fee_rate_per_million_per_day": 5000,
-      "late_fee_rate_source_id": "prototype_fiction",
-      "tenor_days": 4,
+      "late_fee_rate_source_id": "game_design_numbers",
+      "tenor_days": 14,
       "installment_count": 2,
       "missed_payment_event_id": "pay_later_overdue"
     },
@@ -50,10 +50,10 @@
       "lender_name": "NantiAja",
       "principal_rupiah": 400000,
       "interest_rate_per_million_per_day": 1000,
-      "interest_rate_source_id": "prototype_fiction",
+      "interest_rate_source_id": "game_design_numbers",
       "late_fee_rate_per_million_per_day": 5000,
-      "late_fee_rate_source_id": "prototype_fiction",
-      "tenor_days": 4,
+      "late_fee_rate_source_id": "game_design_numbers",
+      "tenor_days": 14,
       "installment_count": 2,
       "missed_payment_event_id": "pay_later_overdue"
     }
@@ -61,29 +61,19 @@
   "gambling": {
     "addiction_points_per_extra_weight": 15,
     "offers": [
-      {
-        "id": "small_bet",
-        "stake_rupiah": 50000,
-        "payout_rupiah": 80000,
-        "win_chance_percent": 55
-      },
-      {
-        "id": "big_bet",
-        "stake_rupiah": 200000,
-        "payout_rupiah": 450000,
-        "win_chance_percent": 30
-      }
+      {"id": "small_bet", "stake_rupiah": 50000, "payout_rupiah": 80000, "win_chance_percent": 55},
+      {"id": "big_bet", "stake_rupiah": 200000, "payout_rupiah": 450000, "win_chance_percent": 30}
     ]
   },
   "investment_schemes": [
     {
       "id": "group_profit_scheme",
       "name": "Untung Bareng",
-      "deposit_rupiah": 300000,
+      "deposit_rupiah": 500000,
       "shown_profit_percent": 10,
-      "profit_shown_after_days": 2,
-      "collapse_after_days": 4
+      "profit_shown_after_days": 7,
+      "collapse_after_days": 14
     }
   ],
-  "tuning_notes": "Semua angka fiksi [TUNING]. Bunga dan denda pinjol legal diganti data OJK saat rilis [DATA RESMI]. Nilai harapan judi selalu negatif. Waktu investasi bodong dipadatkan untuk ronde 7 hari."
+  "tuning_notes": "Bunga dan denda pinjol legal memakai batas atas OJK. Angka lain [TUNING]. Nilai harapan judi selalu negatif. Dana investasi bodong untung di hari ke-7 dan hilang di hari ke-14 sejak setor."
 }

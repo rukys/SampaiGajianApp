@@ -1,0 +1,262 @@
+{
+  "events": [
+    {
+      "id": "factory_commute",
+      "levels": [2],
+      "category": "transport",
+      "phase": "morning",
+      "weight": 4,
+      "text": "Jam setengah enam pagi. Bus jemputan pabrik sudah menunggu di ujung jalan.",
+      "choices": [
+        {"label": "Naik bus jemputan", "effects": {"money": -4000, "energy": -6}},
+        {
+          "label": "Bangun lebih siang, naik ojek",
+          "effects": {"money": -15000, "energy": 1, "mood": 1}
+        },
+        {
+          "label": "Jalan kaki bareng teman",
+          "effects": {"energy": -14, "mood": 1, "relationships": 1}
+        }
+      ]
+    },
+    {
+      "id": "factory_overtime",
+      "levels": [2],
+      "category": "work",
+      "phase": "midday",
+      "weight": 4,
+      "npc_id": "pak_hendra",
+      "conditions": {"max_occurrences": 6},
+      "text": "Pesanan harus dikirim lusa. Pabrik membuka lembur, Rp75.000 untuk tiga jam.",
+      "choices": [
+        {"label": "Ambil lemburnya", "effects": {"money": 75000, "energy": -22, "mood": -3}},
+        {"label": "Pulang sesuai sif", "effects": {"energy": 2, "mood": 2}}
+      ]
+    },
+    {
+      "id": "raised_target",
+      "levels": [2],
+      "category": "work",
+      "phase": "midday",
+      "weight": 2,
+      "conditions": {"max_occurrences": 3},
+      "text": "Target jahitan hari ini dinaikkan dari 80 menjadi 100 potong.",
+      "choices": [
+        {
+          "label": "Kejar sampai tercapai",
+          "effects": {"energy": -17, "mood": -2, "relationships": 1}
+        },
+        {
+          "label": "Kerja dengan kecepatan biasa",
+          "effects": {"energy": -3, "mood": -7, "relationships": -3}
+        }
+      ]
+    },
+    {
+      "id": "night_shift_offer",
+      "levels": [2],
+      "category": "work",
+      "phase": "midday",
+      "weight": 1,
+      "conditions": {"max_occurrences": 2},
+      "text": "Kamu ditawari masuk sif malam tiga hari. Tambahannya Rp110.000.",
+      "choices": [
+        {
+          "label": "Terima sif malam",
+          "effects": {"money": 110000, "energy": -26, "mood": -7, "relationships": -3}
+        },
+        {"label": "Tetap di sif pagi", "effects": {"mood": 1}}
+      ]
+    },
+    {
+      "id": "needle_injury",
+      "levels": [2],
+      "category": "health",
+      "phase": "midday",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Jarimu tertusuk jarum mesin. Klinik pabrik buka, tapi mesinmu akan berhenti sebentar.",
+      "choices": [
+        {"label": "Obati di klinik pabrik", "effects": {"energy": 1, "mood": -2}},
+        {"label": "Tempel plester dan lanjut", "effects": {"energy": -12, "mood": -5}}
+      ]
+    },
+    {
+      "id": "contract_rumor",
+      "levels": [2],
+      "category": "work",
+      "phase": "events",
+      "weight": 8,
+      "conditions": {"min_day": 3, "max_day": 9, "max_occurrences": 1},
+      "text": "Di ruang loker ada kabar: tidak semua kontrak akan diperpanjang bulan ini. Kontrakmu termasuk yang habis.",
+      "choices": [
+        {
+          "label": "Tanya langsung ke Pak Hendra",
+          "effects": {"energy": -2, "mood": -2, "relationships": 1},
+          "follow_up": {"event_id": "contract_review", "after_days": 7}
+        },
+        {
+          "label": "Tunggu pengumuman saja",
+          "effects": {"mood": -9},
+          "follow_up": {"event_id": "contract_review", "after_days": 7}
+        }
+      ]
+    },
+    {
+      "id": "contract_review",
+      "levels": [2],
+      "category": "work",
+      "phase": "midday",
+      "weight": 0,
+      "follow_up_only": true,
+      "npc_id": "pak_hendra",
+      "text": "Pak Hendra bilang penilaian kontrak berjalan minggu ini. Hadir penuh di hari Sabtu ikut dihitung.",
+      "choices": [
+        {
+          "label": "Masuk Sabtu juga",
+          "effects": {"money": 60000, "energy": -23, "mood": -3, "relationships": -2},
+          "follow_up": {"event_id": "contract_extended", "after_days": 8}
+        },
+        {
+          "label": "Kerja seperti biasa",
+          "effects": {"mood": -3},
+          "follow_up": {"event_id": "contract_shortened", "after_days": 8}
+        }
+      ]
+    },
+    {
+      "id": "contract_extended",
+      "levels": [2],
+      "category": "work",
+      "phase": "midday",
+      "weight": 0,
+      "follow_up_only": true,
+      "npc_id": "pak_hendra",
+      "text": "Kontrakmu diperpanjang enam bulan. Pak Hendra menyerahkan suratnya.",
+      "choices": [
+        {"label": "Kabari Ibu dan Bapak", "effects": {"mood": 8, "relationships": 4}},
+        {"label": "Tanda tangan lalu kembali bekerja", "effects": {"energy": 2, "mood": 7}}
+      ]
+    },
+    {
+      "id": "contract_shortened",
+      "levels": [2],
+      "category": "work",
+      "phase": "midday",
+      "weight": 0,
+      "follow_up_only": true,
+      "npc_id": "pak_hendra",
+      "text": "Kontrakmu diperpanjang, tapi hanya tiga bulan. Setelah itu dinilai lagi.",
+      "choices": [
+        {"label": "Tanda tangan dulu", "effects": {"mood": -6}},
+        {"label": "Tanda tangan sambil cari lowongan lain", "effects": {"energy": -9, "mood": -2}}
+      ]
+    },
+    {
+      "id": "village_school_fee",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 3,
+      "npc_id": "ibu",
+      "conditions": {"max_occurrences": 1},
+      "text": "Ibu mengirim pesan. Adikmu harus bayar uang praktik sekolah Rp200.000 minggu ini.",
+      "choices": [
+        {"label": "Kirim Rp200.000", "effects": {"money": -200000, "mood": 1, "relationships": 8}},
+        {
+          "label": "Kirim Rp100.000 dulu",
+          "effects": {"money": -100000, "mood": -1, "relationships": 4}
+        },
+        {"label": "Bilang belum ada uang lagi", "effects": {"mood": -7, "relationships": -12}}
+      ]
+    },
+    {
+      "id": "father_checkup",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 2,
+      "npc_id": "bapak",
+      "conditions": {"max_occurrences": 1},
+      "text": "Bapak harus kontrol ke rumah sakit kabupaten. Ongkos pulang pergi Rp90.000.",
+      "choices": [
+        {"label": "Kirim ongkosnya", "effects": {"money": -90000, "mood": 1, "relationships": 6}},
+        {
+          "label": "Minta tolong sepupu mengantar",
+          "effects": {"energy": -3, "mood": -2, "relationships": -3}
+        }
+      ]
+    },
+    {
+      "id": "village_rice",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 2,
+      "npc_id": "bapak",
+      "conditions": {"max_occurrences": 1},
+      "text": "Paket dari kampung datang: beras, sambal, dan surat dari Bapak.",
+      "choices": [
+        {
+          "label": "Masak dan bagi ke teman sebelah",
+          "effects": {"energy": 6, "mood": 6, "relationships": 6}
+        },
+        {
+          "label": "Simpan untuk minggu ini",
+          "effects": {"energy": 7, "mood": 4, "relationships": 1}
+        }
+      ]
+    },
+    {
+      "id": "roommate_fever",
+      "levels": [2],
+      "category": "social",
+      "phase": "events",
+      "weight": 2,
+      "conditions": {"max_occurrences": 1},
+      "text": "Teman kamar sebelah demam dan tidak ada yang menemani.",
+      "choices": [
+        {"label": "Temani semalaman", "effects": {"energy": -12, "mood": 1, "relationships": 7}},
+        {
+          "label": "Belikan obat dan bubur",
+          "effects": {"money": -28000, "energy": -2, "mood": 1, "relationships": 5}
+        },
+        {"label": "Titip pesan ke Bu Ratmi", "effects": {"mood": -2, "relationships": -2}}
+      ]
+    },
+    {
+      "id": "sewing_order",
+      "levels": [2],
+      "category": "work",
+      "phase": "events",
+      "weight": 2,
+      "conditions": {"max_occurrences": 2},
+      "text": "Tetangga minta kamu menjahit dua gorden. Bayarannya Rp70.000.",
+      "choices": [
+        {
+          "label": "Terima jahitannya",
+          "effects": {"money": 70000, "energy": -16, "mood": -1, "relationships": 1}
+        },
+        {"label": "Tolak dengan halus", "effects": {"energy": 1, "mood": 1, "relationships": -2}}
+      ]
+    },
+    {
+      "id": "weekend_trip_home",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 2,
+      "conditions": {"max_occurrences": 1},
+      "text": "Akhir pekan ini bisa pulang kampung. Tiket busnya Rp160.000 pulang pergi.",
+      "choices": [
+        {
+          "label": "Pulang ke kampung",
+          "effects": {"money": -160000, "energy": -9, "mood": 10, "relationships": 10}
+        },
+        {"label": "Telepon video saja", "effects": {"energy": -2, "mood": 2, "relationships": 3}},
+        {"label": "Istirahat di kos", "effects": {"energy": 8, "relationships": -5}}
+      ]
+    }
+  ],
+  "tuning_notes": "Khusus level 2. Angka efek [TUNING]."
+}

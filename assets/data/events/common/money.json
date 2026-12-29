@@ -1,0 +1,258 @@
+{
+  "events": [
+    {
+      "id": "shoe_flash_sale",
+      "levels": [1, 2, 3],
+      "category": "shopping",
+      "phase": "events",
+      "weight": 2,
+      "conditions": {"max_occurrences": 2},
+      "text": "Notifikasi masuk: sepatu incaranmu diskon 50%, harganya Rp250.000, tinggal satu jam.",
+      "choices": [
+        {"label": "Bayar sekarang", "effects": {"money": -250000, "mood": 7}},
+        {
+          "label": "Bayar nanti pakai paylater",
+          "effects": {"money": -250000, "mood": 7},
+          "take_loan": "pay_later_purchase",
+          "set_flags": ["used_pay_later"]
+        },
+        {"label": "Tutup notifikasinya", "effects": {"mood": -3}}
+      ]
+    },
+    {
+      "id": "cracked_phone",
+      "levels": [1, 2, 3],
+      "category": "shopping",
+      "phase": "events",
+      "weight": 1,
+      "illustration": "events/cracked_phone",
+      "conditions": {"max_occurrences": 1},
+      "text": "HP kamu jatuh dari saku. Layarnya retak sampai susah dipakai. Ganti layar Rp250.000.",
+      "choices": [
+        {"label": "Ganti layar di konter", "effects": {"money": -250000, "mood": 1}},
+        {
+          "label": "Ganti layar pakai paylater",
+          "effects": {"money": -250000, "mood": 1},
+          "take_loan": "pay_later_purchase",
+          "set_flags": ["used_pay_later"]
+        },
+        {"label": "Pakai saja apa adanya", "effects": {"mood": -9}}
+      ]
+    },
+    {
+      "id": "free_shipping_cart",
+      "levels": [1, 2, 3],
+      "category": "shopping",
+      "phase": "events",
+      "weight": 2,
+      "conditions": {"max_occurrences": 2},
+      "text": "Belanja online kurang Rp55.000 lagi supaya gratis ongkir. Yang kamu butuhkan cuma sabun dan sampo Rp45.000.",
+      "choices": [
+        {"label": "Tambah barang sampai Rp100.000", "effects": {"money": -100000, "mood": 4}},
+        {"label": "Beli sabun dan sampo saja", "effects": {"money": -57000}},
+        {
+          "label": "Beli di warung sebelah",
+          "effects": {"money": -48000, "energy": -3, "relationships": 1}
+        }
+      ]
+    },
+    {
+      "id": "subscription_renewal",
+      "levels": [1, 2, 3],
+      "category": "shopping",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Langganan film Rp55.000 akan diperpanjang otomatis besok.",
+      "choices": [
+        {"label": "Biarkan diperpanjang", "effects": {"money": -55000, "mood": 4}},
+        {"label": "Hentikan langganannya", "effects": {"mood": -3}}
+      ]
+    },
+    {
+      "id": "old_jacket_buyer",
+      "levels": [1, 2, 3],
+      "category": "other",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Ada yang menawar jaket lamamu Rp80.000 di grup jual beli.",
+      "choices": [
+        {"label": "Jual jaketnya", "effects": {"money": 80000, "energy": -3, "mood": -1}},
+        {"label": "Simpan, masih sering dipakai", "effects": {"mood": 1}}
+      ]
+    },
+    {
+      "id": "emergency_savings",
+      "levels": [1, 2, 3],
+      "category": "other",
+      "phase": "events",
+      "weight": 4,
+      "conditions": {
+        "max_day": 14,
+        "min_money_rupiah": 500000,
+        "excludes_flags": ["has_emergency_savings"],
+        "max_occurrences": 2
+      },
+      "text": "Uang gaji masih cukup longgar. Ada fitur tabungan terpisah di aplikasi Dompet.",
+      "choices": [
+        {
+          "label": "Sisihkan Rp200.000",
+          "effects": {"money": -200000, "mood": -2},
+          "set_flags": ["has_emergency_savings"]
+        },
+        {"label": "Biarkan di rekening biasa", "effects": {"mood": 1}}
+      ]
+    },
+    {
+      "id": "savings_withdrawal",
+      "levels": [1, 2, 3],
+      "category": "other",
+      "phase": "events",
+      "weight": 10,
+      "conditions": {
+        "requires_flags": ["has_emergency_savings"],
+        "max_money_rupiah": 250000,
+        "max_occurrences": 3
+      },
+      "text": "Saldo rekening menipis. Tabungan terpisahmu masih ada Rp200.000.",
+      "choices": [
+        {
+          "label": "Ambil semuanya",
+          "effects": {"money": 200000, "mood": -1},
+          "clear_flags": ["has_emergency_savings"]
+        },
+        {"label": "Biarkan tabungannya", "effects": {"mood": -3}}
+      ]
+    },
+    {
+      "id": "savings_month_end",
+      "levels": [1, 2, 3],
+      "category": "other",
+      "phase": "events",
+      "weight": 8,
+      "conditions": {
+        "requires_flags": ["has_emergency_savings"],
+        "min_day": 25,
+        "max_occurrences": 1
+      },
+      "text": "Bulan hampir selesai dan tabunganmu Rp200.000 masih utuh.",
+      "choices": [
+        {
+          "label": "Cairkan ke rekening",
+          "effects": {"money": 200000, "mood": 4},
+          "clear_flags": ["has_emergency_savings"]
+        },
+        {"label": "Teruskan untuk bulan depan", "effects": {"mood": 7}}
+      ]
+    },
+    {
+      "id": "arisan_invite",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 4,
+      "conditions": {"max_day": 8, "max_occurrences": 1},
+      "text": "Ibu-ibu gang membuka arisan kecil: 4 orang, setor Rp100.000 tiap minggu.",
+      "choices": [
+        {
+          "label": "Ikut dan setor yang pertama",
+          "effects": {"money": -100000, "mood": 1, "relationships": 4},
+          "follow_up": {"event_id": "arisan_second_round", "after_days": 7}
+        },
+        {"label": "Bilang belum bisa ikut", "effects": {"relationships": -3}}
+      ]
+    },
+    {
+      "id": "arisan_second_round",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 0,
+      "follow_up_only": true,
+      "text": "Arisan minggu kedua. Namamu belum keluar, dan waktunya setor Rp100.000 lagi.",
+      "choices": [
+        {
+          "label": "Setor seperti biasa",
+          "effects": {"money": -100000, "relationships": 1},
+          "follow_up": {"event_id": "arisan_payout", "after_days": 7}
+        },
+        {
+          "label": "Berhenti dan relakan setoran pertama",
+          "effects": {"mood": -7, "relationships": -14}
+        }
+      ]
+    },
+    {
+      "id": "arisan_payout",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 0,
+      "follow_up_only": true,
+      "text": "Namamu keluar di arisan minggu ini. Kamu menerima Rp400.000, dipotong setoran minggu ini Rp100.000.",
+      "choices": [
+        {
+          "label": "Simpan uangnya",
+          "effects": {"money": 300000, "mood": 4},
+          "follow_up": {"event_id": "arisan_last_round", "after_days": 7}
+        },
+        {
+          "label": "Simpan, lalu belikan camilan untuk semua",
+          "effects": {"money": 270000, "mood": 5, "relationships": 4},
+          "follow_up": {"event_id": "arisan_last_round", "after_days": 7}
+        }
+      ]
+    },
+    {
+      "id": "arisan_last_round",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 0,
+      "follow_up_only": true,
+      "text": "Minggu terakhir arisan. Giliranmu sudah lewat, tapi setoran terakhir Rp100.000 tetap ditunggu.",
+      "choices": [
+        {
+          "label": "Setor sampai lunas",
+          "effects": {"money": -100000, "mood": 1, "relationships": 4}
+        },
+        {"label": "Menghindar dari grup arisan", "effects": {"mood": -9, "relationships": -23}}
+      ]
+    },
+    {
+      "id": "empty_wallet",
+      "levels": [1, 2, 3],
+      "category": "other",
+      "phase": "events",
+      "weight": 10,
+      "conditions": {"max_money_rupiah": 30000, "max_occurrences": 3},
+      "text": "Saldo di rekening tidak cukup untuk besok.",
+      "choices": [
+        {"label": "Jual barang bekas Rp120.000", "effects": {"money": 120000, "mood": -8}},
+        {
+          "label": "Pinjam Rp100.000 ke teman kerja",
+          "effects": {"money": 100000, "mood": -5, "relationships": -12}
+        },
+        {"label": "Makan seadanya dulu", "effects": {"energy": -16, "mood": -8}}
+      ]
+    },
+    {
+      "id": "weekend_side_job",
+      "levels": [1, 2, 3],
+      "category": "work",
+      "phase": "events",
+      "weight": 2,
+      "conditions": {"max_occurrences": 2},
+      "text": "Toko online di dekat rumah butuh orang untuk mengepak barang akhir pekan. Bayarannya Rp90.000.",
+      "choices": [
+        {
+          "label": "Ambil kerjaannya",
+          "effects": {"money": 90000, "energy": -18, "mood": -2, "relationships": -3}
+        },
+        {"label": "Pakai akhir pekan untuk istirahat", "effects": {"energy": 7, "mood": 3}}
+      ]
+    }
+  ],
+  "tuning_notes": "Belanja, tabungan, arisan, dan uang menipis. Angka efek [TUNING]."
+}

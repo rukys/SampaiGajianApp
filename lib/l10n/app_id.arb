@@ -8,7 +8,7 @@
   "settingsScreenTitle": "Pengaturan",
   "aboutScreenTitle": "Tentang",
   "assetGalleryScreenTitle": "Galeri aset",
-  "prototypeNotice": "Prototipe. Semua angka di versi ini fiksi.",
+  "prototypeNotice": "Versi uji. Sebagian angka masih fiksi, lihat Sumber data.",
   "playButton": "Main",
   "continueButton": "Lanjutkan",
   "savedRunDiscarded": "Ronde terakhir tidak bisa dilanjutkan karena datanya rusak. Bintang dan level yang sudah terbuka tetap aman.",
@@ -224,7 +224,7 @@
     }
   },
   "reportNoKeyDecisions": "Tidak ada pilihan yang mengubah hasil akhir.",
-  "reportDisclaimer": "Angka di prototipe ini fiksi. Game ini bukan saran keuangan.",
+  "reportDisclaimer": "Game ini simulasi, bukan saran keuangan. Sebagian angka di versi uji ini masih fiksi.",
   "reportCalculating": "Menghitung rapor",
   "categoryFood": "Makan",
   "categoryTransport": "Transport",

@@ -1,7 +1,7 @@
 # Review konten: prototipe level 1
 
 Tanggal: 24 Desember 2026
-Status: **menunggu persetujuan pemilik produk**
+Status: **digantikan pada 29 Desember 2026** oleh `2026-12-29-level-1-dimas.md` dan empat file `2026-12-29-umum-*.md`. Tidak perlu disetujui lagi, disimpan sebagai catatan prototipe.
 
 Kelompok ini adalah konten untuk prototipe tahap 2: level 1 (Dimas), 7 hari, 15 kartu kejadian, 4 status. Semua angka rupiah adalah **angka fiksi** dengan sumber `prototype_fiction` (`is_fiction: true`). Validator memberi peringatan di build dev dan menolak build rilis selama angka fiksi masih dipakai.
 

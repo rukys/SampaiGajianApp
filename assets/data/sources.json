@@ -1,11 +1,53 @@
 {
   "sources": [
     {
-      "id": "prototype_fiction",
-      "title": "Angka fiksi untuk prototipe",
+      "id": "umk_surakarta_2027",
+      "title": "Upah minimum Kota Surakarta 2027",
+      "publisher": "Keputusan Gubernur Jawa Tengah Nomor 100.3.3.1/452",
+      "year": 2026,
+      "note": "Berlaku mulai 1 Januari 2027. Kota Surakarta dipakai sebagai acuan kota sedang. Angkanya dibaca dari daftar yang dimuat PPID Kota Semarang."
+    },
+    {
+      "id": "bps_susenas_2026",
+      "title": "Rata-rata pengeluaran per orang sebulan di daerah perkotaan, 2026",
+      "publisher": "Badan Pusat Statistik, dari Survei Sosial Ekonomi Nasional",
+      "year": 2026,
+      "note": "Angka nasional untuk kelompok perumahan, bahan bakar, penerangan, dan air. Dimas dan Sri memakai golongan pengeluaran di atas Rp1.500.000 per orang. Keluarga Yoga memakai golongan Rp750.000 sampai Rp999.999 dikali tiga orang. Hasilnya dibulatkan ke ribuan. Pengeluaran makanan dari tabel yang sama menjadi patokan harga makan harian."
+    },
+    {
+      "id": "seojk_19_2025",
+      "title": "Surat Edaran OJK Nomor 19/SEOJK.06/2025, bagian XIV",
+      "publisher": "Otoritas Jasa Keuangan",
+      "year": 2025,
+      "note": "Untuk pinjaman konsumtif sampai 6 bulan, bunga dan biaya paling tinggi 0,3% per hari, dan denda keterlambatan paling tinggi 0,3% per hari, dihitung dari nilai pinjaman."
+    },
+    {
+      "id": "ojk_contact_page",
+      "title": "Halaman kontak OJK, Satgas PASTI, dan Indonesia Anti-Scam Centre",
+      "publisher": "Otoritas Jasa Keuangan",
+      "year": 2026,
+      "note": "Dibaca di iasc.ojk.go.id dan ojk.go.id."
+    },
+    {
+      "id": "infopublik_komdigi",
+      "title": "Siaran pers Kementerian Komunikasi dan Digital tentang penanganan konten judi online",
+      "publisher": "InfoPublik",
+      "year": 2024,
+      "note": "Dibaca di infopublik.id."
+    },
+    {
+      "id": "healing119_page",
+      "title": "Halaman layanan Healing119",
+      "publisher": "Kementerian Kesehatan",
+      "year": 2026,
+      "note": "Dibaca di healing119.id."
+    },
+    {
+      "id": "game_design_numbers",
+      "title": "Angka rancangan game",
       "publisher": "Sampai Gajian",
       "year": 2026,
-      "note": "Bukan data resmi. Gaji, biaya, bunga, dan denda di prototipe dibuat untuk uji main dan akan diganti dengan data resmi sebelum rilis.",
+      "note": "Bukan data resmi. Pulsa, kiriman ke orang tua, bunga paylater, dan bunga pinjol ilegal dibuat untuk permainan.",
       "is_fiction": true
     }
   ]

@@ -1,0 +1,264 @@
+{
+  "events": [
+    {
+      "id": "cafe_hangout",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 2,
+      "npc_id": "bayu",
+      "conditions": {"max_occurrences": 3},
+      "text": "Bayu mengajak nongkrong di kafe baru dekat terminal angkot. Sekali duduk biasanya habis Rp60.000.",
+      "choices": [
+        {
+          "label": "Ikut nongkrong",
+          "effects": {"money": -60000, "energy": -3, "mood": 8, "relationships": 4}
+        },
+        {
+          "label": "Ajak ngopi di warung saja",
+          "effects": {"money": -12000, "energy": -2, "mood": 4, "relationships": 2}
+        },
+        {"label": "Tolak ajakan", "effects": {"mood": -3, "relationships": -6}}
+      ]
+    },
+    {
+      "id": "coworker_gift",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Ada patungan kado untuk teman kerja yang baru melahirkan, Rp50.000 per orang.",
+      "choices": [
+        {"label": "Ikut patungan", "effects": {"money": -50000, "mood": 1, "relationships": 6}},
+        {
+          "label": "Ikut Rp20.000 saja",
+          "effects": {"money": -20000, "mood": -1, "relationships": 1}
+        },
+        {"label": "Kirim ucapan saja", "effects": {"relationships": -7}}
+      ]
+    },
+    {
+      "id": "wedding_invitation",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 2,
+      "conditions": {"max_occurrences": 1},
+      "text": "Undangan nikah teman lama datang. Acaranya hari Minggu ini.",
+      "choices": [
+        {
+          "label": "Datang dan isi amplop Rp100.000",
+          "effects": {"money": -100000, "energy": -6, "mood": 4, "relationships": 7}
+        },
+        {"label": "Titip amplop Rp50.000", "effects": {"money": -50000, "relationships": 2}},
+        {"label": "Kirim ucapan lewat chat", "effects": {"mood": -2, "relationships": -8}}
+      ]
+    },
+    {
+      "id": "sibling_loan",
+      "levels": [1, 2, 3],
+      "category": "family",
+      "phase": "events",
+      "weight": 2,
+      "npc_id": "mbak_tari",
+      "conditions": {"min_money_rupiah": 250000, "max_occurrences": 1},
+      "text": "Mbak Tari mau pinjam Rp200.000. Katanya minggu depan dikembalikan.",
+      "choices": [
+        {
+          "label": "Pinjamkan Rp200.000",
+          "effects": {"money": -200000, "mood": -2, "relationships": 6},
+          "follow_up": {"event_id": "sibling_loan_returned", "after_days": 9}
+        },
+        {
+          "label": "Beri Rp50.000, tidak perlu kembali",
+          "effects": {"money": -50000, "mood": 1, "relationships": 3}
+        },
+        {"label": "Bilang belum bisa", "effects": {"mood": -3, "relationships": -9}}
+      ]
+    },
+    {
+      "id": "sibling_loan_returned",
+      "levels": [1, 2, 3],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "follow_up_only": true,
+      "npc_id": "mbak_tari",
+      "text": "Mbak Tari mengirim Rp150.000. Sisanya minta waktu sampai bulan depan.",
+      "choices": [
+        {
+          "label": "Bilang tidak apa-apa",
+          "effects": {"money": 150000, "mood": 1, "relationships": 4}
+        },
+        {
+          "label": "Tanya tanggal pastinya",
+          "effects": {"money": 150000, "mood": -2, "relationships": -6}
+        }
+      ]
+    },
+    {
+      "id": "birthday_treat",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"min_day": 4, "max_occurrences": 1},
+      "text": "Hari ini ulang tahunmu. Teman-teman bercanda minta ditraktir.",
+      "choices": [
+        {
+          "label": "Traktir bakso Rp75.000",
+          "effects": {"money": -75000, "mood": 7, "relationships": 6}
+        },
+        {
+          "label": "Beli gorengan untuk ramai-ramai",
+          "effects": {"money": -20000, "mood": 4, "relationships": 3}
+        },
+        {"label": "Diam saja soal traktiran", "effects": {"mood": -5, "relationships": -3}}
+      ]
+    },
+    {
+      "id": "futsal_invite",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 2,
+      "conditions": {"max_occurrences": 2},
+      "text": "Grup tetangga kurang satu orang untuk main futsal nanti malam. Patungan lapangan Rp25.000.",
+      "choices": [
+        {
+          "label": "Ikut main",
+          "effects": {"money": -25000, "energy": -14, "mood": 8, "relationships": 4}
+        },
+        {"label": "Datang jadi penonton", "effects": {"energy": -3, "mood": 4, "relationships": 2}},
+        {"label": "Istirahat di rumah", "effects": {"energy": 4, "mood": -1, "relationships": -2}}
+      ]
+    },
+    {
+      "id": "neighbor_moving",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Tetangga sebelah pindahan dan mengangkat lemari sendirian.",
+      "choices": [
+        {
+          "label": "Bantu sampai selesai",
+          "effects": {"energy": -14, "mood": 3, "relationships": 6}
+        },
+        {
+          "label": "Bantu angkat lemarinya saja",
+          "effects": {"energy": -6, "mood": 1, "relationships": 3}
+        },
+        {"label": "Pura-pura tidak lihat", "effects": {"mood": -3, "relationships": -5}}
+      ]
+    },
+    {
+      "id": "neighborhood_dues",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 2},
+      "text": "Ketua RT menagih iuran kebersihan Rp20.000.",
+      "choices": [
+        {"label": "Bayar sekarang", "effects": {"money": -20000, "relationships": 2}},
+        {"label": "Minta waktu minggu depan", "effects": {"mood": -2, "relationships": -5}}
+      ]
+    },
+    {
+      "id": "friend_laid_off",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Teman dekatmu baru kena PHK dan ingin cerita malam ini.",
+      "choices": [
+        {
+          "label": "Temani sambil traktir makan Rp40.000",
+          "effects": {"money": -40000, "energy": -6, "mood": 1, "relationships": 7}
+        },
+        {
+          "label": "Dengarkan lewat telepon",
+          "effects": {"energy": -5, "mood": -2, "relationships": 4}
+        },
+        {"label": "Bilang sedang capek", "effects": {"energy": 2, "mood": -3, "relationships": -8}}
+      ]
+    },
+    {
+      "id": "school_reunion",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Grup sekolah mengadakan reuni. Iurannya Rp150.000 per orang.",
+      "choices": [
+        {
+          "label": "Bayar dan ikut penuh",
+          "effects": {"money": -150000, "energy": -6, "mood": 8, "relationships": 6}
+        },
+        {
+          "label": "Mampir sebentar, bayar minum saja",
+          "effects": {"money": -30000, "energy": -5, "mood": 4, "relationships": 3}
+        },
+        {"label": "Lihat fotonya dari rumah", "effects": {"mood": -5, "relationships": -3}}
+      ]
+    },
+    {
+      "id": "mother_roof_leak",
+      "levels": [1, 2, 3],
+      "category": "family",
+      "phase": "events",
+      "weight": 2,
+      "npc_id": "ibu",
+      "conditions": {"max_occurrences": 1},
+      "text": "Ibu menelepon. Atap rumah bocor dan tukang minta uang muka Rp150.000.",
+      "choices": [
+        {"label": "Kirim Rp150.000", "effects": {"money": -150000, "mood": 1, "relationships": 8}},
+        {
+          "label": "Kirim Rp50.000 dulu",
+          "effects": {"money": -50000, "mood": -2, "relationships": 2}
+        },
+        {"label": "Minta maaf, belum bisa kirim", "effects": {"mood": -6, "relationships": -10}}
+      ]
+    },
+    {
+      "id": "neighbor_donation",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 1,
+      "conditions": {"max_occurrences": 1},
+      "text": "Warga mengumpulkan uang untuk tetangga yang sedang dirawat di rumah sakit.",
+      "choices": [
+        {"label": "Ikut Rp30.000", "effects": {"money": -30000, "mood": 2, "relationships": 4}},
+        {"label": "Ikut Rp10.000", "effects": {"money": -10000, "mood": 1, "relationships": 1}},
+        {"label": "Titip salam saja", "effects": {"mood": -2, "relationships": -3}}
+      ]
+    },
+    {
+      "id": "landlady_soup",
+      "levels": [1, 2],
+      "category": "social",
+      "phase": "events",
+      "weight": 2,
+      "npc_id": "bu_ratmi",
+      "conditions": {"max_occurrences": 2},
+      "text": "Bu Ratmi memasak sayur asem kebanyakan dan mengetuk pintu kamarmu.",
+      "choices": [
+        {
+          "label": "Terima dan makan bersama",
+          "effects": {"energy": 6, "mood": 3, "relationships": 3}
+        },
+        {
+          "label": "Terima, lalu bantu angkat galonnya",
+          "effects": {"energy": 2, "mood": 2, "relationships": 6}
+        }
+      ]
+    }
+  ],
+  "tuning_notes": "Teman, tetangga, dan keluarga. Angka efek [TUNING]."
+}

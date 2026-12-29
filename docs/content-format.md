@@ -18,6 +18,17 @@ Uang selalu berupa rupiah bulat (`int`). Bunga dan denda ditulis per sejuta per 
 
 `city.json` dan `help.json` boleh tidak ada. File kejadian boleh dipecah sesuka hati, tetapi `id` harus unik di semua file.
 
+Susunan file kejadian sekarang:
+
+| Folder | Isi |
+|---|---|
+| `events/common/` | Kartu untuk dua level atau lebih: `daily.json`, `social.json`, `money.json`, `life.json`, `temptations.json` |
+| `events/level_1/dimas.json` | Kartu khusus Dimas |
+| `events/level_2/sri.json` | Kartu khusus Sri |
+| `events/level_3/yoga.json` | Kartu khusus Yoga |
+
+Folder kejadian baru harus didaftarkan di `pubspec.yaml`.
+
 ## Angka nyata
 
 Gaji, kebutuhan wajib, harga di kota, dan kontak bantuan adalah data nyata. Setiap angka wajib punya `source_id` yang ada di `sources.json`.
@@ -26,7 +37,7 @@ Jika datanya belum ada, tulis `null` bersama `"source_id": "pending_official_dat
 
 Ronde tidak bisa dimulai selama gaji, kebutuhan wajib, atau bunga pinjaman masih `null`.
 
-Untuk prototipe, angka boleh fiksi asalkan sumbernya di `sources.json` diberi `"is_fiction": true`. Validator menganggapnya peringatan, atau error jika dijalankan dengan `--release`, jadi angka fiksi tidak bisa ikut rilis.
+Angka yang tidak punya sumber resmi (pulsa, kiriman keluarga, bunga paylater dan pinjol ilegal) memakai sumber `game_design_numbers`. Angka boleh fiksi asalkan sumbernya di `sources.json` diberi `"is_fiction": true`. Validator menganggapnya peringatan, atau error jika dijalankan dengan `--release`, jadi angka fiksi tidak bisa ikut rilis.
 
 ## `levels.json`
 

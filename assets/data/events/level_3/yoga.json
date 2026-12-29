@@ -1,0 +1,337 @@
+{
+  "events": [
+    {
+      "id": "courier_fuel",
+      "levels": [3],
+      "category": "transport",
+      "phase": "morning",
+      "weight": 4,
+      "text": "Paket hari ini sudah dimuat. Jarum bensin motormu hampir di garis merah.",
+      "choices": [
+        {"label": "Isi untuk seharian", "effects": {"money": -16000, "energy": -3}},
+        {
+          "label": "Isi setengah, atur rute lebih rapat",
+          "effects": {"money": -9000, "energy": -12}
+        },
+        {
+          "label": "Gabung rute dengan kurir lain",
+          "effects": {"money": -5000, "energy": -7, "mood": -1, "relationships": -2}
+        }
+      ]
+    },
+    {
+      "id": "family_groceries",
+      "levels": [3],
+      "category": "food",
+      "phase": "morning",
+      "weight": 3,
+      "text": "Wulan menanyakan belanja dapur hari ini untuk kalian bertiga.",
+      "choices": [
+        {
+          "label": "Belanja lauk lengkap",
+          "effects": {"money": -42000, "energy": 7, "mood": 2, "relationships": 1}
+        },
+        {"label": "Tahu, tempe, dan sayur", "effects": {"money": -24000, "energy": 4}},
+        {"label": "Beli lauk matang", "effects": {"money": -50000, "energy": 6, "mood": 3}}
+      ]
+    },
+    {
+      "id": "family_leftovers",
+      "levels": [3],
+      "category": "food",
+      "phase": "morning",
+      "weight": 1,
+      "text": "Masih ada nasi dan sayur sisa kemarin. Cukup untuk sarapan, tapi belum untuk makan siang.",
+      "choices": [
+        {"label": "Tambah telur untuk siang", "effects": {"money": -15000, "energy": 4}},
+        {
+          "label": "Belanja lauk segar lagi",
+          "effects": {"money": -40000, "energy": 7, "mood": 2, "relationships": 1}
+        }
+      ]
+    },
+    {
+      "id": "route_lunch",
+      "levels": [3],
+      "category": "food",
+      "phase": "midday",
+      "weight": 3,
+      "text": "Sudah lewat jam makan siang dan masih ada belasan paket di tas.",
+      "choices": [
+        {"label": "Berhenti di warteg", "effects": {"money": -16000, "energy": 7}},
+        {
+          "label": "Makan bekal dari Wulan",
+          "effects": {"money": -5000, "energy": 5, "mood": 1, "relationships": 1}
+        },
+        {"label": "Selesaikan paketnya dulu", "effects": {"energy": -14, "mood": -3}}
+      ]
+    },
+    {
+      "id": "delivery_bonus",
+      "levels": [3],
+      "category": "work",
+      "phase": "midday",
+      "weight": 4,
+      "conditions": {"max_occurrences": 6},
+      "text": "Kantor memberi bonus Rp75.000 kalau kamu mengantar 60 paket hari ini.",
+      "choices": [
+        {
+          "label": "Kejar bonusnya",
+          "effects": {"money": 75000, "energy": -22, "mood": -2, "relationships": -3}
+        },
+        {"label": "Antar sesuai jatah", "effects": {"mood": 1, "relationships": 1}}
+      ]
+    },
+    {
+      "id": "flat_tire",
+      "levels": [3],
+      "category": "transport",
+      "phase": "midday",
+      "weight": 2,
+      "conditions": {"max_occurrences": 2},
+      "text": "Ban motormu bocor di tengah rute, dan sore masih ada paket.",
+      "choices": [
+        {"label": "Tambal di pinggir jalan", "effects": {"money": -20000, "energy": -5}},
+        {"label": "Ganti ban dalam", "effects": {"money": -55000, "energy": -3, "mood": 1}},
+        {"label": "Dorong sampai kantor", "effects": {"energy": -18, "mood": -6}}
+      ]
+    },
+    {
+      "id": "cash_on_delivery_refused",
+      "levels": [3],
+      "category": "work",
+      "phase": "midday",
+      "weight": 2,
+      "conditions": {"max_occurrences": 2},
+      "text": "Pelanggan menolak membayar paketnya, padahal barang sudah dibuka.",
+      "choices": [
+        {"label": "Telepon dan jelaskan pelan-pelan", "effects": {"energy": -8, "mood": -5}},
+        {"label": "Bayar dulu Rp65.000 supaya cepat", "effects": {"money": -65000, "mood": -6}},
+        {
+          "label": "Kembalikan dan buat laporan",
+          "effects": {"energy": -5, "mood": -2, "relationships": -2}
+        }
+      ]
+    },
+    {
+      "id": "heavy_rain_route",
+      "levels": [3],
+      "category": "work",
+      "phase": "midday",
+      "weight": 1,
+      "conditions": {"max_occurrences": 2},
+      "text": "Hujan deras turun saat paketmu masih separuh.",
+      "choices": [
+        {"label": "Terus jalan pakai jas hujan", "effects": {"energy": -16, "mood": -2}},
+        {
+          "label": "Berteduh, lembur sampai malam",
+          "effects": {"energy": -8, "mood": -1, "relationships": -6}
+        }
+      ]
+    },
+    {
+      "id": "milk_runs_out",
+      "levels": [3],
+      "category": "family",
+      "phase": "events",
+      "weight": 5,
+      "npc_id": "wulan",
+      "conditions": {"max_occurrences": 4},
+      "text": "Susu dan popok Kinan tinggal untuk dua hari.",
+      "choices": [
+        {
+          "label": "Beli ukuran besar Rp130.000",
+          "effects": {"money": -130000, "mood": 1, "relationships": 3}
+        },
+        {
+          "label": "Beli ukuran kecil Rp55.000",
+          "effects": {"money": -55000, "mood": -1, "relationships": 1}
+        },
+        {"label": "Tunda sampai benar-benar habis", "effects": {"mood": -8, "relationships": -10}}
+      ]
+    },
+    {
+      "id": "kinan_fever",
+      "levels": [3],
+      "category": "family",
+      "phase": "events",
+      "weight": 3,
+      "npc_id": "wulan",
+      "conditions": {"max_occurrences": 1},
+      "text": "Badan Kinan panas sejak siang. Dia rewel dan tidak mau makan.",
+      "choices": [
+        {
+          "label": "Bawa ke klinik Rp110.000",
+          "effects": {"money": -110000, "energy": -3, "mood": 1, "relationships": 4}
+        },
+        {
+          "label": "Antre di puskesmas",
+          "effects": {"money": -10000, "energy": -14, "relationships": 4}
+        },
+        {
+          "label": "Beri obat penurun panas dulu",
+          "effects": {"money": -15000, "energy": -3, "mood": -5},
+          "follow_up": {"event_id": "kinan_fever_returns", "after_days": 2}
+        }
+      ]
+    },
+    {
+      "id": "kinan_fever_returns",
+      "levels": [3],
+      "category": "family",
+      "phase": "night",
+      "weight": 0,
+      "follow_up_only": true,
+      "npc_id": "wulan",
+      "text": "Tengah malam panas Kinan naik lagi. Klinik 24 jam meminta biaya Rp190.000.",
+      "choices": [
+        {
+          "label": "Berangkat ke klinik sekarang",
+          "effects": {"money": -190000, "energy": -9, "mood": -2, "relationships": 4}
+        },
+        {
+          "label": "Kompres sambil berjaga sampai pagi",
+          "effects": {"energy": -23, "mood": -12, "relationships": 1}
+        }
+      ]
+    },
+    {
+      "id": "wulan_interview",
+      "levels": [3],
+      "category": "family",
+      "phase": "events",
+      "weight": 3,
+      "npc_id": "wulan",
+      "conditions": {"max_day": 22, "max_occurrences": 1},
+      "text": "Wulan dapat panggilan wawancara kerja. Dia butuh ongkos dan biaya cetak berkas.",
+      "choices": [
+        {
+          "label": "Siapkan Rp70.000 dan antar",
+          "effects": {"money": -70000, "energy": -6, "mood": 2, "relationships": 7},
+          "follow_up": {"event_id": "wulan_interview_news", "after_days": 5}
+        },
+        {
+          "label": "Beri ongkos angkot Rp20.000",
+          "effects": {"money": -20000, "mood": 1, "relationships": 3},
+          "follow_up": {"event_id": "wulan_interview_news", "after_days": 5}
+        },
+        {"label": "Minta tunda ke lain waktu", "effects": {"mood": -6, "relationships": -15}}
+      ]
+    },
+    {
+      "id": "wulan_interview_news",
+      "levels": [3],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "follow_up_only": true,
+      "npc_id": "wulan",
+      "text": "Kabar dari wawancara Wulan: belum diterima, tapi berkasnya disimpan untuk lowongan berikutnya.",
+      "choices": [
+        {
+          "label": "Ajak makan bakso bertiga",
+          "effects": {"money": -45000, "mood": 5, "relationships": 6}
+        },
+        {
+          "label": "Temani dia bercerita",
+          "effects": {"energy": -5, "mood": -1, "relationships": 5}
+        }
+      ]
+    },
+    {
+      "id": "bedtime_story",
+      "levels": [3],
+      "category": "family",
+      "phase": "night",
+      "weight": 3,
+      "conditions": {"max_occurrences": 6},
+      "text": "Kinan membawa buku gambarnya dan minta dibacakan cerita.",
+      "choices": [
+        {
+          "label": "Bacakan sampai dia tidur",
+          "effects": {"energy": -7, "mood": 6, "relationships": 5}
+        },
+        {
+          "label": "Titip ke Wulan, kamu tidur duluan",
+          "effects": {"energy": 6, "mood": -2, "relationships": -5}
+        }
+      ]
+    },
+    {
+      "id": "rented_house_leak",
+      "levels": [3],
+      "category": "housing",
+      "phase": "events",
+      "weight": 2,
+      "conditions": {"max_occurrences": 1},
+      "text": "Atap kontrakan bocor tepat di atas kasur.",
+      "choices": [
+        {
+          "label": "Panggil tukang Rp110.000",
+          "effects": {"money": -110000, "mood": 1, "relationships": 2}
+        },
+        {
+          "label": "Tambal sendiri",
+          "effects": {"money": -35000, "energy": -15, "mood": 1, "relationships": 1}
+        },
+        {
+          "label": "Taruh ember dan geser kasur",
+          "effects": {"energy": -6, "mood": -6, "relationships": -5}
+        }
+      ]
+    },
+    {
+      "id": "motorbike_service",
+      "levels": [3],
+      "category": "transport",
+      "phase": "events",
+      "weight": 4,
+      "conditions": {"max_day": 20, "max_occurrences": 1},
+      "text": "Rem motormu mulai bunyi dan oli sudah waktunya diganti. Biayanya Rp85.000.",
+      "choices": [
+        {"label": "Servis sekarang", "effects": {"money": -85000, "mood": 1}},
+        {
+          "label": "Tunda dulu",
+          "effects": {"mood": -3},
+          "follow_up": {"event_id": "motorbike_breakdown", "after_days": 6}
+        }
+      ]
+    },
+    {
+      "id": "motorbike_breakdown",
+      "levels": [3],
+      "category": "transport",
+      "phase": "midday",
+      "weight": 0,
+      "follow_up_only": true,
+      "text": "Motormu mogok di tengah rute. Bengkel menyebut biaya Rp230.000.",
+      "choices": [
+        {"label": "Perbaiki sampai beres", "effects": {"money": -230000, "energy": -7, "mood": -3}},
+        {
+          "label": "Perbaiki seperlunya, pinjam motor teman",
+          "effects": {"money": -90000, "energy": -16, "mood": -6, "relationships": -8}
+        }
+      ]
+    },
+    {
+      "id": "evening_delivery",
+      "levels": [3],
+      "category": "work",
+      "phase": "events",
+      "weight": 3,
+      "conditions": {"max_occurrences": 4},
+      "text": "Gudang butuh kurir tambahan sampai jam sembilan malam. Bayarannya Rp70.000.",
+      "choices": [
+        {
+          "label": "Ambil rute malam",
+          "effects": {"money": 70000, "energy": -17, "mood": -2, "relationships": -7}
+        },
+        {
+          "label": "Pulang, makan malam di rumah",
+          "effects": {"energy": 3, "mood": 2, "relationships": 4}
+        }
+      ]
+    }
+  ],
+  "tuning_notes": "Khusus level 3. Angka efek [TUNING]."
+}

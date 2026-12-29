@@ -7,12 +7,12 @@ import '../content/content_fingerprint.dart';
 import '../content/content_load_result.dart';
 import '../content/content_loader.dart';
 import '../engine/run_report.dart';
-import '../engine/run_report_builder.dart';
 import '../platform/content_assets.dart';
 import '../platform/shared_preferences_store.dart';
 import '../save/json_document_store.dart';
 import '../save/key_value_store.dart';
 import '../save/save_repository.dart';
+import 'background_report.dart';
 import 'loaded_content.dart';
 import 'player_progress.dart';
 import 'progress_controller.dart';
@@ -69,16 +69,11 @@ final runSessionProvider = AsyncNotifierProvider<RunSessionController, RunSessio
   RunSessionController.new,
 );
 
-final runReportProvider = Provider<RunReport?>((ref) {
+final runReportProvider = FutureProvider<RunReport?>((ref) {
   final run = ref.watch(runSessionProvider).value?.run;
   final content = ref.watch(contentProvider).value;
   if (run == null || content == null || !run.state.hasEnded) {
     return null;
   }
-  return reportForRun(
-    content: content.bundle,
-    levelId: run.state.levelId,
-    seed: run.seed,
-    choiceIndices: choiceIndicesFrom(run.logEntries),
-  );
+  return reportWithoutBlocking(run: run, content: content.bundle);
 });

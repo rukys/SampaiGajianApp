@@ -1,7 +1,20 @@
 {
   "id": "kota_sentosa",
   "name": "Kota Sentosa",
-  "prices": [],
+  "prices": [
+    {
+      "id": "monthly_food_single",
+      "label": "patokan harga makan level 1 dan 2",
+      "amount_rupiah": 1251303,
+      "source_id": "bps_susenas_2026"
+    },
+    {
+      "id": "monthly_food_family_member",
+      "label": "patokan harga makan level 3",
+      "amount_rupiah": 539201,
+      "source_id": "bps_susenas_2026"
+    }
+  ],
   "locations": [
     {"level_number": 1, "name": "Gang Melati"},
     {"level_number": 2, "name": "Kawasan Industri Sentosa"},
@@ -11,6 +24,9 @@
     {"id": "pak_hendra", "name": "Pak Hendra", "portrait": "supporting/pak_hendra"},
     {"id": "bayu", "name": "Bayu", "portrait": "supporting/bayu"},
     {"id": "bu_ratmi", "name": "Bu Ratmi"},
-    {"id": "mbak_tari", "name": "Mbak Tari"}
+    {"id": "mbak_tari", "name": "Mbak Tari"},
+    {"id": "ibu", "name": "Ibu"},
+    {"id": "bapak", "name": "Bapak"},
+    {"id": "wulan", "name": "Wulan"}
   ]
 }
