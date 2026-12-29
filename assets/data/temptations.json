@@ -59,10 +59,11 @@
     }
   ],
   "gambling": {
-    "addiction_points_per_extra_weight": 15,
+    "addiction_points_per_extra_weight": 10,
     "offers": [
       {"id": "small_bet", "stake_rupiah": 50000, "payout_rupiah": 80000, "win_chance_percent": 55},
-      {"id": "big_bet", "stake_rupiah": 200000, "payout_rupiah": 450000, "win_chance_percent": 30}
+      {"id": "repeat_small_bet", "stake_rupiah": 50000, "payout_rupiah": 80000, "win_chance_percent": 35},
+      {"id": "big_bet", "stake_rupiah": 200000, "payout_rupiah": 450000, "win_chance_percent": 15}
     ]
   },
   "investment_schemes": [
@@ -75,5 +76,5 @@
       "collapse_after_days": 14
     }
   ],
-  "tuning_notes": "Bunga dan denda pinjol legal memakai batas atas OJK. Angka lain [TUNING]. Nilai harapan judi selalu negatif. Dana investasi bodong untung di hari ke-7 dan hilang di hari ke-14 sejak setor."
+  "tuning_notes": "Bunga dan denda pinjol legal memakai batas atas OJK. Angka lain [TUNING]. Nilai harapan judi selalu negatif, dan hanya taruhan pertama yang sering menang. Dana investasi bodong untung di hari ke-7 dan hilang di hari ke-14 sejak setor."
 }

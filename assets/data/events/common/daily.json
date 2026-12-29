@@ -9,9 +9,9 @@
       "illustration": "events/breakfast",
       "text": "Perut mulai keroncongan sebelum berangkat.",
       "choices": [
-        {"label": "Beli nasi uduk", "effects": {"money": -12000, "energy": 6}},
+        {"label": "Beli nasi uduk", "effects": {"money": -15000, "energy": 6}},
         {"label": "Seduh mi instan di kos", "effects": {"money": -4000, "energy": 3, "mood": -2}},
-        {"label": "Tahan lapar sampai siang", "effects": {"energy": -12, "mood": -3}}
+        {"label": "Tahan lapar sampai siang", "effects": {"energy": -12, "mood": -2}}
       ]
     },
     {
@@ -23,7 +23,7 @@
       "illustration": "events/breakfast_porridge",
       "text": "Gerobak bubur berhenti di depan kos. Di kamar masih ada nasi dan telur.",
       "choices": [
-        {"label": "Beli bubur ayam", "effects": {"money": -10000, "energy": 5, "mood": 1}},
+        {"label": "Beli bubur ayam", "effects": {"money": -12000, "energy": 5, "mood": 1}},
         {"label": "Goreng telur sendiri", "effects": {"money": -4000, "energy": 4, "mood": -1}},
         {"label": "Minum kopi saja", "effects": {"money": -3000, "energy": -7, "mood": 1}}
       ]
@@ -37,9 +37,9 @@
       "illustration": "events/lunch",
       "text": "Istirahat siang. Teman-teman kerja turun ke warteg.",
       "choices": [
-        {"label": "Makan di warteg", "effects": {"money": -16000, "energy": 7, "relationships": 1}},
+        {"label": "Makan di warteg", "effects": {"money": -20000, "energy": 7, "relationships": 1}},
         {"label": "Makan bekal dari kos", "effects": {"money": -8000, "energy": 4, "mood": -2}},
-        {"label": "Lewati makan siang", "effects": {"energy": -14, "mood": -5}}
+        {"label": "Lewati makan siang", "effects": {"energy": -12, "mood": -3}}
       ]
     },
     {
@@ -49,15 +49,15 @@
       "phase": "midday",
       "weight": 1,
       "illustration": "events/lunch_group_order",
-      "text": "Ada yang mengajak pesan nasi kotak ramai-ramai, Rp25.000 per orang.",
+      "text": "Ada yang mengajak pesan nasi kotak ramai-ramai, Rp28.000 per orang.",
       "choices": [
         {
           "label": "Ikut pesan",
-          "effects": {"money": -25000, "energy": 8, "mood": 1, "relationships": 3}
+          "effects": {"money": -28000, "energy": 8, "mood": 1, "relationships": 3}
         },
         {
           "label": "Cari makan sendiri",
-          "effects": {"money": -14000, "energy": 6, "relationships": -1}
+          "effects": {"money": -16000, "energy": 6, "relationships": -1}
         },
         {"label": "Bilang masih kenyang", "effects": {"energy": -12, "mood": -3}}
       ]
@@ -163,7 +163,7 @@
       "text": "Badanmu demam dan kepala berat. Tenagamu sudah habis.",
       "choices": [
         {"label": "Berobat ke klinik", "effects": {"money": -75000, "energy": 40, "mood": -3}},
-        {"label": "Paksakan masuk kerja", "effects": {"energy": 12, "mood": -12}}
+        {"label": "Paksakan masuk kerja", "effects": {"energy": 15, "mood": -6}}
       ]
     }
   ],

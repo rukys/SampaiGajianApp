@@ -11,6 +11,7 @@ import '../../tool/src/content_check.dart';
 import '../../tool/src/simulation_strategy.dart';
 import 'directory_bundle.dart';
 
+const _percentScale = 100;
 const _seedCount = 60;
 const _collapseEventIds = [EventId('scheme_collapse'), EventId('scheme_collapse_with_friend')];
 
@@ -42,6 +43,16 @@ void main() {
         TemptationType.payLater,
       ]),
     );
+  });
+
+  test('every bet loses money on average', () {
+    for (final offer in content.gamblingRules.offers) {
+      expect(
+        offer.payoutRupiah * offer.winChancePercent,
+        lessThan(offer.stakeRupiah * _percentScale),
+        reason: offer.id.value,
+      );
+    }
   });
 
   test('every lender reacts to a missed payment', () {

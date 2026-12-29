@@ -1,9 +1,9 @@
 {
   "rules": {
     "near_zero_money_max_rupiah": 100000,
-    "debt_limit_rupiah": 1500000,
+    "debt_limit_rupiah": 1000000,
     "bad_debt_overdue_days": 3,
-    "tuning_notes": "Semua batas [TUNING]."
+    "tuning_notes": "Semua batas [TUNING]. Disetel dengan simulasi 29 Des 2026, menunggu uji main."
   },
   "endings": [
     {

@@ -172,7 +172,7 @@
         {
           "label": "Pasang Rp50.000 saja",
           "effects": {"mood": -3, "gambling_addiction": 10},
-          "place_bet": "small_bet"
+          "place_bet": "repeat_small_bet"
         },
         {"label": "Hapus pesannya", "effects": {"mood": -3}}
       ]
@@ -182,7 +182,7 @@
       "levels": [1, 2, 3],
       "category": "gambling",
       "phase": "events",
-      "weight": 2,
+      "weight": 5,
       "illustration": "events/betting_group_ad",
       "conditions": {"requires_flags": ["tried_betting"], "max_occurrences": 10},
       "text": "Di sela video pendek, iklan situs itu muncul lagi. Isinya daftar nama orang yang katanya baru menang.",
@@ -195,7 +195,7 @@
         {
           "label": "Pasang Rp50.000",
           "effects": {"mood": -3, "gambling_addiction": 10},
-          "place_bet": "small_bet"
+          "place_bet": "repeat_small_bet"
         },
         {"label": "Lewati iklannya", "effects": {"mood": -3}}
       ]
@@ -205,9 +205,9 @@
       "levels": [1, 2, 3],
       "category": "gambling",
       "phase": "night",
-      "weight": 1,
+      "weight": 3,
       "illustration": "events/betting_late_night",
-      "conditions": {"min_gambling_addiction": 30, "max_occurrences": 5},
+      "conditions": {"min_gambling_addiction": 30, "max_occurrences": 8},
       "text": "Jam satu malam, notifikasi situs itu masuk: bonus berakhir 10 menit lagi. Kamu masih menghitung uang yang belum kembali.",
       "choices": [
         {

@@ -9,14 +9,14 @@
       "illustration": "events/courier_fuel",
       "text": "Paket hari ini sudah dimuat. Jarum bensin motormu hampir di garis merah.",
       "choices": [
-        {"label": "Isi untuk seharian", "effects": {"money": -16000, "energy": -3}},
+        {"label": "Isi untuk seharian", "effects": {"money": -13000, "energy": -3}},
         {
           "label": "Isi setengah, atur rute lebih rapat",
-          "effects": {"money": -9000, "energy": -12}
+          "effects": {"money": -8000, "energy": -12}
         },
         {
           "label": "Gabung rute dengan kurir lain",
-          "effects": {"money": -5000, "energy": -7, "mood": -1, "relationships": -2}
+          "effects": {"money": -4000, "energy": -7, "mood": -1, "relationships": -2}
         }
       ]
     },
@@ -31,10 +31,10 @@
       "choices": [
         {
           "label": "Belanja lauk lengkap",
-          "effects": {"money": -42000, "energy": 7, "mood": 2, "relationships": 1}
+          "effects": {"money": -38000, "energy": 7, "mood": 2, "relationships": 1}
         },
-        {"label": "Tahu, tempe, dan sayur", "effects": {"money": -24000, "energy": 4}},
-        {"label": "Beli lauk matang", "effects": {"money": -50000, "energy": 6, "mood": 3}}
+        {"label": "Tahu, tempe, dan sayur", "effects": {"money": -20000, "energy": 4}},
+        {"label": "Beli lauk matang", "effects": {"money": -46000, "energy": 6, "mood": 3}}
       ]
     },
     {
@@ -46,10 +46,10 @@
       "illustration": "events/family_leftovers",
       "text": "Masih ada nasi dan sayur sisa kemarin. Cukup untuk sarapan, tapi belum untuk makan siang.",
       "choices": [
-        {"label": "Tambah telur untuk siang", "effects": {"money": -15000, "energy": 4}},
+        {"label": "Tambah telur untuk siang", "effects": {"money": -12000, "energy": 4}},
         {
           "label": "Belanja lauk segar lagi",
-          "effects": {"money": -40000, "energy": 7, "mood": 2, "relationships": 1}
+          "effects": {"money": -36000, "energy": 7, "mood": 2, "relationships": 1}
         }
       ]
     },
@@ -78,11 +78,11 @@
       "weight": 4,
       "illustration": "events/delivery_bonus",
       "conditions": {"max_occurrences": 6},
-      "text": "Kantor memberi bonus Rp75.000 kalau kamu mengantar 60 paket hari ini.",
+      "text": "Kantor memberi bonus Rp90.000 kalau kamu mengantar 60 paket hari ini.",
       "choices": [
         {
           "label": "Kejar bonusnya",
-          "effects": {"money": 75000, "energy": -22, "mood": -2, "relationships": -3}
+          "effects": {"money": 90000, "energy": -22, "mood": -2, "relationships": -3}
         },
         {"label": "Antar sesuai jatah", "effects": {"mood": 1, "relationships": 1}}
       ]
@@ -145,7 +145,7 @@
       "weight": 5,
       "illustration": "events/milk_runs_out",
       "npc_id": "wulan",
-      "conditions": {"max_occurrences": 4},
+      "conditions": {"max_occurrences": 3},
       "text": "Susu dan popok Kinan tinggal untuk dua hari.",
       "choices": [
         {
@@ -321,9 +321,9 @@
       "weight": 0,
       "illustration": "events/motorbike_breakdown",
       "follow_up_only": true,
-      "text": "Motormu mogok di tengah rute. Bengkel menyebut biaya Rp230.000.",
+      "text": "Motormu mogok di tengah rute. Bengkel menyebut biaya Rp200.000.",
       "choices": [
-        {"label": "Perbaiki sampai beres", "effects": {"money": -230000, "energy": -7, "mood": -3}},
+        {"label": "Perbaiki sampai beres", "effects": {"money": -200000, "energy": -7, "mood": -3}},
         {
           "label": "Perbaiki seperlunya, pinjam motor teman",
           "effects": {"money": -90000, "energy": -16, "mood": -6, "relationships": -8}
@@ -338,11 +338,11 @@
       "weight": 3,
       "illustration": "events/evening_delivery",
       "conditions": {"max_occurrences": 4},
-      "text": "Gudang butuh kurir tambahan sampai jam sembilan malam. Bayarannya Rp70.000.",
+      "text": "Gudang butuh kurir tambahan sampai jam sembilan malam. Bayarannya Rp80.000.",
       "choices": [
         {
           "label": "Ambil rute malam",
-          "effects": {"money": 70000, "energy": -17, "mood": -2, "relationships": -7}
+          "effects": {"money": 80000, "energy": -17, "mood": -2, "relationships": -7}
         },
         {
           "label": "Pulang, makan malam di rumah",

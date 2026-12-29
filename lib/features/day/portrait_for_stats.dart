@@ -1,9 +1,9 @@
 import '../../core/content/level_definition.dart';
 import '../../core/engine/player_stats.dart';
 
-const sickMaxEnergy = 20;
-const stressedMaxMood = 30;
-const happyMinMood = 75;
+const sickMaxEnergy = 30;
+const stressedMaxMood = 40;
+const happyMinMood = 80;
 const happyMinEnergy = 50;
 
 String? portraitForStats(LevelDefinition level, PlayerStats stats) {

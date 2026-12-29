@@ -9,8 +9,8 @@
       "illustration": "events/commute",
       "text": "Jam tujuh pagi. Toko buka jam delapan, dan kamu masih di depan kos.",
       "choices": [
-        {"label": "Pesan ojek online", "effects": {"money": -18000, "energy": 1}},
-        {"label": "Naik angkot", "effects": {"money": -6000, "energy": -6}},
+        {"label": "Pesan ojek online", "effects": {"money": -20000, "energy": 1}},
+        {"label": "Naik angkot", "effects": {"money": -8000, "energy": -6}},
         {"label": "Jalan kaki ke toko", "effects": {"energy": -13, "mood": -1}}
       ]
     },
@@ -23,11 +23,11 @@
       "illustration": "events/overtime_offer",
       "npc_id": "pak_hendra",
       "conditions": {"max_occurrences": 5},
-      "text": "Pak Hendra bertanya, ada yang mau lembur sampai jam sepuluh malam? Uang lemburnya Rp80.000.",
+      "text": "Pak Hendra bertanya, ada yang mau lembur sampai jam sepuluh malam? Uang lemburnya Rp70.000.",
       "choices": [
         {
           "label": "Ambil lembur",
-          "effects": {"money": 80000, "energy": -22, "mood": -3, "relationships": -3}
+          "effects": {"money": 70000, "energy": -22, "mood": -3, "relationships": -3}
         },
         {"label": "Pulang tepat waktu", "effects": {"energy": 1, "mood": 2}}
       ]
@@ -71,9 +71,9 @@
       "weight": 1,
       "illustration": "events/stock_count_night",
       "conditions": {"max_occurrences": 2},
-      "text": "Malam ini ada penghitungan stok. Yang ikut dapat tambahan Rp75.000.",
+      "text": "Malam ini ada penghitungan stok. Yang ikut dapat tambahan Rp65.000.",
       "choices": [
-        {"label": "Ikut hitung stok", "effects": {"money": 75000, "energy": -18, "mood": -2}},
+        {"label": "Ikut hitung stok", "effects": {"money": 65000, "energy": -18, "mood": -2}},
         {"label": "Pulang duluan", "effects": {"energy": 1, "mood": 1, "relationships": -2}}
       ]
     },
@@ -100,11 +100,11 @@
       "illustration": "events/saturday_alone",
       "npc_id": "pak_hendra",
       "conditions": {"max_occurrences": 2},
-      "text": "Pak Hendra minta kamu jaga toko di hari liburmu. Bayarannya Rp100.000.",
+      "text": "Pak Hendra minta kamu jaga toko di hari liburmu. Bayarannya Rp90.000.",
       "choices": [
         {
           "label": "Terima",
-          "effects": {"money": 100000, "energy": -20, "mood": -6, "relationships": -2}
+          "effects": {"money": 90000, "energy": -20, "mood": -6, "relationships": -2}
         },
         {
           "label": "Pertahankan hari libur",

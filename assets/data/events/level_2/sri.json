@@ -29,9 +29,9 @@
       "illustration": "events/factory_overtime",
       "npc_id": "pak_hendra",
       "conditions": {"max_occurrences": 6},
-      "text": "Pesanan harus dikirim lusa. Pabrik membuka lembur, Rp75.000 untuk tiga jam.",
+      "text": "Pesanan harus dikirim lusa. Pabrik membuka lembur, Rp80.000 untuk tiga jam.",
       "choices": [
-        {"label": "Ambil lemburnya", "effects": {"money": 75000, "energy": -22, "mood": -3}},
+        {"label": "Ambil lemburnya", "effects": {"money": 80000, "energy": -22, "mood": -3}},
         {"label": "Pulang sesuai sif", "effects": {"energy": 2, "mood": 2}}
       ]
     },

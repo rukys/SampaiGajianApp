@@ -20,9 +20,9 @@ Pagi. Syarat: level 1 dan 2.
 
 > Perut mulai keroncongan sebelum berangkat.
 
-- **Beli nasi uduk**: uang -12.000, tenaga +6
+- **Beli nasi uduk**: uang -15.000, tenaga +6
 - **Seduh mi instan di kos**: uang -4.000, tenaga +3, mental -2
-- **Tahan lapar sampai siang**: tenaga -12, mental -3
+- **Tahan lapar sampai siang**: tenaga -12, mental -2
 
 ### `breakfast_porridge`
 
@@ -30,7 +30,7 @@ Pagi. Syarat: level 1 dan 2.
 
 > Gerobak bubur berhenti di depan kos. Di kamar masih ada nasi dan telur.
 
-- **Beli bubur ayam**: uang -10.000, tenaga +5, mental +1
+- **Beli bubur ayam**: uang -12.000, tenaga +5, mental +1
 - **Goreng telur sendiri**: uang -4.000, tenaga +4, mental -1
 - **Minum kopi saja**: uang -3.000, tenaga -7, mental +1
 
@@ -40,18 +40,18 @@ Siang. Syarat: level 1 dan 2.
 
 > Istirahat siang. Teman-teman kerja turun ke warteg.
 
-- **Makan di warteg**: uang -16.000, tenaga +7, hubungan +1
+- **Makan di warteg**: uang -20.000, tenaga +7, hubungan +1
 - **Makan bekal dari kos**: uang -8.000, tenaga +4, mental -2
-- **Lewati makan siang**: tenaga -14, mental -5
+- **Lewati makan siang**: tenaga -12, mental -3
 
 ### `lunch_group_order`
 
 Siang. Syarat: tanpa syarat.
 
-> Ada yang mengajak pesan nasi kotak ramai-ramai, Rp25.000 per orang.
+> Ada yang mengajak pesan nasi kotak ramai-ramai, Rp28.000 per orang.
 
-- **Ikut pesan**: uang -25.000, tenaga +8, mental +1, hubungan +3
-- **Cari makan sendiri**: uang -14.000, tenaga +6, hubungan -1
+- **Ikut pesan**: uang -28.000, tenaga +8, mental +1, hubungan +3
+- **Cari makan sendiri**: uang -16.000, tenaga +6, hubungan -1
 - **Bilang masih kenyang**: tenaga -12, mental -3
 
 ### `lunch_leftovers`
@@ -116,4 +116,4 @@ Pagi. Syarat: hanya lanjutan.
 > Badanmu demam dan kepala berat. Tenagamu sudah habis.
 
 - **Berobat ke klinik**: uang -75.000, tenaga +40, mental -3
-- **Paksakan masuk kerja**: tenaga +12, mental -12
+- **Paksakan masuk kerja**: tenaga +15, mental -6

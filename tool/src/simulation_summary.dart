@@ -1,53 +1,81 @@
 import 'package:sampai_gajian/core/content/ending_type.dart';
-import 'package:sampai_gajian/core/engine/run_outcome.dart';
+
+import 'simulated_run.dart';
 
 const _percentScale = 100;
 const _percentiles = [10, 50, 90];
 
 class SimulationSummary {
-  SimulationSummary(List<RunOutcome> outcomes, {required this.failedRunCount})
-    : _outcomes = List.unmodifiable(outcomes);
+  SimulationSummary(SimulationBatch batch)
+    : _runs = List.unmodifiable(batch.runs),
+      failedRunCount = batch.failedRunCount;
 
-  final List<RunOutcome> _outcomes;
+  final List<SimulatedRun> _runs;
   final int failedRunCount;
 
-  int get runCount => _outcomes.length;
+  int get runCount => _runs.length;
 
-  Map<EndingType?, int> get endingCounts {
-    final counts = <EndingType?, int>{};
-    for (final outcome in _outcomes) {
-      counts[outcome.ending] = (counts[outcome.ending] ?? 0) + 1;
-    }
-    return counts;
+  double endingPercent(EndingType? ending) => _endingPercentOf(_runs, ending);
+
+  double get finishedMonthPercent {
+    const earlyEndings = [EndingType.burnout, EndingType.estrangedFamily];
+    return [
+      for (final ending in EndingType.values)
+        if (!earlyEndings.contains(ending)) endingPercent(ending),
+    ].fold<double>(0, (total, percent) => total + percent);
   }
 
+  List<SimulatedRun> get temptedRuns =>
+      _runs.where((run) => run.temptationsTaken > 0).toList(growable: false);
+
+  double endingPercentWhenTempted(EndingType ending) => _endingPercentOf(temptedRuns, ending);
+
+  int finalMoneyPercentileRupiah(int percentile) =>
+      _percentileOf(_runs.map((run) => run.outcome.finalMoneyRupiah), percentile);
+
   List<String> describe() {
-    if (_outcomes.isEmpty) {
+    if (_runs.isEmpty) {
       return ['Tidak ada ronde yang selesai. Gagal: $failedRunCount'];
     }
-    final counts = endingCounts;
-    final sortedMoney = [for (final outcome in _outcomes) outcome.finalMoneyRupiah]..sort();
-    final sortedDebt = [for (final outcome in _outcomes) outcome.outstandingDebtRupiah]..sort();
-    final totalStars = _outcomes.fold<int>(0, (total, outcome) => total + outcome.stars);
+    final totalStars = _runs.fold<int>(0, (total, run) => total + run.outcome.stars);
     return [
       'Ronde: $runCount, gagal: $failedRunCount',
-      'Ending:',
-      for (final ending in [...EndingType.values, null])
-        if (counts.containsKey(ending))
-          '  ${ending?.name ?? 'belum_selesai'}: ${counts[ending]} '
-              '(${_percentOf(counts[ending] ?? 0)}%)',
+      'Ending: ${_describeEndings(_runs)}',
+      'Ronde yang mengambil godaan: ${temptedRuns.length}, ending: ${_describeEndings(temptedRuns)}',
       'Rata-rata bintang: ${(totalStars / runCount).toStringAsFixed(2)}',
-      'Sisa uang ${_describePercentiles(sortedMoney)}',
-      'Sisa utang ${_describePercentiles(sortedDebt)}',
+      'Hari terakhir ${_describePercentiles((run) => run.finalDayNumber)}',
+      'Sisa uang ${_describePercentiles((run) => run.outcome.finalMoneyRupiah)}',
+      'Sisa utang ${_describePercentiles((run) => run.outcome.outstandingDebtRupiah)}',
+      'Tenaga akhir ${_describePercentiles((run) => run.finalStats.energy)}',
+      'Mental akhir ${_describePercentiles((run) => run.finalStats.mood)}',
+      'Hubungan akhir ${_describePercentiles((run) => run.finalStats.relationships)}',
     ];
   }
 
-  String _percentOf(int count) => (count * _percentScale / runCount).toStringAsFixed(1);
-
-  String _describePercentiles(List<int> sortedValues) {
+  String _describePercentiles(int Function(SimulatedRun run) valueOf) {
     return [
       for (final percentile in _percentiles)
-        'p$percentile=${sortedValues[(sortedValues.length - 1) * percentile ~/ _percentScale]}',
+        'p$percentile=${_percentileOf(_runs.map(valueOf), percentile)}',
     ].join(', ');
   }
+}
+
+String _describeEndings(List<SimulatedRun> runs) {
+  return [
+    for (final ending in [...EndingType.values, null])
+      if (runs.any((run) => run.outcome.ending == ending))
+        '${ending?.name ?? 'belum_selesai'} ${_endingPercentOf(runs, ending).toStringAsFixed(1)}%',
+  ].join(', ');
+}
+
+double _endingPercentOf(List<SimulatedRun> runs, EndingType? ending) {
+  if (runs.isEmpty) {
+    return 0;
+  }
+  return runs.where((run) => run.outcome.ending == ending).length * _percentScale / runs.length;
+}
+
+int _percentileOf(Iterable<int> values, int percentile) {
+  final sortedValues = values.toList()..sort();
+  return sortedValues[(sortedValues.length - 1) * percentile ~/ _percentScale];
 }

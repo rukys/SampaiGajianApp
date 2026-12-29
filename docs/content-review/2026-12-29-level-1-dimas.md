@@ -20,17 +20,17 @@ Pagi. Syarat: tanpa syarat.
 
 > Jam tujuh pagi. Toko buka jam delapan, dan kamu masih di depan kos.
 
-- **Pesan ojek online**: uang -18.000, tenaga +1
-- **Naik angkot**: uang -6.000, tenaga -6
+- **Pesan ojek online**: uang -20.000, tenaga +1
+- **Naik angkot**: uang -8.000, tenaga -6
 - **Jalan kaki ke toko**: tenaga -13, mental -1
 
 ### `overtime_offer`
 
 Siang, Pak Hendra. Syarat: maks 5 kali.
 
-> Pak Hendra bertanya, ada yang mau lembur sampai jam sepuluh malam? Uang lemburnya Rp80.000.
+> Pak Hendra bertanya, ada yang mau lembur sampai jam sepuluh malam? Uang lemburnya Rp70.000.
 
-- **Ambil lembur**: uang +80.000, tenaga -22, mental -3, hubungan -3
+- **Ambil lembur**: uang +70.000, tenaga -22, mental -3, hubungan -3
 - **Pulang tepat waktu**: tenaga +1, mental +2
 
 ### `angry_customer`
@@ -55,9 +55,9 @@ Siang. Syarat: maks 1 kali.
 
 Siang. Syarat: maks 2 kali.
 
-> Malam ini ada penghitungan stok. Yang ikut dapat tambahan Rp75.000.
+> Malam ini ada penghitungan stok. Yang ikut dapat tambahan Rp65.000.
 
-- **Ikut hitung stok**: uang +75.000, tenaga -18, mental -2
+- **Ikut hitung stok**: uang +65.000, tenaga -18, mental -2
 - **Pulang duluan**: tenaga +1, mental +1, hubungan -2
 
 ### `shift_swap`
@@ -73,9 +73,9 @@ Siang. Syarat: maks 2 kali.
 
 Kejadian, Pak Hendra. Syarat: maks 2 kali.
 
-> Pak Hendra minta kamu jaga toko di hari liburmu. Bayarannya Rp100.000.
+> Pak Hendra minta kamu jaga toko di hari liburmu. Bayarannya Rp90.000.
 
-- **Terima**: uang +100.000, tenaga -20, mental -6, hubungan -2
+- **Terima**: uang +90.000, tenaga -20, mental -6, hubungan -2
 - **Pertahankan hari libur**: tenaga +6, mental +4, hubungan -3
 
 ### `staff_discount`
