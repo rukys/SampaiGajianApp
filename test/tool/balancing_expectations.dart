@@ -8,7 +8,7 @@ import '../../tool/src/simulation_summary.dart';
 import 'directory_bundle.dart';
 
 const _firstSeed = 1;
-const _runCount = 80;
+const _runCount = 200;
 const _minCasualFinishedPercent = 95;
 const _minBalancedSecurePercent = 85;
 const _maxGamblerSecurePercent = 30;
@@ -28,6 +28,7 @@ void testLevelBalance({
         content: content,
         levelId: level.id,
         policy: strategy.policy,
+        freeActionPolicy: strategy.freeActionPolicy(content),
         firstSeed: _firstSeed,
         runCount: _runCount,
       ),

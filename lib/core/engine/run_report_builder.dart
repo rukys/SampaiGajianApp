@@ -3,6 +3,7 @@ import '../content/content_ids.dart';
 import '../content/event_card.dart';
 import '../content/event_category.dart';
 import 'auto_play.dart';
+import 'free_action_policy.dart';
 import 'game_engine.dart';
 import 'game_state.dart';
 import 'key_decision.dart';
@@ -28,12 +29,14 @@ RunReport? reportForRun({
   required LevelId levelId,
   required int seed,
   required List<int> choiceIndices,
+  List<RecordedFreeAction> freeActions = const [],
 }) {
   final calculation = RunReportCalculation.startOrNull(
     content: content,
     levelId: levelId,
     seed: seed,
     choiceIndices: choiceIndices,
+    freeActions: freeActions,
   );
   if (calculation == null) {
     return null;
@@ -50,6 +53,7 @@ class RunReportCalculation {
     required this._replay,
     required this._logEntries,
     required this._choiceEntries,
+    required this._freeActions,
   }) : _actualOutcome = outcomeOf(_replay.finalState, _content),
        _continuationPolicy = alternativeReplayPolicy(_choiceEntries);
 
@@ -58,6 +62,7 @@ class RunReportCalculation {
     required LevelId levelId,
     required int seed,
     required List<int> choiceIndices,
+    List<RecordedFreeAction> freeActions = const [],
   }) {
     final start = startRun(content: content, levelId: levelId, seed: seed);
     if (start is! RunStarted) {
@@ -67,6 +72,7 @@ class RunReportCalculation {
       state: start.state,
       content: content,
       policy: recordedChoicePolicy(choiceIndices, fallback: firstChoicePolicy),
+      freeActionPolicy: recordedFreeActionPolicy(freeActions),
     );
     final logEntries = [...start.logEntries, ...replay.logEntries];
     return RunReportCalculation._(
@@ -74,6 +80,7 @@ class RunReportCalculation {
       replay: replay,
       logEntries: logEntries,
       choiceEntries: logEntries.whereType<ChoiceMade>().toList(),
+      freeActions: freeActions,
     );
   }
 
@@ -81,6 +88,7 @@ class RunReportCalculation {
   final Playthrough _replay;
   final List<RunLogEntry> _logEntries;
   final List<ChoiceMade> _choiceEntries;
+  final List<RecordedFreeAction> _freeActions;
   final RunOutcome _actualOutcome;
   final ChoicePolicy _continuationPolicy;
   final List<KeyDecision> _candidates = [];
@@ -100,6 +108,7 @@ class RunReportCalculation {
       actualOutcome: _actualOutcome,
       content: _content,
       continuationPolicy: _continuationPolicy,
+      freeActions: _freeActions,
     );
     _nextChoicePosition++;
     if (decision != null && decision.impactScore > 0) {
@@ -146,6 +155,15 @@ Map<EventCategory, int> spendingRupiahByCategory(List<RunLogEntry> logEntries) {
   for (final entry in logEntries.whereType<FixedExpensePaid>()) {
     addSpending(entry.category, entry.amountRupiah);
   }
+  for (final entry in logEntries.whereType<RoutineFollowed>()) {
+    addSpending(entry.category, -entry.moneyDeltaRupiah);
+  }
+  for (final entry in logEntries.whereType<DailyActionTaken>()) {
+    addSpending(entry.category, -entry.moneyDeltaRupiah);
+  }
+  for (final entry in logEntries.whereType<GoalReached>()) {
+    addSpending(entry.category, entry.priceRupiah);
+  }
   for (final entry in logEntries.whereType<DebtRepaid>()) {
     addSpending(EventCategory.debt, entry.amountRupiah);
   }
@@ -182,6 +200,7 @@ KeyDecision? _strongestAlternativeOrNull({
   required RunOutcome actualOutcome,
   required ContentBundle content,
   required ChoicePolicy continuationPolicy,
+  required List<RecordedFreeAction> freeActions,
 }) {
   final card = content.eventCardOrNull(choiceEntry.eventId);
   if (card == null) {
@@ -197,6 +216,7 @@ KeyDecision? _strongestAlternativeOrNull({
       alternativeIndex,
       content,
       continuationPolicy,
+      freeActions,
     );
     if (alternativeOutcome == null) {
       continue;
@@ -222,6 +242,7 @@ RunOutcome? _outcomeAfterAlternative(
   int alternativeIndex,
   ContentBundle content,
   ChoicePolicy continuationPolicy,
+  List<RecordedFreeAction> freeActions,
 ) {
   final step = applyAction(
     stateBeforeChoice,
@@ -235,6 +256,7 @@ RunOutcome? _outcomeAfterAlternative(
     state: step.state,
     content: content,
     policy: continuationPolicy,
+    freeActionPolicy: recordedFreeActionPolicy(freeActions),
   );
   return outcomeOf(continuation.finalState, content);
 }

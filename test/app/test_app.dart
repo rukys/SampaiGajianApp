@@ -4,7 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sampai_gajian/app/router.dart';
 import 'package:sampai_gajian/app/sampai_gajian_app.dart';
+import 'package:sampai_gajian/core/platform/sound_service.dart';
 import 'package:sampai_gajian/core/session/session_providers.dart';
+import 'package:sampai_gajian/core/settings/settings_providers.dart';
 
 import '../core/memory_key_value_store.dart';
 
@@ -29,6 +31,7 @@ Future<GoRouter> pumpTestApp(
         assetBundleProvider.overrideWithValue(PlatformAssetBundle()),
         keyValueStoreProvider.overrideWithValue(store),
         seedSourceProvider.overrideWithValue(() => testRunSeed),
+        soundPlayerProvider.overrideWithValue(const SilentSoundPlayer()),
       ],
       child: const SampaiGajianApp(),
     ),

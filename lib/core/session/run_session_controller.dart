@@ -86,6 +86,7 @@ class RunSessionController extends AsyncNotifier<RunSession> {
           ending: ending,
           stars: content.endingOrNull(ending)?.stars ?? 0,
           reachedFinalDay: run.state.dayNumber >= level.daysPerRun,
+          reachedGoal: run.state.hasReachedGoal,
         );
   }
 }

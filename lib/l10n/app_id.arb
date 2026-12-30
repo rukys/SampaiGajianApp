@@ -622,7 +622,6 @@
   "textSizeNormal": "Normal",
   "textSizeLarge": "Besar",
   "settingsSound": "Suara",
-  "settingsSoundPending": "Efek suara belum tersedia di versi ini.",
   "settingsVibration": "Getar",
   "settingsResetTitle": "Reset progres",
   "settingsResetDescription": "Menghapus bintang, level yang terbuka, dan ronde yang sedang berjalan.",
@@ -775,5 +774,160 @@
         "type": "String"
       }
     }
-  }
+  },
+  "appPlan": "Rencana",
+  "planGoalTitle": "Keinginan bulan ini",
+  "planGoalSaved": "Celengan",
+  "planGoalProgress": "{saved} dari {price}",
+  "@planGoalProgress": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "planGoalProgressSemantics": "{goal}, celengan {saved} dari {price}",
+  "@planGoalProgressSemantics": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "saved": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "planGoalReachedStamp": "Tercapai",
+  "planGoalWithdraw": "Ambil lagi {amount}",
+  "@planGoalWithdraw": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planGoalReturnNote": "Isi celengan kembali ke dompet di hari terakhir.",
+  "planActionsTitle": "Satu kegiatan hari ini",
+  "planActionsHint": "Pilih satu. Besok bisa pilih lagi.",
+  "planActionDone": "Sudah dipilih. Besok bisa pilih lagi.",
+  "planActionTooExpensive": "Uangmu belum cukup.",
+  "planActionSemantics": "{action}. {description}",
+  "@planActionSemantics": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "planRoutinesTitle": "Kebiasaan sekarang",
+  "planRoutineCost": "{amount} per hari",
+  "@planRoutineCost": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "planRoutineFree": "Gratis",
+  "planRoutineCoveredTomorrow": "Besok sudah beres",
+  "planRoutineCoveredToday": "Hari ini sudah beres",
+  "routineBrokeEffect": "{category}: uangnya tidak cukup",
+  "@routineBrokeEffect": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryChange": "{category} {amount}",
+  "@categoryChange": {
+    "placeholders": {
+      "category": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDepositEffect": "Celengan +{amount}",
+  "@goalDepositEffect": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalReachedEffect": "Keinginan tercapai",
+  "goalReachedTitle": "Tercapai!",
+  "goalReachedButton": "Mantap",
+  "summaryRoutineBroke": "{routine}: uangnya tidak cukup",
+  "@summaryRoutineBroke": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryGoalDeposit": "Masuk celengan",
+  "summaryGoalReached": "Beli {goal}",
+  "@summaryGoalReached": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "summaryGoalWithdrawn": "Ambil dari celengan",
+  "summaryGoalReturned": "Isi celengan kembali",
+  "calendarPlanned": "Ada acara",
+  "calendarUpcomingTitle": "Akan datang",
+  "calendarUpcomingRow": "Hari {day}: {note}",
+  "@calendarUpcomingRow": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      },
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "calendarDayPlannedSemantics": "Hari {day}, ada acara",
+  "@calendarDayPlannedSemantics": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "levelGoalLine": "Keinginan: {goal}, {price}",
+  "@levelGoalLine": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "levelGoalReached": "Keinginan pernah tercapai: {goal}",
+  "@levelGoalReached": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSoundDescription": "Bunyi tombol, uang, bintang, dan malam."
 }

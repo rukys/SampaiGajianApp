@@ -7,6 +7,7 @@ import 'credit_score.dart';
 import 'game_state.dart';
 import 'investment.dart';
 import 'investment_ledger.dart';
+import 'routine_rules.dart';
 import 'run_log_entry.dart';
 import 'scheduled_follow_up.dart';
 import 'stat_changes.dart';
@@ -54,6 +55,7 @@ StepResult resolveChoice({
     pendingEventIds: state.pendingEventIds.skip(1).toList(),
     investments: _investmentsAfterChoice(state, choice, content),
     betRngState: bet.betRngState,
+    routines: routinesAfterChange(state.routines, choice.setRoutine),
   );
   final loanEntries = <RunLogEntry>[];
   final finalState = _takeLoanIfChosen(choiceState, choice, content, loanEntries);

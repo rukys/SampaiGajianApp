@@ -3,6 +3,7 @@ import '../content/content_bundle.dart';
 import '../content/day_phase.dart';
 import '../content/event_card.dart';
 import 'choice_affordability.dart';
+import 'free_action_policy.dart';
 import 'game_engine.dart';
 import 'game_state.dart';
 import 'player_action.dart';
@@ -31,6 +32,7 @@ Playthrough playUntilEnd({
   required GameState state,
   required ContentBundle content,
   required ChoicePolicy policy,
+  FreeActionPolicy freeActionPolicy = noFreeAction,
 }) {
   final daysPerRun = content.levelOrNull(state.levelId)?.daysPerRun ?? 0;
   final maxSteps = (daysPerRun + 1) * _maxStepsPerDay;
@@ -38,6 +40,17 @@ Playthrough playUntilEnd({
   final statesBeforeChoices = <GameState>[];
   var currentState = withoutUnknownPendingCards(state, content);
   for (var stepIndex = 0; stepIndex < maxSteps && !currentState.hasEnded; stepIndex++) {
+    final freeAction = currentState.hasPendingCard ? null : freeActionPolicy(currentState);
+    if (freeAction != null) {
+      if (applyAction(currentState, freeAction, content) case StepApplied(
+        :final state,
+        logEntries: final stepEntries,
+      )) {
+        currentState = state;
+        logEntries.addAll(stepEntries);
+      }
+      continue;
+    }
     final action = _nextAction(currentState, content, policy);
     if (action is ChoiceSelected) {
       statesBeforeChoices.add(currentState);

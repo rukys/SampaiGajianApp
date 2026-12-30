@@ -12,6 +12,7 @@ int contentFingerprint(ContentFiles files) {
     files.sourcesJson,
     files.cityJson ?? '',
     files.helpJson ?? '',
+    files.plansJson ?? '',
     for (final path in sortedEventPaths) ...[path, files.eventJsonByPath[path] ?? ''],
   ];
   var fingerprint = 0;

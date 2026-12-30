@@ -28,6 +28,10 @@ class SimulationSummary {
   List<SimulatedRun> get temptedRuns =>
       _runs.where((run) => run.temptationsTaken > 0).toList(growable: false);
 
+  double get goalReachedPercent => _runs.isEmpty
+      ? 0
+      : _runs.where((run) => run.hasReachedGoal).length * _percentScale / runCount;
+
   double endingPercentWhenTempted(EndingType ending) => _endingPercentOf(temptedRuns, ending);
 
   int finalMoneyPercentileRupiah(int percentile) =>
@@ -43,6 +47,9 @@ class SimulationSummary {
       'Ending: ${_describeEndings(_runs)}',
       'Ronde yang mengambil godaan: ${temptedRuns.length}, ending: ${_describeEndings(temptedRuns)}',
       'Rata-rata bintang: ${(totalStars / runCount).toStringAsFixed(2)}',
+      'Kartu ${_describePercentiles((run) => run.cardCount)}, '
+          'berbeda ${_describePercentiles((run) => run.distinctCardCount)}',
+      'Keinginan tercapai: ${goalReachedPercent.toStringAsFixed(1)}%',
       'Hari terakhir ${_describePercentiles((run) => run.finalDayNumber)}',
       'Sisa uang ${_describePercentiles((run) => run.outcome.finalMoneyRupiah)}',
       'Sisa utang ${_describePercentiles((run) => run.outcome.outstandingDebtRupiah)}',

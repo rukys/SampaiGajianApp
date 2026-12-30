@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'content_ids.dart';
+import 'daily_routine.dart';
 import 'event_category.dart';
 import 'follow_up.dart';
 import 'stat_effects.dart';
@@ -19,6 +20,7 @@ abstract class Choice with _$Choice {
     LoanProductId? takeLoan,
     GamblingOfferId? placeBet,
     InvestmentSchemeId? investIn,
+    DailyRoutine? setRoutine,
     EventCategory? spendingCategory,
   }) = _Choice;
 

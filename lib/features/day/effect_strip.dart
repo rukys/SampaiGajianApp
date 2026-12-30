@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/formatting/rupiah_format.dart';
+import '../../app/labels/game_labels.dart';
 import '../../app/theme/game_motion.dart';
 import '../../app/theme/game_theme_context.dart';
 import '../../app/widgets/effect_chip.dart';
@@ -16,41 +17,77 @@ List<EffectLabel> effectLabelsFor(
   ContentBundle content,
   AppLocalizations strings,
 ) {
-  EffectTone toneOf(int delta) => delta > 0 ? EffectTone.positive : EffectTone.negative;
   final bets = entries.whereType<BetSettled>().toList();
   return [
     for (final bet in bets) _betLabel(bet, strings),
-    for (final entry in entries.whereType<ChoiceMade>()) ...[
-      if (entry.moneyDeltaRupiah != 0 && bets.isEmpty)
-        (text: formatRupiahChange(entry.moneyDeltaRupiah), tone: toneOf(entry.moneyDeltaRupiah)),
-      if (entry.energyDelta != 0)
-        (
-          text: strings.statChange(strings.statEnergy, formatSignedNumber(entry.energyDelta)),
-          tone: toneOf(entry.energyDelta),
+    for (final entry in entries)
+      ...switch (entry) {
+        ChoiceMade() => _statLabels(
+          strings,
+          moneyRupiah: bets.isEmpty ? entry.moneyDeltaRupiah : 0,
+          energy: entry.energyDelta,
+          mood: entry.moodDelta,
+          relationships: entry.relationshipsDelta,
         ),
-      if (entry.moodDelta != 0)
-        (
-          text: strings.statChange(strings.statMood, formatSignedNumber(entry.moodDelta)),
-          tone: toneOf(entry.moodDelta),
+        DailyActionTaken() => _statLabels(
+          strings,
+          moneyRupiah: entry.moneyDeltaRupiah,
+          energy: entry.energyDelta,
+          mood: entry.moodDelta,
+          relationships: entry.relationshipsDelta,
         ),
-      if (entry.relationshipsDelta != 0)
-        (
-          text: strings.statChange(
-            strings.statRelationships,
-            formatSignedNumber(entry.relationshipsDelta),
+        RoutineFollowed() => [?_routineLabelOrNull(entry, strings)],
+        GoalDeposited(:final amountRupiah) => [
+          (text: strings.goalDepositEffect(formatRupiah(amountRupiah)), tone: EffectTone.positive),
+        ],
+        GoalReached() => [(text: strings.goalReachedEffect, tone: EffectTone.positive)],
+        LoanTaken(:final loanProductId, :final receivedRupiah) => [
+          (
+            text: strings.loanReceived(
+              content.loanProductOrNull(loanProductId)?.lenderName ?? loanProductId.value,
+              formatRupiah(receivedRupiah),
+            ),
+            tone: EffectTone.negative,
           ),
-          tone: toneOf(entry.relationshipsDelta),
-        ),
-    ],
-    for (final entry in entries.whereType<LoanTaken>())
-      (
-        text: strings.loanReceived(
-          content.loanProductOrNull(entry.loanProductId)?.lenderName ?? entry.loanProductId.value,
-          formatRupiah(entry.receivedRupiah),
-        ),
-        tone: EffectTone.negative,
-      ),
+        ],
+        _ => const [],
+      },
   ];
+}
+
+EffectTone _toneOf(int delta) => delta > 0 ? EffectTone.positive : EffectTone.negative;
+
+List<EffectLabel> _statLabels(
+  AppLocalizations strings, {
+  required int moneyRupiah,
+  required int energy,
+  required int mood,
+  required int relationships,
+}) {
+  return [
+    if (moneyRupiah != 0) (text: formatRupiahChange(moneyRupiah), tone: _toneOf(moneyRupiah)),
+    for (final (name, delta) in [
+      (strings.statEnergy, energy),
+      (strings.statMood, mood),
+      (strings.statRelationships, relationships),
+    ])
+      if (delta != 0)
+        (text: strings.statChange(name, formatSignedNumber(delta)), tone: _toneOf(delta)),
+  ];
+}
+
+EffectLabel? _routineLabelOrNull(RoutineFollowed entry, AppLocalizations strings) {
+  final category = strings.categoryLabel(entry.category);
+  if (entry.isBroke) {
+    return (text: strings.routineBrokeEffect(category), tone: EffectTone.negative);
+  }
+  if (entry.moneyDeltaRupiah == 0) {
+    return null;
+  }
+  return (
+    text: strings.categoryChange(category, formatRupiahChange(entry.moneyDeltaRupiah)),
+    tone: _toneOf(entry.moneyDeltaRupiah),
+  );
 }
 
 EffectLabel _betLabel(BetSettled bet, AppLocalizations strings) {

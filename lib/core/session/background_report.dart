@@ -1,4 +1,5 @@
 import '../content/content_bundle.dart';
+import '../engine/free_action_policy.dart';
 import '../engine/run_report.dart';
 import '../engine/run_report_builder.dart';
 import 'active_run.dart';
@@ -15,6 +16,7 @@ Future<RunReport?> reportWithoutBlocking({
     levelId: run.state.levelId,
     seed: run.seed,
     choiceIndices: choiceIndicesFrom(run.logEntries),
+    freeActions: recordedFreeActionsFrom(run.logEntries),
   );
   if (calculation == null) {
     return null;

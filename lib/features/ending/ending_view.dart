@@ -24,6 +24,7 @@ import '../../core/session/active_run.dart';
 import '../../core/session/session_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'coin_rain.dart';
+import 'goal_outcome.dart';
 
 bool isCelebratedEnding(EndingType? ending) {
   return switch (ending) {
@@ -57,6 +58,7 @@ class EndingView extends ConsumerWidget {
     final isCelebrated = isCelebratedEnding(ending);
     final report = ref.watch(runReportProvider).value;
     final illustration = definition?.illustration;
+    final goal = level == null ? null : content.goalOrNull(level.number);
     return GameScreenFrame(
       scene: isCelebrated ? GameScene.ending : GameScene.endingPlain,
       overlay: CoinRain(coinCount: coinRainCountFor(ending)),
@@ -129,6 +131,10 @@ class EndingView extends ConsumerWidget {
                 Text(strings.reportCalculating, style: typography.bodyMedium)
               else
                 _OutcomeRows(report: report),
+              if (goal != null) ...[
+                const DashedDivider(),
+                GoalOutcome(goal: goal, isReached: run.state.hasReachedGoal),
+              ],
             ],
           ),
         ),

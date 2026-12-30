@@ -186,6 +186,235 @@ Map<String, dynamic> _$ChoiceMadeToJson(ChoiceMade instance) => <String, dynamic
   'type': instance.$type,
 };
 
+RoutineFollowed _$RoutineFollowedFromJson(Map<String, dynamic> json) => $checkedCreate(
+  'RoutineFollowed',
+  json,
+  ($checkedConvert) {
+    $checkKeys(
+      json,
+      allowedKeys: const [
+        'day_number',
+        'routine_id',
+        'label',
+        'category',
+        'money_delta_rupiah',
+        'energy_delta',
+        'mood_delta',
+        'relationships_delta',
+        'is_broke',
+        'is_covered',
+        'type',
+      ],
+    );
+    final val = RoutineFollowed(
+      dayNumber: $checkedConvert('day_number', (v) => (v as num).toInt()),
+      routineId: $checkedConvert('routine_id', (v) => v as String),
+      label: $checkedConvert('label', (v) => v as String),
+      category: $checkedConvert('category', (v) => $enumDecode(_$EventCategoryEnumMap, v)),
+      moneyDeltaRupiah: $checkedConvert('money_delta_rupiah', (v) => (v as num).toInt()),
+      energyDelta: $checkedConvert('energy_delta', (v) => (v as num).toInt()),
+      moodDelta: $checkedConvert('mood_delta', (v) => (v as num).toInt()),
+      relationshipsDelta: $checkedConvert('relationships_delta', (v) => (v as num).toInt()),
+      isBroke: $checkedConvert('is_broke', (v) => v as bool? ?? false),
+      isCovered: $checkedConvert('is_covered', (v) => v as bool? ?? false),
+      $type: $checkedConvert('type', (v) => v as String?),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'dayNumber': 'day_number',
+    'routineId': 'routine_id',
+    'moneyDeltaRupiah': 'money_delta_rupiah',
+    'energyDelta': 'energy_delta',
+    'moodDelta': 'mood_delta',
+    'relationshipsDelta': 'relationships_delta',
+    'isBroke': 'is_broke',
+    'isCovered': 'is_covered',
+    r'$type': 'type',
+  },
+);
+
+Map<String, dynamic> _$RoutineFollowedToJson(RoutineFollowed instance) => <String, dynamic>{
+  'day_number': instance.dayNumber,
+  'routine_id': instance.routineId,
+  'label': instance.label,
+  'category': _$EventCategoryEnumMap[instance.category]!,
+  'money_delta_rupiah': instance.moneyDeltaRupiah,
+  'energy_delta': instance.energyDelta,
+  'mood_delta': instance.moodDelta,
+  'relationships_delta': instance.relationshipsDelta,
+  'is_broke': instance.isBroke,
+  'is_covered': instance.isCovered,
+  'type': instance.$type,
+};
+
+DailyActionTaken _$DailyActionTakenFromJson(Map<String, dynamic> json) => $checkedCreate(
+  'DailyActionTaken',
+  json,
+  ($checkedConvert) {
+    $checkKeys(
+      json,
+      allowedKeys: const [
+        'day_number',
+        'phase',
+        'action_id',
+        'category',
+        'money_delta_rupiah',
+        'energy_delta',
+        'mood_delta',
+        'relationships_delta',
+        'type',
+      ],
+    );
+    final val = DailyActionTaken(
+      dayNumber: $checkedConvert('day_number', (v) => (v as num).toInt()),
+      phase: $checkedConvert('phase', (v) => $enumDecode(_$DayPhaseEnumMap, v)),
+      actionId: $checkedConvert('action_id', (v) => DailyActionId.fromJson(v as String)),
+      category: $checkedConvert('category', (v) => $enumDecode(_$EventCategoryEnumMap, v)),
+      moneyDeltaRupiah: $checkedConvert('money_delta_rupiah', (v) => (v as num).toInt()),
+      energyDelta: $checkedConvert('energy_delta', (v) => (v as num).toInt()),
+      moodDelta: $checkedConvert('mood_delta', (v) => (v as num).toInt()),
+      relationshipsDelta: $checkedConvert('relationships_delta', (v) => (v as num).toInt()),
+      $type: $checkedConvert('type', (v) => v as String?),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'dayNumber': 'day_number',
+    'actionId': 'action_id',
+    'moneyDeltaRupiah': 'money_delta_rupiah',
+    'energyDelta': 'energy_delta',
+    'moodDelta': 'mood_delta',
+    'relationshipsDelta': 'relationships_delta',
+    r'$type': 'type',
+  },
+);
+
+Map<String, dynamic> _$DailyActionTakenToJson(DailyActionTaken instance) => <String, dynamic>{
+  'day_number': instance.dayNumber,
+  'phase': _$DayPhaseEnumMap[instance.phase]!,
+  'action_id': instance.actionId.toJson(),
+  'category': _$EventCategoryEnumMap[instance.category]!,
+  'money_delta_rupiah': instance.moneyDeltaRupiah,
+  'energy_delta': instance.energyDelta,
+  'mood_delta': instance.moodDelta,
+  'relationships_delta': instance.relationshipsDelta,
+  'type': instance.$type,
+};
+
+GoalDeposited _$GoalDepositedFromJson(Map<String, dynamic> json) => $checkedCreate(
+  'GoalDeposited',
+  json,
+  ($checkedConvert) {
+    $checkKeys(json, allowedKeys: const ['day_number', 'amount_rupiah', 'type']);
+    final val = GoalDeposited(
+      dayNumber: $checkedConvert('day_number', (v) => (v as num).toInt()),
+      amountRupiah: $checkedConvert('amount_rupiah', (v) => (v as num).toInt()),
+      $type: $checkedConvert('type', (v) => v as String?),
+    );
+    return val;
+  },
+  fieldKeyMap: const {'dayNumber': 'day_number', 'amountRupiah': 'amount_rupiah', r'$type': 'type'},
+);
+
+Map<String, dynamic> _$GoalDepositedToJson(GoalDeposited instance) => <String, dynamic>{
+  'day_number': instance.dayNumber,
+  'amount_rupiah': instance.amountRupiah,
+  'type': instance.$type,
+};
+
+GoalReached _$GoalReachedFromJson(Map<String, dynamic> json) => $checkedCreate(
+  'GoalReached',
+  json,
+  ($checkedConvert) {
+    $checkKeys(
+      json,
+      allowedKeys: const [
+        'day_number',
+        'category',
+        'price_rupiah',
+        'energy_delta',
+        'mood_delta',
+        'relationships_delta',
+        'type',
+      ],
+    );
+    final val = GoalReached(
+      dayNumber: $checkedConvert('day_number', (v) => (v as num).toInt()),
+      category: $checkedConvert('category', (v) => $enumDecode(_$EventCategoryEnumMap, v)),
+      priceRupiah: $checkedConvert('price_rupiah', (v) => (v as num).toInt()),
+      energyDelta: $checkedConvert('energy_delta', (v) => (v as num).toInt()),
+      moodDelta: $checkedConvert('mood_delta', (v) => (v as num).toInt()),
+      relationshipsDelta: $checkedConvert('relationships_delta', (v) => (v as num).toInt()),
+      $type: $checkedConvert('type', (v) => v as String?),
+    );
+    return val;
+  },
+  fieldKeyMap: const {
+    'dayNumber': 'day_number',
+    'priceRupiah': 'price_rupiah',
+    'energyDelta': 'energy_delta',
+    'moodDelta': 'mood_delta',
+    'relationshipsDelta': 'relationships_delta',
+    r'$type': 'type',
+  },
+);
+
+Map<String, dynamic> _$GoalReachedToJson(GoalReached instance) => <String, dynamic>{
+  'day_number': instance.dayNumber,
+  'category': _$EventCategoryEnumMap[instance.category]!,
+  'price_rupiah': instance.priceRupiah,
+  'energy_delta': instance.energyDelta,
+  'mood_delta': instance.moodDelta,
+  'relationships_delta': instance.relationshipsDelta,
+  'type': instance.$type,
+};
+
+GoalSavingsWithdrawn _$GoalSavingsWithdrawnFromJson(Map<String, dynamic> json) => $checkedCreate(
+  'GoalSavingsWithdrawn',
+  json,
+  ($checkedConvert) {
+    $checkKeys(json, allowedKeys: const ['day_number', 'phase', 'amount_rupiah', 'type']);
+    final val = GoalSavingsWithdrawn(
+      dayNumber: $checkedConvert('day_number', (v) => (v as num).toInt()),
+      phase: $checkedConvert('phase', (v) => $enumDecode(_$DayPhaseEnumMap, v)),
+      amountRupiah: $checkedConvert('amount_rupiah', (v) => (v as num).toInt()),
+      $type: $checkedConvert('type', (v) => v as String?),
+    );
+    return val;
+  },
+  fieldKeyMap: const {'dayNumber': 'day_number', 'amountRupiah': 'amount_rupiah', r'$type': 'type'},
+);
+
+Map<String, dynamic> _$GoalSavingsWithdrawnToJson(GoalSavingsWithdrawn instance) =>
+    <String, dynamic>{
+      'day_number': instance.dayNumber,
+      'phase': _$DayPhaseEnumMap[instance.phase]!,
+      'amount_rupiah': instance.amountRupiah,
+      'type': instance.$type,
+    };
+
+GoalSavingsReturned _$GoalSavingsReturnedFromJson(Map<String, dynamic> json) => $checkedCreate(
+  'GoalSavingsReturned',
+  json,
+  ($checkedConvert) {
+    $checkKeys(json, allowedKeys: const ['day_number', 'amount_rupiah', 'type']);
+    final val = GoalSavingsReturned(
+      dayNumber: $checkedConvert('day_number', (v) => (v as num).toInt()),
+      amountRupiah: $checkedConvert('amount_rupiah', (v) => (v as num).toInt()),
+      $type: $checkedConvert('type', (v) => v as String?),
+    );
+    return val;
+  },
+  fieldKeyMap: const {'dayNumber': 'day_number', 'amountRupiah': 'amount_rupiah', r'$type': 'type'},
+);
+
+Map<String, dynamic> _$GoalSavingsReturnedToJson(GoalSavingsReturned instance) => <String, dynamic>{
+  'day_number': instance.dayNumber,
+  'amount_rupiah': instance.amountRupiah,
+  'type': instance.$type,
+};
+
 LoanTaken _$LoanTakenFromJson(Map<String, dynamic> json) => $checkedCreate(
   'LoanTaken',
   json,

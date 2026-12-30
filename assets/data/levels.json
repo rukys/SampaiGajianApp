@@ -31,9 +31,34 @@
         }
       ],
       "starting_stats": {"money_rupiah": 0, "energy": 70, "mood": 60, "relationships": 60},
+      "starting_routines": [
+        {
+          "id": "meals",
+          "category": "food",
+          "label": "Beli di warteg dan bubur gerobak",
+          "effects": {"money": -39500, "energy": 6},
+          "effects_when_broke": {"energy": -12, "mood": -4}
+        },
+        {
+          "id": "commute",
+          "category": "transport",
+          "label": "Naik angkot",
+          "effects": {"money": -8000, "energy": -4},
+          "effects_when_broke": {"energy": -10, "mood": -1}
+        }
+      ],
+      "scheduled_events": [
+        {"event_id": "meal_plan", "min_day": 1, "max_day": 1},
+        {"event_id": "commute_plan", "min_day": 1, "max_day": 1},
+        {"event_id": "meal_plan", "min_day": 8, "max_day": 8},
+        {"event_id": "meal_plan", "min_day": 15, "max_day": 15},
+        {"event_id": "commute_plan", "min_day": 15, "max_day": 15},
+        {"event_id": "meal_plan", "min_day": 22, "max_day": 22},
+        {"event_id": "empty_shelves", "min_day": 8, "max_day": 10}
+      ],
       "day_plan": {
-        "morning": {"slots": [{"category": "transport"}, {"category": "food"}]},
-        "midday": {"slots": [{"category": "food"}], "min_random_cards": 0, "max_random_cards": 1},
+        "morning": {"slots": [{"category": "transport", "chance_percent": 20}]},
+        "midday": {"min_random_cards": 0, "max_random_cards": 1},
         "events": {"min_random_cards": 1, "max_random_cards": 2},
         "night": {"min_random_cards": 0, "max_random_cards": 1}
       },
@@ -79,9 +104,34 @@
         }
       ],
       "starting_stats": {"money_rupiah": 0, "energy": 65, "mood": 60, "relationships": 60},
+      "starting_routines": [
+        {
+          "id": "meals",
+          "category": "food",
+          "label": "Beli di warteg dan bubur gerobak",
+          "effects": {"money": -39500, "energy": 6},
+          "effects_when_broke": {"energy": -12, "mood": -4}
+        },
+        {
+          "id": "commute",
+          "category": "transport",
+          "label": "Naik bus jemputan",
+          "effects": {"money": -4000, "energy": -4},
+          "effects_when_broke": {"energy": -10, "mood": -1}
+        }
+      ],
+      "scheduled_events": [
+        {"event_id": "meal_plan", "min_day": 1, "max_day": 1},
+        {"event_id": "factory_commute_plan", "min_day": 1, "max_day": 1},
+        {"event_id": "meal_plan", "min_day": 8, "max_day": 8},
+        {"event_id": "meal_plan", "min_day": 15, "max_day": 15},
+        {"event_id": "factory_commute_plan", "min_day": 15, "max_day": 15},
+        {"event_id": "meal_plan", "min_day": 22, "max_day": 22},
+        {"event_id": "father_cough", "min_day": 8, "max_day": 10}
+      ],
       "day_plan": {
-        "morning": {"slots": [{"category": "transport"}, {"category": "food"}]},
-        "midday": {"slots": [{"category": "food"}], "min_random_cards": 0, "max_random_cards": 1},
+        "morning": {"slots": [{"category": "transport", "chance_percent": 20}]},
+        "midday": {"min_random_cards": 0, "max_random_cards": 1},
         "events": {"min_random_cards": 1, "max_random_cards": 2},
         "night": {"min_random_cards": 0, "max_random_cards": 1}
       },
@@ -120,9 +170,34 @@
         }
       ],
       "starting_stats": {"money_rupiah": 0, "energy": 65, "mood": 55, "relationships": 65},
+      "starting_routines": [
+        {
+          "id": "meals",
+          "category": "food",
+          "label": "Tahu, tempe, dan sayur",
+          "effects": {"money": -41500, "energy": 3},
+          "effects_when_broke": {"energy": -12, "mood": -5, "relationships": -3}
+        },
+        {
+          "id": "commute",
+          "category": "transport",
+          "label": "Bensin penuh, rute biasa",
+          "effects": {"money": -13000, "energy": -3},
+          "effects_when_broke": {"energy": -14, "mood": -2}
+        }
+      ],
+      "scheduled_events": [
+        {"event_id": "family_meal_plan", "min_day": 1, "max_day": 1},
+        {"event_id": "courier_route_plan", "min_day": 1, "max_day": 1},
+        {"event_id": "family_meal_plan", "min_day": 8, "max_day": 8},
+        {"event_id": "family_meal_plan", "min_day": 15, "max_day": 15},
+        {"event_id": "courier_route_plan", "min_day": 15, "max_day": 15},
+        {"event_id": "family_meal_plan", "min_day": 22, "max_day": 22},
+        {"event_id": "house_measured", "min_day": 8, "max_day": 10}
+      ],
       "day_plan": {
-        "morning": {"slots": [{"category": "transport"}, {"category": "food"}]},
-        "midday": {"slots": [{"category": "food"}], "min_random_cards": 0, "max_random_cards": 1},
+        "morning": {},
+        "midday": {"min_random_cards": 0, "max_random_cards": 1},
         "events": {"min_random_cards": 1, "max_random_cards": 2},
         "night": {"min_random_cards": 0, "max_random_cards": 1}
       },

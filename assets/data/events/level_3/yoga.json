@@ -1,76 +1,6 @@
 {
   "events": [
     {
-      "id": "courier_fuel",
-      "levels": [3],
-      "category": "transport",
-      "phase": "morning",
-      "weight": 4,
-      "illustration": "events/courier_fuel",
-      "text": "Paket hari ini sudah dimuat. Jarum bensin motormu hampir di garis merah.",
-      "choices": [
-        {"label": "Isi untuk seharian", "effects": {"money": -13000, "energy": -3}},
-        {
-          "label": "Isi setengah, atur rute lebih rapat",
-          "effects": {"money": -8000, "energy": -12}
-        },
-        {
-          "label": "Gabung rute dengan kurir lain",
-          "effects": {"money": -4000, "energy": -7, "mood": -1, "relationships": -2}
-        }
-      ]
-    },
-    {
-      "id": "family_groceries",
-      "levels": [3],
-      "category": "food",
-      "phase": "morning",
-      "weight": 3,
-      "illustration": "events/family_groceries",
-      "text": "Wulan menanyakan belanja dapur hari ini untuk kalian bertiga.",
-      "choices": [
-        {
-          "label": "Belanja lauk lengkap",
-          "effects": {"money": -38000, "energy": 7, "mood": 2, "relationships": 1}
-        },
-        {"label": "Tahu, tempe, dan sayur", "effects": {"money": -20000, "energy": 4}},
-        {"label": "Beli lauk matang", "effects": {"money": -46000, "energy": 6, "mood": 3}}
-      ]
-    },
-    {
-      "id": "family_leftovers",
-      "levels": [3],
-      "category": "food",
-      "phase": "morning",
-      "weight": 1,
-      "illustration": "events/family_leftovers",
-      "text": "Masih ada nasi dan sayur sisa kemarin. Cukup untuk sarapan, tapi belum untuk makan siang.",
-      "choices": [
-        {"label": "Tambah telur untuk siang", "effects": {"money": -12000, "energy": 4}},
-        {
-          "label": "Belanja lauk segar lagi",
-          "effects": {"money": -36000, "energy": 7, "mood": 2, "relationships": 1}
-        }
-      ]
-    },
-    {
-      "id": "route_lunch",
-      "levels": [3],
-      "category": "food",
-      "phase": "midday",
-      "weight": 3,
-      "illustration": "events/route_lunch",
-      "text": "Sudah lewat jam makan siang dan masih ada belasan paket di tas.",
-      "choices": [
-        {"label": "Berhenti di warteg", "effects": {"money": -16000, "energy": 7}},
-        {
-          "label": "Makan bekal dari Wulan",
-          "effects": {"money": -5000, "energy": 5, "mood": 1, "relationships": 1}
-        },
-        {"label": "Selesaikan paketnya dulu", "effects": {"energy": -14, "mood": -3}}
-      ]
-    },
-    {
       "id": "delivery_bonus",
       "levels": [3],
       "category": "work",
@@ -245,10 +175,7 @@
           "label": "Ajak makan bakso bertiga",
           "effects": {"money": -45000, "mood": 5, "relationships": 6}
         },
-        {
-          "label": "Temani dia bercerita",
-          "effects": {"energy": -5, "mood": -1, "relationships": 5}
-        }
+        {"label": "Temani dia bercerita", "effects": {"energy": -5, "mood": -1, "relationships": 5}}
       ]
     },
     {
@@ -347,6 +274,204 @@
         {
           "label": "Pulang, makan malam di rumah",
           "effects": {"energy": 3, "mood": 2, "relationships": 4}
+        }
+      ]
+    },
+    {
+      "id": "family_meal_plan",
+      "levels": [3],
+      "category": "food",
+      "phase": "morning",
+      "weight": 0,
+      "illustration": "events/family_meal_plan",
+      "follow_up_only": true,
+      "text": "Wulan menanyakan belanja dapur minggu ini untuk kalian bertiga. Rencananya dipakai setiap hari.",
+      "choices": [
+        {
+          "label": "Lauk lengkap untuk bertiga",
+          "set_routine": {
+            "id": "meals",
+            "category": "food",
+            "label": "Lauk lengkap untuk bertiga",
+            "effects": {"money": -56500, "energy": 6, "mood": 1, "relationships": 1},
+            "effects_when_broke": {"energy": -12, "mood": -5, "relationships": -3}
+          }
+        },
+        {
+          "label": "Tahu, tempe, dan sayur",
+          "set_routine": {
+            "id": "meals",
+            "category": "food",
+            "label": "Tahu, tempe, dan sayur",
+            "effects": {"money": -41500, "energy": 3},
+            "effects_when_broke": {"energy": -12, "mood": -5, "relationships": -3}
+          }
+        },
+        {
+          "label": "Beli lauk matang",
+          "set_routine": {
+            "id": "meals",
+            "category": "food",
+            "label": "Beli lauk matang",
+            "effects": {"money": -64500, "energy": 8, "mood": 2},
+            "effects_when_broke": {"energy": -12, "mood": -5, "relationships": -3}
+          }
+        }
+      ]
+    },
+    {
+      "id": "courier_route_plan",
+      "levels": [3],
+      "category": "transport",
+      "phase": "morning",
+      "weight": 0,
+      "illustration": "events/courier_route_plan",
+      "follow_up_only": true,
+      "text": "Bensin kamu tanggung sendiri. Mau atur rute antaran bagaimana dua minggu ini?",
+      "choices": [
+        {
+          "label": "Bensin penuh, rute biasa",
+          "set_routine": {
+            "id": "commute",
+            "category": "transport",
+            "label": "Bensin penuh, rute biasa",
+            "effects": {"money": -13000, "energy": -3},
+            "effects_when_broke": {"energy": -14, "mood": -2}
+          }
+        },
+        {
+          "label": "Bensin setengah, rute rapat",
+          "set_routine": {
+            "id": "commute",
+            "category": "transport",
+            "label": "Bensin setengah, rute rapat",
+            "effects": {"money": -8000, "energy": -7},
+            "effects_when_broke": {"energy": -14, "mood": -2}
+          }
+        },
+        {
+          "label": "Gabung rute dengan kurir lain",
+          "set_routine": {
+            "id": "commute",
+            "category": "transport",
+            "label": "Gabung rute dengan kurir lain",
+            "effects": {"money": -5000, "energy": -5, "relationships": -1},
+            "effects_when_broke": {"energy": -14, "mood": -2}
+          }
+        }
+      ]
+    },
+    {
+      "id": "house_measured",
+      "levels": [3],
+      "category": "housing",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/house_measured",
+      "follow_up_only": true,
+      "text": "Ada orang mengukur halaman kontrakan. Pemilik rumah cuma tersenyum waktu kamu lewat.",
+      "choices": [
+        {
+          "label": "Tanya langsung ke pemilik rumah",
+          "effects": {"energy": -2},
+          "follow_up": {"event_id": "rent_increase_news", "after_days": 2}
+        },
+        {
+          "label": "Biarkan, mungkin cuma tukang",
+          "effects": {"mood": -1},
+          "follow_up": {"event_id": "rent_deposit_due", "after_days": 7}
+        }
+      ]
+    },
+    {
+      "id": "rent_increase_news",
+      "levels": [3],
+      "category": "housing",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/house_measured",
+      "follow_up_only": true,
+      "text": "Pemilik mau memperpanjang kontrak, asal kamu membayar uang tanda jadi Rp300.000.",
+      "choices": [
+        {
+          "label": "Tawar supaya bisa dua kali bayar",
+          "effects": {"energy": -4, "relationships": 1},
+          "follow_up": {"event_id": "rent_deposit_half", "after_days": 5}
+        },
+        {
+          "label": "Siapkan uangnya dari sekarang",
+          "effects": {"mood": -2},
+          "follow_up": {"event_id": "rent_deposit_due", "after_days": 5}
+        }
+      ]
+    },
+    {
+      "id": "rent_deposit_due",
+      "levels": [3],
+      "category": "housing",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/rent_deposit_due",
+      "follow_up_only": true,
+      "calendar_note": "Tanda jadi kontrakan",
+      "text": "Pemilik kontrakan datang menagih tanda jadi Rp300.000. Ada keluarga lain yang sudah menanyakan rumah ini.",
+      "choices": [
+        {
+          "label": "Bayar penuh sekarang",
+          "effects": {"money": -300000, "mood": 2, "relationships": 2},
+          "follow_up": {"event_id": "contract_signed", "after_days": 4}
+        },
+        {
+          "label": "Bayar Rp180.000, sisanya bulan depan",
+          "effects": {"money": -180000, "mood": -7, "relationships": -6},
+          "follow_up": {"event_id": "contract_signed", "after_days": 4}
+        },
+        {
+          "label": "Cari kontrakan lain, ongkosnya Rp120.000",
+          "effects": {"money": -120000, "energy": -26, "mood": -6, "relationships": -3},
+          "follow_up": {"event_id": "contract_signed", "after_days": 4}
+        }
+      ]
+    },
+    {
+      "id": "rent_deposit_half",
+      "levels": [3],
+      "category": "housing",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/rent_deposit_due",
+      "follow_up_only": true,
+      "calendar_note": "Separuh tanda jadi kontrakan",
+      "text": "Hari ini jatuh tempo separuh pertama tanda jadi kontrakan, Rp150.000.",
+      "choices": [
+        {
+          "label": "Bayar separuhnya",
+          "effects": {"money": -150000, "mood": 3, "relationships": 1},
+          "follow_up": {"event_id": "contract_signed", "after_days": 4}
+        },
+        {
+          "label": "Minta Wulan yang bicara lagi",
+          "effects": {"money": -80000, "mood": -3, "relationships": -7},
+          "follow_up": {"event_id": "contract_signed", "after_days": 4}
+        }
+      ]
+    },
+    {
+      "id": "contract_signed",
+      "levels": [3],
+      "category": "housing",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/rent_deposit_due",
+      "follow_up_only": true,
+      "npc_id": "kinan",
+      "calendar_note": "Tanda tangan kontrak",
+      "text": "Kontrak satu tahun sudah ditandatangani. Kinan langsung menempel gambar di dinding.",
+      "choices": [
+        {"label": "Biarkan gambarnya di sana", "effects": {"mood": 7, "relationships": 5}},
+        {
+          "label": "Pindahkan ke pintu kulkas bareng-bareng",
+          "effects": {"energy": -1, "mood": 6, "relationships": 6}
         }
       ]
     }

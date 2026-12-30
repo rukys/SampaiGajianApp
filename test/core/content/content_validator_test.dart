@@ -5,11 +5,14 @@ import 'package:sampai_gajian/core/content/content_ids.dart';
 import 'package:sampai_gajian/core/content/content_problem.dart';
 import 'package:sampai_gajian/core/content/content_validation_options.dart';
 import 'package:sampai_gajian/core/content/content_validator.dart';
+import 'package:sampai_gajian/core/content/daily_action.dart';
 import 'package:sampai_gajian/core/content/day_plan.dart';
 import 'package:sampai_gajian/core/content/event_category.dart';
 import 'package:sampai_gajian/core/content/event_conditions.dart';
 import 'package:sampai_gajian/core/content/follow_up.dart';
+import 'package:sampai_gajian/core/content/personal_goal.dart';
 import 'package:sampai_gajian/core/content/phase_plan.dart';
+import 'package:sampai_gajian/core/content/scheduled_event.dart';
 import 'package:sampai_gajian/core/content/stat_effects.dart';
 import 'package:sampai_gajian/core/content/temptation_type.dart';
 import 'package:test/test.dart';
@@ -307,6 +310,75 @@ void main() {
         contains('habis dibagi'),
         contains('missed_payment_event_id "ghost"'),
       ]);
+    });
+  });
+
+  group('plans', () {
+    const goal = PersonalGoal(
+      level: testLevelNumber,
+      category: EventCategory.shopping,
+      title: 'Sepatu',
+      reason: 'Sepatu lama bolong.',
+      reachedText: 'Sepatunya terbeli.',
+      missedText: 'Belum terbeli.',
+      priceRupiah: 100000,
+    );
+    const saving = DailyAction(
+      id: DailyActionId('save'),
+      levels: [testLevelNumber],
+      category: EventCategory.other,
+      label: 'Isi celengan',
+      description: 'Sisihkan uang.',
+      saveToGoalRupiah: 50000,
+    );
+
+    ContentBundle bundleWith({
+      List<DailyAction> actions = const [saving],
+      List<PersonalGoal> goals = const [goal],
+      List<ScheduledEvent> scheduledEvents = const [],
+    }) {
+      final base = testBundle(
+        cards: [testCard('lunch')],
+        level: testLevel().copyWith(scheduledEvents: scheduledEvents),
+      );
+      return ContentBundle(
+        levels: base.levels,
+        eventCards: base.eventCards,
+        endingRules: base.endingRules,
+        endings: base.endings,
+        creditScoreRules: base.creditScoreRules,
+        loanProducts: base.loanProducts,
+        gamblingRules: base.gamblingRules,
+        investmentSchemes: base.investmentSchemes,
+        sources: base.sources,
+        dailyActions: actions,
+        personalGoals: goals,
+      );
+    }
+
+    test('a complete plan has no errors', () {
+      expect(_errorsFor(bundleWith()), isEmpty);
+    });
+
+    test('saving needs a goal and a goal needs a price', () {
+      expect(_errorsFor(bundleWith(goals: const [])), [contains('belum punya personal_goals')]);
+      expect(_errorsFor(bundleWith(goals: [goal.copyWith(priceRupiah: 0)])), [
+        contains('price_rupiah'),
+      ]);
+    });
+
+    test('cooking ahead must name a routine of the level', () {
+      final cooking = saving.copyWith(saveToGoalRupiah: null, coversRoutineTomorrow: 'ghost');
+      expect(_errorsFor(bundleWith(actions: [cooking])), [contains('"ghost" tidak ada')]);
+    });
+
+    test('a scheduled event needs an existing card and days inside the month', () {
+      const unknown = ScheduledEvent(eventId: EventId('ghost'), minDay: 1, maxDay: 2);
+      const late = ScheduledEvent(eventId: EventId('lunch'), minDay: 2, maxDay: 40);
+      expect(_errorsFor(bundleWith(scheduledEvents: const [unknown])), [
+        contains('kartu tidak ada'),
+      ]);
+      expect(_errorsFor(bundleWith(scheduledEvents: const [late])), [contains('min_day')]);
     });
   });
 }

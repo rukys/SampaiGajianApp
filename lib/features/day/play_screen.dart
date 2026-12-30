@@ -6,15 +6,22 @@ import '../../app/route_paths.dart';
 import '../../app/widgets/content_gate.dart';
 import '../../app/widgets/game_feedback_scope.dart';
 import '../../app/widgets/shaker.dart';
+import '../../core/content/day_phase.dart';
 import '../../core/engine/player_action.dart';
+import '../../core/engine/run_log_entry.dart';
+import '../../core/session/active_run.dart';
 import '../../core/session/loaded_content.dart';
 import '../../core/session/run_session.dart';
+import '../../core/platform/sound_service.dart';
 import '../../core/session/session_providers.dart';
+import '../../core/settings/settings_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../ending/ending_view.dart';
 import '../sleep/sleep_transition.dart';
 import 'day_view.dart';
+import 'goal_celebration.dart';
 import 'phone/notifications_app.dart';
+import 'step_sound.dart';
 import 'strong_moment.dart';
 
 class PlayScreen extends StatelessWidget {
@@ -38,6 +45,26 @@ class _PlayView extends ConsumerStatefulWidget {
 class _PlayViewState extends ConsumerState<_PlayView> {
   var _shakeNumber = 0;
 
+  void _playSoundFor(ActiveRun run, {required ActiveRun? previousRun}) {
+    final hasNightFallen =
+        run.state.phase == DayPhase.night && previousRun?.state.phase != DayPhase.night;
+    final sound = hasNightFallen
+        ? GameSound.night
+        : soundForStep(run.lastStepEntries, widget.content.bundle);
+    if (sound != null) {
+      ref.read(gameSoundProvider)(sound);
+    }
+  }
+
+  void _celebrateReachedGoal(ActiveRun run) {
+    final bundle = widget.content.bundle;
+    final level = bundle.levelOrNull(run.state.levelId);
+    final goal = level == null ? null : bundle.goalOrNull(level.number);
+    if (goal != null && run.lastStepEntries.any((entry) => entry is GoalReached)) {
+      showGoalCelebration(context, goal);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final content = widget.content;
@@ -50,6 +77,10 @@ class _PlayViewState extends ConsumerState<_PlayView> {
         if (isScreenShaking(run, content.bundle)) {
           setState(() => _shakeNumber++);
         }
+      }
+      if (run != null && !identical(run, previous?.value?.run)) {
+        _celebrateReachedGoal(run);
+        _playSoundFor(run, previousRun: previous?.value?.run);
       }
     });
     final sessionValue = ref.watch(runSessionProvider);

@@ -7,6 +7,7 @@ import 'day_cycle.dart';
 import 'game_state.dart';
 import 'player_stats.dart';
 import 'run_log_entry.dart';
+import 'scheduled_follow_up.dart';
 
 const _betSeedOffset = 0x5EED;
 
@@ -44,7 +45,11 @@ RunStartResult startRun({
   }
   final rng = RunRng.fromSeed(seed);
   final firstDay = beginDay(
-    state: _initialState(level, salaryRupiah, seed),
+    state: _initialState(
+      level,
+      salaryRupiah,
+      seed,
+    ).copyWith(scheduledFollowUps: _scheduledEventsOf(level, rng)),
     content: content,
     level: level,
     rng: rng,
@@ -53,6 +58,18 @@ RunStartResult startRun({
     state: firstDay.state.copyWith(rngState: rng.state),
     logEntries: firstDay.logEntries,
   );
+}
+
+List<ScheduledFollowUp> _scheduledEventsOf(LevelDefinition level, RunRng rng) {
+  return [
+    for (final event in level.scheduledEvents)
+      ScheduledFollowUp(
+        eventId: event.eventId,
+        dueDay: event.minDay == event.maxDay
+            ? event.minDay
+            : rng.nextIntInRange(min: event.minDay, max: event.maxDay),
+      ),
+  ];
 }
 
 GameState _initialState(LevelDefinition level, int salaryRupiah, int seed) {

@@ -26,6 +26,8 @@ _LevelDefinition _$LevelDefinitionFromJson(Map<String, dynamic> json) => $checke
         'fixed_expenses',
         'starting_stats',
         'starting_flags',
+        'starting_routines',
+        'scheduled_events',
         'day_plan',
         'exhausted_event_id',
         'tuning_notes',
@@ -67,6 +69,22 @@ _LevelDefinition _$LevelDefinitionFromJson(Map<String, dynamic> json) => $checke
         'starting_flags',
         (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? const <String>[],
       ),
+      startingRoutines: $checkedConvert(
+        'starting_routines',
+        (v) =>
+            (v as List<dynamic>?)
+                ?.map((e) => DailyRoutine.fromJson(e as Map<String, dynamic>))
+                .toList() ??
+            const <DailyRoutine>[],
+      ),
+      scheduledEvents: $checkedConvert(
+        'scheduled_events',
+        (v) =>
+            (v as List<dynamic>?)
+                ?.map((e) => ScheduledEvent.fromJson(e as Map<String, dynamic>))
+                .toList() ??
+            const <ScheduledEvent>[],
+      ),
       dayPlan: $checkedConvert('day_plan', (v) => DayPlan.fromJson(v as Map<String, dynamic>)),
       exhaustedEventId: $checkedConvert(
         'exhausted_event_id',
@@ -86,6 +104,8 @@ _LevelDefinition _$LevelDefinitionFromJson(Map<String, dynamic> json) => $checke
     'fixedExpenses': 'fixed_expenses',
     'startingStats': 'starting_stats',
     'startingFlags': 'starting_flags',
+    'startingRoutines': 'starting_routines',
+    'scheduledEvents': 'scheduled_events',
     'dayPlan': 'day_plan',
     'exhaustedEventId': 'exhausted_event_id',
     'tuningNotes': 'tuning_notes',
@@ -106,6 +126,8 @@ Map<String, dynamic> _$LevelDefinitionToJson(_LevelDefinition instance) => <Stri
   'fixed_expenses': instance.fixedExpenses.map((e) => e.toJson()).toList(),
   'starting_stats': instance.startingStats.toJson(),
   'starting_flags': instance.startingFlags,
+  'starting_routines': instance.startingRoutines.map((e) => e.toJson()).toList(),
+  'scheduled_events': instance.scheduledEvents.map((e) => e.toJson()).toList(),
   'day_plan': instance.dayPlan.toJson(),
   'exhausted_event_id': instance.exhaustedEventId?.toJson(),
   'tuning_notes': instance.tuningNotes,

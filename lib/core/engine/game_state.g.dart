@@ -25,6 +25,12 @@ _GameState _$GameStateFromJson(Map<String, dynamic> json) => $checkedCreate(
         'occurrences_by_event_id',
         'drawn_today_event_ids',
         'pending_event_ids',
+        'routines',
+        'covered_day_by_routine_id',
+        'last_daily_action_day',
+        'uses_by_daily_action_id',
+        'goal_savings_rupiah',
+        'has_reached_goal',
         'rng_state',
         'bet_rng_state',
         'ending',
@@ -78,6 +84,32 @@ _GameState _$GameStateFromJson(Map<String, dynamic> json) => $checkedCreate(
             (v as List<dynamic>?)?.map((e) => EventId.fromJson(e as String)).toList() ??
             const <EventId>[],
       ),
+      routines: $checkedConvert(
+        'routines',
+        (v) =>
+            (v as List<dynamic>?)
+                ?.map((e) => DailyRoutine.fromJson(e as Map<String, dynamic>))
+                .toList() ??
+            const <DailyRoutine>[],
+      ),
+      coveredDayByRoutineId: $checkedConvert(
+        'covered_day_by_routine_id',
+        (v) =>
+            (v as Map<String, dynamic>?)?.map((k, e) => MapEntry(k, (e as num).toInt())) ??
+            const <String, int>{},
+      ),
+      lastDailyActionDay: $checkedConvert(
+        'last_daily_action_day',
+        (v) => (v as num?)?.toInt() ?? 0,
+      ),
+      usesByDailyActionId: $checkedConvert(
+        'uses_by_daily_action_id',
+        (v) =>
+            (v as Map<String, dynamic>?)?.map((k, e) => MapEntry(k, (e as num).toInt())) ??
+            const <String, int>{},
+      ),
+      goalSavingsRupiah: $checkedConvert('goal_savings_rupiah', (v) => (v as num?)?.toInt() ?? 0),
+      hasReachedGoal: $checkedConvert('has_reached_goal', (v) => v as bool? ?? false),
       rngState: $checkedConvert('rng_state', (v) => (v as num).toInt()),
       betRngState: $checkedConvert('bet_rng_state', (v) => (v as num?)?.toInt() ?? 0),
       ending: $checkedConvert('ending', (v) => $enumDecodeNullable(_$EndingTypeEnumMap, v)),
@@ -93,6 +125,11 @@ _GameState _$GameStateFromJson(Map<String, dynamic> json) => $checkedCreate(
     'occurrencesByEventId': 'occurrences_by_event_id',
     'drawnTodayEventIds': 'drawn_today_event_ids',
     'pendingEventIds': 'pending_event_ids',
+    'coveredDayByRoutineId': 'covered_day_by_routine_id',
+    'lastDailyActionDay': 'last_daily_action_day',
+    'usesByDailyActionId': 'uses_by_daily_action_id',
+    'goalSavingsRupiah': 'goal_savings_rupiah',
+    'hasReachedGoal': 'has_reached_goal',
     'rngState': 'rng_state',
     'betRngState': 'bet_rng_state',
   },
@@ -111,6 +148,12 @@ Map<String, dynamic> _$GameStateToJson(_GameState instance) => <String, dynamic>
   'occurrences_by_event_id': instance.occurrencesByEventId,
   'drawn_today_event_ids': instance.drawnTodayEventIds.map((e) => e.toJson()).toList(),
   'pending_event_ids': instance.pendingEventIds.map((e) => e.toJson()).toList(),
+  'routines': instance.routines.map((e) => e.toJson()).toList(),
+  'covered_day_by_routine_id': instance.coveredDayByRoutineId,
+  'last_daily_action_day': instance.lastDailyActionDay,
+  'uses_by_daily_action_id': instance.usesByDailyActionId,
+  'goal_savings_rupiah': instance.goalSavingsRupiah,
+  'has_reached_goal': instance.hasReachedGoal,
   'rng_state': instance.rngState,
   'bet_rng_state': instance.betRngState,
   'ending': _$EndingTypeEnumMap[instance.ending],

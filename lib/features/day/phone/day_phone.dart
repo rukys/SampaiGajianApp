@@ -9,30 +9,41 @@ import '../../../app/widgets/phone_app_tab.dart';
 import '../../../app/widgets/phone_frame.dart';
 import '../../../app/widgets/ringing_icon.dart';
 import '../../../core/content/content_bundle.dart';
+import '../../../core/engine/daily_action_rules.dart';
+import '../../../core/engine/player_action.dart';
 import '../../../core/session/active_run.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import 'calendar_app.dart';
 import 'chat_app.dart';
 import 'chat_exchange.dart';
 import 'notifications_app.dart';
+import 'plan_app.dart';
 import 'settled_debts.dart';
+import 'upcoming_plans.dart';
 import 'wallet_app.dart';
 
-enum PhoneApp { chat, wallet, notifications, calendar }
+enum PhoneApp { plan, chat, wallet, notifications, calendar }
 
 class DayPhone extends StatefulWidget {
-  const DayPhone({super.key, required this.run, required this.content, required this.isCovered});
+  const DayPhone({
+    super.key,
+    required this.run,
+    required this.content,
+    required this.isCovered,
+    required this.onAction,
+  });
 
   final ActiveRun run;
   final ContentBundle content;
   final bool isCovered;
+  final ValueChanged<PlayerAction> onAction;
 
   @override
   State<DayPhone> createState() => _DayPhoneState();
 }
 
 class _DayPhoneState extends State<DayPhone> {
-  var _selectedApp = PhoneApp.wallet;
+  var _selectedApp = PhoneApp.plan;
   var _seenChatCount = 0;
   var _rungNotificationCount = 0;
   var _ringNumber = 0;
@@ -83,6 +94,14 @@ class _DayPhoneState extends State<DayPhone> {
     _rungNotificationCount = notificationCount;
   }
 
+  bool get _hasUnusedAction {
+    final state = widget.run.state;
+    final level = widget.content.levelOrNull(state.levelId);
+    return level != null &&
+        !hasUsedDailyAction(state) &&
+        offeredDailyActions(state, level, widget.content).isNotEmpty;
+  }
+
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
@@ -97,6 +116,11 @@ class _DayPhoneState extends State<DayPhone> {
     final apps = [
       for (final app in PhoneApp.values)
         switch (app) {
+          PhoneApp.plan => PhoneAppTab(
+            label: strings.appPlan,
+            icon: GameSvg(assetPath: SvgAssets.plan, size: iconSize),
+            badgeCount: _hasUnusedAction ? 1 : 0,
+          ),
           PhoneApp.chat => PhoneAppTab(
             label: strings.appChat,
             icon: GameSvg(assetPath: SvgAssets.chat, size: iconSize),
@@ -136,6 +160,14 @@ class _DayPhoneState extends State<DayPhone> {
           ),
         ),
         child: switch (_selectedApp) {
+          PhoneApp.plan => PlanApp(
+            state: run.state,
+            content: content,
+            onActionSelected: (actionId) =>
+                widget.onAction(PlayerAction.dailyActionSelected(actionId: actionId)),
+            onSavingsWithdrawn: () =>
+                widget.onAction(const PlayerAction.goalSavingsWithdrawalRequested()),
+          ),
           PhoneApp.chat => ChatApp(
             exchanges: chatExchanges,
             initialSeenCount: _seenChatCount,
@@ -152,6 +184,7 @@ class _DayPhoneState extends State<DayPhone> {
           PhoneApp.calendar => CalendarApp(
             today: run.state.dayNumber,
             daysPerRun: daysPerRun,
+            upcomingPlans: upcomingPlans(run.state, content),
             dueDays: {for (final debt in run.state.debtLedger.debts) debt.dueDay},
             isCrossingYesterday: _lastCrossedDay < run.state.dayNumber - 1,
             isCovered: widget.isCovered,

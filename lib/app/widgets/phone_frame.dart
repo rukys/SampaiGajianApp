@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
@@ -19,6 +21,16 @@ class PhoneFrame extends StatelessWidget {
   final int selectedIndex;
   final ValueChanged<int> onAppSelected;
   final Widget child;
+
+  static const _largestTextScaleInOneRow = 1.3;
+  static const _fewestTilesPerRow = 3;
+
+  double _dockTileWidth(BuildContext context, double dockWidth) {
+    final isTextLarge = MediaQuery.textScalerOf(context).scale(1) > _largestTextScaleInOneRow;
+    final tilesPerRow = isTextLarge ? _fewestTilesPerRow : apps.length;
+    final gaps = context.gameSpacing.extraSmall * (tilesPerRow - 1);
+    return ((dockWidth - gaps) / tilesPerRow).floorToDouble();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,18 +54,21 @@ class PhoneFrame extends StatelessWidget {
               children: [
                 Padding(
                   padding: EdgeInsets.all(spacing.mediumSmall),
-                  child: Wrap(
-                    alignment: WrapAlignment.spaceEvenly,
-                    spacing: spacing.small,
-                    runSpacing: spacing.small,
-                    children: [
-                      for (final (index, app) in apps.indexed)
-                        _AppDockTile(
-                          app: app,
-                          isSelected: index == selectedIndex,
-                          onPressed: () => onAppSelected(index),
-                        ),
-                    ],
+                  child: LayoutBuilder(
+                    builder: (context, constraints) => Wrap(
+                      alignment: WrapAlignment.spaceEvenly,
+                      spacing: spacing.extraSmall,
+                      runSpacing: spacing.small,
+                      children: [
+                        for (final (index, app) in apps.indexed)
+                          _AppDockTile(
+                            app: app,
+                            isSelected: index == selectedIndex,
+                            width: _dockTileWidth(context, constraints.maxWidth),
+                            onPressed: () => onAppSelected(index),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
                 Divider(
@@ -72,10 +87,16 @@ class PhoneFrame extends StatelessWidget {
 }
 
 class _AppDockTile extends StatelessWidget {
-  const _AppDockTile({required this.app, required this.isSelected, required this.onPressed});
+  const _AppDockTile({
+    required this.app,
+    required this.isSelected,
+    required this.width,
+    required this.onPressed,
+  });
 
   final PhoneAppTab app;
   final bool isSelected;
+  final double width;
   final VoidCallback onPressed;
 
   @override
@@ -86,36 +107,44 @@ class _AppDockTile extends StatelessWidget {
     final semanticLabel = app.badgeCount > 0
         ? strings.appWithBadge(app.label, app.badgeCount)
         : app.label;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        SizedBox.square(
-          dimension: sizes.appTile,
-          child: Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Positioned.fill(
-                child: PressableDepth(
-                  semanticLabel: semanticLabel,
-                  isSelected: isSelected,
-                  onPressed: onPressed,
-                  faceColor: isSelected ? colors.primary : colors.card,
-                  borderRadius: BorderRadius.circular(context.gameShapes.radiusMedium),
-                  child: Center(child: app.icon),
+    return SizedBox(
+      width: width,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox.square(
+            dimension: math.min(sizes.appTile, width),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned.fill(
+                  child: PressableDepth(
+                    semanticLabel: semanticLabel,
+                    isSelected: isSelected,
+                    onPressed: onPressed,
+                    faceColor: isSelected ? colors.primary : colors.card,
+                    borderRadius: BorderRadius.circular(context.gameShapes.radiusMedium),
+                    child: Center(child: app.icon),
+                  ),
                 ),
-              ),
-              if (app.badgeCount > 0)
-                Positioned(
-                  top: -context.gameSpacing.small,
-                  right: -context.gameSpacing.small,
-                  child: _PoppingBadge(app.badgeCount),
-                ),
-            ],
+                if (app.badgeCount > 0)
+                  Positioned(
+                    top: -context.gameSpacing.small,
+                    right: -context.gameSpacing.small,
+                    child: _PoppingBadge(app.badgeCount),
+                  ),
+              ],
+            ),
           ),
-        ),
-        SizedBox(height: context.gameSpacing.extraSmall),
-        ExcludeSemantics(child: Text(app.label, style: context.gameTypography.caption)),
-      ],
+          SizedBox(height: context.gameSpacing.extraSmall),
+          ExcludeSemantics(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(app.label, style: context.gameTypography.caption),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

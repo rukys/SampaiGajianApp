@@ -28,6 +28,12 @@ extension type const InvestmentSchemeId(String value) {
   String toJson() => value;
 }
 
+extension type const DailyActionId(String value) {
+  factory DailyActionId.fromJson(String json) => DailyActionId(json);
+
+  String toJson() => value;
+}
+
 extension type const SourceId(String value) {
   factory SourceId.fromJson(String json) => SourceId(json);
 

@@ -28,6 +28,7 @@ Future<ContentFiles> readContentAssets(AssetBundle bundle) async {
     sourcesJson: await bundle.loadString('$contentAssetRootPath${ContentFiles.sourcesPath}'),
     cityJson: await readOptional(ContentFiles.cityPath),
     helpJson: await readOptional(ContentFiles.helpPath),
+    plansJson: await readOptional(ContentFiles.plansPath),
     eventJsonByPath: {
       for (final path in eventPaths)
         path.substring(contentAssetRootPath.length): await bundle.loadString(path),

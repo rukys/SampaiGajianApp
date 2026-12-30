@@ -1,0 +1,130 @@
+{
+  "daily_actions": [
+    {
+      "id": "fill_piggy_bank",
+      "levels": [1, 2, 3],
+      "category": "other",
+      "label": "Isi celengan",
+      "description": "Sisihkan Rp50.000 untuk keinginanmu.",
+      "save_to_goal_rupiah": 50000
+    },
+    {
+      "id": "repay_early",
+      "levels": [1, 2, 3],
+      "category": "debt",
+      "label": "Bayar utang lebih awal",
+      "description": "Bunganya berhenti sampai di sini.",
+      "repays_debt_early": true
+    },
+    {
+      "id": "cook_ahead",
+      "levels": [1, 2],
+      "category": "food",
+      "label": "Masak untuk besok",
+      "description": "Bahan Rp9.000. Besok kamu tidak keluar uang makan.",
+      "effects": {"money": -9000, "energy": -7},
+      "covers_routine_tomorrow": "meals"
+    },
+    {
+      "id": "cook_ahead_family",
+      "levels": [3],
+      "category": "food",
+      "label": "Masak bareng Wulan untuk besok",
+      "description": "Bahan Rp16.000. Besok tidak ada belanja dapur.",
+      "effects": {"money": -16000, "energy": -7, "relationships": 2},
+      "covers_routine_tomorrow": "meals"
+    },
+    {
+      "id": "stall_shift",
+      "levels": [1],
+      "category": "work",
+      "label": "Jaga warung Bu Ratmi",
+      "description": "Dapat Rp40.000, tapi badanmu capek.",
+      "effects": {"money": 40000, "energy": -14, "mood": -1}
+    },
+    {
+      "id": "small_sewing",
+      "levels": [2],
+      "category": "work",
+      "label": "Terima jahitan kecil",
+      "description": "Dapat Rp40.000, tapi matamu capek.",
+      "effects": {"money": 40000, "energy": -14, "mood": -1}
+    },
+    {
+      "id": "neighbor_errand",
+      "levels": [3],
+      "category": "work",
+      "label": "Antar titipan tetangga",
+      "description": "Dapat Rp40.000, tapi pulangnya malam.",
+      "effects": {"money": 40000, "energy": -13, "relationships": -2}
+    },
+    {
+      "id": "phone_home",
+      "levels": [1, 2],
+      "category": "family",
+      "label": "Telepon Ibu",
+      "description": "Kabar kecil yang ditunggu orang rumah.",
+      "effects": {"energy": -1, "mood": 3, "relationships": 6}
+    },
+    {
+      "id": "play_with_kinan",
+      "levels": [3],
+      "category": "family",
+      "label": "Main sama Kinan",
+      "description": "Setengah jam yang ia tunggu seharian.",
+      "effects": {"energy": -3, "mood": 5, "relationships": 6}
+    },
+    {
+      "id": "rest_early",
+      "levels": [1, 2, 3],
+      "category": "health",
+      "label": "Rebahan tanpa HP",
+      "description": "Badan pulih, tapi tidak ada yang bertambah.",
+      "effects": {"energy": 10, "mood": 1}
+    },
+    {
+      "id": "small_treat",
+      "levels": [1, 2, 3],
+      "category": "food",
+      "label": "Jajan kecil",
+      "description": "Es dan gorengan Rp12.000 di ujung gang.",
+      "effects": {"money": -12000, "energy": 1, "mood": 7}
+    }
+  ],
+  "personal_goals": [
+    {
+      "level": 1,
+      "category": "shopping",
+      "title": "Sepatu futsal",
+      "reason": "Sol sepatu lamamu sudah menganga. Setiap diajak main, kamu pinjam punya Bayu.",
+      "reached_text": "Sepatu futsalnya terbeli. Kali ini kamu yang mengajak Bayu main.",
+      "missed_text": "Sepatu futsalnya belum terbeli. Bulan depan masih bisa dicoba lagi.",
+      "price_rupiah": 300000,
+      "reward": {"mood": 18, "relationships": 6},
+      "illustration": "goals/futsal_shoes"
+    },
+    {
+      "level": 2,
+      "category": "family",
+      "title": "Jaket hangat untuk Bapak",
+      "reason": "Malam di kampung dingin, dan jaket Bapak sudah tipis.",
+      "reached_text": "Jaketnya sampai di kampung. Bapak langsung memakainya, padahal siang hari.",
+      "missed_text": "Jaket Bapak belum terbeli. Bulan depan masih bisa dicoba lagi.",
+      "price_rupiah": 250000,
+      "reward": {"mood": 15, "relationships": 12},
+      "illustration": "goals/warm_jacket"
+    },
+    {
+      "level": 3,
+      "category": "family",
+      "title": "Kue ulang tahun Kinan",
+      "reason": "Bulan ini Kinan berumur empat tahun. Ia minta kue bergambar kelinci.",
+      "reached_text": "Kue kelincinya jadi. Kinan meniup lilin yang sama tiga kali.",
+      "missed_text": "Kue kelincinya belum terbeli. Kinan masih ingat, dan kamu juga.",
+      "price_rupiah": 200000,
+      "reward": {"mood": 15, "relationships": 12},
+      "illustration": "goals/bunny_cake"
+    }
+  ],
+  "tuning_notes": "Semua efek, harga keinginan, dan setoran celengan [TUNING]."
+}

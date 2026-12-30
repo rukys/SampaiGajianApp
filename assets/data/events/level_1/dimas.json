@@ -1,20 +1,6 @@
 {
   "events": [
     {
-      "id": "commute",
-      "levels": [1],
-      "category": "transport",
-      "phase": "morning",
-      "weight": 4,
-      "illustration": "events/commute",
-      "text": "Jam tujuh pagi. Toko buka jam delapan, dan kamu masih di depan kos.",
-      "choices": [
-        {"label": "Pesan ojek online", "effects": {"money": -20000, "energy": 1}},
-        {"label": "Naik angkot", "effects": {"money": -8000, "energy": -6}},
-        {"label": "Jalan kaki ke toko", "effects": {"energy": -13, "mood": -1}}
-      ]
-    },
-    {
       "id": "overtime_offer",
       "levels": [1],
       "category": "work",
@@ -241,6 +227,162 @@
           "effects": {"money": -20000, "energy": -5, "mood": 6, "relationships": 3}
         },
         {"label": "Tidur seharian", "effects": {"energy": 10, "mood": 1, "relationships": -5}}
+      ]
+    },
+    {
+      "id": "commute_plan",
+      "levels": [1],
+      "category": "transport",
+      "phase": "morning",
+      "weight": 0,
+      "illustration": "events/commute_plan",
+      "follow_up_only": true,
+      "text": "Toko buka jam delapan. Mau berangkat kerja naik apa dua minggu ini?",
+      "choices": [
+        {
+          "label": "Naik ojek online",
+          "set_routine": {
+            "id": "commute",
+            "category": "transport",
+            "label": "Naik ojek online",
+            "effects": {"money": -20000, "energy": 1},
+            "effects_when_broke": {"energy": -10, "mood": -1}
+          }
+        },
+        {
+          "label": "Naik angkot",
+          "set_routine": {
+            "id": "commute",
+            "category": "transport",
+            "label": "Naik angkot",
+            "effects": {"money": -8000, "energy": -4},
+            "effects_when_broke": {"energy": -10, "mood": -1}
+          }
+        },
+        {
+          "label": "Jalan kaki",
+          "set_routine": {
+            "id": "commute",
+            "category": "transport",
+            "label": "Jalan kaki",
+            "effects": {"energy": -9},
+            "effects_when_broke": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "empty_shelves",
+      "levels": [1],
+      "category": "work",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/empty_shelves",
+      "follow_up_only": true,
+      "text": "Rak di toko mulai kosong dan belum diisi lagi. Pak Hendra sudah tiga kali rapat minggu ini.",
+      "choices": [
+        {
+          "label": "Tanya langsung ke Pak Hendra",
+          "effects": {"energy": -2, "relationships": 1},
+          "follow_up": {"event_id": "store_closing_news", "after_days": 2}
+        },
+        {
+          "label": "Kerja seperti biasa",
+          "effects": {"mood": 1},
+          "follow_up": {"event_id": "store_closed", "after_days": 6}
+        }
+      ]
+    },
+    {
+      "id": "store_closing_news",
+      "levels": [1],
+      "category": "work",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/empty_shelves",
+      "follow_up_only": true,
+      "npc_id": "pak_hendra",
+      "text": "\"Toko tutup lima hari untuk renovasi. Selama itu uang hadir tidak dibayar, kira-kira Rp250.000.\"",
+      "choices": [
+        {
+          "label": "Cari kerja pengganti dari sekarang",
+          "effects": {"energy": -8},
+          "follow_up": {"event_id": "store_closed_prepared", "after_days": 4}
+        },
+        {
+          "label": "Pikirkan nanti saja",
+          "effects": {"mood": -3},
+          "follow_up": {"event_id": "store_closed", "after_days": 4}
+        }
+      ]
+    },
+    {
+      "id": "store_closed",
+      "levels": [1],
+      "category": "work",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/store_closed",
+      "follow_up_only": true,
+      "calendar_note": "Toko tutup renovasi",
+      "text": "Toko tutup untuk renovasi. Uang hadir lima hari hilang, Rp250.000.",
+      "choices": [
+        {
+          "label": "Angkut barang di pasar, ganti Rp130.000",
+          "effects": {"money": -120000, "energy": -26, "mood": -4},
+          "follow_up": {"event_id": "store_reopens", "after_days": 5}
+        },
+        {
+          "label": "Istirahat di kos sampai toko buka",
+          "effects": {"money": -250000, "energy": 14, "mood": -5},
+          "follow_up": {"event_id": "store_reopens", "after_days": 5}
+        },
+        {
+          "label": "Pulang ke rumah Ibu dulu, hemat makan",
+          "effects": {"money": -200000, "energy": 4, "mood": 2, "relationships": 6},
+          "follow_up": {"event_id": "store_reopens", "after_days": 5}
+        }
+      ]
+    },
+    {
+      "id": "store_closed_prepared",
+      "levels": [1],
+      "category": "work",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/store_closed",
+      "follow_up_only": true,
+      "calendar_note": "Toko tutup renovasi",
+      "text": "Toko tutup untuk renovasi, tapi kamu sudah dapat kerja sementara di dapur katering.",
+      "choices": [
+        {
+          "label": "Masuk lima hari penuh, ganti Rp230.000",
+          "effects": {"money": -20000, "energy": -22, "mood": -2},
+          "follow_up": {"event_id": "store_reopens", "after_days": 5}
+        },
+        {
+          "label": "Masuk tiga hari saja, ganti Rp140.000",
+          "effects": {"money": -110000, "energy": -8, "mood": 2},
+          "follow_up": {"event_id": "store_reopens", "after_days": 5}
+        }
+      ]
+    },
+    {
+      "id": "store_reopens",
+      "levels": [1],
+      "category": "work",
+      "phase": "midday",
+      "weight": 0,
+      "illustration": "events/store_closed",
+      "follow_up_only": true,
+      "calendar_note": "Toko buka lagi",
+      "text": "Toko buka lagi. Raknya baru, dan pelanggan antre sejak pagi.",
+      "choices": [
+        {
+          "label": "Ajukan diri jaga rak baru, bonus Rp100.000",
+          "effects": {"money": 100000, "energy": -15, "mood": 3}
+        },
+        {"label": "Kembali ke kasir seperti biasa", "effects": {"mood": 5, "relationships": 2}}
       ]
     }
   ],

@@ -674,9 +674,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsSound => 'Suara';
 
   @override
-  String get settingsSoundPending => 'Efek suara belum tersedia di versi ini.';
-
-  @override
   String get settingsVibration => 'Getar';
 
   @override
@@ -823,4 +820,140 @@ class AppLocalizationsId extends AppLocalizations {
   String debtPaidOffSemantics(String lender, String amount) {
     return '$lender, lunas, $amount';
   }
+
+  @override
+  String get appPlan => 'Rencana';
+
+  @override
+  String get planGoalTitle => 'Keinginan bulan ini';
+
+  @override
+  String get planGoalSaved => 'Celengan';
+
+  @override
+  String planGoalProgress(String saved, String price) {
+    return '$saved dari $price';
+  }
+
+  @override
+  String planGoalProgressSemantics(String goal, String saved, String price) {
+    return '$goal, celengan $saved dari $price';
+  }
+
+  @override
+  String get planGoalReachedStamp => 'Tercapai';
+
+  @override
+  String planGoalWithdraw(String amount) {
+    return 'Ambil lagi $amount';
+  }
+
+  @override
+  String get planGoalReturnNote => 'Isi celengan kembali ke dompet di hari terakhir.';
+
+  @override
+  String get planActionsTitle => 'Satu kegiatan hari ini';
+
+  @override
+  String get planActionsHint => 'Pilih satu. Besok bisa pilih lagi.';
+
+  @override
+  String get planActionDone => 'Sudah dipilih. Besok bisa pilih lagi.';
+
+  @override
+  String get planActionTooExpensive => 'Uangmu belum cukup.';
+
+  @override
+  String planActionSemantics(String action, String description) {
+    return '$action. $description';
+  }
+
+  @override
+  String get planRoutinesTitle => 'Kebiasaan sekarang';
+
+  @override
+  String planRoutineCost(String amount) {
+    return '$amount per hari';
+  }
+
+  @override
+  String get planRoutineFree => 'Gratis';
+
+  @override
+  String get planRoutineCoveredTomorrow => 'Besok sudah beres';
+
+  @override
+  String get planRoutineCoveredToday => 'Hari ini sudah beres';
+
+  @override
+  String routineBrokeEffect(String category) {
+    return '$category: uangnya tidak cukup';
+  }
+
+  @override
+  String categoryChange(String category, String amount) {
+    return '$category $amount';
+  }
+
+  @override
+  String goalDepositEffect(String amount) {
+    return 'Celengan +$amount';
+  }
+
+  @override
+  String get goalReachedEffect => 'Keinginan tercapai';
+
+  @override
+  String get goalReachedTitle => 'Tercapai!';
+
+  @override
+  String get goalReachedButton => 'Mantap';
+
+  @override
+  String summaryRoutineBroke(String routine) {
+    return '$routine: uangnya tidak cukup';
+  }
+
+  @override
+  String get summaryGoalDeposit => 'Masuk celengan';
+
+  @override
+  String summaryGoalReached(String goal) {
+    return 'Beli $goal';
+  }
+
+  @override
+  String get summaryGoalWithdrawn => 'Ambil dari celengan';
+
+  @override
+  String get summaryGoalReturned => 'Isi celengan kembali';
+
+  @override
+  String get calendarPlanned => 'Ada acara';
+
+  @override
+  String get calendarUpcomingTitle => 'Akan datang';
+
+  @override
+  String calendarUpcomingRow(int day, String note) {
+    return 'Hari $day: $note';
+  }
+
+  @override
+  String calendarDayPlannedSemantics(int day) {
+    return 'Hari $day, ada acara';
+  }
+
+  @override
+  String levelGoalLine(String goal, String price) {
+    return 'Keinginan: $goal, $price';
+  }
+
+  @override
+  String levelGoalReached(String goal) {
+    return 'Keinginan pernah tercapai: $goal';
+  }
+
+  @override
+  String get settingsSoundDescription => 'Bunyi tombol, uang, bintang, dan malam.';
 }

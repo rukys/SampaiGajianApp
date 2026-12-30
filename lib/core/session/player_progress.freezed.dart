@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$PlayerProgress {
 
- Map<String, int> get bestStarsByLevelId; List<String> get finishedLevelIds; List<EndingType> get seenEndings; String? get lastPlayedLevelId;
+ Map<String, int> get bestStarsByLevelId; List<String> get finishedLevelIds; List<EndingType> get seenEndings; List<String> get reachedGoalLevelIds; String? get lastPlayedLevelId;
 /// Create a copy of PlayerProgress
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $PlayerProgressCopyWith<PlayerProgress> get copyWith => _$PlayerProgressCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as PlayerProgress;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerProgress&&const DeepCollectionEquality().equals(other.bestStarsByLevelId, _this.bestStarsByLevelId)&&const DeepCollectionEquality().equals(other.finishedLevelIds, _this.finishedLevelIds)&&const DeepCollectionEquality().equals(other.seenEndings, _this.seenEndings)&&(identical(other.lastPlayedLevelId, _this.lastPlayedLevelId) || other.lastPlayedLevelId == _this.lastPlayedLevelId));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is PlayerProgress&&const DeepCollectionEquality().equals(other.bestStarsByLevelId, _this.bestStarsByLevelId)&&const DeepCollectionEquality().equals(other.finishedLevelIds, _this.finishedLevelIds)&&const DeepCollectionEquality().equals(other.seenEndings, _this.seenEndings)&&const DeepCollectionEquality().equals(other.reachedGoalLevelIds, _this.reachedGoalLevelIds)&&(identical(other.lastPlayedLevelId, _this.lastPlayedLevelId) || other.lastPlayedLevelId == _this.lastPlayedLevelId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as PlayerProgress;
-  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.bestStarsByLevelId),const DeepCollectionEquality().hash(_this.finishedLevelIds),const DeepCollectionEquality().hash(_this.seenEndings),_this.lastPlayedLevelId);
+  return Object.hash(runtimeType,const DeepCollectionEquality().hash(_this.bestStarsByLevelId),const DeepCollectionEquality().hash(_this.finishedLevelIds),const DeepCollectionEquality().hash(_this.seenEndings),const DeepCollectionEquality().hash(_this.reachedGoalLevelIds),_this.lastPlayedLevelId);
 }
 
 @override
 String toString() {
   final _this = this as PlayerProgress;
-  return 'PlayerProgress(bestStarsByLevelId: ${_this.bestStarsByLevelId}, finishedLevelIds: ${_this.finishedLevelIds}, seenEndings: ${_this.seenEndings}, lastPlayedLevelId: ${_this.lastPlayedLevelId})';
+  return 'PlayerProgress(bestStarsByLevelId: ${_this.bestStarsByLevelId}, finishedLevelIds: ${_this.finishedLevelIds}, seenEndings: ${_this.seenEndings}, reachedGoalLevelIds: ${_this.reachedGoalLevelIds}, lastPlayedLevelId: ${_this.lastPlayedLevelId})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $PlayerProgressCopyWith<$Res>  {
   factory $PlayerProgressCopyWith(PlayerProgress value, $Res Function(PlayerProgress) _then) = _$PlayerProgressCopyWithImpl;
 @useResult
 $Res call({
- Map<String, int> bestStarsByLevelId, List<String> finishedLevelIds, List<EndingType> seenEndings, String? lastPlayedLevelId
+ Map<String, int> bestStarsByLevelId, List<String> finishedLevelIds, List<EndingType> seenEndings, List<String> reachedGoalLevelIds, String? lastPlayedLevelId
 });
 
 
@@ -71,12 +71,13 @@ class _$PlayerProgressCopyWithImpl<$Res>
 
 /// Create a copy of PlayerProgress
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? bestStarsByLevelId = null,Object? finishedLevelIds = null,Object? seenEndings = null,Object? lastPlayedLevelId = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? bestStarsByLevelId = null,Object? finishedLevelIds = null,Object? seenEndings = null,Object? reachedGoalLevelIds = null,Object? lastPlayedLevelId = freezed,}) {
   return _then(PlayerProgress(
 bestStarsByLevelId: null == bestStarsByLevelId ? _self.bestStarsByLevelId : bestStarsByLevelId // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,finishedLevelIds: null == finishedLevelIds ? _self.finishedLevelIds : finishedLevelIds // ignore: cast_nullable_to_non_nullable
 as List<String>,seenEndings: null == seenEndings ? _self.seenEndings : seenEndings // ignore: cast_nullable_to_non_nullable
-as List<EndingType>,lastPlayedLevelId: freezed == lastPlayedLevelId ? _self.lastPlayedLevelId : lastPlayedLevelId // ignore: cast_nullable_to_non_nullable
+as List<EndingType>,reachedGoalLevelIds: null == reachedGoalLevelIds ? _self.reachedGoalLevelIds : reachedGoalLevelIds // ignore: cast_nullable_to_non_nullable
+as List<String>,lastPlayedLevelId: freezed == lastPlayedLevelId ? _self.lastPlayedLevelId : lastPlayedLevelId // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }
@@ -162,10 +163,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Map<String, int> bestStarsByLevelId,  List<String> finishedLevelIds,  List<EndingType> seenEndings,  String? lastPlayedLevelId)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Map<String, int> bestStarsByLevelId,  List<String> finishedLevelIds,  List<EndingType> seenEndings,  List<String> reachedGoalLevelIds,  String? lastPlayedLevelId)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _PlayerProgress() when $default != null:
-return $default(_that.bestStarsByLevelId,_that.finishedLevelIds,_that.seenEndings,_that.lastPlayedLevelId);case _:
+return $default(_that.bestStarsByLevelId,_that.finishedLevelIds,_that.seenEndings,_that.reachedGoalLevelIds,_that.lastPlayedLevelId);case _:
   return orElse();
 
 }
@@ -183,10 +184,10 @@ return $default(_that.bestStarsByLevelId,_that.finishedLevelIds,_that.seenEnding
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Map<String, int> bestStarsByLevelId,  List<String> finishedLevelIds,  List<EndingType> seenEndings,  String? lastPlayedLevelId)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Map<String, int> bestStarsByLevelId,  List<String> finishedLevelIds,  List<EndingType> seenEndings,  List<String> reachedGoalLevelIds,  String? lastPlayedLevelId)  $default,) {final _that = this;
 switch (_that) {
 case _PlayerProgress():
-return $default(_that.bestStarsByLevelId,_that.finishedLevelIds,_that.seenEndings,_that.lastPlayedLevelId);case _:
+return $default(_that.bestStarsByLevelId,_that.finishedLevelIds,_that.seenEndings,_that.reachedGoalLevelIds,_that.lastPlayedLevelId);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +204,10 @@ return $default(_that.bestStarsByLevelId,_that.finishedLevelIds,_that.seenEnding
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Map<String, int> bestStarsByLevelId,  List<String> finishedLevelIds,  List<EndingType> seenEndings,  String? lastPlayedLevelId)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Map<String, int> bestStarsByLevelId,  List<String> finishedLevelIds,  List<EndingType> seenEndings,  List<String> reachedGoalLevelIds,  String? lastPlayedLevelId)?  $default,) {final _that = this;
 switch (_that) {
 case _PlayerProgress() when $default != null:
-return $default(_that.bestStarsByLevelId,_that.finishedLevelIds,_that.seenEndings,_that.lastPlayedLevelId);case _:
+return $default(_that.bestStarsByLevelId,_that.finishedLevelIds,_that.seenEndings,_that.reachedGoalLevelIds,_that.lastPlayedLevelId);case _:
   return null;
 
 }
@@ -218,7 +219,7 @@ return $default(_that.bestStarsByLevelId,_that.finishedLevelIds,_that.seenEnding
 @JsonSerializable()
 
 class _PlayerProgress extends PlayerProgress {
-  const _PlayerProgress({ Map<String, int> bestStarsByLevelId = const <String, int>{},  List<String> finishedLevelIds = const <String>[],  List<EndingType> seenEndings = const <EndingType>[], this.lastPlayedLevelId}): _bestStarsByLevelId = bestStarsByLevelId,_finishedLevelIds = finishedLevelIds,_seenEndings = seenEndings,super._();
+  const _PlayerProgress({ Map<String, int> bestStarsByLevelId = const <String, int>{},  List<String> finishedLevelIds = const <String>[],  List<EndingType> seenEndings = const <EndingType>[],  List<String> reachedGoalLevelIds = const <String>[], this.lastPlayedLevelId}): _bestStarsByLevelId = bestStarsByLevelId,_finishedLevelIds = finishedLevelIds,_seenEndings = seenEndings,_reachedGoalLevelIds = reachedGoalLevelIds,super._();
   factory _PlayerProgress.fromJson(Map<String, dynamic> json) => _$PlayerProgressFromJson(json);
 
  final  Map<String, int> _bestStarsByLevelId;
@@ -242,6 +243,13 @@ class _PlayerProgress extends PlayerProgress {
   return EqualUnmodifiableListView(_seenEndings);
 }
 
+ final  List<String> _reachedGoalLevelIds;
+@override@JsonKey() List<String> get reachedGoalLevelIds {
+  if (_reachedGoalLevelIds is EqualUnmodifiableListView) return _reachedGoalLevelIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_reachedGoalLevelIds);
+}
+
 @override final  String? lastPlayedLevelId;
 
 /// Create a copy of PlayerProgress
@@ -257,18 +265,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerProgress&&const DeepCollectionEquality().equals(other.bestStarsByLevelId, _bestStarsByLevelId)&&const DeepCollectionEquality().equals(other.finishedLevelIds, _finishedLevelIds)&&const DeepCollectionEquality().equals(other.seenEndings, _seenEndings)&&(identical(other.lastPlayedLevelId, lastPlayedLevelId) || other.lastPlayedLevelId == lastPlayedLevelId));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _PlayerProgress&&const DeepCollectionEquality().equals(other.bestStarsByLevelId, _bestStarsByLevelId)&&const DeepCollectionEquality().equals(other.finishedLevelIds, _finishedLevelIds)&&const DeepCollectionEquality().equals(other.seenEndings, _seenEndings)&&const DeepCollectionEquality().equals(other.reachedGoalLevelIds, _reachedGoalLevelIds)&&(identical(other.lastPlayedLevelId, lastPlayedLevelId) || other.lastPlayedLevelId == lastPlayedLevelId));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_bestStarsByLevelId),const DeepCollectionEquality().hash(_finishedLevelIds),const DeepCollectionEquality().hash(_seenEndings),lastPlayedLevelId);
+    return Object.hash(runtimeType,const DeepCollectionEquality().hash(_bestStarsByLevelId),const DeepCollectionEquality().hash(_finishedLevelIds),const DeepCollectionEquality().hash(_seenEndings),const DeepCollectionEquality().hash(_reachedGoalLevelIds),lastPlayedLevelId);
 }
 
 @override
 String toString() {
-    return 'PlayerProgress(bestStarsByLevelId: $bestStarsByLevelId, finishedLevelIds: $finishedLevelIds, seenEndings: $seenEndings, lastPlayedLevelId: $lastPlayedLevelId)';
+    return 'PlayerProgress(bestStarsByLevelId: $bestStarsByLevelId, finishedLevelIds: $finishedLevelIds, seenEndings: $seenEndings, reachedGoalLevelIds: $reachedGoalLevelIds, lastPlayedLevelId: $lastPlayedLevelId)';
 }
 
 
@@ -279,7 +287,7 @@ abstract mixin class _$PlayerProgressCopyWith<$Res> implements $PlayerProgressCo
   factory _$PlayerProgressCopyWith(_PlayerProgress value, $Res Function(_PlayerProgress) _then) = __$PlayerProgressCopyWithImpl;
 @override @useResult
 $Res call({
- Map<String, int> bestStarsByLevelId, List<String> finishedLevelIds, List<EndingType> seenEndings, String? lastPlayedLevelId
+ Map<String, int> bestStarsByLevelId, List<String> finishedLevelIds, List<EndingType> seenEndings, List<String> reachedGoalLevelIds, String? lastPlayedLevelId
 });
 
 
@@ -296,12 +304,13 @@ class __$PlayerProgressCopyWithImpl<$Res>
 
 /// Create a copy of PlayerProgress
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? bestStarsByLevelId = null,Object? finishedLevelIds = null,Object? seenEndings = null,Object? lastPlayedLevelId = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? bestStarsByLevelId = null,Object? finishedLevelIds = null,Object? seenEndings = null,Object? reachedGoalLevelIds = null,Object? lastPlayedLevelId = freezed,}) {
   return _then(_PlayerProgress(
 bestStarsByLevelId: null == bestStarsByLevelId ? _self._bestStarsByLevelId : bestStarsByLevelId // ignore: cast_nullable_to_non_nullable
 as Map<String, int>,finishedLevelIds: null == finishedLevelIds ? _self._finishedLevelIds : finishedLevelIds // ignore: cast_nullable_to_non_nullable
 as List<String>,seenEndings: null == seenEndings ? _self._seenEndings : seenEndings // ignore: cast_nullable_to_non_nullable
-as List<EndingType>,lastPlayedLevelId: freezed == lastPlayedLevelId ? _self.lastPlayedLevelId : lastPlayedLevelId // ignore: cast_nullable_to_non_nullable
+as List<EndingType>,reachedGoalLevelIds: null == reachedGoalLevelIds ? _self._reachedGoalLevelIds : reachedGoalLevelIds // ignore: cast_nullable_to_non_nullable
+as List<String>,lastPlayedLevelId: freezed == lastPlayedLevelId ? _self.lastPlayedLevelId : lastPlayedLevelId // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
 }

@@ -100,7 +100,12 @@ class DayView extends ConsumerWidget {
           avatarKey: sleeperKey,
         ),
         if (isNight && card == null) NightSummaryView(run: run, content: content),
-        DayPhone(run: run, content: content, isCovered: card != null || isSleeping),
+        DayPhone(
+          run: run,
+          content: content,
+          isCovered: card != null || isSleeping,
+          onAction: controller.perform,
+        ),
       ],
     );
   }

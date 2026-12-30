@@ -36,6 +36,30 @@ RunLogEntry _$RunLogEntryFromJson(
           return ChoiceMade.fromJson(
             json
           );
+                case 'routineFollowed':
+          return RoutineFollowed.fromJson(
+            json
+          );
+                case 'dailyActionTaken':
+          return DailyActionTaken.fromJson(
+            json
+          );
+                case 'goalDeposited':
+          return GoalDeposited.fromJson(
+            json
+          );
+                case 'goalReached':
+          return GoalReached.fromJson(
+            json
+          );
+                case 'goalSavingsWithdrawn':
+          return GoalSavingsWithdrawn.fromJson(
+            json
+          );
+                case 'goalSavingsReturned':
+          return GoalSavingsReturned.fromJson(
+            json
+          );
                 case 'loanTaken':
           return LoanTaken.fromJson(
             json
@@ -170,7 +194,7 @@ extension RunLogEntryPatterns on RunLogEntry {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( DayStarted value)?  dayStarted,TResult Function( SalaryReceived value)?  salaryReceived,TResult Function( FixedExpensePaid value)?  fixedExpensePaid,TResult Function( CardDrawn value)?  cardDrawn,TResult Function( ChoiceMade value)?  choiceMade,TResult Function( LoanTaken value)?  loanTaken,TResult Function( BetSettled value)?  betSettled,TResult Function( InvestmentCollapsed value)?  investmentCollapsed,TResult Function( InterestCharged value)?  interestCharged,TResult Function( LateFeeCharged value)?  lateFeeCharged,TResult Function( DebtRepaid value)?  debtRepaid,TResult Function( DebtPaymentMissed value)?  debtPaymentMissed,TResult Function( CreditScoreChanged value)?  creditScoreChanged,TResult Function( ForcedEventScheduled value)?  forcedEventScheduled,TResult Function( RunEnded value)?  runEnded,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( DayStarted value)?  dayStarted,TResult Function( SalaryReceived value)?  salaryReceived,TResult Function( FixedExpensePaid value)?  fixedExpensePaid,TResult Function( CardDrawn value)?  cardDrawn,TResult Function( ChoiceMade value)?  choiceMade,TResult Function( RoutineFollowed value)?  routineFollowed,TResult Function( DailyActionTaken value)?  dailyActionTaken,TResult Function( GoalDeposited value)?  goalDeposited,TResult Function( GoalReached value)?  goalReached,TResult Function( GoalSavingsWithdrawn value)?  goalSavingsWithdrawn,TResult Function( GoalSavingsReturned value)?  goalSavingsReturned,TResult Function( LoanTaken value)?  loanTaken,TResult Function( BetSettled value)?  betSettled,TResult Function( InvestmentCollapsed value)?  investmentCollapsed,TResult Function( InterestCharged value)?  interestCharged,TResult Function( LateFeeCharged value)?  lateFeeCharged,TResult Function( DebtRepaid value)?  debtRepaid,TResult Function( DebtPaymentMissed value)?  debtPaymentMissed,TResult Function( CreditScoreChanged value)?  creditScoreChanged,TResult Function( ForcedEventScheduled value)?  forcedEventScheduled,TResult Function( RunEnded value)?  runEnded,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case DayStarted() when dayStarted != null:
@@ -178,7 +202,13 @@ return dayStarted(_that);case SalaryReceived() when salaryReceived != null:
 return salaryReceived(_that);case FixedExpensePaid() when fixedExpensePaid != null:
 return fixedExpensePaid(_that);case CardDrawn() when cardDrawn != null:
 return cardDrawn(_that);case ChoiceMade() when choiceMade != null:
-return choiceMade(_that);case LoanTaken() when loanTaken != null:
+return choiceMade(_that);case RoutineFollowed() when routineFollowed != null:
+return routineFollowed(_that);case DailyActionTaken() when dailyActionTaken != null:
+return dailyActionTaken(_that);case GoalDeposited() when goalDeposited != null:
+return goalDeposited(_that);case GoalReached() when goalReached != null:
+return goalReached(_that);case GoalSavingsWithdrawn() when goalSavingsWithdrawn != null:
+return goalSavingsWithdrawn(_that);case GoalSavingsReturned() when goalSavingsReturned != null:
+return goalSavingsReturned(_that);case LoanTaken() when loanTaken != null:
 return loanTaken(_that);case BetSettled() when betSettled != null:
 return betSettled(_that);case InvestmentCollapsed() when investmentCollapsed != null:
 return investmentCollapsed(_that);case InterestCharged() when interestCharged != null:
@@ -206,7 +236,7 @@ return runEnded(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( DayStarted value)  dayStarted,required TResult Function( SalaryReceived value)  salaryReceived,required TResult Function( FixedExpensePaid value)  fixedExpensePaid,required TResult Function( CardDrawn value)  cardDrawn,required TResult Function( ChoiceMade value)  choiceMade,required TResult Function( LoanTaken value)  loanTaken,required TResult Function( BetSettled value)  betSettled,required TResult Function( InvestmentCollapsed value)  investmentCollapsed,required TResult Function( InterestCharged value)  interestCharged,required TResult Function( LateFeeCharged value)  lateFeeCharged,required TResult Function( DebtRepaid value)  debtRepaid,required TResult Function( DebtPaymentMissed value)  debtPaymentMissed,required TResult Function( CreditScoreChanged value)  creditScoreChanged,required TResult Function( ForcedEventScheduled value)  forcedEventScheduled,required TResult Function( RunEnded value)  runEnded,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( DayStarted value)  dayStarted,required TResult Function( SalaryReceived value)  salaryReceived,required TResult Function( FixedExpensePaid value)  fixedExpensePaid,required TResult Function( CardDrawn value)  cardDrawn,required TResult Function( ChoiceMade value)  choiceMade,required TResult Function( RoutineFollowed value)  routineFollowed,required TResult Function( DailyActionTaken value)  dailyActionTaken,required TResult Function( GoalDeposited value)  goalDeposited,required TResult Function( GoalReached value)  goalReached,required TResult Function( GoalSavingsWithdrawn value)  goalSavingsWithdrawn,required TResult Function( GoalSavingsReturned value)  goalSavingsReturned,required TResult Function( LoanTaken value)  loanTaken,required TResult Function( BetSettled value)  betSettled,required TResult Function( InvestmentCollapsed value)  investmentCollapsed,required TResult Function( InterestCharged value)  interestCharged,required TResult Function( LateFeeCharged value)  lateFeeCharged,required TResult Function( DebtRepaid value)  debtRepaid,required TResult Function( DebtPaymentMissed value)  debtPaymentMissed,required TResult Function( CreditScoreChanged value)  creditScoreChanged,required TResult Function( ForcedEventScheduled value)  forcedEventScheduled,required TResult Function( RunEnded value)  runEnded,}){
 final _that = this;
 switch (_that) {
 case DayStarted():
@@ -214,7 +244,13 @@ return dayStarted(_that);case SalaryReceived():
 return salaryReceived(_that);case FixedExpensePaid():
 return fixedExpensePaid(_that);case CardDrawn():
 return cardDrawn(_that);case ChoiceMade():
-return choiceMade(_that);case LoanTaken():
+return choiceMade(_that);case RoutineFollowed():
+return routineFollowed(_that);case DailyActionTaken():
+return dailyActionTaken(_that);case GoalDeposited():
+return goalDeposited(_that);case GoalReached():
+return goalReached(_that);case GoalSavingsWithdrawn():
+return goalSavingsWithdrawn(_that);case GoalSavingsReturned():
+return goalSavingsReturned(_that);case LoanTaken():
 return loanTaken(_that);case BetSettled():
 return betSettled(_that);case InvestmentCollapsed():
 return investmentCollapsed(_that);case InterestCharged():
@@ -238,7 +274,7 @@ return runEnded(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( DayStarted value)?  dayStarted,TResult? Function( SalaryReceived value)?  salaryReceived,TResult? Function( FixedExpensePaid value)?  fixedExpensePaid,TResult? Function( CardDrawn value)?  cardDrawn,TResult? Function( ChoiceMade value)?  choiceMade,TResult? Function( LoanTaken value)?  loanTaken,TResult? Function( BetSettled value)?  betSettled,TResult? Function( InvestmentCollapsed value)?  investmentCollapsed,TResult? Function( InterestCharged value)?  interestCharged,TResult? Function( LateFeeCharged value)?  lateFeeCharged,TResult? Function( DebtRepaid value)?  debtRepaid,TResult? Function( DebtPaymentMissed value)?  debtPaymentMissed,TResult? Function( CreditScoreChanged value)?  creditScoreChanged,TResult? Function( ForcedEventScheduled value)?  forcedEventScheduled,TResult? Function( RunEnded value)?  runEnded,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( DayStarted value)?  dayStarted,TResult? Function( SalaryReceived value)?  salaryReceived,TResult? Function( FixedExpensePaid value)?  fixedExpensePaid,TResult? Function( CardDrawn value)?  cardDrawn,TResult? Function( ChoiceMade value)?  choiceMade,TResult? Function( RoutineFollowed value)?  routineFollowed,TResult? Function( DailyActionTaken value)?  dailyActionTaken,TResult? Function( GoalDeposited value)?  goalDeposited,TResult? Function( GoalReached value)?  goalReached,TResult? Function( GoalSavingsWithdrawn value)?  goalSavingsWithdrawn,TResult? Function( GoalSavingsReturned value)?  goalSavingsReturned,TResult? Function( LoanTaken value)?  loanTaken,TResult? Function( BetSettled value)?  betSettled,TResult? Function( InvestmentCollapsed value)?  investmentCollapsed,TResult? Function( InterestCharged value)?  interestCharged,TResult? Function( LateFeeCharged value)?  lateFeeCharged,TResult? Function( DebtRepaid value)?  debtRepaid,TResult? Function( DebtPaymentMissed value)?  debtPaymentMissed,TResult? Function( CreditScoreChanged value)?  creditScoreChanged,TResult? Function( ForcedEventScheduled value)?  forcedEventScheduled,TResult? Function( RunEnded value)?  runEnded,}){
 final _that = this;
 switch (_that) {
 case DayStarted() when dayStarted != null:
@@ -246,7 +282,13 @@ return dayStarted(_that);case SalaryReceived() when salaryReceived != null:
 return salaryReceived(_that);case FixedExpensePaid() when fixedExpensePaid != null:
 return fixedExpensePaid(_that);case CardDrawn() when cardDrawn != null:
 return cardDrawn(_that);case ChoiceMade() when choiceMade != null:
-return choiceMade(_that);case LoanTaken() when loanTaken != null:
+return choiceMade(_that);case RoutineFollowed() when routineFollowed != null:
+return routineFollowed(_that);case DailyActionTaken() when dailyActionTaken != null:
+return dailyActionTaken(_that);case GoalDeposited() when goalDeposited != null:
+return goalDeposited(_that);case GoalReached() when goalReached != null:
+return goalReached(_that);case GoalSavingsWithdrawn() when goalSavingsWithdrawn != null:
+return goalSavingsWithdrawn(_that);case GoalSavingsReturned() when goalSavingsReturned != null:
+return goalSavingsReturned(_that);case LoanTaken() when loanTaken != null:
 return loanTaken(_that);case BetSettled() when betSettled != null:
 return betSettled(_that);case InvestmentCollapsed() when investmentCollapsed != null:
 return investmentCollapsed(_that);case InterestCharged() when interestCharged != null:
@@ -273,14 +315,20 @@ return runEnded(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int dayNumber)?  dayStarted,TResult Function( int dayNumber,  int amountRupiah)?  salaryReceived,TResult Function( int dayNumber,  String expenseId,  EventCategory category,  int amountRupiah)?  fixedExpensePaid,TResult Function( int dayNumber,  DayPhase phase,  EventId eventId)?  cardDrawn,TResult Function( int dayNumber,  DayPhase phase,  EventId eventId,  int choiceIndex,  EventCategory spendingCategory,  int moneyDeltaRupiah,  int energyDelta,  int moodDelta,  int relationshipsDelta,  int gamblingAddictionDelta)?  choiceMade,TResult Function( int dayNumber,  int debtNumber,  LoanProductId loanProductId,  TemptationType temptationType,  int principalRupiah,  int receivedRupiah)?  loanTaken,TResult Function( int dayNumber,  GamblingOfferId offerId,  int stakeRupiah,  int payoutRupiah)?  betSettled,TResult Function( int dayNumber,  InvestmentSchemeId schemeId,  int lostRupiah)?  investmentCollapsed,TResult Function( int dayNumber,  int debtNumber,  int amountRupiah)?  interestCharged,TResult Function( int dayNumber,  int debtNumber,  int amountRupiah)?  lateFeeCharged,TResult Function( int dayNumber,  int debtNumber,  int amountRupiah,  int remainingInstallments)?  debtRepaid,TResult Function( int dayNumber,  int debtNumber,  int amountDueRupiah)?  debtPaymentMissed,TResult Function( int dayNumber,  int? previousScore,  int newScore)?  creditScoreChanged,TResult Function( int dayNumber,  EventId eventId,  int dueDay)?  forcedEventScheduled,TResult Function( int dayNumber,  EndingType endingType)?  runEnded,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int dayNumber)?  dayStarted,TResult Function( int dayNumber,  int amountRupiah)?  salaryReceived,TResult Function( int dayNumber,  String expenseId,  EventCategory category,  int amountRupiah)?  fixedExpensePaid,TResult Function( int dayNumber,  DayPhase phase,  EventId eventId)?  cardDrawn,TResult Function( int dayNumber,  DayPhase phase,  EventId eventId,  int choiceIndex,  EventCategory spendingCategory,  int moneyDeltaRupiah,  int energyDelta,  int moodDelta,  int relationshipsDelta,  int gamblingAddictionDelta)?  choiceMade,TResult Function( int dayNumber,  String routineId,  String label,  EventCategory category,  int moneyDeltaRupiah,  int energyDelta,  int moodDelta,  int relationshipsDelta,  bool isBroke,  bool isCovered)?  routineFollowed,TResult Function( int dayNumber,  DayPhase phase,  DailyActionId actionId,  EventCategory category,  int moneyDeltaRupiah,  int energyDelta,  int moodDelta,  int relationshipsDelta)?  dailyActionTaken,TResult Function( int dayNumber,  int amountRupiah)?  goalDeposited,TResult Function( int dayNumber,  EventCategory category,  int priceRupiah,  int energyDelta,  int moodDelta,  int relationshipsDelta)?  goalReached,TResult Function( int dayNumber,  DayPhase phase,  int amountRupiah)?  goalSavingsWithdrawn,TResult Function( int dayNumber,  int amountRupiah)?  goalSavingsReturned,TResult Function( int dayNumber,  int debtNumber,  LoanProductId loanProductId,  TemptationType temptationType,  int principalRupiah,  int receivedRupiah)?  loanTaken,TResult Function( int dayNumber,  GamblingOfferId offerId,  int stakeRupiah,  int payoutRupiah)?  betSettled,TResult Function( int dayNumber,  InvestmentSchemeId schemeId,  int lostRupiah)?  investmentCollapsed,TResult Function( int dayNumber,  int debtNumber,  int amountRupiah)?  interestCharged,TResult Function( int dayNumber,  int debtNumber,  int amountRupiah)?  lateFeeCharged,TResult Function( int dayNumber,  int debtNumber,  int amountRupiah,  int remainingInstallments)?  debtRepaid,TResult Function( int dayNumber,  int debtNumber,  int amountDueRupiah)?  debtPaymentMissed,TResult Function( int dayNumber,  int? previousScore,  int newScore)?  creditScoreChanged,TResult Function( int dayNumber,  EventId eventId,  int dueDay)?  forcedEventScheduled,TResult Function( int dayNumber,  EndingType endingType)?  runEnded,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case DayStarted() when dayStarted != null:
 return dayStarted(_that.dayNumber);case SalaryReceived() when salaryReceived != null:
 return salaryReceived(_that.dayNumber,_that.amountRupiah);case FixedExpensePaid() when fixedExpensePaid != null:
 return fixedExpensePaid(_that.dayNumber,_that.expenseId,_that.category,_that.amountRupiah);case CardDrawn() when cardDrawn != null:
 return cardDrawn(_that.dayNumber,_that.phase,_that.eventId);case ChoiceMade() when choiceMade != null:
-return choiceMade(_that.dayNumber,_that.phase,_that.eventId,_that.choiceIndex,_that.spendingCategory,_that.moneyDeltaRupiah,_that.energyDelta,_that.moodDelta,_that.relationshipsDelta,_that.gamblingAddictionDelta);case LoanTaken() when loanTaken != null:
+return choiceMade(_that.dayNumber,_that.phase,_that.eventId,_that.choiceIndex,_that.spendingCategory,_that.moneyDeltaRupiah,_that.energyDelta,_that.moodDelta,_that.relationshipsDelta,_that.gamblingAddictionDelta);case RoutineFollowed() when routineFollowed != null:
+return routineFollowed(_that.dayNumber,_that.routineId,_that.label,_that.category,_that.moneyDeltaRupiah,_that.energyDelta,_that.moodDelta,_that.relationshipsDelta,_that.isBroke,_that.isCovered);case DailyActionTaken() when dailyActionTaken != null:
+return dailyActionTaken(_that.dayNumber,_that.phase,_that.actionId,_that.category,_that.moneyDeltaRupiah,_that.energyDelta,_that.moodDelta,_that.relationshipsDelta);case GoalDeposited() when goalDeposited != null:
+return goalDeposited(_that.dayNumber,_that.amountRupiah);case GoalReached() when goalReached != null:
+return goalReached(_that.dayNumber,_that.category,_that.priceRupiah,_that.energyDelta,_that.moodDelta,_that.relationshipsDelta);case GoalSavingsWithdrawn() when goalSavingsWithdrawn != null:
+return goalSavingsWithdrawn(_that.dayNumber,_that.phase,_that.amountRupiah);case GoalSavingsReturned() when goalSavingsReturned != null:
+return goalSavingsReturned(_that.dayNumber,_that.amountRupiah);case LoanTaken() when loanTaken != null:
 return loanTaken(_that.dayNumber,_that.debtNumber,_that.loanProductId,_that.temptationType,_that.principalRupiah,_that.receivedRupiah);case BetSettled() when betSettled != null:
 return betSettled(_that.dayNumber,_that.offerId,_that.stakeRupiah,_that.payoutRupiah);case InvestmentCollapsed() when investmentCollapsed != null:
 return investmentCollapsed(_that.dayNumber,_that.schemeId,_that.lostRupiah);case InterestCharged() when interestCharged != null:
@@ -308,14 +356,20 @@ return runEnded(_that.dayNumber,_that.endingType);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int dayNumber)  dayStarted,required TResult Function( int dayNumber,  int amountRupiah)  salaryReceived,required TResult Function( int dayNumber,  String expenseId,  EventCategory category,  int amountRupiah)  fixedExpensePaid,required TResult Function( int dayNumber,  DayPhase phase,  EventId eventId)  cardDrawn,required TResult Function( int dayNumber,  DayPhase phase,  EventId eventId,  int choiceIndex,  EventCategory spendingCategory,  int moneyDeltaRupiah,  int energyDelta,  int moodDelta,  int relationshipsDelta,  int gamblingAddictionDelta)  choiceMade,required TResult Function( int dayNumber,  int debtNumber,  LoanProductId loanProductId,  TemptationType temptationType,  int principalRupiah,  int receivedRupiah)  loanTaken,required TResult Function( int dayNumber,  GamblingOfferId offerId,  int stakeRupiah,  int payoutRupiah)  betSettled,required TResult Function( int dayNumber,  InvestmentSchemeId schemeId,  int lostRupiah)  investmentCollapsed,required TResult Function( int dayNumber,  int debtNumber,  int amountRupiah)  interestCharged,required TResult Function( int dayNumber,  int debtNumber,  int amountRupiah)  lateFeeCharged,required TResult Function( int dayNumber,  int debtNumber,  int amountRupiah,  int remainingInstallments)  debtRepaid,required TResult Function( int dayNumber,  int debtNumber,  int amountDueRupiah)  debtPaymentMissed,required TResult Function( int dayNumber,  int? previousScore,  int newScore)  creditScoreChanged,required TResult Function( int dayNumber,  EventId eventId,  int dueDay)  forcedEventScheduled,required TResult Function( int dayNumber,  EndingType endingType)  runEnded,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int dayNumber)  dayStarted,required TResult Function( int dayNumber,  int amountRupiah)  salaryReceived,required TResult Function( int dayNumber,  String expenseId,  EventCategory category,  int amountRupiah)  fixedExpensePaid,required TResult Function( int dayNumber,  DayPhase phase,  EventId eventId)  cardDrawn,required TResult Function( int dayNumber,  DayPhase phase,  EventId eventId,  int choiceIndex,  EventCategory spendingCategory,  int moneyDeltaRupiah,  int energyDelta,  int moodDelta,  int relationshipsDelta,  int gamblingAddictionDelta)  choiceMade,required TResult Function( int dayNumber,  String routineId,  String label,  EventCategory category,  int moneyDeltaRupiah,  int energyDelta,  int moodDelta,  int relationshipsDelta,  bool isBroke,  bool isCovered)  routineFollowed,required TResult Function( int dayNumber,  DayPhase phase,  DailyActionId actionId,  EventCategory category,  int moneyDeltaRupiah,  int energyDelta,  int moodDelta,  int relationshipsDelta)  dailyActionTaken,required TResult Function( int dayNumber,  int amountRupiah)  goalDeposited,required TResult Function( int dayNumber,  EventCategory category,  int priceRupiah,  int energyDelta,  int moodDelta,  int relationshipsDelta)  goalReached,required TResult Function( int dayNumber,  DayPhase phase,  int amountRupiah)  goalSavingsWithdrawn,required TResult Function( int dayNumber,  int amountRupiah)  goalSavingsReturned,required TResult Function( int dayNumber,  int debtNumber,  LoanProductId loanProductId,  TemptationType temptationType,  int principalRupiah,  int receivedRupiah)  loanTaken,required TResult Function( int dayNumber,  GamblingOfferId offerId,  int stakeRupiah,  int payoutRupiah)  betSettled,required TResult Function( int dayNumber,  InvestmentSchemeId schemeId,  int lostRupiah)  investmentCollapsed,required TResult Function( int dayNumber,  int debtNumber,  int amountRupiah)  interestCharged,required TResult Function( int dayNumber,  int debtNumber,  int amountRupiah)  lateFeeCharged,required TResult Function( int dayNumber,  int debtNumber,  int amountRupiah,  int remainingInstallments)  debtRepaid,required TResult Function( int dayNumber,  int debtNumber,  int amountDueRupiah)  debtPaymentMissed,required TResult Function( int dayNumber,  int? previousScore,  int newScore)  creditScoreChanged,required TResult Function( int dayNumber,  EventId eventId,  int dueDay)  forcedEventScheduled,required TResult Function( int dayNumber,  EndingType endingType)  runEnded,}) {final _that = this;
 switch (_that) {
 case DayStarted():
 return dayStarted(_that.dayNumber);case SalaryReceived():
 return salaryReceived(_that.dayNumber,_that.amountRupiah);case FixedExpensePaid():
 return fixedExpensePaid(_that.dayNumber,_that.expenseId,_that.category,_that.amountRupiah);case CardDrawn():
 return cardDrawn(_that.dayNumber,_that.phase,_that.eventId);case ChoiceMade():
-return choiceMade(_that.dayNumber,_that.phase,_that.eventId,_that.choiceIndex,_that.spendingCategory,_that.moneyDeltaRupiah,_that.energyDelta,_that.moodDelta,_that.relationshipsDelta,_that.gamblingAddictionDelta);case LoanTaken():
+return choiceMade(_that.dayNumber,_that.phase,_that.eventId,_that.choiceIndex,_that.spendingCategory,_that.moneyDeltaRupiah,_that.energyDelta,_that.moodDelta,_that.relationshipsDelta,_that.gamblingAddictionDelta);case RoutineFollowed():
+return routineFollowed(_that.dayNumber,_that.routineId,_that.label,_that.category,_that.moneyDeltaRupiah,_that.energyDelta,_that.moodDelta,_that.relationshipsDelta,_that.isBroke,_that.isCovered);case DailyActionTaken():
+return dailyActionTaken(_that.dayNumber,_that.phase,_that.actionId,_that.category,_that.moneyDeltaRupiah,_that.energyDelta,_that.moodDelta,_that.relationshipsDelta);case GoalDeposited():
+return goalDeposited(_that.dayNumber,_that.amountRupiah);case GoalReached():
+return goalReached(_that.dayNumber,_that.category,_that.priceRupiah,_that.energyDelta,_that.moodDelta,_that.relationshipsDelta);case GoalSavingsWithdrawn():
+return goalSavingsWithdrawn(_that.dayNumber,_that.phase,_that.amountRupiah);case GoalSavingsReturned():
+return goalSavingsReturned(_that.dayNumber,_that.amountRupiah);case LoanTaken():
 return loanTaken(_that.dayNumber,_that.debtNumber,_that.loanProductId,_that.temptationType,_that.principalRupiah,_that.receivedRupiah);case BetSettled():
 return betSettled(_that.dayNumber,_that.offerId,_that.stakeRupiah,_that.payoutRupiah);case InvestmentCollapsed():
 return investmentCollapsed(_that.dayNumber,_that.schemeId,_that.lostRupiah);case InterestCharged():
@@ -339,14 +393,20 @@ return runEnded(_that.dayNumber,_that.endingType);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int dayNumber)?  dayStarted,TResult? Function( int dayNumber,  int amountRupiah)?  salaryReceived,TResult? Function( int dayNumber,  String expenseId,  EventCategory category,  int amountRupiah)?  fixedExpensePaid,TResult? Function( int dayNumber,  DayPhase phase,  EventId eventId)?  cardDrawn,TResult? Function( int dayNumber,  DayPhase phase,  EventId eventId,  int choiceIndex,  EventCategory spendingCategory,  int moneyDeltaRupiah,  int energyDelta,  int moodDelta,  int relationshipsDelta,  int gamblingAddictionDelta)?  choiceMade,TResult? Function( int dayNumber,  int debtNumber,  LoanProductId loanProductId,  TemptationType temptationType,  int principalRupiah,  int receivedRupiah)?  loanTaken,TResult? Function( int dayNumber,  GamblingOfferId offerId,  int stakeRupiah,  int payoutRupiah)?  betSettled,TResult? Function( int dayNumber,  InvestmentSchemeId schemeId,  int lostRupiah)?  investmentCollapsed,TResult? Function( int dayNumber,  int debtNumber,  int amountRupiah)?  interestCharged,TResult? Function( int dayNumber,  int debtNumber,  int amountRupiah)?  lateFeeCharged,TResult? Function( int dayNumber,  int debtNumber,  int amountRupiah,  int remainingInstallments)?  debtRepaid,TResult? Function( int dayNumber,  int debtNumber,  int amountDueRupiah)?  debtPaymentMissed,TResult? Function( int dayNumber,  int? previousScore,  int newScore)?  creditScoreChanged,TResult? Function( int dayNumber,  EventId eventId,  int dueDay)?  forcedEventScheduled,TResult? Function( int dayNumber,  EndingType endingType)?  runEnded,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int dayNumber)?  dayStarted,TResult? Function( int dayNumber,  int amountRupiah)?  salaryReceived,TResult? Function( int dayNumber,  String expenseId,  EventCategory category,  int amountRupiah)?  fixedExpensePaid,TResult? Function( int dayNumber,  DayPhase phase,  EventId eventId)?  cardDrawn,TResult? Function( int dayNumber,  DayPhase phase,  EventId eventId,  int choiceIndex,  EventCategory spendingCategory,  int moneyDeltaRupiah,  int energyDelta,  int moodDelta,  int relationshipsDelta,  int gamblingAddictionDelta)?  choiceMade,TResult? Function( int dayNumber,  String routineId,  String label,  EventCategory category,  int moneyDeltaRupiah,  int energyDelta,  int moodDelta,  int relationshipsDelta,  bool isBroke,  bool isCovered)?  routineFollowed,TResult? Function( int dayNumber,  DayPhase phase,  DailyActionId actionId,  EventCategory category,  int moneyDeltaRupiah,  int energyDelta,  int moodDelta,  int relationshipsDelta)?  dailyActionTaken,TResult? Function( int dayNumber,  int amountRupiah)?  goalDeposited,TResult? Function( int dayNumber,  EventCategory category,  int priceRupiah,  int energyDelta,  int moodDelta,  int relationshipsDelta)?  goalReached,TResult? Function( int dayNumber,  DayPhase phase,  int amountRupiah)?  goalSavingsWithdrawn,TResult? Function( int dayNumber,  int amountRupiah)?  goalSavingsReturned,TResult? Function( int dayNumber,  int debtNumber,  LoanProductId loanProductId,  TemptationType temptationType,  int principalRupiah,  int receivedRupiah)?  loanTaken,TResult? Function( int dayNumber,  GamblingOfferId offerId,  int stakeRupiah,  int payoutRupiah)?  betSettled,TResult? Function( int dayNumber,  InvestmentSchemeId schemeId,  int lostRupiah)?  investmentCollapsed,TResult? Function( int dayNumber,  int debtNumber,  int amountRupiah)?  interestCharged,TResult? Function( int dayNumber,  int debtNumber,  int amountRupiah)?  lateFeeCharged,TResult? Function( int dayNumber,  int debtNumber,  int amountRupiah,  int remainingInstallments)?  debtRepaid,TResult? Function( int dayNumber,  int debtNumber,  int amountDueRupiah)?  debtPaymentMissed,TResult? Function( int dayNumber,  int? previousScore,  int newScore)?  creditScoreChanged,TResult? Function( int dayNumber,  EventId eventId,  int dueDay)?  forcedEventScheduled,TResult? Function( int dayNumber,  EndingType endingType)?  runEnded,}) {final _that = this;
 switch (_that) {
 case DayStarted() when dayStarted != null:
 return dayStarted(_that.dayNumber);case SalaryReceived() when salaryReceived != null:
 return salaryReceived(_that.dayNumber,_that.amountRupiah);case FixedExpensePaid() when fixedExpensePaid != null:
 return fixedExpensePaid(_that.dayNumber,_that.expenseId,_that.category,_that.amountRupiah);case CardDrawn() when cardDrawn != null:
 return cardDrawn(_that.dayNumber,_that.phase,_that.eventId);case ChoiceMade() when choiceMade != null:
-return choiceMade(_that.dayNumber,_that.phase,_that.eventId,_that.choiceIndex,_that.spendingCategory,_that.moneyDeltaRupiah,_that.energyDelta,_that.moodDelta,_that.relationshipsDelta,_that.gamblingAddictionDelta);case LoanTaken() when loanTaken != null:
+return choiceMade(_that.dayNumber,_that.phase,_that.eventId,_that.choiceIndex,_that.spendingCategory,_that.moneyDeltaRupiah,_that.energyDelta,_that.moodDelta,_that.relationshipsDelta,_that.gamblingAddictionDelta);case RoutineFollowed() when routineFollowed != null:
+return routineFollowed(_that.dayNumber,_that.routineId,_that.label,_that.category,_that.moneyDeltaRupiah,_that.energyDelta,_that.moodDelta,_that.relationshipsDelta,_that.isBroke,_that.isCovered);case DailyActionTaken() when dailyActionTaken != null:
+return dailyActionTaken(_that.dayNumber,_that.phase,_that.actionId,_that.category,_that.moneyDeltaRupiah,_that.energyDelta,_that.moodDelta,_that.relationshipsDelta);case GoalDeposited() when goalDeposited != null:
+return goalDeposited(_that.dayNumber,_that.amountRupiah);case GoalReached() when goalReached != null:
+return goalReached(_that.dayNumber,_that.category,_that.priceRupiah,_that.energyDelta,_that.moodDelta,_that.relationshipsDelta);case GoalSavingsWithdrawn() when goalSavingsWithdrawn != null:
+return goalSavingsWithdrawn(_that.dayNumber,_that.phase,_that.amountRupiah);case GoalSavingsReturned() when goalSavingsReturned != null:
+return goalSavingsReturned(_that.dayNumber,_that.amountRupiah);case LoanTaken() when loanTaken != null:
 return loanTaken(_that.dayNumber,_that.debtNumber,_that.loanProductId,_that.temptationType,_that.principalRupiah,_that.receivedRupiah);case BetSettled() when betSettled != null:
 return betSettled(_that.dayNumber,_that.offerId,_that.stakeRupiah,_that.payoutRupiah);case InvestmentCollapsed() when investmentCollapsed != null:
 return investmentCollapsed(_that.dayNumber,_that.schemeId,_that.lostRupiah);case InterestCharged() when interestCharged != null:
@@ -762,6 +822,506 @@ as int,energyDelta: null == energyDelta ? _self.energyDelta : energyDelta // ign
 as int,moodDelta: null == moodDelta ? _self.moodDelta : moodDelta // ignore: cast_nullable_to_non_nullable
 as int,relationshipsDelta: null == relationshipsDelta ? _self.relationshipsDelta : relationshipsDelta // ignore: cast_nullable_to_non_nullable
 as int,gamblingAddictionDelta: null == gamblingAddictionDelta ? _self.gamblingAddictionDelta : gamblingAddictionDelta // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class RoutineFollowed implements RunLogEntry {
+  const RoutineFollowed({required this.dayNumber, required this.routineId, required this.label, required this.category, required this.moneyDeltaRupiah, required this.energyDelta, required this.moodDelta, required this.relationshipsDelta, this.isBroke = false, this.isCovered = false,  String? $type}): $type = $type ?? 'routineFollowed';
+  factory RoutineFollowed.fromJson(Map<String, dynamic> json) => _$RoutineFollowedFromJson(json);
+
+@override final  int dayNumber;
+ final  String routineId;
+ final  String label;
+ final  EventCategory category;
+ final  int moneyDeltaRupiah;
+ final  int energyDelta;
+ final  int moodDelta;
+ final  int relationshipsDelta;
+@JsonKey() final  bool isBroke;
+@JsonKey() final  bool isCovered;
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+/// Create a copy of RunLogEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$RoutineFollowedCopyWith<RoutineFollowed> get copyWith => _$RoutineFollowedCopyWithImpl<RoutineFollowed>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$RoutineFollowedToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is RoutineFollowed&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.routineId, routineId) || other.routineId == routineId)&&(identical(other.label, label) || other.label == label)&&(identical(other.category, category) || other.category == category)&&(identical(other.moneyDeltaRupiah, moneyDeltaRupiah) || other.moneyDeltaRupiah == moneyDeltaRupiah)&&(identical(other.energyDelta, energyDelta) || other.energyDelta == energyDelta)&&(identical(other.moodDelta, moodDelta) || other.moodDelta == moodDelta)&&(identical(other.relationshipsDelta, relationshipsDelta) || other.relationshipsDelta == relationshipsDelta)&&(identical(other.isBroke, isBroke) || other.isBroke == isBroke)&&(identical(other.isCovered, isCovered) || other.isCovered == isCovered));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,dayNumber,routineId,label,category,moneyDeltaRupiah,energyDelta,moodDelta,relationshipsDelta,isBroke,isCovered);
+}
+
+@override
+String toString() {
+    return 'RunLogEntry.routineFollowed(dayNumber: $dayNumber, routineId: $routineId, label: $label, category: $category, moneyDeltaRupiah: $moneyDeltaRupiah, energyDelta: $energyDelta, moodDelta: $moodDelta, relationshipsDelta: $relationshipsDelta, isBroke: $isBroke, isCovered: $isCovered)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $RoutineFollowedCopyWith<$Res> implements $RunLogEntryCopyWith<$Res> {
+  factory $RoutineFollowedCopyWith(RoutineFollowed value, $Res Function(RoutineFollowed) _then) = _$RoutineFollowedCopyWithImpl;
+@override @useResult
+$Res call({
+ int dayNumber, String routineId, String label, EventCategory category, int moneyDeltaRupiah, int energyDelta, int moodDelta, int relationshipsDelta, bool isBroke, bool isCovered
+});
+
+
+
+
+}
+/// @nodoc
+class _$RoutineFollowedCopyWithImpl<$Res>
+    implements $RoutineFollowedCopyWith<$Res> {
+  _$RoutineFollowedCopyWithImpl(this._self, this._then);
+
+  final RoutineFollowed _self;
+  final $Res Function(RoutineFollowed) _then;
+
+/// Create a copy of RunLogEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? dayNumber = null,Object? routineId = null,Object? label = null,Object? category = null,Object? moneyDeltaRupiah = null,Object? energyDelta = null,Object? moodDelta = null,Object? relationshipsDelta = null,Object? isBroke = null,Object? isCovered = null,}) {
+  return _then(RoutineFollowed(
+dayNumber: null == dayNumber ? _self.dayNumber : dayNumber // ignore: cast_nullable_to_non_nullable
+as int,routineId: null == routineId ? _self.routineId : routineId // ignore: cast_nullable_to_non_nullable
+as String,label: null == label ? _self.label : label // ignore: cast_nullable_to_non_nullable
+as String,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as EventCategory,moneyDeltaRupiah: null == moneyDeltaRupiah ? _self.moneyDeltaRupiah : moneyDeltaRupiah // ignore: cast_nullable_to_non_nullable
+as int,energyDelta: null == energyDelta ? _self.energyDelta : energyDelta // ignore: cast_nullable_to_non_nullable
+as int,moodDelta: null == moodDelta ? _self.moodDelta : moodDelta // ignore: cast_nullable_to_non_nullable
+as int,relationshipsDelta: null == relationshipsDelta ? _self.relationshipsDelta : relationshipsDelta // ignore: cast_nullable_to_non_nullable
+as int,isBroke: null == isBroke ? _self.isBroke : isBroke // ignore: cast_nullable_to_non_nullable
+as bool,isCovered: null == isCovered ? _self.isCovered : isCovered // ignore: cast_nullable_to_non_nullable
+as bool,
+  ));
+}
+
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class DailyActionTaken implements RunLogEntry {
+  const DailyActionTaken({required this.dayNumber, required this.phase, required this.actionId, required this.category, required this.moneyDeltaRupiah, required this.energyDelta, required this.moodDelta, required this.relationshipsDelta,  String? $type}): $type = $type ?? 'dailyActionTaken';
+  factory DailyActionTaken.fromJson(Map<String, dynamic> json) => _$DailyActionTakenFromJson(json);
+
+@override final  int dayNumber;
+ final  DayPhase phase;
+ final  DailyActionId actionId;
+ final  EventCategory category;
+ final  int moneyDeltaRupiah;
+ final  int energyDelta;
+ final  int moodDelta;
+ final  int relationshipsDelta;
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+/// Create a copy of RunLogEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DailyActionTakenCopyWith<DailyActionTaken> get copyWith => _$DailyActionTakenCopyWithImpl<DailyActionTaken>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$DailyActionTakenToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyActionTaken&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.actionId, actionId) || other.actionId == actionId)&&(identical(other.category, category) || other.category == category)&&(identical(other.moneyDeltaRupiah, moneyDeltaRupiah) || other.moneyDeltaRupiah == moneyDeltaRupiah)&&(identical(other.energyDelta, energyDelta) || other.energyDelta == energyDelta)&&(identical(other.moodDelta, moodDelta) || other.moodDelta == moodDelta)&&(identical(other.relationshipsDelta, relationshipsDelta) || other.relationshipsDelta == relationshipsDelta));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,dayNumber,phase,actionId,category,moneyDeltaRupiah,energyDelta,moodDelta,relationshipsDelta);
+}
+
+@override
+String toString() {
+    return 'RunLogEntry.dailyActionTaken(dayNumber: $dayNumber, phase: $phase, actionId: $actionId, category: $category, moneyDeltaRupiah: $moneyDeltaRupiah, energyDelta: $energyDelta, moodDelta: $moodDelta, relationshipsDelta: $relationshipsDelta)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $DailyActionTakenCopyWith<$Res> implements $RunLogEntryCopyWith<$Res> {
+  factory $DailyActionTakenCopyWith(DailyActionTaken value, $Res Function(DailyActionTaken) _then) = _$DailyActionTakenCopyWithImpl;
+@override @useResult
+$Res call({
+ int dayNumber, DayPhase phase, DailyActionId actionId, EventCategory category, int moneyDeltaRupiah, int energyDelta, int moodDelta, int relationshipsDelta
+});
+
+
+
+
+}
+/// @nodoc
+class _$DailyActionTakenCopyWithImpl<$Res>
+    implements $DailyActionTakenCopyWith<$Res> {
+  _$DailyActionTakenCopyWithImpl(this._self, this._then);
+
+  final DailyActionTaken _self;
+  final $Res Function(DailyActionTaken) _then;
+
+/// Create a copy of RunLogEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? dayNumber = null,Object? phase = null,Object? actionId = null,Object? category = null,Object? moneyDeltaRupiah = null,Object? energyDelta = null,Object? moodDelta = null,Object? relationshipsDelta = null,}) {
+  return _then(DailyActionTaken(
+dayNumber: null == dayNumber ? _self.dayNumber : dayNumber // ignore: cast_nullable_to_non_nullable
+as int,phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
+as DayPhase,actionId: null == actionId ? _self.actionId : actionId // ignore: cast_nullable_to_non_nullable
+as DailyActionId,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as EventCategory,moneyDeltaRupiah: null == moneyDeltaRupiah ? _self.moneyDeltaRupiah : moneyDeltaRupiah // ignore: cast_nullable_to_non_nullable
+as int,energyDelta: null == energyDelta ? _self.energyDelta : energyDelta // ignore: cast_nullable_to_non_nullable
+as int,moodDelta: null == moodDelta ? _self.moodDelta : moodDelta // ignore: cast_nullable_to_non_nullable
+as int,relationshipsDelta: null == relationshipsDelta ? _self.relationshipsDelta : relationshipsDelta // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class GoalDeposited implements RunLogEntry {
+  const GoalDeposited({required this.dayNumber, required this.amountRupiah,  String? $type}): $type = $type ?? 'goalDeposited';
+  factory GoalDeposited.fromJson(Map<String, dynamic> json) => _$GoalDepositedFromJson(json);
+
+@override final  int dayNumber;
+ final  int amountRupiah;
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+/// Create a copy of RunLogEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GoalDepositedCopyWith<GoalDeposited> get copyWith => _$GoalDepositedCopyWithImpl<GoalDeposited>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$GoalDepositedToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GoalDeposited&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.amountRupiah, amountRupiah) || other.amountRupiah == amountRupiah));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,dayNumber,amountRupiah);
+}
+
+@override
+String toString() {
+    return 'RunLogEntry.goalDeposited(dayNumber: $dayNumber, amountRupiah: $amountRupiah)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $GoalDepositedCopyWith<$Res> implements $RunLogEntryCopyWith<$Res> {
+  factory $GoalDepositedCopyWith(GoalDeposited value, $Res Function(GoalDeposited) _then) = _$GoalDepositedCopyWithImpl;
+@override @useResult
+$Res call({
+ int dayNumber, int amountRupiah
+});
+
+
+
+
+}
+/// @nodoc
+class _$GoalDepositedCopyWithImpl<$Res>
+    implements $GoalDepositedCopyWith<$Res> {
+  _$GoalDepositedCopyWithImpl(this._self, this._then);
+
+  final GoalDeposited _self;
+  final $Res Function(GoalDeposited) _then;
+
+/// Create a copy of RunLogEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? dayNumber = null,Object? amountRupiah = null,}) {
+  return _then(GoalDeposited(
+dayNumber: null == dayNumber ? _self.dayNumber : dayNumber // ignore: cast_nullable_to_non_nullable
+as int,amountRupiah: null == amountRupiah ? _self.amountRupiah : amountRupiah // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class GoalReached implements RunLogEntry {
+  const GoalReached({required this.dayNumber, required this.category, required this.priceRupiah, required this.energyDelta, required this.moodDelta, required this.relationshipsDelta,  String? $type}): $type = $type ?? 'goalReached';
+  factory GoalReached.fromJson(Map<String, dynamic> json) => _$GoalReachedFromJson(json);
+
+@override final  int dayNumber;
+ final  EventCategory category;
+ final  int priceRupiah;
+ final  int energyDelta;
+ final  int moodDelta;
+ final  int relationshipsDelta;
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+/// Create a copy of RunLogEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GoalReachedCopyWith<GoalReached> get copyWith => _$GoalReachedCopyWithImpl<GoalReached>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$GoalReachedToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GoalReached&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.category, category) || other.category == category)&&(identical(other.priceRupiah, priceRupiah) || other.priceRupiah == priceRupiah)&&(identical(other.energyDelta, energyDelta) || other.energyDelta == energyDelta)&&(identical(other.moodDelta, moodDelta) || other.moodDelta == moodDelta)&&(identical(other.relationshipsDelta, relationshipsDelta) || other.relationshipsDelta == relationshipsDelta));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,dayNumber,category,priceRupiah,energyDelta,moodDelta,relationshipsDelta);
+}
+
+@override
+String toString() {
+    return 'RunLogEntry.goalReached(dayNumber: $dayNumber, category: $category, priceRupiah: $priceRupiah, energyDelta: $energyDelta, moodDelta: $moodDelta, relationshipsDelta: $relationshipsDelta)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $GoalReachedCopyWith<$Res> implements $RunLogEntryCopyWith<$Res> {
+  factory $GoalReachedCopyWith(GoalReached value, $Res Function(GoalReached) _then) = _$GoalReachedCopyWithImpl;
+@override @useResult
+$Res call({
+ int dayNumber, EventCategory category, int priceRupiah, int energyDelta, int moodDelta, int relationshipsDelta
+});
+
+
+
+
+}
+/// @nodoc
+class _$GoalReachedCopyWithImpl<$Res>
+    implements $GoalReachedCopyWith<$Res> {
+  _$GoalReachedCopyWithImpl(this._self, this._then);
+
+  final GoalReached _self;
+  final $Res Function(GoalReached) _then;
+
+/// Create a copy of RunLogEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? dayNumber = null,Object? category = null,Object? priceRupiah = null,Object? energyDelta = null,Object? moodDelta = null,Object? relationshipsDelta = null,}) {
+  return _then(GoalReached(
+dayNumber: null == dayNumber ? _self.dayNumber : dayNumber // ignore: cast_nullable_to_non_nullable
+as int,category: null == category ? _self.category : category // ignore: cast_nullable_to_non_nullable
+as EventCategory,priceRupiah: null == priceRupiah ? _self.priceRupiah : priceRupiah // ignore: cast_nullable_to_non_nullable
+as int,energyDelta: null == energyDelta ? _self.energyDelta : energyDelta // ignore: cast_nullable_to_non_nullable
+as int,moodDelta: null == moodDelta ? _self.moodDelta : moodDelta // ignore: cast_nullable_to_non_nullable
+as int,relationshipsDelta: null == relationshipsDelta ? _self.relationshipsDelta : relationshipsDelta // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class GoalSavingsWithdrawn implements RunLogEntry {
+  const GoalSavingsWithdrawn({required this.dayNumber, required this.phase, required this.amountRupiah,  String? $type}): $type = $type ?? 'goalSavingsWithdrawn';
+  factory GoalSavingsWithdrawn.fromJson(Map<String, dynamic> json) => _$GoalSavingsWithdrawnFromJson(json);
+
+@override final  int dayNumber;
+ final  DayPhase phase;
+ final  int amountRupiah;
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+/// Create a copy of RunLogEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GoalSavingsWithdrawnCopyWith<GoalSavingsWithdrawn> get copyWith => _$GoalSavingsWithdrawnCopyWithImpl<GoalSavingsWithdrawn>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$GoalSavingsWithdrawnToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GoalSavingsWithdrawn&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.amountRupiah, amountRupiah) || other.amountRupiah == amountRupiah));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,dayNumber,phase,amountRupiah);
+}
+
+@override
+String toString() {
+    return 'RunLogEntry.goalSavingsWithdrawn(dayNumber: $dayNumber, phase: $phase, amountRupiah: $amountRupiah)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $GoalSavingsWithdrawnCopyWith<$Res> implements $RunLogEntryCopyWith<$Res> {
+  factory $GoalSavingsWithdrawnCopyWith(GoalSavingsWithdrawn value, $Res Function(GoalSavingsWithdrawn) _then) = _$GoalSavingsWithdrawnCopyWithImpl;
+@override @useResult
+$Res call({
+ int dayNumber, DayPhase phase, int amountRupiah
+});
+
+
+
+
+}
+/// @nodoc
+class _$GoalSavingsWithdrawnCopyWithImpl<$Res>
+    implements $GoalSavingsWithdrawnCopyWith<$Res> {
+  _$GoalSavingsWithdrawnCopyWithImpl(this._self, this._then);
+
+  final GoalSavingsWithdrawn _self;
+  final $Res Function(GoalSavingsWithdrawn) _then;
+
+/// Create a copy of RunLogEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? dayNumber = null,Object? phase = null,Object? amountRupiah = null,}) {
+  return _then(GoalSavingsWithdrawn(
+dayNumber: null == dayNumber ? _self.dayNumber : dayNumber // ignore: cast_nullable_to_non_nullable
+as int,phase: null == phase ? _self.phase : phase // ignore: cast_nullable_to_non_nullable
+as DayPhase,amountRupiah: null == amountRupiah ? _self.amountRupiah : amountRupiah // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class GoalSavingsReturned implements RunLogEntry {
+  const GoalSavingsReturned({required this.dayNumber, required this.amountRupiah,  String? $type}): $type = $type ?? 'goalSavingsReturned';
+  factory GoalSavingsReturned.fromJson(Map<String, dynamic> json) => _$GoalSavingsReturnedFromJson(json);
+
+@override final  int dayNumber;
+ final  int amountRupiah;
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+/// Create a copy of RunLogEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$GoalSavingsReturnedCopyWith<GoalSavingsReturned> get copyWith => _$GoalSavingsReturnedCopyWithImpl<GoalSavingsReturned>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$GoalSavingsReturnedToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GoalSavingsReturned&&(identical(other.dayNumber, dayNumber) || other.dayNumber == dayNumber)&&(identical(other.amountRupiah, amountRupiah) || other.amountRupiah == amountRupiah));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,dayNumber,amountRupiah);
+}
+
+@override
+String toString() {
+    return 'RunLogEntry.goalSavingsReturned(dayNumber: $dayNumber, amountRupiah: $amountRupiah)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $GoalSavingsReturnedCopyWith<$Res> implements $RunLogEntryCopyWith<$Res> {
+  factory $GoalSavingsReturnedCopyWith(GoalSavingsReturned value, $Res Function(GoalSavingsReturned) _then) = _$GoalSavingsReturnedCopyWithImpl;
+@override @useResult
+$Res call({
+ int dayNumber, int amountRupiah
+});
+
+
+
+
+}
+/// @nodoc
+class _$GoalSavingsReturnedCopyWithImpl<$Res>
+    implements $GoalSavingsReturnedCopyWith<$Res> {
+  _$GoalSavingsReturnedCopyWithImpl(this._self, this._then);
+
+  final GoalSavingsReturned _self;
+  final $Res Function(GoalSavingsReturned) _then;
+
+/// Create a copy of RunLogEntry
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? dayNumber = null,Object? amountRupiah = null,}) {
+  return _then(GoalSavingsReturned(
+dayNumber: null == dayNumber ? _self.dayNumber : dayNumber // ignore: cast_nullable_to_non_nullable
+as int,amountRupiah: null == amountRupiah ? _self.amountRupiah : amountRupiah // ignore: cast_nullable_to_non_nullable
 as int,
   ));
 }

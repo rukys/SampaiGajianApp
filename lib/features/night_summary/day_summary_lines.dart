@@ -31,18 +31,47 @@ class _SummaryLineBuilder {
         for (final expense
             in content.levelOrNull(run.state.levelId)?.fixedExpenses ?? const <FixedExpense>[])
           expense.id: expense.label,
-      };
+      },
+      _goalTitle = _goalTitleOf(run, content);
+
+  static String _goalTitleOf(ActiveRun run, ContentBundle content) {
+    final level = content.levelOrNull(run.state.levelId);
+    return level == null ? '' : content.goalOrNull(level.number)?.title ?? '';
+  }
 
   final ContentBundle content;
   final AppLocalizations strings;
   final Map<int, String> _lenderNames;
   final Map<String, String> _expenseLabels;
+  final String _goalTitle;
 
   String _lenderOf(int debtNumber) => _lenderNames[debtNumber] ?? '';
 
   DaySummaryLine? lineOrNull(RunLogEntry entry) {
     return switch (entry) {
       DayStarted() || CardDrawn() || ForcedEventScheduled() || BetSettled() || RunEnded() => null,
+      RoutineFollowed() => _routineLineOrNull(entry),
+      DailyActionTaken() => _dailyActionLineOrNull(entry),
+      GoalDeposited(:final amountRupiah) => (
+        label: strings.summaryGoalDeposit,
+        amount: formatRupiahChange(-amountRupiah),
+        iconPath: SvgAssets.piggyBank,
+      ),
+      GoalReached(:final category, :final priceRupiah) => (
+        label: strings.summaryGoalReached(_goalTitle),
+        amount: formatRupiah(priceRupiah),
+        iconPath: categoryIconPath(category),
+      ),
+      GoalSavingsWithdrawn(:final amountRupiah) => (
+        label: strings.summaryGoalWithdrawn,
+        amount: formatRupiahChange(amountRupiah),
+        iconPath: SvgAssets.piggyBank,
+      ),
+      GoalSavingsReturned(:final amountRupiah) => (
+        label: strings.summaryGoalReturned,
+        amount: formatRupiahChange(amountRupiah),
+        iconPath: SvgAssets.piggyBank,
+      ),
       SalaryReceived(:final amountRupiah) => (
         label: strings.summarySalary,
         amount: formatRupiahChange(amountRupiah),
@@ -94,6 +123,28 @@ class _SummaryLineBuilder {
         iconPath: categoryIconPath(EventCategory.debt),
       ),
     };
+  }
+
+  DaySummaryLine? _routineLineOrNull(RoutineFollowed entry) {
+    if (!entry.isBroke && entry.moneyDeltaRupiah == 0) {
+      return null;
+    }
+    return (
+      label: entry.isBroke ? strings.summaryRoutineBroke(entry.label) : entry.label,
+      amount: entry.isBroke ? '' : formatRupiahChange(entry.moneyDeltaRupiah),
+      iconPath: categoryIconPath(entry.category),
+    );
+  }
+
+  DaySummaryLine? _dailyActionLineOrNull(DailyActionTaken entry) {
+    if (entry.moneyDeltaRupiah == 0) {
+      return null;
+    }
+    return (
+      label: content.dailyActionOrNull(entry.actionId)?.label ?? entry.actionId.value,
+      amount: formatRupiahChange(entry.moneyDeltaRupiah),
+      iconPath: categoryIconPath(entry.category),
+    );
   }
 
   DaySummaryLine? _choiceLineOrNull(ChoiceMade entry) {

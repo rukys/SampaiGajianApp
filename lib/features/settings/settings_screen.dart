@@ -52,7 +52,7 @@ class SettingsScreen extends ConsumerWidget {
               const DashedDivider(),
               SettingSwitchRow(
                 label: strings.settingsSound,
-                description: strings.settingsSoundPending,
+                description: strings.settingsSoundDescription,
                 value: settings.isSoundOn,
                 onChanged: (isOn) =>
                     controller.change((current) => current.copyWith(isSoundOn: isOn)),

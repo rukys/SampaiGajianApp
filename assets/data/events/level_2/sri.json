@@ -1,26 +1,6 @@
 {
   "events": [
     {
-      "id": "factory_commute",
-      "levels": [2],
-      "category": "transport",
-      "phase": "morning",
-      "weight": 4,
-      "illustration": "events/factory_commute",
-      "text": "Jam setengah enam pagi. Bus jemputan pabrik sudah menunggu di ujung jalan.",
-      "choices": [
-        {"label": "Naik bus jemputan", "effects": {"money": -4000, "energy": -6}},
-        {
-          "label": "Bangun lebih siang, naik ojek",
-          "effects": {"money": -15000, "energy": 1, "mood": 1}
-        },
-        {
-          "label": "Jalan kaki bareng teman",
-          "effects": {"energy": -14, "mood": 1, "relationships": 1}
-        }
-      ]
-    },
-    {
       "id": "factory_overtime",
       "levels": [2],
       "category": "work",
@@ -270,6 +250,146 @@
         },
         {"label": "Telepon video saja", "effects": {"energy": -2, "mood": 2, "relationships": 3}},
         {"label": "Istirahat di kos", "effects": {"energy": 8, "relationships": -5}}
+      ]
+    },
+    {
+      "id": "factory_commute_plan",
+      "levels": [2],
+      "category": "transport",
+      "phase": "morning",
+      "weight": 0,
+      "illustration": "events/factory_commute_plan",
+      "follow_up_only": true,
+      "text": "Bus jemputan pabrik lewat jam setengah enam pagi. Mau berangkat bagaimana dua minggu ini?",
+      "choices": [
+        {
+          "label": "Naik bus jemputan",
+          "set_routine": {
+            "id": "commute",
+            "category": "transport",
+            "label": "Naik bus jemputan",
+            "effects": {"money": -4000, "energy": -4},
+            "effects_when_broke": {"energy": -10, "mood": -1}
+          }
+        },
+        {
+          "label": "Bangun lebih siang, naik ojek",
+          "set_routine": {
+            "id": "commute",
+            "category": "transport",
+            "label": "Bangun lebih siang, naik ojek",
+            "effects": {"money": -15000, "energy": 1},
+            "effects_when_broke": {"energy": -10, "mood": -1}
+          }
+        },
+        {
+          "label": "Jalan kaki bareng teman",
+          "set_routine": {
+            "id": "commute",
+            "category": "transport",
+            "label": "Jalan kaki bareng teman",
+            "effects": {"energy": -9, "relationships": 1},
+            "effects_when_broke": {}
+          }
+        }
+      ]
+    },
+    {
+      "id": "father_cough",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/father_cough",
+      "follow_up_only": true,
+      "npc_id": "ibu",
+      "text": "Kata Ibu, Bapak batuk terus sejak minggu lalu, tapi menolak diperiksa.",
+      "choices": [
+        {
+          "label": "Bujuk Bapak lewat telepon",
+          "effects": {"energy": -4, "relationships": 3},
+          "follow_up": {"event_id": "father_treated_early", "after_days": 3}
+        },
+        {
+          "label": "Kirim Rp60.000 untuk periksa",
+          "effects": {"money": -60000, "mood": 1, "relationships": 4},
+          "follow_up": {"event_id": "father_treated_early", "after_days": 2}
+        },
+        {
+          "label": "Tunggu kabar minggu depan",
+          "effects": {"mood": -3},
+          "follow_up": {"event_id": "father_hospital", "after_days": 7}
+        }
+      ]
+    },
+    {
+      "id": "father_treated_early",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/father_cough",
+      "follow_up_only": true,
+      "npc_id": "ibu",
+      "text": "Bapak sudah diperiksa. Ada infeksi ringan, dan obatnya Rp120.000 untuk dua minggu.",
+      "choices": [
+        {
+          "label": "Kirim uang obatnya",
+          "effects": {"money": -120000, "mood": 3, "relationships": 6},
+          "follow_up": {"event_id": "father_recovers", "after_days": 7}
+        },
+        {
+          "label": "Bagi dua dengan Mbak Tari",
+          "effects": {"money": -60000, "mood": -1},
+          "follow_up": {"event_id": "father_recovers", "after_days": 7}
+        }
+      ]
+    },
+    {
+      "id": "father_hospital",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/father_hospital",
+      "follow_up_only": true,
+      "npc_id": "ibu",
+      "text": "Bapak dirawat di rumah sakit kabupaten. Ongkos jaga dan obat yang tidak ditanggung Rp400.000.",
+      "choices": [
+        {
+          "label": "Kirim semuanya",
+          "effects": {"money": -400000, "mood": -3, "relationships": 9},
+          "follow_up": {"event_id": "father_recovers", "after_days": 7}
+        },
+        {
+          "label": "Kirim Rp220.000, sisanya dari Mbak Tari",
+          "effects": {"money": -220000, "mood": -6, "relationships": 1},
+          "follow_up": {"event_id": "father_recovers", "after_days": 7}
+        },
+        {
+          "label": "Pulang dua hari dan bergantian menjaga",
+          "effects": {"money": -150000, "energy": -26, "mood": -2, "relationships": 8},
+          "follow_up": {"event_id": "father_recovers", "after_days": 7}
+        }
+      ]
+    },
+    {
+      "id": "father_recovers",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/father_cough",
+      "follow_up_only": true,
+      "npc_id": "bapak",
+      "calendar_note": "Kabar dari Bapak",
+      "text": "Bapak sudah bisa duduk di teras. Suaranya di telepon lebih keras dari biasanya.",
+      "choices": [
+        {
+          "label": "Dengarkan ceritanya sampai habis",
+          "effects": {"energy": -3, "mood": 9, "relationships": 5}
+        },
+        {"label": "Ingatkan jadwal minum obatnya", "effects": {"mood": 5, "relationships": 3}}
       ]
     }
   ],

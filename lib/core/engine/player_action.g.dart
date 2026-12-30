@@ -21,6 +21,33 @@ Map<String, dynamic> _$ChoiceSelectedToJson(ChoiceSelected instance) => <String,
   'type': instance.$type,
 };
 
+DailyActionSelected _$DailyActionSelectedFromJson(Map<String, dynamic> json) =>
+    $checkedCreate('DailyActionSelected', json, ($checkedConvert) {
+      $checkKeys(json, allowedKeys: const ['action_id', 'type']);
+      final val = DailyActionSelected(
+        actionId: $checkedConvert('action_id', (v) => DailyActionId.fromJson(v as String)),
+        $type: $checkedConvert('type', (v) => v as String?),
+      );
+      return val;
+    }, fieldKeyMap: const {'actionId': 'action_id', r'$type': 'type'});
+
+Map<String, dynamic> _$DailyActionSelectedToJson(DailyActionSelected instance) => <String, dynamic>{
+  'action_id': instance.actionId.toJson(),
+  'type': instance.$type,
+};
+
+GoalSavingsWithdrawalRequested _$GoalSavingsWithdrawalRequestedFromJson(
+  Map<String, dynamic> json,
+) => $checkedCreate('GoalSavingsWithdrawalRequested', json, ($checkedConvert) {
+  $checkKeys(json, allowedKeys: const ['type']);
+  final val = GoalSavingsWithdrawalRequested($type: $checkedConvert('type', (v) => v as String?));
+  return val;
+}, fieldKeyMap: const {r'$type': 'type'});
+
+Map<String, dynamic> _$GoalSavingsWithdrawalRequestedToJson(
+  GoalSavingsWithdrawalRequested instance,
+) => <String, dynamic>{'type': instance.$type};
+
 PhaseEnded _$PhaseEndedFromJson(Map<String, dynamic> json) =>
     $checkedCreate('PhaseEnded', json, ($checkedConvert) {
       $checkKeys(json, allowedKeys: const ['type']);

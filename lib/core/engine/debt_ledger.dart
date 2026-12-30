@@ -68,6 +68,32 @@ abstract class DebtLedger with _$DebtLedger {
     );
   }
 
+  Debt? get nextDueDebtOrNull {
+    Debt? nextDebt;
+    for (final debt in debts) {
+      if (nextDebt == null || debt.dueDay < nextDebt.dueDay) {
+        nextDebt = debt;
+      }
+    }
+    return nextDebt;
+  }
+
+  DebtLedgerChange repayEarly({required Debt debt, required int dayNumber}) {
+    return DebtLedgerChange(
+      ledger: copyWith(
+        debts: [
+          for (final openDebt in debts)
+            if (openDebt.debtNumber != debt.debtNumber)
+              openDebt
+            else if (!openDebt.isLastInstallment)
+              openDebt.afterInstallmentPaid(),
+        ],
+      ),
+      moneyChangeRupiah: -debt.amountDueRupiah,
+      logEntries: [_repaidEntry(debt, dayNumber)],
+    );
+  }
+
   DebtLedgerChange settleDueDebts({required int dayNumber, required int availableMoneyRupiah}) {
     var remainingMoneyRupiah = availableMoneyRupiah;
     final newlyMissedDebts = <Debt>[];

@@ -145,6 +145,7 @@ void main() {
         run: run,
         content: testBundle(cards: [card]),
         isCovered: false,
+        onAction: (action) {},
       ),
     );
     expect(find.bySemanticsLabel('Chat, 2 baru'), findsOneWidget);

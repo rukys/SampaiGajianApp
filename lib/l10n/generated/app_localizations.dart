@@ -1196,12 +1196,6 @@ abstract class AppLocalizations {
   /// **'Suara'**
   String get settingsSound;
 
-  /// No description provided for @settingsSoundPending.
-  ///
-  /// In id, this message translates to:
-  /// **'Efek suara belum tersedia di versi ini.'**
-  String get settingsSoundPending;
-
   /// No description provided for @settingsVibration.
   ///
   /// In id, this message translates to:
@@ -1417,6 +1411,222 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'{lender}, lunas, {amount}'**
   String debtPaidOffSemantics(String lender, String amount);
+
+  /// No description provided for @appPlan.
+  ///
+  /// In id, this message translates to:
+  /// **'Rencana'**
+  String get appPlan;
+
+  /// No description provided for @planGoalTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Keinginan bulan ini'**
+  String get planGoalTitle;
+
+  /// No description provided for @planGoalSaved.
+  ///
+  /// In id, this message translates to:
+  /// **'Celengan'**
+  String get planGoalSaved;
+
+  /// No description provided for @planGoalProgress.
+  ///
+  /// In id, this message translates to:
+  /// **'{saved} dari {price}'**
+  String planGoalProgress(String saved, String price);
+
+  /// No description provided for @planGoalProgressSemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'{goal}, celengan {saved} dari {price}'**
+  String planGoalProgressSemantics(String goal, String saved, String price);
+
+  /// No description provided for @planGoalReachedStamp.
+  ///
+  /// In id, this message translates to:
+  /// **'Tercapai'**
+  String get planGoalReachedStamp;
+
+  /// No description provided for @planGoalWithdraw.
+  ///
+  /// In id, this message translates to:
+  /// **'Ambil lagi {amount}'**
+  String planGoalWithdraw(String amount);
+
+  /// No description provided for @planGoalReturnNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi celengan kembali ke dompet di hari terakhir.'**
+  String get planGoalReturnNote;
+
+  /// No description provided for @planActionsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Satu kegiatan hari ini'**
+  String get planActionsTitle;
+
+  /// No description provided for @planActionsHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih satu. Besok bisa pilih lagi.'**
+  String get planActionsHint;
+
+  /// No description provided for @planActionDone.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah dipilih. Besok bisa pilih lagi.'**
+  String get planActionDone;
+
+  /// No description provided for @planActionTooExpensive.
+  ///
+  /// In id, this message translates to:
+  /// **'Uangmu belum cukup.'**
+  String get planActionTooExpensive;
+
+  /// No description provided for @planActionSemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'{action}. {description}'**
+  String planActionSemantics(String action, String description);
+
+  /// No description provided for @planRoutinesTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Kebiasaan sekarang'**
+  String get planRoutinesTitle;
+
+  /// No description provided for @planRoutineCost.
+  ///
+  /// In id, this message translates to:
+  /// **'{amount} per hari'**
+  String planRoutineCost(String amount);
+
+  /// No description provided for @planRoutineFree.
+  ///
+  /// In id, this message translates to:
+  /// **'Gratis'**
+  String get planRoutineFree;
+
+  /// No description provided for @planRoutineCoveredTomorrow.
+  ///
+  /// In id, this message translates to:
+  /// **'Besok sudah beres'**
+  String get planRoutineCoveredTomorrow;
+
+  /// No description provided for @planRoutineCoveredToday.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari ini sudah beres'**
+  String get planRoutineCoveredToday;
+
+  /// No description provided for @routineBrokeEffect.
+  ///
+  /// In id, this message translates to:
+  /// **'{category}: uangnya tidak cukup'**
+  String routineBrokeEffect(String category);
+
+  /// No description provided for @categoryChange.
+  ///
+  /// In id, this message translates to:
+  /// **'{category} {amount}'**
+  String categoryChange(String category, String amount);
+
+  /// No description provided for @goalDepositEffect.
+  ///
+  /// In id, this message translates to:
+  /// **'Celengan +{amount}'**
+  String goalDepositEffect(String amount);
+
+  /// No description provided for @goalReachedEffect.
+  ///
+  /// In id, this message translates to:
+  /// **'Keinginan tercapai'**
+  String get goalReachedEffect;
+
+  /// No description provided for @goalReachedTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tercapai!'**
+  String get goalReachedTitle;
+
+  /// No description provided for @goalReachedButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Mantap'**
+  String get goalReachedButton;
+
+  /// No description provided for @summaryRoutineBroke.
+  ///
+  /// In id, this message translates to:
+  /// **'{routine}: uangnya tidak cukup'**
+  String summaryRoutineBroke(String routine);
+
+  /// No description provided for @summaryGoalDeposit.
+  ///
+  /// In id, this message translates to:
+  /// **'Masuk celengan'**
+  String get summaryGoalDeposit;
+
+  /// No description provided for @summaryGoalReached.
+  ///
+  /// In id, this message translates to:
+  /// **'Beli {goal}'**
+  String summaryGoalReached(String goal);
+
+  /// No description provided for @summaryGoalWithdrawn.
+  ///
+  /// In id, this message translates to:
+  /// **'Ambil dari celengan'**
+  String get summaryGoalWithdrawn;
+
+  /// No description provided for @summaryGoalReturned.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi celengan kembali'**
+  String get summaryGoalReturned;
+
+  /// No description provided for @calendarPlanned.
+  ///
+  /// In id, this message translates to:
+  /// **'Ada acara'**
+  String get calendarPlanned;
+
+  /// No description provided for @calendarUpcomingTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Akan datang'**
+  String get calendarUpcomingTitle;
+
+  /// No description provided for @calendarUpcomingRow.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari {day}: {note}'**
+  String calendarUpcomingRow(int day, String note);
+
+  /// No description provided for @calendarDayPlannedSemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari {day}, ada acara'**
+  String calendarDayPlannedSemantics(int day);
+
+  /// No description provided for @levelGoalLine.
+  ///
+  /// In id, this message translates to:
+  /// **'Keinginan: {goal}, {price}'**
+  String levelGoalLine(String goal, String price);
+
+  /// No description provided for @levelGoalReached.
+  ///
+  /// In id, this message translates to:
+  /// **'Keinginan pernah tercapai: {goal}'**
+  String levelGoalReached(String goal);
+
+  /// No description provided for @settingsSoundDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Bunyi tombol, uang, bintang, dan malam.'**
+  String get settingsSoundDescription;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

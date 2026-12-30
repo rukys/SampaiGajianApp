@@ -14,6 +14,7 @@ Uang selalu berupa rupiah bulat (`int`). Bunga dan denda ditulis per sejuta per 
 | `sources.json` | `sources` |
 | `city.json` | satu objek `City`: `id`, `name`, `prices`, `locations`, `characters` |
 | `help.json` | `contacts` |
+| `plans.json` | `daily_actions`, `personal_goals`, `tuning_notes` (opsional) |
 | `events/*.json` | `events`, `tuning_notes` (opsional) |
 
 `city.json` dan `help.json` boleh tidak ada. File kejadian boleh dipecah sesuka hati, tetapi `id` harus unik di semua file.
@@ -22,7 +23,7 @@ Susunan file kejadian sekarang:
 
 | Folder | Isi |
 |---|---|
-| `events/common/` | Kartu untuk dua level atau lebih: `daily.json`, `social.json`, `money.json`, `life.json`, `temptations.json` |
+| `events/common/` | Kartu untuk dua level atau lebih: `daily.json`, `social.json`, `money.json`, `life.json`, `stories.json`, `temptations.json` |
 | `events/level_1/dimas.json` | Kartu khusus Dimas |
 | `events/level_2/sri.json` | Kartu khusus Sri |
 | `events/level_3/yoga.json` | Kartu khusus Yoga |
@@ -68,6 +69,10 @@ Angka yang tidak punya sumber resmi (pulsa, kiriman keluarga, bunga paylater dan
     "events": {"min_random_cards": 1, "max_random_cards": 2},
     "night": {"min_random_cards": 0, "max_random_cards": 1}
   },
+  "starting_routines": [
+    {"id": "meals", "category": "food", "label": "...", "effects": {"money": -20000, "energy": 6}, "effects_when_broke": {"energy": -12}}
+  ],
+  "scheduled_events": [{"event_id": "...", "min_day": 8, "max_day": 10}],
   "exhausted_event_id": "...",
   "tuning_notes": "..."
 }
@@ -75,11 +80,16 @@ Angka yang tidak punya sumber resmi (pulsa, kiriman keluarga, bunga paylater dan
 
 `character_summary` dan `portrait` boleh tidak ada. Keduanya tampil di lembar level pada peta kota. `portrait` adalah jalur file di `assets/svg/` tanpa `.svg`, dan filenya wajib ada. `expressions` juga boleh tidak ada. Isinya potret pengganti saat status pemain sangat baik atau buruk.
 
+- `starting_routines`: rutinitas yang berjalan setiap pagi sejak hari 1. `id` yang sama hanya boleh ada satu. `effects_when_broke` dipakai jika uang tidak cukup, dan tidak boleh mengurangi uang.
+- `scheduled_events`: kartu yang pasti muncul di satu hari antara `min_day` dan `max_day`. Harinya diundi saat ronde dimulai.
+
 Urutan tarik kartu di setiap fase:
 
 1. Kejadian lanjutan yang sudah jatuh tempo dan milik fase ini.
 2. Satu kartu untuk setiap `slot`, dari kategori slot itu, jika undian `chance_percent` berhasil.
-3. Kartu acak sebanyak `min_random_cards` sampai `max_random_cards`, dipilih berdasarkan `weight`.
+3. Kartu acak sebanyak `min_random_cards` sampai `max_random_cards`, dipilih berdasarkan `weight`. Kartu yang belum pernah muncul di ronde ini berbobot 3 kali.
+
+Fase siang dilewati jika tidak ada kartu.
 
 Satu kartu paling banyak muncul sekali dalam sehari.
 
@@ -123,6 +133,7 @@ Satu kartu paling banyak muncul sekali dalam sehari.
   "npc_id": null,
   "illustration": null,
   "pack_id": null,
+  "calendar_note": null,
   "text": "...",
   "choices": [
     {
@@ -133,7 +144,8 @@ Satu kartu paling banyak muncul sekali dalam sehari.
       "take_loan": "loan_product_id",
       "place_bet": "gambling_offer_id",
       "invest_in": "investment_scheme_id",
-      "spending_category": null
+      "spending_category": null,
+      "set_routine": null
     }
   ]
 }
@@ -150,8 +162,39 @@ Satu kartu paling banyak muncul sekali dalam sehari.
 - Satu pilihan paling banyak punya satu dari `take_loan`, `place_bet`, dan `invest_in`.
 - `place_bet` dan `invest_in` mengambil uang sesuai `temptations.json`, jadi `effects.money` harus 0. Pilihannya terkunci jika uang tidak cukup, dan setiap kartu wajib punya pilihan tanpa keduanya.
 - Pilihan dengan `place_bet` wajib menaikkan `gambling_addiction` dan berkategori `gambling`. Pilihan dengan `invest_in` berkategori `investment_scam`.
+- `set_routine` mengganti rutinitas dengan `id` yang sama. Bentuknya sama dengan isi `starting_routines`. Biayanya mulai dihitung di hari yang sama.
+- `calendar_note` membuat kartu lanjutan tampil di Kalender sebelum harinya. Kartu tanpa catatan ini tetap menjadi kejutan.
 - `illustration` adalah path di dalam `assets/svg` tanpa `.svg`, misalnya `events/loan_offer`. Setiap kartu di `assets/data/` wajib punya ilustrasi. Kartu dalam cerita yang sama boleh memakai gambar yang sama. Kartu untuk beberapa level tidak boleh menampilkan tokoh pemain.
 - Teks untuk pemain tidak boleh kosong, dan tidak boleh memuat em dash, emoji, atau nama dari `tool/banned_terms.txt`.
+
+## `plans.json`
+
+```json
+{
+  "daily_actions": [
+    {
+      "id": "...", "levels": [1], "category": "food", "label": "...", "description": "...",
+      "effects": {"money": -9000, "energy": -7},
+      "save_to_goal_rupiah": null,
+      "repays_debt_early": false,
+      "covers_routine_tomorrow": null
+    }
+  ],
+  "personal_goals": [
+    {
+      "level": 1, "category": "shopping", "title": "...", "reason": "...",
+      "reached_text": "...", "missed_text": "...",
+      "price_rupiah": 300000, "reward": {"mood": 18}, "illustration": "goals/futsal_shoes"
+    }
+  ]
+}
+```
+
+- Pemain memilih paling banyak satu `daily_actions` setiap hari.
+- `save_to_goal_rupiah` memindahkan uang ke celengan. Kegiatan ini hilang setelah keinginan tercapai.
+- `repays_debt_early` hanya tampil saat pemain punya utang.
+- `covers_routine_tomorrow` berisi `id` rutinitas yang besok tidak dibayar.
+- Setiap level paling banyak punya satu `personal_goals`.
 
 ## `temptations.json`
 

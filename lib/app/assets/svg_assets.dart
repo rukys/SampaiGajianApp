@@ -13,6 +13,8 @@ abstract final class SvgAssets {
   static const chat = 'assets/svg/app_icons/chat.svg';
   static const wallet = 'assets/svg/app_icons/wallet.svg';
   static const notifications = 'assets/svg/app_icons/notifications.svg';
+  static const plan = 'assets/svg/app_icons/plan.svg';
+  static const piggyBank = 'assets/svg/app_icons/piggy_bank.svg';
   static const calendar = 'assets/svg/app_icons/calendar.svg';
   static const dimasNeutral = 'assets/svg/characters/dimas_neutral.svg';
   static const crackedPhone = 'assets/svg/events/cracked_phone.svg';

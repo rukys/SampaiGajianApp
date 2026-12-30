@@ -9,6 +9,7 @@ import 'package:sampai_gajian/core/session/session_providers.dart';
 import 'package:sampai_gajian/features/day/day_view.dart';
 import 'package:sampai_gajian/features/day/phone/chat_app.dart';
 import 'package:sampai_gajian/features/day/phone/notifications_app.dart';
+import 'package:sampai_gajian/features/day/phone/plan_app.dart';
 import 'package:sampai_gajian/features/event_card/event_card_view.dart';
 
 import '../app/test_app.dart';
@@ -83,11 +84,14 @@ void main() {
     expect(find.text('Sisa uang'), findsOneWidget);
   });
 
-  testWidgets('the phone switches between its four apps', (tester) async {
+  testWidgets('the phone switches between its five apps', (tester) async {
     await pumpTestApp(tester, store: MemoryKeyValueStore());
     await startLevelOne(tester);
     await playUntil(tester, find.bySemanticsLabel('Tidur'));
 
+    expect(find.byType(PlanApp), findsOneWidget);
+    await tester.tap(find.bySemanticsLabel(RegExp('^Dompet')));
+    await tester.pumpAndSettle();
     expect(find.text('Saldo'), findsOneWidget);
     await tester.tap(find.bySemanticsLabel(RegExp('^Kalender')));
     await tester.pumpAndSettle();

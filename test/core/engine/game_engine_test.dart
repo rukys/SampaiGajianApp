@@ -13,6 +13,7 @@ import 'package:sampai_gajian/core/engine/player_action.dart';
 import 'package:sampai_gajian/core/engine/run_log_entry.dart';
 import 'package:sampai_gajian/core/engine/run_start.dart';
 import 'package:sampai_gajian/core/engine/step_result.dart';
+import 'package:sampai_gajian/core/engine/scheduled_follow_up.dart';
 import 'package:test/test.dart';
 
 import '../test_content.dart';
@@ -139,17 +140,30 @@ void main() {
     expect((result as StepRejected).reason, StepRejection.runAlreadyEnded);
   });
 
-  test('each phase moves to the next and night settles before drawing', () {
+  test('an empty midday is skipped and ending the night this way is rejected', () {
     final content = testBundle(level: testLevel(dayPlan: const DayPlan()));
     var state = testState(phase: DayPhase.morning);
     final phases = <DayPhase>[];
-    for (var step = 0; step < 3; step++) {
+    for (var step = 0; step < 2; step++) {
       state = (applyAction(state, const PlayerAction.phaseEnded(), content) as StepApplied).state;
       phases.add(state.phase);
     }
-    expect(phases, [DayPhase.midday, DayPhase.events, DayPhase.night]);
+    expect(phases, [DayPhase.events, DayPhase.night]);
     final beyondNight = applyAction(state, const PlayerAction.phaseEnded(), content);
     expect((beyondNight as StepRejected).reason, StepRejection.actionNotAllowedInPhase);
+  });
+
+  test('midday is played when a follow up card is due then', () {
+    final card = testCard('noon_visit').copyWith(phase: DayPhase.midday);
+    final content = testBundle(
+      cards: [card],
+      level: testLevel(dayPlan: const DayPlan()),
+    );
+    final state = testState(phase: DayPhase.morning)
+        .copyWith(scheduledFollowUps: [ScheduledFollowUp(eventId: card.id, dueDay: 1)]);
+    final midday = applyAction(state, const PlayerAction.phaseEnded(), content) as StepApplied;
+    expect(midday.state.phase, DayPhase.midday);
+    expect(midday.state.pendingEventIds, [card.id]);
   });
 
   test('the run log starts every day with a day started entry', () {

@@ -79,6 +79,8 @@ class _PlayableLevelDetails extends ConsumerWidget {
     final spacing = context.gameSpacing;
     final portrait = level.portrait;
     final salary = level.salaryRupiah;
+    final goal = ref.watch(contentProvider).value?.bundle.goalOrNull(level.number);
+    final hasReachedGoal = ref.watch(progressProvider).value?.hasReachedGoalOf(level.id) ?? false;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -103,6 +105,14 @@ class _PlayableLevelDetails extends ConsumerWidget {
           style: typography.bodyMedium,
           textAlign: TextAlign.center,
         ),
+        if (goal != null)
+          Text(
+            hasReachedGoal
+                ? strings.levelGoalReached(goal.title)
+                : strings.levelGoalLine(goal.title, formatRupiah(goal.priceRupiah)),
+            style: typography.bodyMedium,
+            textAlign: TextAlign.center,
+          ),
         SizedBox(height: spacing.medium),
         Text(strings.bestStarsLabel, style: typography.labelMedium, textAlign: TextAlign.center),
         SizedBox(height: spacing.extraSmall),

@@ -5,8 +5,9 @@ import '../../../app/theme/game_theme_context.dart';
 import '../../../app/widgets/entrance_motion.dart';
 import '../../../app/widgets/marker_cross.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import 'upcoming_plans.dart';
 
-enum CalendarDayMark { plain, passed, today, due }
+enum CalendarDayMark { plain, passed, today, due, planned }
 
 class CalendarApp extends StatelessWidget {
   const CalendarApp({
@@ -14,6 +15,7 @@ class CalendarApp extends StatelessWidget {
     required this.today,
     required this.daysPerRun,
     required this.dueDays,
+    this.upcomingPlans = const [],
     this.isCrossingYesterday = false,
     this.isCovered = false,
     this.onYesterdayCrossed,
@@ -22,6 +24,7 @@ class CalendarApp extends StatelessWidget {
   final int today;
   final int daysPerRun;
   final Set<int> dueDays;
+  final List<UpcomingPlan> upcomingPlans;
   final bool isCrossingYesterday;
   final bool isCovered;
   final VoidCallback? onYesterdayCrossed;
@@ -32,6 +35,9 @@ class CalendarApp extends StatelessWidget {
     }
     if (dueDays.contains(day)) {
       return CalendarDayMark.due;
+    }
+    if (upcomingPlans.any((plan) => plan.day == day)) {
+      return CalendarDayMark.planned;
     }
     return day < today ? CalendarDayMark.passed : CalendarDayMark.plain;
   }
@@ -77,9 +83,17 @@ class CalendarApp extends StatelessWidget {
               _LegendItem(mark: CalendarDayMark.today, label: strings.calendarToday),
               _LegendItem(mark: CalendarDayMark.passed, label: strings.calendarPassed),
               _LegendItem(mark: CalendarDayMark.due, label: strings.calendarDue),
+              if (upcomingPlans.isNotEmpty)
+                _LegendItem(mark: CalendarDayMark.planned, label: strings.calendarPlanned),
             ],
           ),
         ),
+        if (upcomingPlans.isNotEmpty) ...[
+          SizedBox(height: spacing.mediumSmall),
+          Text(strings.calendarUpcomingTitle, style: typography.titleMedium),
+          for (final plan in upcomingPlans)
+            Text(strings.calendarUpcomingRow(plan.day, plan.note), style: typography.bodyMedium),
+        ],
         SizedBox(height: spacing.small),
         Text(strings.calendarPayday(daysPerRun), style: typography.bodyMedium),
       ],
@@ -112,6 +126,7 @@ class _CalendarCell extends StatelessWidget {
       CalendarDayMark.passed => strings.calendarDayPassedSemantics(day),
       CalendarDayMark.today => strings.calendarDayTodaySemantics(day),
       CalendarDayMark.due => strings.calendarDayDueSemantics(day),
+      CalendarDayMark.planned => strings.calendarDayPlannedSemantics(day),
     };
     return Semantics(
       label: semanticLabel,
@@ -160,6 +175,7 @@ class _MarkedBox extends StatelessWidget {
       CalendarDayMark.passed => (colors.sheet, shapes.outlineThin),
       CalendarDayMark.today => (colors.primary, shapes.outlineThick),
       CalendarDayMark.due => (colors.accent, shapes.outlineThick),
+      CalendarDayMark.planned => (colors.good, shapes.outlineThick),
     };
     return Container(
       width: width,

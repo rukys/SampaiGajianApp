@@ -21,6 +21,7 @@ class ProgressController extends AsyncNotifier<PlayerProgress> {
     required EndingType ending,
     required int stars,
     required bool reachedFinalDay,
+    required bool reachedGoal,
   }) async {
     final current = await future;
     await _store(
@@ -29,6 +30,7 @@ class ProgressController extends AsyncNotifier<PlayerProgress> {
         ending: ending,
         stars: stars,
         reachedFinalDay: reachedFinalDay,
+        reachedGoal: reachedGoal,
       ),
     );
   }

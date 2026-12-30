@@ -17,6 +17,7 @@ const svgViewBoxByFolder = {
   'report_icons': '0 0 48 48',
   'landmarks': '0 0 96 96',
   'scenery': '0 0 360 240',
+  'goals': '0 0 360 240',
 };
 
 const _allowedElements = {

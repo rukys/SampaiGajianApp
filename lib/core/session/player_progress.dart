@@ -14,6 +14,7 @@ abstract class PlayerProgress with _$PlayerProgress {
     @Default(<String, int>{}) Map<String, int> bestStarsByLevelId,
     @Default(<String>[]) List<String> finishedLevelIds,
     @Default(<EndingType>[]) List<EndingType> seenEndings,
+    @Default(<String>[]) List<String> reachedGoalLevelIds,
     String? lastPlayedLevelId,
   }) = _PlayerProgress;
 
@@ -22,6 +23,8 @@ abstract class PlayerProgress with _$PlayerProgress {
   int bestStarsFor(LevelId levelId) => bestStarsByLevelId[levelId.value] ?? 0;
 
   bool hasFinished(LevelId levelId) => finishedLevelIds.contains(levelId.value);
+
+  bool hasReachedGoalOf(LevelId levelId) => reachedGoalLevelIds.contains(levelId.value);
 
   int get totalStars =>
       bestStarsByLevelId.values.fold<int>(0, (int total, int stars) => total + stars);
@@ -33,6 +36,7 @@ abstract class PlayerProgress with _$PlayerProgress {
     required EndingType ending,
     required int stars,
     required bool reachedFinalDay,
+    bool reachedGoal = false,
   }) {
     final previousBest = bestStarsFor(levelId);
     return copyWith(
@@ -44,6 +48,9 @@ abstract class PlayerProgress with _$PlayerProgress {
           ? [...finishedLevelIds, levelId.value]
           : finishedLevelIds,
       seenEndings: seenEndings.contains(ending) ? seenEndings : [...seenEndings, ending],
+      reachedGoalLevelIds: reachedGoal && !hasReachedGoalOf(levelId)
+          ? [...reachedGoalLevelIds, levelId.value]
+          : reachedGoalLevelIds,
       lastPlayedLevelId: levelId.value,
     );
   }

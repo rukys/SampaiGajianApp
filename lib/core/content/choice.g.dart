@@ -21,6 +21,7 @@ _Choice _$ChoiceFromJson(Map<String, dynamic> json) => $checkedCreate(
         'take_loan',
         'place_bet',
         'invest_in',
+        'set_routine',
         'spending_category',
       ],
     );
@@ -54,6 +55,10 @@ _Choice _$ChoiceFromJson(Map<String, dynamic> json) => $checkedCreate(
         'invest_in',
         (v) => v == null ? null : InvestmentSchemeId.fromJson(v as String),
       ),
+      setRoutine: $checkedConvert(
+        'set_routine',
+        (v) => v == null ? null : DailyRoutine.fromJson(v as Map<String, dynamic>),
+      ),
       spendingCategory: $checkedConvert(
         'spending_category',
         (v) => $enumDecodeNullable(_$EventCategoryEnumMap, v),
@@ -68,6 +73,7 @@ _Choice _$ChoiceFromJson(Map<String, dynamic> json) => $checkedCreate(
     'takeLoan': 'take_loan',
     'placeBet': 'place_bet',
     'investIn': 'invest_in',
+    'setRoutine': 'set_routine',
     'spendingCategory': 'spending_category',
   },
 );
@@ -81,6 +87,7 @@ Map<String, dynamic> _$ChoiceToJson(_Choice instance) => <String, dynamic>{
   'take_loan': instance.takeLoan?.toJson(),
   'place_bet': instance.placeBet?.toJson(),
   'invest_in': instance.investIn?.toJson(),
+  'set_routine': instance.setRoutine?.toJson(),
   'spending_category': _$EventCategoryEnumMap[instance.spendingCategory],
 };
 

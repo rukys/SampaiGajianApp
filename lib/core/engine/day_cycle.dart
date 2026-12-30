@@ -8,7 +8,9 @@ import 'debt.dart';
 import 'ending_evaluation.dart';
 import 'game_state.dart';
 import 'investment_ledger.dart';
+import 'personal_goal_rules.dart';
 import 'player_stats.dart';
+import 'routine_rules.dart';
 import 'run_log_entry.dart';
 import 'scheduled_follow_up.dart';
 
@@ -46,17 +48,20 @@ PhaseDraw enterPhase({
   required LevelDefinition level,
   required RunRng rng,
 }) {
-  final settlementEntries = <RunLogEntry>[];
+  final phaseEntries = <RunLogEntry>[];
+  final departedState = state.phase == DayPhase.morning
+      ? applyRoutines(state, level, phaseEntries)
+      : state;
   final phaseState = phase == DayPhase.night
-      ? _settleDueDebts(state.copyWith(phase: phase), content, settlementEntries)
-      : state.copyWith(phase: phase);
+      ? _settleDueDebts(departedState.copyWith(phase: phase), content, phaseEntries)
+      : departedState.copyWith(phase: phase);
   final draw = drawCardsForCurrentPhase(
     state: phaseState,
     content: content,
     level: level,
     rng: rng,
   );
-  return PhaseDraw(state: draw.state, logEntries: [...settlementEntries, ...draw.logEntries]);
+  return PhaseDraw(state: draw.state, logEntries: [...phaseEntries, ...draw.logEntries]);
 }
 
 PhaseDraw finishDay({
@@ -65,8 +70,11 @@ PhaseDraw finishDay({
   required LevelDefinition level,
   required RunRng rng,
 }) {
-  final exhaustionEntries = <RunLogEntry>[];
-  final checkedState = _scheduleExhaustionIfNeeded(state, level, exhaustionEntries);
+  final dayEndEntries = <RunLogEntry>[];
+  final settledState = state.dayNumber >= level.daysPerRun
+      ? returnGoalSavings(state, dayEndEntries)
+      : state;
+  final checkedState = _scheduleExhaustionIfNeeded(settledState, level, dayEndEntries);
   final ending = endingAtDayEndOrNull(
     state: checkedState,
     rules: content.endingRules,
@@ -76,7 +84,7 @@ PhaseDraw finishDay({
     return PhaseDraw(
       state: checkedState.copyWith(ending: ending),
       logEntries: [
-        ...exhaustionEntries,
+        ...dayEndEntries,
         RunLogEntry.runEnded(dayNumber: checkedState.dayNumber, endingType: ending),
       ],
     );
@@ -87,7 +95,7 @@ PhaseDraw finishDay({
     level: level,
     rng: rng,
   );
-  return PhaseDraw(state: nextDay.state, logEntries: [...exhaustionEntries, ...nextDay.logEntries]);
+  return PhaseDraw(state: nextDay.state, logEntries: [...dayEndEntries, ...nextDay.logEntries]);
 }
 
 GameState _receivePayday(GameState state, LevelDefinition level, List<RunLogEntry> logEntries) {

@@ -2,8 +2,10 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import 'character_expressions.dart';
 import 'content_ids.dart';
+import 'daily_routine.dart';
 import 'day_plan.dart';
 import 'fixed_expense.dart';
+import 'scheduled_event.dart';
 import 'starting_stats.dart';
 
 part 'level_definition.freezed.dart';
@@ -25,6 +27,8 @@ abstract class LevelDefinition with _$LevelDefinition {
     @Default(<FixedExpense>[]) List<FixedExpense> fixedExpenses,
     required StartingStats startingStats,
     @Default(<String>[]) List<String> startingFlags,
+    @Default(<DailyRoutine>[]) List<DailyRoutine> startingRoutines,
+    @Default(<ScheduledEvent>[]) List<ScheduledEvent> scheduledEvents,
     required DayPlan dayPlan,
     EventId? exhaustedEventId,
     String? tuningNotes,

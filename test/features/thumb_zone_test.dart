@@ -6,6 +6,7 @@ import 'package:sampai_gajian/core/session/session_providers.dart';
 import 'package:sampai_gajian/features/event_card/event_card_view.dart';
 import 'package:sampai_gajian/features/level_select/level_select_screen.dart';
 
+import '../app/game_fonts.dart';
 import '../app/test_app.dart';
 import '../core/memory_key_value_store.dart';
 import 'play_flow_steps.dart';
@@ -28,6 +29,8 @@ Finder _primaryButtons() {
 }
 
 void main() {
+  setUpAll(loadGameFonts);
+
   testWidgets('main actions stay within thumb reach on a phone', (tester) async {
     await pumpTestApp(tester, store: MemoryKeyValueStore(), viewSize: _phoneSize);
     _expectWithinThumbReach(tester, find.bySemanticsLabel('Main'));

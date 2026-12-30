@@ -58,8 +58,15 @@ void main() {
   testWidgets('the paid stamp lands once and stays when the wallet is reopened', (tester) async {
     await pumpComponent(
       tester,
-      DayPhone(run: _runWithRepayment(), content: testBundle(), isCovered: false),
+      DayPhone(
+        run: _runWithRepayment(),
+        content: testBundle(),
+        isCovered: false,
+        onAction: (action) {},
+      ),
     );
+    await tester.tap(find.bySemanticsLabel('Dompet'));
+    await tester.pumpAndSettle();
     expect(find.text('LUNAS'), findsOneWidget);
     expect(find.text('Belum ada utang. Pertahankan.'), findsNothing);
     expect(_inside<EntranceMotion>(find.byType(PaidDebtRow)), findsOneWidget);
@@ -97,6 +104,7 @@ void main() {
           ),
           content: testBundle(),
           isCovered: false,
+          onAction: (action) {},
         ),
       );
       await tester.tap(find.bySemanticsLabel('Kalender'));

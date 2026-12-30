@@ -6,9 +6,18 @@ import 'advertised_temptation.dart';
 
 bool hasCoinMotion(List<RunLogEntry> entries, ContentBundle content) {
   return !involvesTemptation(entries, content) &&
-      entries.whereType<ChoiceMade>().any(
-        (choice) => choice.moneyDeltaRupiah != 0 && content.eventCardOrNull(choice.eventId) != null,
-      );
+      entries.any((entry) => _movesMoney(entry, content));
+}
+
+bool _movesMoney(RunLogEntry entry, ContentBundle content) {
+  return switch (entry) {
+    ChoiceMade(:final eventId, :final moneyDeltaRupiah) =>
+      moneyDeltaRupiah != 0 && content.eventCardOrNull(eventId) != null,
+    RoutineFollowed(:final moneyDeltaRupiah) => moneyDeltaRupiah != 0,
+    DailyActionTaken(:final moneyDeltaRupiah) => moneyDeltaRupiah != 0,
+    GoalDeposited() || GoalSavingsWithdrawn() => true,
+    _ => false,
+  };
 }
 
 bool involvesTemptation(List<RunLogEntry> entries, ContentBundle content) {

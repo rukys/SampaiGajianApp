@@ -1,48 +1,6 @@
 {
   "events": [
     {
-      "id": "breakfast",
-      "levels": [1, 2],
-      "category": "food",
-      "phase": "morning",
-      "weight": 3,
-      "illustration": "events/breakfast",
-      "text": "Perut mulai keroncongan sebelum berangkat.",
-      "choices": [
-        {"label": "Beli nasi uduk", "effects": {"money": -15000, "energy": 6}},
-        {"label": "Seduh mi instan di kos", "effects": {"money": -4000, "energy": 3, "mood": -2}},
-        {"label": "Tahan lapar sampai siang", "effects": {"energy": -12, "mood": -2}}
-      ]
-    },
-    {
-      "id": "breakfast_porridge",
-      "levels": [1, 2],
-      "category": "food",
-      "phase": "morning",
-      "weight": 2,
-      "illustration": "events/breakfast_porridge",
-      "text": "Gerobak bubur berhenti di depan kos. Di kamar masih ada nasi dan telur.",
-      "choices": [
-        {"label": "Beli bubur ayam", "effects": {"money": -12000, "energy": 5, "mood": 1}},
-        {"label": "Goreng telur sendiri", "effects": {"money": -4000, "energy": 4, "mood": -1}},
-        {"label": "Minum kopi saja", "effects": {"money": -3000, "energy": -7, "mood": 1}}
-      ]
-    },
-    {
-      "id": "lunch",
-      "levels": [1, 2],
-      "category": "food",
-      "phase": "midday",
-      "weight": 3,
-      "illustration": "events/lunch",
-      "text": "Istirahat siang. Teman-teman kerja turun ke warteg.",
-      "choices": [
-        {"label": "Makan di warteg", "effects": {"money": -20000, "energy": 7, "relationships": 1}},
-        {"label": "Makan bekal dari kos", "effects": {"money": -8000, "energy": 4, "mood": -2}},
-        {"label": "Lewati makan siang", "effects": {"energy": -12, "mood": -3}}
-      ]
-    },
-    {
       "id": "lunch_group_order",
       "levels": [1, 2, 3],
       "category": "food",
@@ -53,18 +11,19 @@
       "choices": [
         {
           "label": "Ikut pesan",
-          "effects": {"money": -28000, "energy": 8, "mood": 1, "relationships": 3}
+          "effects": {"money": -28000, "energy": 4, "mood": 4, "relationships": 4}
         },
+        {"label": "Makan sesuai rencana sendiri", "effects": {"relationships": -2}},
         {
-          "label": "Cari makan sendiri",
-          "effects": {"money": -16000, "energy": 6, "relationships": -1}
-        },
-        {"label": "Bilang masih kenyang", "effects": {"energy": -12, "mood": -3}}
-      ]
+          "label": "Ikut duduk sambil minum es teh",
+          "effects": {"money": -5000, "energy": -1, "mood": 1, "relationships": 2}
+        }
+      ],
+      "conditions": {"max_occurrences": 3}
     },
     {
       "id": "lunch_leftovers",
-      "levels": [1, 2],
+      "levels": [1, 2, 3],
       "category": "food",
       "phase": "midday",
       "weight": 1,
@@ -73,7 +32,8 @@
       "choices": [
         {"label": "Ambil satu kotak", "effects": {"energy": 6, "mood": 1}},
         {"label": "Bawa pulang untuk makan malam", "effects": {"energy": -5, "mood": 2}}
-      ]
+      ],
+      "conditions": {"max_occurrences": 2}
     },
     {
       "id": "late_scroll",
@@ -86,7 +46,8 @@
       "choices": [
         {"label": "Scroll sebentar lagi", "effects": {"energy": -9, "mood": 3}},
         {"label": "Taruh HP dan tidur", "effects": {"energy": 7}}
-      ]
+      ],
+      "conditions": {"max_occurrences": 5}
     },
     {
       "id": "power_outage",
@@ -130,7 +91,7 @@
       "phase": "night",
       "weight": 2,
       "illustration": "events/night_snack",
-      "conditions": {"max_occurrences": 5},
+      "conditions": {"max_occurrences": 4},
       "text": "Gerobak nasi goreng lewat. Baunya sampai ke kamar.",
       "choices": [
         {"label": "Beli satu porsi", "effects": {"money": -15000, "energy": 2, "mood": 4}},
@@ -164,6 +125,48 @@
       "choices": [
         {"label": "Berobat ke klinik", "effects": {"money": -75000, "energy": 40, "mood": -3}},
         {"label": "Paksakan masuk kerja", "effects": {"energy": 15, "mood": -6}}
+      ]
+    },
+    {
+      "id": "meal_plan",
+      "levels": [1, 2],
+      "category": "food",
+      "phase": "morning",
+      "weight": 0,
+      "illustration": "events/meal_plan",
+      "follow_up_only": true,
+      "text": "Mau makan bagaimana minggu ini? Rencananya dipakai setiap hari sampai kamu mengubahnya.",
+      "choices": [
+        {
+          "label": "Masak sendiri dan bawa bekal",
+          "set_routine": {
+            "id": "meals",
+            "category": "food",
+            "label": "Masak sendiri dan bawa bekal",
+            "effects": {"money": -25000, "energy": 3, "mood": -1},
+            "effects_when_broke": {"energy": -12, "mood": -4}
+          }
+        },
+        {
+          "label": "Beli di warteg dan bubur gerobak",
+          "set_routine": {
+            "id": "meals",
+            "category": "food",
+            "label": "Beli di warteg dan bubur gerobak",
+            "effects": {"money": -39500, "energy": 6},
+            "effects_when_broke": {"energy": -12, "mood": -4}
+          }
+        },
+        {
+          "label": "Mi instan dan nasi",
+          "set_routine": {
+            "id": "meals",
+            "category": "food",
+            "label": "Mi instan dan nasi",
+            "effects": {"money": -15000, "energy": -4, "mood": -3},
+            "effects_when_broke": {"energy": -12, "mood": -4}
+          }
+        }
       ]
     }
   ],

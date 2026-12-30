@@ -42,6 +42,53 @@ sealed class RunLogEntry with _$RunLogEntry {
     required int gamblingAddictionDelta,
   }) = ChoiceMade;
 
+  const factory RunLogEntry.routineFollowed({
+    required int dayNumber,
+    required String routineId,
+    required String label,
+    required EventCategory category,
+    required int moneyDeltaRupiah,
+    required int energyDelta,
+    required int moodDelta,
+    required int relationshipsDelta,
+    @Default(false) bool isBroke,
+    @Default(false) bool isCovered,
+  }) = RoutineFollowed;
+
+  const factory RunLogEntry.dailyActionTaken({
+    required int dayNumber,
+    required DayPhase phase,
+    required DailyActionId actionId,
+    required EventCategory category,
+    required int moneyDeltaRupiah,
+    required int energyDelta,
+    required int moodDelta,
+    required int relationshipsDelta,
+  }) = DailyActionTaken;
+
+  const factory RunLogEntry.goalDeposited({required int dayNumber, required int amountRupiah}) =
+      GoalDeposited;
+
+  const factory RunLogEntry.goalReached({
+    required int dayNumber,
+    required EventCategory category,
+    required int priceRupiah,
+    required int energyDelta,
+    required int moodDelta,
+    required int relationshipsDelta,
+  }) = GoalReached;
+
+  const factory RunLogEntry.goalSavingsWithdrawn({
+    required int dayNumber,
+    required DayPhase phase,
+    required int amountRupiah,
+  }) = GoalSavingsWithdrawn;
+
+  const factory RunLogEntry.goalSavingsReturned({
+    required int dayNumber,
+    required int amountRupiah,
+  }) = GoalSavingsReturned;
+
   const factory RunLogEntry.loanTaken({
     required int dayNumber,
     required int debtNumber,

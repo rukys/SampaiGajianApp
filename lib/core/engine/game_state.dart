@@ -1,6 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../content/content_ids.dart';
+import '../content/daily_routine.dart';
 import '../content/day_phase.dart';
 import '../content/ending_type.dart';
 import 'debt_ledger.dart';
@@ -28,6 +29,12 @@ abstract class GameState with _$GameState {
     @Default(<String, int>{}) Map<String, int> occurrencesByEventId,
     @Default(<EventId>[]) List<EventId> drawnTodayEventIds,
     @Default(<EventId>[]) List<EventId> pendingEventIds,
+    @Default(<DailyRoutine>[]) List<DailyRoutine> routines,
+    @Default(<String, int>{}) Map<String, int> coveredDayByRoutineId,
+    @Default(0) int lastDailyActionDay,
+    @Default(<String, int>{}) Map<String, int> usesByDailyActionId,
+    @Default(0) int goalSavingsRupiah,
+    @Default(false) bool hasReachedGoal,
     required int rngState,
     @Default(0) int betRngState,
     EndingType? ending,
@@ -42,6 +49,8 @@ abstract class GameState with _$GameState {
   EventId? get currentEventIdOrNull => pendingEventIds.isEmpty ? null : pendingEventIds.first;
 
   bool hasFlag(String flag) => flags.contains(flag);
+
+  int usesOfDailyAction(DailyActionId actionId) => usesByDailyActionId[actionId.value] ?? 0;
 
   int occurrencesOf(EventId eventId) => occurrencesByEventId[eventId.value] ?? 0;
 }

@@ -22,6 +22,7 @@ abstract class EventCard with _$EventCard {
     String? npcId,
     String? illustration,
     String? packId,
+    String? calendarNote,
     required String text,
     required List<Choice> choices,
   }) = _EventCard;

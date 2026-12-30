@@ -16,6 +16,7 @@ _PlayerProgress _$PlayerProgressFromJson(Map<String, dynamic> json) => $checkedC
         'best_stars_by_level_id',
         'finished_level_ids',
         'seen_endings',
+        'reached_goal_level_ids',
         'last_played_level_id',
       ],
     );
@@ -36,6 +37,10 @@ _PlayerProgress _$PlayerProgressFromJson(Map<String, dynamic> json) => $checkedC
             (v as List<dynamic>?)?.map((e) => $enumDecode(_$EndingTypeEnumMap, e)).toList() ??
             const <EndingType>[],
       ),
+      reachedGoalLevelIds: $checkedConvert(
+        'reached_goal_level_ids',
+        (v) => (v as List<dynamic>?)?.map((e) => e as String).toList() ?? const <String>[],
+      ),
       lastPlayedLevelId: $checkedConvert('last_played_level_id', (v) => v as String?),
     );
     return val;
@@ -44,6 +49,7 @@ _PlayerProgress _$PlayerProgressFromJson(Map<String, dynamic> json) => $checkedC
     'bestStarsByLevelId': 'best_stars_by_level_id',
     'finishedLevelIds': 'finished_level_ids',
     'seenEndings': 'seen_endings',
+    'reachedGoalLevelIds': 'reached_goal_level_ids',
     'lastPlayedLevelId': 'last_played_level_id',
   },
 );
@@ -52,6 +58,7 @@ Map<String, dynamic> _$PlayerProgressToJson(_PlayerProgress instance) => <String
   'best_stars_by_level_id': instance.bestStarsByLevelId,
   'finished_level_ids': instance.finishedLevelIds,
   'seen_endings': instance.seenEndings.map((e) => _$EndingTypeEnumMap[e]!).toList(),
+  'reached_goal_level_ids': instance.reachedGoalLevelIds,
   'last_played_level_id': instance.lastPlayedLevelId,
 };
 

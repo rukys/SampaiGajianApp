@@ -39,6 +39,7 @@ flutter:
   generate: true
 
   assets:
+    - assets/audio/
     - assets/data/
     - assets/data/events/common/
     - assets/data/events/level_1/
@@ -48,6 +49,7 @@ flutter:
     - assets/svg/characters/
     - assets/svg/endings/
     - assets/svg/events/
+    - assets/svg/goals/
     - assets/svg/landmarks/
     - assets/svg/level_icons/
     - assets/svg/report_icons/

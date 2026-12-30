@@ -6,6 +6,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../theme/game_motion.dart';
 import '../theme/game_theme_context.dart';
 import 'entrance_motion.dart';
+import 'stamp_label.dart';
 
 class PaidDebtRow extends StatelessWidget {
   const PaidDebtRow({
@@ -27,7 +28,7 @@ class PaidDebtRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final typography = context.gameTypography;
     final spacing = context.gameSpacing;
-    const stamp = _PaidStamp();
+    final stamp = StampLabel(text: AppLocalizations.of(context).debtPaidOff);
     return Semantics(
       container: true,
       label: AppLocalizations.of(context).debtPaidOffSemantics(lenderName, amount),
@@ -67,35 +68,6 @@ class PaidDebtRow extends StatelessWidget {
             else
               stamp,
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _PaidStamp extends StatelessWidget {
-  const _PaidStamp();
-
-  static const _tilt = -0.14;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = context.gameColors.goodText;
-    final shapes = context.gameShapes;
-    final spacing = context.gameSpacing;
-    return Transform.rotate(
-      angle: _tilt,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(shapes.radiusSmall),
-          border: Border.all(color: color, width: shapes.outlineThick),
-        ),
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: spacing.small, vertical: spacing.extraSmall),
-          child: Text(
-            AppLocalizations.of(context).debtPaidOff.toUpperCase(),
-            style: context.gameTypography.buttonLabel.copyWith(color: color),
-          ),
         ),
       ),
     );

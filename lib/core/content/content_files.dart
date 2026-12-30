@@ -6,6 +6,7 @@ class ContentFiles {
     required this.sourcesJson,
     this.cityJson,
     this.helpJson,
+    this.plansJson,
     required this.eventJsonByPath,
   });
 
@@ -15,6 +16,7 @@ class ContentFiles {
   static const sourcesPath = 'sources.json';
   static const cityPath = 'city.json';
   static const helpPath = 'help.json';
+  static const plansPath = 'plans.json';
   static const eventsDirectory = 'events';
 
   final String levelsJson;
@@ -23,5 +25,6 @@ class ContentFiles {
   final String sourcesJson;
   final String? cityJson;
   final String? helpJson;
+  final String? plansJson;
   final Map<String, String> eventJsonByPath;
 }

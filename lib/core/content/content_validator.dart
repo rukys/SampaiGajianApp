@@ -5,6 +5,8 @@ import 'content_files.dart';
 import 'content_ids.dart';
 import 'content_problem.dart';
 import 'content_validation_options.dart';
+import 'daily_action.dart';
+import 'daily_routine.dart';
 import 'day_phase.dart';
 import 'ending_definition.dart';
 import 'ending_type.dart';
@@ -30,6 +32,8 @@ List<ContentProblem> validateContent(ContentBundle bundle, ContentValidationOpti
   final validator = _ContentValidator(bundle, options);
   validator.validateEvents();
   validator.validateLevels();
+  validator.validateDailyActions();
+  validator.validatePersonalGoals();
   validator.validateEndings();
   validator.validateLoanProducts();
   validator.validateGambling();
@@ -65,6 +69,9 @@ class _ContentValidator {
       _validatePlayerText(card.text, location);
       _validateIllustration(card.illustration, location);
       _validateNpc(card.npcId, location);
+      if (card.calendarNote case final note?) {
+        _validatePlayerText(note, '$location calendar_note');
+      }
       _validateCardConditions(card, location);
       for (final (index, choice) in card.choices.indexed) {
         final choiceLocation = '$location choices[$index]';
@@ -72,6 +79,9 @@ class _ContentValidator {
         _validateEffects(choice.effects, choiceLocation);
         _validateChoiceReferences(choice, choiceLocation);
         _validateWager(card, choice, choiceLocation);
+        if (choice.setRoutine case final routine?) {
+          _validateRoutine(routine, choiceLocation);
+        }
       }
       _validateFreeChoice(card, location);
       _validateSchemeFitsLevels(card, location);
@@ -272,6 +282,8 @@ class _ContentValidator {
       }
       _validateLevelReferences(level, location);
       _validateStartingStats(level, location);
+      _validateStartingRoutines(level, location);
+      _validateScheduledEvents(level, location);
       for (final phase in DayPhase.values) {
         _validatePhasePlan(level, phase, location);
       }
@@ -289,6 +301,98 @@ class _ContentValidator {
     }
     if (level.daysPerRun < 1) {
       _error(location, 'days_per_run minimal 1');
+    }
+  }
+
+  void _validateRoutine(DailyRoutine routine, String location) {
+    final routineLocation = '$location set_routine ${routine.id}';
+    _validatePlayerText(routine.label, routineLocation);
+    _validateEffects(routine.effects, routineLocation);
+    _validateEffects(routine.effectsWhenBroke, routineLocation);
+    if (routine.effectsWhenBroke.moneyRupiah != 0) {
+      _error(routineLocation, 'effects_when_broke tidak boleh mengubah money');
+    }
+  }
+
+  void _validateStartingRoutines(LevelDefinition level, String location) {
+    final seenRoutineIds = <String>{};
+    for (final routine in level.startingRoutines) {
+      _validateRoutine(routine, '$location starting_routines');
+      if (!seenRoutineIds.add(routine.id)) {
+        _error(location, 'starting_routines "${routine.id}" ditulis dua kali');
+      }
+    }
+  }
+
+  void _validateScheduledEvents(LevelDefinition level, String location) {
+    for (final scheduled in level.scheduledEvents) {
+      final eventId = scheduled.eventId;
+      final eventLocation = '$location scheduled_events ${eventId.value}';
+      final card = bundle.eventCardOrNull(eventId);
+      if (card == null) {
+        _error(eventLocation, 'kartu tidak ada');
+      } else if (!card.levels.contains(level.number)) {
+        _error(eventLocation, 'kartu bukan untuk level ${level.number}');
+      }
+      if (scheduled.minDay < 1 ||
+          scheduled.minDay > scheduled.maxDay ||
+          scheduled.maxDay > level.daysPerRun) {
+        _error(eventLocation, 'min_day dan max_day harus urut dan masuk hari 1 sampai akhir level');
+      }
+    }
+  }
+
+  void validateDailyActions() {
+    for (final action in bundle.dailyActions) {
+      final location = '${ContentFiles.plansPath} ${action.id.value}';
+      _validatePlayerText(action.label, location);
+      _validatePlayerText(action.description, location);
+      _validateEffects(action.effects, location);
+      _validateActionLevels(action, location);
+      final depositRupiah = action.saveToGoalRupiah;
+      if (depositRupiah != null && depositRupiah <= 0) {
+        _error(location, 'save_to_goal_rupiah harus lebih dari 0');
+      }
+    }
+  }
+
+  void _validateActionLevels(DailyAction action, String location) {
+    if (action.levels.isEmpty) {
+      _error(location, 'levels tidak boleh kosong');
+    }
+    for (final levelNumber in action.levels) {
+      final level = bundle.levels.where((level) => level.number == levelNumber).firstOrNull;
+      if (level == null) {
+        _error(location, 'level $levelNumber tidak ada di levels.json');
+        continue;
+      }
+      final routineId = action.coversRoutineTomorrow;
+      if (routineId != null && !level.startingRoutines.any((routine) => routine.id == routineId)) {
+        _error(location, 'covers_routine_tomorrow "$routineId" tidak ada di level $levelNumber');
+      }
+      if (action.saveToGoalRupiah != null && bundle.goalOrNull(levelNumber) == null) {
+        _error(location, 'level $levelNumber belum punya personal_goals');
+      }
+    }
+  }
+
+  void validatePersonalGoals() {
+    for (final goal in bundle.personalGoals) {
+      final location = '${ContentFiles.plansPath} personal_goals level ${goal.level}';
+      if (!_levelNumbers.contains(goal.level)) {
+        _error(location, 'level ${goal.level} tidak ada di levels.json');
+      }
+      for (final text in [goal.title, goal.reason, goal.reachedText, goal.missedText]) {
+        _validatePlayerText(text, location);
+      }
+      _validateEffects(goal.reward, location);
+      _validateIllustration(goal.illustration, location);
+      if (goal.priceRupiah <= 0) {
+        _error(location, 'price_rupiah harus lebih dari 0');
+      }
+      if (goal.reward.moneyRupiah != 0) {
+        _error(location, 'reward tidak boleh berisi money');
+      }
     }
   }
 
@@ -324,10 +428,10 @@ class _ContentValidator {
 
   void _validateRandomCardCapacity(LevelDefinition level, DayPhase phase, String location) {
     final plan = level.dayPlan.planFor(phase);
-    if (plan.maxRandomCards == 0) {
+    if (plan.minRandomCards == 0) {
       return;
     }
-    final neededCards = plan.maxRandomCards * level.daysPerRun;
+    final neededCards = plan.minRandomCards * level.daysPerRun;
     final availableCards = _drawableCards(
       level,
       phase,

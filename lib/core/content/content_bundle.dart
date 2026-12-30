@@ -1,6 +1,7 @@
 import 'city.dart';
 import 'content_ids.dart';
 import 'credit_score_rules.dart';
+import 'daily_action.dart';
 import 'ending_definition.dart';
 import 'ending_rules.dart';
 import 'ending_type.dart';
@@ -11,6 +12,7 @@ import 'help_contact.dart';
 import 'investment_scheme.dart';
 import 'level_definition.dart';
 import 'loan_product.dart';
+import 'personal_goal.dart';
 import 'reference_source.dart';
 
 class ContentBundle {
@@ -26,6 +28,8 @@ class ContentBundle {
     required List<ReferenceSource> sources,
     this.city,
     List<HelpContact> helpContacts = const [],
+    List<DailyAction> dailyActions = const [],
+    List<PersonalGoal> personalGoals = const [],
   }) : levels = List.unmodifiable(levels),
        eventCards = List.unmodifiable(_sortedById(eventCards)),
        endings = List.unmodifiable(endings),
@@ -33,6 +37,8 @@ class ContentBundle {
        investmentSchemes = List.unmodifiable(investmentSchemes),
        sources = List.unmodifiable(sources),
        helpContacts = List.unmodifiable(helpContacts),
+       dailyActions = List.unmodifiable(dailyActions),
+       personalGoals = List.unmodifiable(personalGoals),
        _eventCardsById = Map.unmodifiable({for (final card in eventCards) card.id: card}),
        _loanProductsById = Map.unmodifiable({
          for (final product in loanProducts) product.id: product,
@@ -49,6 +55,8 @@ class ContentBundle {
   final List<ReferenceSource> sources;
   final City? city;
   final List<HelpContact> helpContacts;
+  final List<DailyAction> dailyActions;
+  final List<PersonalGoal> personalGoals;
   final Map<EventId, EventCard> _eventCardsById;
   final Map<LoanProductId, LoanProduct> _loanProductsById;
 
@@ -75,6 +83,24 @@ class ContentBundle {
     for (final scheme in investmentSchemes) {
       if (scheme.id == id) {
         return scheme;
+      }
+    }
+    return null;
+  }
+
+  DailyAction? dailyActionOrNull(DailyActionId id) {
+    for (final action in dailyActions) {
+      if (action.id == id) {
+        return action;
+      }
+    }
+    return null;
+  }
+
+  PersonalGoal? goalOrNull(int levelNumber) {
+    for (final goal in personalGoals) {
+      if (goal.level == levelNumber) {
+        return goal;
       }
     }
     return null;

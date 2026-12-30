@@ -8,6 +8,7 @@ import 'content_files.dart';
 import 'content_load_result.dart';
 import 'content_problem.dart';
 import 'credit_score_rules.dart';
+import 'daily_action.dart';
 import 'ending_definition.dart';
 import 'ending_rules.dart';
 import 'event_card.dart';
@@ -17,6 +18,7 @@ import 'help_contact.dart';
 import 'investment_scheme.dart';
 import 'level_definition.dart';
 import 'loan_product.dart';
+import 'personal_goal.dart';
 import 'reference_source.dart';
 
 typedef JsonObject = Map<String, Object?>;
@@ -30,6 +32,8 @@ const _gamblingKey = 'gambling';
 const _investmentSchemesKey = 'investment_schemes';
 const _sourcesKey = 'sources';
 const _helpContactsKey = 'contacts';
+const _dailyActionsKey = 'daily_actions';
+const _personalGoalsKey = 'personal_goals';
 const _eventsKey = 'events';
 const _tuningNotesKey = 'tuning_notes';
 
@@ -113,6 +117,26 @@ ContentLoadResult loadContentBundle(ContentFiles files) {
     ),
     null => <HelpContact>[],
   };
+  final plansJson = files.plansJson;
+  final plansRoot = plansJson == null
+      ? null
+      : reader.decodeObject(
+          path: ContentFiles.plansPath,
+          source: plansJson,
+          allowedKeys: {_dailyActionsKey, _personalGoalsKey, _tuningNotesKey},
+        );
+  final dailyActions = reader.listUnder(
+    path: ContentFiles.plansPath,
+    root: plansRoot,
+    key: _dailyActionsKey,
+    parse: DailyAction.fromJson,
+  );
+  final personalGoals = reader.listUnder(
+    path: ContentFiles.plansPath,
+    root: plansRoot,
+    key: _personalGoalsKey,
+    parse: PersonalGoal.fromJson,
+  );
   final eventCards = _loadEventCards(reader, files.eventJsonByPath);
 
   reader.reportDuplicates(
@@ -139,6 +163,14 @@ ContentLoadResult loadContentBundle(ContentFiles files) {
     ],
   );
   reader.reportDuplicates(
+    kind: 'aksi harian',
+    locatedIds: [for (final action in dailyActions) (ContentFiles.plansPath, action.id.value)],
+  );
+  reader.reportDuplicates(
+    kind: 'keinginan level',
+    locatedIds: [for (final goal in personalGoals) (ContentFiles.plansPath, '${goal.level}')],
+  );
+  reader.reportDuplicates(
     kind: 'sumber',
     locatedIds: [for (final source in sources) (ContentFiles.sourcesPath, source.id.value)],
   );
@@ -159,6 +191,8 @@ ContentLoadResult loadContentBundle(ContentFiles files) {
       sources: sources,
       city: city,
       helpContacts: helpContacts,
+      dailyActions: dailyActions,
+      personalGoals: personalGoals,
     ),
   );
 }

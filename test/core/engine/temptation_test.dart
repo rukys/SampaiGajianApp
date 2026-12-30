@@ -136,12 +136,15 @@ void main() {
 
     test('addiction makes gambling cards more frequent, not other cards', () {
       final content = testBundle();
-      final addictedState = testState(
+      final betCard = _betCard();
+      final calmState = testState().copyWith(
+        occurrencesByEventId: {betCard.id.value: 1, 'lunch': 1},
+      );
+      final addictedState = calmState.copyWith(
         stats: _statsWithMoney(0)
             .copyWith(gamblingAddiction: testAddictionPointsPerExtraWeight * 3),
       );
-      final betCard = _betCard();
-      expect(drawWeightOf(betCard, testState(), content), betCard.weight);
+      expect(drawWeightOf(betCard, calmState, content), betCard.weight);
       expect(drawWeightOf(betCard, addictedState, content), betCard.weight + 3);
       expect(drawWeightOf(testCard('lunch'), addictedState, content), 1);
     });

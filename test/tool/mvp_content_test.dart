@@ -57,6 +57,30 @@ void main() {
     }
   });
 
+  test('every level has a goal, starting routines and a crisis in the middle of the month', () {
+    for (final level in content.levels) {
+      final goal = content.goalOrNull(level.number);
+      expect(goal, isNotNull, reason: level.id.value);
+      expect(level.startingRoutines, isNotEmpty);
+      final crisisEvents = level.scheduledEvents.where((event) => event.minDay != event.maxDay);
+      expect(crisisEvents, isNotEmpty);
+      final savingActions = content.dailyActions.where(
+        (action) => action.saveToGoalRupiah != null && action.levels.contains(level.number),
+      );
+      expect(savingActions, isNotEmpty);
+    }
+  });
+
+  test('a month has more different cards than repeated ones', () {
+    for (final level in content.levels) {
+      final playthrough = play(level.id, _seedCount, SimulationStrategy.casual.policy);
+      final drawnIds = [
+        for (final entry in playthrough.logEntries.whereType<CardDrawn>()) entry.eventId,
+      ];
+      expect(drawnIds.toSet().length, greaterThan(drawnIds.length ~/ 2));
+    }
+  });
+
   test('legal loans stay within the OJK cap', () {
     final legalLoans = content.loanProducts.where(
       (product) => product.type == TemptationType.legalOnlineLoan,

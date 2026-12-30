@@ -10,6 +10,8 @@ import 'game_state.dart';
 import 'run_log_entry.dart';
 import 'scheduled_follow_up.dart';
 
+const unseenCardWeightFactor = 3;
+
 class PhaseDraw {
   const PhaseDraw({required this.state, required this.logEntries});
 
@@ -80,6 +82,11 @@ Iterable<EventCard> _drawableCards(GameState state, ContentBundle content, Level
 }
 
 int drawWeightOf(EventCard card, GameState state, ContentBundle content) {
+  final noveltyFactor = state.occurrencesOf(card.id) == 0 ? unseenCardWeightFactor : 1;
+  return _baseWeightOf(card, state, content) * noveltyFactor;
+}
+
+int _baseWeightOf(EventCard card, GameState state, ContentBundle content) {
   final addictionPointsPerExtraWeight = content.gamblingRules.addictionPointsPerExtraWeight;
   if (card.category != EventCategory.gambling || addictionPointsPerExtraWeight == null) {
     return card.weight;

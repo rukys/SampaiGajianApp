@@ -19,6 +19,7 @@ ContentFiles? readContentDirectory(String rootPath) {
     sourcesJson: _readRequired(rootPath, ContentFiles.sourcesPath),
     cityJson: _readOptional(rootPath, ContentFiles.cityPath),
     helpJson: _readOptional(rootPath, ContentFiles.helpPath),
+    plansJson: _readOptional(rootPath, ContentFiles.plansPath),
     eventJsonByPath: {
       for (final file in filesWithExtensionUnder(eventsRootPath, jsonFileExtension))
         _relativePath(rootPath, file.path): file.readAsStringSync(),

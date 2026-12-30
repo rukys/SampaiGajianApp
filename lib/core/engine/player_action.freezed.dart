@@ -20,6 +20,14 @@ PlayerAction _$PlayerActionFromJson(
           return ChoiceSelected.fromJson(
             json
           );
+                case 'dailyActionSelected':
+          return DailyActionSelected.fromJson(
+            json
+          );
+                case 'goalSavingsWithdrawalRequested':
+          return GoalSavingsWithdrawalRequested.fromJson(
+            json
+          );
                 case 'phaseEnded':
           return PhaseEnded.fromJson(
             json
@@ -86,11 +94,13 @@ extension PlayerActionPatterns on PlayerAction {
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ChoiceSelected value)?  choiceSelected,TResult Function( PhaseEnded value)?  phaseEnded,TResult Function( DayEnded value)?  dayEnded,required TResult orElse(),}){
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( ChoiceSelected value)?  choiceSelected,TResult Function( DailyActionSelected value)?  dailyActionSelected,TResult Function( GoalSavingsWithdrawalRequested value)?  goalSavingsWithdrawalRequested,TResult Function( PhaseEnded value)?  phaseEnded,TResult Function( DayEnded value)?  dayEnded,required TResult orElse(),}){
 final _that = this;
 switch (_that) {
 case ChoiceSelected() when choiceSelected != null:
-return choiceSelected(_that);case PhaseEnded() when phaseEnded != null:
+return choiceSelected(_that);case DailyActionSelected() when dailyActionSelected != null:
+return dailyActionSelected(_that);case GoalSavingsWithdrawalRequested() when goalSavingsWithdrawalRequested != null:
+return goalSavingsWithdrawalRequested(_that);case PhaseEnded() when phaseEnded != null:
 return phaseEnded(_that);case DayEnded() when dayEnded != null:
 return dayEnded(_that);case _:
   return orElse();
@@ -110,11 +120,13 @@ return dayEnded(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ChoiceSelected value)  choiceSelected,required TResult Function( PhaseEnded value)  phaseEnded,required TResult Function( DayEnded value)  dayEnded,}){
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( ChoiceSelected value)  choiceSelected,required TResult Function( DailyActionSelected value)  dailyActionSelected,required TResult Function( GoalSavingsWithdrawalRequested value)  goalSavingsWithdrawalRequested,required TResult Function( PhaseEnded value)  phaseEnded,required TResult Function( DayEnded value)  dayEnded,}){
 final _that = this;
 switch (_that) {
 case ChoiceSelected():
-return choiceSelected(_that);case PhaseEnded():
+return choiceSelected(_that);case DailyActionSelected():
+return dailyActionSelected(_that);case GoalSavingsWithdrawalRequested():
+return goalSavingsWithdrawalRequested(_that);case PhaseEnded():
 return phaseEnded(_that);case DayEnded():
 return dayEnded(_that);}
 }
@@ -130,11 +142,13 @@ return dayEnded(_that);}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ChoiceSelected value)?  choiceSelected,TResult? Function( PhaseEnded value)?  phaseEnded,TResult? Function( DayEnded value)?  dayEnded,}){
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( ChoiceSelected value)?  choiceSelected,TResult? Function( DailyActionSelected value)?  dailyActionSelected,TResult? Function( GoalSavingsWithdrawalRequested value)?  goalSavingsWithdrawalRequested,TResult? Function( PhaseEnded value)?  phaseEnded,TResult? Function( DayEnded value)?  dayEnded,}){
 final _that = this;
 switch (_that) {
 case ChoiceSelected() when choiceSelected != null:
-return choiceSelected(_that);case PhaseEnded() when phaseEnded != null:
+return choiceSelected(_that);case DailyActionSelected() when dailyActionSelected != null:
+return dailyActionSelected(_that);case GoalSavingsWithdrawalRequested() when goalSavingsWithdrawalRequested != null:
+return goalSavingsWithdrawalRequested(_that);case PhaseEnded() when phaseEnded != null:
 return phaseEnded(_that);case DayEnded() when dayEnded != null:
 return dayEnded(_that);case _:
   return null;
@@ -153,10 +167,12 @@ return dayEnded(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int choiceIndex)?  choiceSelected,TResult Function()?  phaseEnded,TResult Function()?  dayEnded,required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( int choiceIndex)?  choiceSelected,TResult Function( DailyActionId actionId)?  dailyActionSelected,TResult Function()?  goalSavingsWithdrawalRequested,TResult Function()?  phaseEnded,TResult Function()?  dayEnded,required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case ChoiceSelected() when choiceSelected != null:
-return choiceSelected(_that.choiceIndex);case PhaseEnded() when phaseEnded != null:
+return choiceSelected(_that.choiceIndex);case DailyActionSelected() when dailyActionSelected != null:
+return dailyActionSelected(_that.actionId);case GoalSavingsWithdrawalRequested() when goalSavingsWithdrawalRequested != null:
+return goalSavingsWithdrawalRequested();case PhaseEnded() when phaseEnded != null:
 return phaseEnded();case DayEnded() when dayEnded != null:
 return dayEnded();case _:
   return orElse();
@@ -176,10 +192,12 @@ return dayEnded();case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int choiceIndex)  choiceSelected,required TResult Function()  phaseEnded,required TResult Function()  dayEnded,}) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( int choiceIndex)  choiceSelected,required TResult Function( DailyActionId actionId)  dailyActionSelected,required TResult Function()  goalSavingsWithdrawalRequested,required TResult Function()  phaseEnded,required TResult Function()  dayEnded,}) {final _that = this;
 switch (_that) {
 case ChoiceSelected():
-return choiceSelected(_that.choiceIndex);case PhaseEnded():
+return choiceSelected(_that.choiceIndex);case DailyActionSelected():
+return dailyActionSelected(_that.actionId);case GoalSavingsWithdrawalRequested():
+return goalSavingsWithdrawalRequested();case PhaseEnded():
 return phaseEnded();case DayEnded():
 return dayEnded();}
 }
@@ -195,10 +213,12 @@ return dayEnded();}
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int choiceIndex)?  choiceSelected,TResult? Function()?  phaseEnded,TResult? Function()?  dayEnded,}) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( int choiceIndex)?  choiceSelected,TResult? Function( DailyActionId actionId)?  dailyActionSelected,TResult? Function()?  goalSavingsWithdrawalRequested,TResult? Function()?  phaseEnded,TResult? Function()?  dayEnded,}) {final _that = this;
 switch (_that) {
 case ChoiceSelected() when choiceSelected != null:
-return choiceSelected(_that.choiceIndex);case PhaseEnded() when phaseEnded != null:
+return choiceSelected(_that.choiceIndex);case DailyActionSelected() when dailyActionSelected != null:
+return dailyActionSelected(_that.actionId);case GoalSavingsWithdrawalRequested() when goalSavingsWithdrawalRequested != null:
+return goalSavingsWithdrawalRequested();case PhaseEnded() when phaseEnded != null:
 return phaseEnded();case DayEnded() when dayEnded != null:
 return dayEnded();case _:
   return null;
@@ -282,6 +302,120 @@ as int,
 
 
 }
+
+/// @nodoc
+@JsonSerializable()
+
+class DailyActionSelected implements PlayerAction {
+  const DailyActionSelected({required this.actionId,  String? $type}): $type = $type ?? 'dailyActionSelected';
+  factory DailyActionSelected.fromJson(Map<String, dynamic> json) => _$DailyActionSelectedFromJson(json);
+
+ final  DailyActionId actionId;
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+/// Create a copy of PlayerAction
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$DailyActionSelectedCopyWith<DailyActionSelected> get copyWith => _$DailyActionSelectedCopyWithImpl<DailyActionSelected>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$DailyActionSelectedToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is DailyActionSelected&&(identical(other.actionId, actionId) || other.actionId == actionId));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode {
+    return Object.hash(runtimeType,actionId);
+}
+
+@override
+String toString() {
+    return 'PlayerAction.dailyActionSelected(actionId: $actionId)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $DailyActionSelectedCopyWith<$Res> implements $PlayerActionCopyWith<$Res> {
+  factory $DailyActionSelectedCopyWith(DailyActionSelected value, $Res Function(DailyActionSelected) _then) = _$DailyActionSelectedCopyWithImpl;
+@useResult
+$Res call({
+ DailyActionId actionId
+});
+
+
+
+
+}
+/// @nodoc
+class _$DailyActionSelectedCopyWithImpl<$Res>
+    implements $DailyActionSelectedCopyWith<$Res> {
+  _$DailyActionSelectedCopyWithImpl(this._self, this._then);
+
+  final DailyActionSelected _self;
+  final $Res Function(DailyActionSelected) _then;
+
+/// Create a copy of PlayerAction
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') $Res call({Object? actionId = null,}) {
+  return _then(DailyActionSelected(
+actionId: null == actionId ? _self.actionId : actionId // ignore: cast_nullable_to_non_nullable
+as DailyActionId,
+  ));
+}
+
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class GoalSavingsWithdrawalRequested implements PlayerAction {
+  const GoalSavingsWithdrawalRequested({ String? $type}): $type = $type ?? 'goalSavingsWithdrawalRequested';
+  factory GoalSavingsWithdrawalRequested.fromJson(Map<String, dynamic> json) => _$GoalSavingsWithdrawalRequestedFromJson(json);
+
+
+
+@JsonKey(name: 'type')
+final String $type;
+
+
+
+@override
+Map<String, dynamic> toJson() {
+  return _$GoalSavingsWithdrawalRequestedToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is GoalSavingsWithdrawalRequested);
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => runtimeType.hashCode;
+
+@override
+String toString() {
+    return 'PlayerAction.goalSavingsWithdrawalRequested()';
+}
+
+
+}
+
+
+
 
 /// @nodoc
 @JsonSerializable()

@@ -11,15 +11,16 @@ bool isCardDrawable(EventCard card, GameState state, LevelDefinition level) {
       card.levels.contains(level.number) &&
       !state.drawnTodayEventIds.contains(card.id) &&
       !state.pendingEventIds.contains(card.id) &&
-      _areConditionsMet(card, state);
+      _hasOccurrencesLeft(card, state) &&
+      areConditionsMetNow(card.conditions, state);
 }
 
-bool _areConditionsMet(EventCard card, GameState state) {
-  final conditions = card.conditions;
-  final maxOccurrences = conditions.maxOccurrences;
-  if (maxOccurrences != null && state.occurrencesOf(card.id) >= maxOccurrences) {
-    return false;
-  }
+bool _hasOccurrencesLeft(EventCard card, GameState state) {
+  final maxOccurrences = card.conditions.maxOccurrences;
+  return maxOccurrences == null || state.occurrencesOf(card.id) < maxOccurrences;
+}
+
+bool areConditionsMetNow(EventConditions conditions, GameState state) {
   return _isDayInRange(conditions, state.dayNumber) &&
       _areFlagsMet(conditions, state) &&
       _areStatsInRange(conditions, state.stats) &&

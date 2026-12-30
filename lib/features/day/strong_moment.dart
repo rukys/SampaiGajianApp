@@ -12,10 +12,16 @@ bool isStrongMoment(ActiveRun run, ContentBundle content) {
     (entry) => switch (entry) {
       ChoiceMade() => _isStrongChoice(entry, content),
       DebtPaymentMissed() || InvestmentCollapsed() => true,
+      RoutineFollowed(:final isBroke) => isBroke,
       DayStarted() => hasBillDueToday,
       SalaryReceived() ||
       FixedExpensePaid() ||
       CardDrawn() ||
+      DailyActionTaken() ||
+      GoalDeposited() ||
+      GoalReached() ||
+      GoalSavingsWithdrawn() ||
+      GoalSavingsReturned() ||
       LoanTaken() ||
       BetSettled() ||
       InterestCharged() ||

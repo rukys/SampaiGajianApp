@@ -113,6 +113,7 @@ class _Simulation {
       content: content,
       levelId: level.id,
       policy: strategy.policy,
+      freeActionPolicy: strategy.freeActionPolicy(content),
       firstSeed: firstSeed,
       runCount: runCount,
     );

@@ -8,6 +8,7 @@ class GameSizes extends ThemeExtension<GameSizes> {
     required this.circleButton,
     required this.avatarLarge,
     required this.avatarSmall,
+    required this.goalThumbnailWidth,
     required this.levelNode,
     required this.levelNodeNumber,
     required this.appTile,
@@ -46,6 +47,7 @@ class GameSizes extends ThemeExtension<GameSizes> {
     circleButton: 48,
     avatarLarge: 64,
     avatarSmall: 32,
+    goalThumbnailWidth: 96,
     levelNode: 72,
     levelNodeNumber: 32,
     appTile: 56,
@@ -83,6 +85,7 @@ class GameSizes extends ThemeExtension<GameSizes> {
   final double circleButton;
   final double avatarLarge;
   final double avatarSmall;
+  final double goalThumbnailWidth;
   final double levelNode;
   final double levelNodeNumber;
   final double appTile;
@@ -121,6 +124,7 @@ class GameSizes extends ThemeExtension<GameSizes> {
     double? circleButton,
     double? avatarLarge,
     double? avatarSmall,
+    double? goalThumbnailWidth,
     double? levelNode,
     double? levelNodeNumber,
     double? appTile,
@@ -158,6 +162,7 @@ class GameSizes extends ThemeExtension<GameSizes> {
       circleButton: circleButton ?? this.circleButton,
       avatarLarge: avatarLarge ?? this.avatarLarge,
       avatarSmall: avatarSmall ?? this.avatarSmall,
+      goalThumbnailWidth: goalThumbnailWidth ?? this.goalThumbnailWidth,
       levelNode: levelNode ?? this.levelNode,
       levelNodeNumber: levelNodeNumber ?? this.levelNodeNumber,
       appTile: appTile ?? this.appTile,
