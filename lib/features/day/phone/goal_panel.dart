@@ -3,10 +3,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/formatting/rupiah_format.dart';
 import '../../../app/theme/game_theme_context.dart';
 import '../../../app/widgets/chunky_button.dart';
-import '../../../app/widgets/framed_illustration.dart';
 import '../../../app/widgets/progress_track.dart';
 import '../../../app/widgets/rolling_rupiah.dart';
 import '../../../app/widgets/stamp_label.dart';
+import '../../../app/widgets/thumbnail_row.dart';
 import '../../../core/content/personal_goal.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
@@ -16,44 +16,35 @@ class GoalPanel extends StatelessWidget {
     required this.goal,
     required this.savedRupiah,
     required this.isReached,
+    this.isFirstGoal = true,
   });
 
   final PersonalGoal goal;
   final int savedRupiah;
   final bool isReached;
+  final bool isFirstGoal;
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final spacing = context.gameSpacing;
     final typography = context.gameTypography;
-    final illustration = goal.illustration;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Row(
-          children: [
-            if (illustration != null) ...[
-              SizedBox(
-                width: context.gameSizes.goalThumbnailWidth,
-                child: FramedIllustration(
-                  illustration: illustration,
-                  aspectRatio: context.gameSizes.eventIllustrationAspect,
-                ),
+        ThumbnailRow(
+          illustration: goal.illustration,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                isFirstGoal || isReached ? strings.planGoalTitle : strings.planNextGoalTitle,
+                style: typography.caption,
               ),
-              SizedBox(width: spacing.mediumSmall),
+              Text(goal.title, style: typography.titleMedium),
+              if (!isReached) _Savings(goal: goal, savedRupiah: savedRupiah),
             ],
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(strings.planGoalTitle, style: typography.caption),
-                  Text(goal.title, style: typography.titleMedium),
-                  if (!isReached) _Savings(goal: goal, savedRupiah: savedRupiah),
-                ],
-              ),
-            ),
-          ],
+          ),
         ),
         SizedBox(height: spacing.small),
         Text(isReached ? goal.reachedText : goal.reason, style: typography.bodyMedium),

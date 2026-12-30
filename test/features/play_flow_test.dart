@@ -11,6 +11,7 @@ import 'package:sampai_gajian/features/day/phone/chat_app.dart';
 import 'package:sampai_gajian/features/day/phone/notifications_app.dart';
 import 'package:sampai_gajian/features/day/phone/plan_app.dart';
 import 'package:sampai_gajian/features/event_card/event_card_view.dart';
+import 'package:sampai_gajian/features/ending/coin_rain.dart';
 
 import '../app/test_app.dart';
 import '../core/memory_key_value_store.dart';
@@ -48,6 +49,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.bySemanticsLabel('Rapor'), findsOneWidget);
     expect(find.text('Pengeluaran per kategori'), findsOneWidget);
+
+    await tester.tap(find.bySemanticsLabel('Kembali'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Lihat rapor'), findsOneWidget);
+    expect(find.byType(CoinRain), findsNothing);
+    await tester.tap(find.bySemanticsLabel('Lihat rapor'));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.bySemanticsLabel('Kembali ke peta'));
     await tester.pumpAndSettle();

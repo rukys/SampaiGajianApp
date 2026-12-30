@@ -16,6 +16,7 @@ import 'package:sampai_gajian/core/engine/debt_ledger.dart';
 import 'package:sampai_gajian/core/engine/free_action_policy.dart';
 import 'package:sampai_gajian/core/engine/game_engine.dart';
 import 'package:sampai_gajian/core/engine/game_state.dart';
+import 'package:sampai_gajian/core/engine/personal_goal_rules.dart';
 import 'package:sampai_gajian/core/engine/player_action.dart';
 import 'package:sampai_gajian/core/engine/player_stats.dart';
 import 'package:sampai_gajian/core/engine/run_log_entry.dart';
@@ -30,6 +31,7 @@ const _mealCostRupiah = 30000;
 const _cheapMealCostRupiah = 12000;
 const _depositRupiah = 50000;
 const _goalPriceRupiah = 120000;
+const _secondGoalPriceRupiah = 30000;
 const _shiftPayRupiah = 40000;
 const _saveId = DailyActionId('save');
 const _cookId = DailyActionId('cook');
@@ -92,6 +94,16 @@ const _goal = PersonalGoal(
   priceRupiah: _goalPriceRupiah,
   reward: StatEffects(mood: 10),
 );
+const _secondGoal = PersonalGoal(
+  level: testLevelNumber,
+  category: EventCategory.shopping,
+  title: 'Topi',
+  reason: 'Topi lama robek.',
+  reachedText: 'Topinya terbeli.',
+  missedText: 'Belum terbeli.',
+  priceRupiah: _secondGoalPriceRupiah,
+  reward: StatEffects(mood: 5),
+);
 
 LevelDefinition _level({
   List<ScheduledEvent> scheduledEvents = const [],
@@ -101,7 +113,7 @@ LevelDefinition _level({
       .copyWith(startingRoutines: const [_meals], scheduledEvents: scheduledEvents);
 }
 
-ContentBundle _bundle({LevelDefinition? level}) {
+ContentBundle _bundle({LevelDefinition? level, List<PersonalGoal> personalGoals = const [_goal]}) {
   final base = testBundle(level: level ?? _level(), cards: [testCard('lunch')]);
   return ContentBundle(
     levels: base.levels,
@@ -114,7 +126,7 @@ ContentBundle _bundle({LevelDefinition? level}) {
     investmentSchemes: base.investmentSchemes,
     sources: base.sources,
     dailyActions: _actions,
-    personalGoals: const [_goal],
+    personalGoals: personalGoals,
   );
 }
 
@@ -248,6 +260,22 @@ void main() {
       );
     });
 
+    test('opens the second goal after the first one is reached', () {
+      final content = _bundle(personalGoals: const [_goal, _secondGoal]);
+      final state = savedFor(3);
+      expect(reachedGoals(state, _level(), content), [_goal]);
+      expect(activeGoalOrNull(state, _level(), content), _secondGoal);
+
+      final saved = _applied(
+        state.copyWith(dayNumber: state.dayNumber + 1),
+        _take(_saveId),
+        content,
+      ).state;
+      expect(saved.reachedGoalCount, 2);
+      expect(saved.stats.moneyRupiah, state.stats.moneyRupiah - _secondGoalPriceRupiah);
+      expect(activeGoalOrNull(saved, _level(), content), isNull);
+    });
+
     test('lets the player take the savings back', () {
       const withdrawal = PlayerAction.goalSavingsWithdrawalRequested();
       final state = _applied(savedFor(1), withdrawal, _bundle()).state;
@@ -280,6 +308,29 @@ void main() {
     expect(dueDays, everyElement(inInclusiveRange(2, 3)));
     expect(dueDays.toSet(), {2, 3});
     expect([for (var seed = 1; seed <= 20; seed++) dueDayFor(seed)], dueDays);
+  });
+
+  test('a scheduled event picks one of its alternatives and repeats for the same seed', () {
+    final content = _bundle(
+      level: _level(
+        scheduledEvents: const [
+          ScheduledEvent(
+            eventId: EventId('lunch'),
+            alternativeEventIds: [EventId('dinner'), EventId('supper')],
+            minDay: 2,
+            maxDay: 3,
+          ),
+        ],
+      ),
+    );
+    EventId pickedFor(int seed) {
+      final start = startRun(content: content, levelId: testLevelId, seed: seed) as RunStarted;
+      return start.state.scheduledFollowUps.single.eventId;
+    }
+
+    final pickedIds = [for (var seed = 1; seed <= 30; seed++) pickedFor(seed)];
+    expect(pickedIds.toSet(), hasLength(3));
+    expect([for (var seed = 1; seed <= 30; seed++) pickedFor(seed)], pickedIds);
   });
 
   test('a card the player has not seen weighs more than a repeated one', () {
@@ -324,7 +375,7 @@ void main() {
       ..remove('last_daily_action_day')
       ..remove('uses_by_daily_action_id')
       ..remove('goal_savings_rupiah')
-      ..remove('has_reached_goal');
+      ..remove('reached_goal_count');
     expect(GameState.fromJson(json), morning);
   });
 }

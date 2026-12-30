@@ -62,7 +62,7 @@ Kejadian, Mbak Tari. Syarat: hanya lanjutan.
 > Mbak Tari mengirim Rp150.000. Sisanya minta waktu sampai bulan depan.
 
 - **Bilang tidak apa-apa**: uang +150.000, mental +1, hubungan +4
-- **Tanya tanggal pastinya**: uang +150.000, mental -2, hubungan -6
+- **Tanya tanggal pastinya**: uang +150.000, mental +4, hubungan -6
 
 ### `birthday_treat`
 

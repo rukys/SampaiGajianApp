@@ -16,6 +16,7 @@ abstract class PlayerProgress with _$PlayerProgress {
     @Default(<EndingType>[]) List<EndingType> seenEndings,
     @Default(<String>[]) List<String> reachedGoalLevelIds,
     String? lastPlayedLevelId,
+    @Default(false) bool hasSeenGuide,
   }) = _PlayerProgress;
 
   factory PlayerProgress.fromJson(Map<String, Object?> json) => _$PlayerProgressFromJson(json);
@@ -30,6 +31,8 @@ abstract class PlayerProgress with _$PlayerProgress {
       bestStarsByLevelId.values.fold<int>(0, (int total, int stars) => total + stars);
 
   PlayerProgress withLevelStarted(LevelId levelId) => copyWith(lastPlayedLevelId: levelId.value);
+
+  PlayerProgress withGuideSeen() => copyWith(hasSeenGuide: true);
 
   PlayerProgress withRunEnded({
     required LevelId levelId,

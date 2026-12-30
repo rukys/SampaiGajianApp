@@ -97,13 +97,11 @@ class ContentBundle {
     return null;
   }
 
-  PersonalGoal? goalOrNull(int levelNumber) {
-    for (final goal in personalGoals) {
-      if (goal.level == levelNumber) {
-        return goal;
-      }
-    }
-    return null;
+  List<PersonalGoal> goalsOf(int levelNumber) {
+    return [
+      for (final goal in personalGoals)
+        if (goal.level == levelNumber) goal,
+    ];
   }
 
   LevelDefinition? levelOrNull(LevelId id) {

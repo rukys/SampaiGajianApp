@@ -1627,6 +1627,60 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Bunyi tombol, uang, bintang, dan malam.'**
   String get settingsSoundDescription;
+
+  /// No description provided for @planNextGoalTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Keinginan berikutnya'**
+  String get planNextGoalTitle;
+
+  /// No description provided for @guideTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Petunjuk {step} dari {total}'**
+  String guideTitle(int step, int total);
+
+  /// No description provided for @guideStatsStep.
+  ///
+  /// In id, this message translates to:
+  /// **'Uang, tenaga, mental, dan hubungan berubah di setiap pilihan. Kalau mental atau hubungan habis, bulan ini berakhir lebih cepat.'**
+  String get guideStatsStep;
+
+  /// No description provided for @guidePlanStep.
+  ///
+  /// In id, this message translates to:
+  /// **'Buka Rencana untuk memilih satu kegiatan bebas setiap hari. Isi celengan di sana kalau mau membeli keinginanmu.'**
+  String get guidePlanStep;
+
+  /// No description provided for @guidePhoneStep.
+  ///
+  /// In id, this message translates to:
+  /// **'Chat berisi kabar orang. Dompet mencatat utang. Kalender menandai jatuh tempo dan acara yang akan datang.'**
+  String get guidePhoneStep;
+
+  /// No description provided for @guideNightStep.
+  ///
+  /// In id, this message translates to:
+  /// **'Tombol besar di bawah melanjutkan hari. Setiap kali kamu tidur, permainan tersimpan.'**
+  String get guideNightStep;
+
+  /// No description provided for @guideNextButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Lanjut'**
+  String get guideNextButton;
+
+  /// No description provided for @guideSkipButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Lewati'**
+  String get guideSkipButton;
+
+  /// No description provided for @guideDoneButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Mulai main'**
+  String get guideDoneButton;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

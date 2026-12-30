@@ -1,0 +1,262 @@
+{
+  "events": [
+    {
+      "id": "brother_wants_work",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/brother_wants_work",
+      "follow_up_only": true,
+      "text": "Adikmu mengirim pesan: mau berhenti sekolah dan ikut kerja di pabrikmu.",
+      "choices": [
+        {
+          "label": "Telepon dan dengarkan alasannya",
+          "effects": {"energy": -6, "relationships": 3},
+          "follow_up": {"event_id": "brother_reason", "after_days": 3}
+        },
+        {
+          "label": "Suruh ia tetap sekolah, titik",
+          "effects": {"mood": 1, "relationships": -5},
+          "follow_up": {"event_id": "brother_silent", "after_days": 4}
+        }
+      ]
+    },
+    {
+      "id": "brother_reason",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/brother_wants_work",
+      "follow_up_only": true,
+      "text": "Ternyata ia malu. Sepatunya jebol, dan buku paketnya masih pinjam.",
+      "choices": [
+        {
+          "label": "Kirim Rp120.000 untuk sepatu dan buku",
+          "effects": {"money": -120000, "mood": 4, "relationships": 5},
+          "follow_up": {"event_id": "brother_report_card", "after_days": 9}
+        },
+        {
+          "label": "Bantu ia mengurus beasiswa sekolah",
+          "effects": {"energy": -13, "mood": 1, "relationships": 3},
+          "follow_up": {"event_id": "brother_report_card", "after_days": 9}
+        },
+        {
+          "label": "Minta ia bertahan sampai bulan depan",
+          "effects": {"mood": -3, "relationships": -4},
+          "follow_up": {"event_id": "brother_arrives", "after_days": 7}
+        }
+      ]
+    },
+    {
+      "id": "brother_silent",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/brother_wants_work",
+      "follow_up_only": true,
+      "npc_id": "ibu",
+      "text": "Kata Ibu, adikmu sudah dua hari tidak masuk sekolah.",
+      "choices": [
+        {
+          "label": "Pulang akhir pekan ini",
+          "effects": {"money": -160000, "energy": -9, "mood": 2, "relationships": 9},
+          "follow_up": {"event_id": "brother_report_card", "after_days": 9}
+        },
+        {
+          "label": "Minta Bapak yang bicara",
+          "effects": {"mood": -3, "relationships": -1},
+          "follow_up": {"event_id": "brother_arrives", "after_days": 6}
+        },
+        {
+          "label": "Kirim pesan panjang, minta maaf",
+          "effects": {"energy": -4, "mood": -2, "relationships": 3},
+          "follow_up": {"event_id": "brother_report_card", "after_days": 10}
+        }
+      ]
+    },
+    {
+      "id": "brother_report_card",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/brother_report_card",
+      "follow_up_only": true,
+      "calendar_note": "Pembagian rapor adik",
+      "text": "Adikmu mengirim foto rapor. Di pojoknya ia menulis: peringkat sebelas, jangan ketawa.",
+      "choices": [
+        {
+          "label": "Telepon dan tetap ketawa",
+          "effects": {"energy": -3, "mood": 9, "relationships": 5}
+        },
+        {
+          "label": "Kirim Rp30.000 untuk jajan",
+          "effects": {"money": -30000, "mood": 7, "relationships": 8}
+        }
+      ]
+    },
+    {
+      "id": "brother_arrives",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/brother_arrives",
+      "follow_up_only": true,
+      "text": "Adikmu berdiri di depan kos membawa ransel. Katanya cuma mau lihat-lihat pabrik.",
+      "choices": [
+        {
+          "label": "Ajak keliling pabrik, belikan tiket pulang",
+          "effects": {"money": -80000, "energy": -6, "mood": 5, "relationships": 7}
+        },
+        {
+          "label": "Biarkan ia menginap seminggu",
+          "effects": {"money": -60000, "energy": -9, "mood": 2, "relationships": 4}
+        },
+        {"label": "Suruh pulang malam ini juga", "effects": {"mood": -7, "relationships": -10}}
+      ]
+    },
+    {
+      "id": "yellow_rice_field",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/yellow_rice_field",
+      "follow_up_only": true,
+      "npc_id": "ibu",
+      "text": "Ibu mengirim foto sawah. Padinya menguning sebelum waktunya.",
+      "choices": [
+        {
+          "label": "Hubungi sepupu yang paham hama",
+          "effects": {"energy": -7},
+          "follow_up": {"event_id": "harvest_half", "after_days": 5}
+        },
+        {
+          "label": "Kirim Rp50.000 untuk pupuk",
+          "effects": {"money": -50000, "relationships": 3},
+          "follow_up": {"event_id": "harvest_half", "after_days": 6}
+        },
+        {
+          "label": "Tunggu hujan turun",
+          "effects": {"mood": -1},
+          "follow_up": {"event_id": "harvest_failed", "after_days": 6}
+        }
+      ]
+    },
+    {
+      "id": "harvest_failed",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/yellow_rice_field",
+      "follow_up_only": true,
+      "npc_id": "ibu",
+      "calendar_note": "Hasil panen di kampung",
+      "text": "Panen gagal. Keluarga butuh Rp350.000 untuk beras dan bibit baru.",
+      "choices": [
+        {"label": "Kirim semuanya", "effects": {"money": -350000, "mood": -2, "relationships": 9}},
+        {
+          "label": "Kirim Rp200.000, sisanya dari koperasi desa",
+          "effects": {"money": -200000, "mood": -5, "relationships": -1}
+        },
+        {
+          "label": "Ambil jahitan borongan seminggu",
+          "effects": {"money": -170000, "energy": -28, "mood": -4, "relationships": 5}
+        }
+      ]
+    },
+    {
+      "id": "harvest_half",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/harvest_half",
+      "follow_up_only": true,
+      "npc_id": "ibu",
+      "calendar_note": "Hasil panen di kampung",
+      "text": "Separuh panen selamat. Keluarga tinggal butuh Rp130.000 untuk bibit.",
+      "choices": [
+        {"label": "Kirim Rp130.000", "effects": {"money": -130000, "mood": 2, "relationships": 6}},
+        {"label": "Bagi dua dengan Mbak Tari", "effects": {"money": -65000, "mood": -1}},
+        {"label": "Minta Bapak menjual gabah dulu", "effects": {"mood": -3, "relationships": -7}}
+      ]
+    },
+    {
+      "id": "cousin_wedding_talk",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/cousin_wedding",
+      "follow_up_only": true,
+      "npc_id": "ibu",
+      "text": "Sepupumu menikah bulan ini. Kata Ibu, keluarga sudah menghitung sumbanganmu.",
+      "choices": [
+        {
+          "label": "Tanya hitungannya sekarang",
+          "effects": {"mood": -1, "relationships": -2},
+          "follow_up": {"event_id": "wedding_share_agreed", "after_days": 5}
+        },
+        {
+          "label": "Iyakan saja dulu",
+          "effects": {"relationships": 3},
+          "follow_up": {"event_id": "wedding_share_big", "after_days": 6}
+        }
+      ]
+    },
+    {
+      "id": "wedding_share_big",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/cousin_wedding",
+      "follow_up_only": true,
+      "calendar_note": "Sumbangan nikahan sepupu",
+      "text": "Namamu tertulis Rp350.000 di buku sumbangan keluarga. Semua orang sudah melihatnya.",
+      "choices": [
+        {
+          "label": "Bayar sesuai buku",
+          "effects": {"money": -350000, "mood": -5, "relationships": 8}
+        },
+        {
+          "label": "Beri Rp150.000 dan bantu di dapur",
+          "effects": {"money": -190000, "energy": -22, "relationships": 1}
+        },
+        {
+          "label": "Bilang terus terang tidak sanggup",
+          "effects": {"money": -60000, "mood": -6, "relationships": -15}
+        }
+      ]
+    },
+    {
+      "id": "wedding_share_agreed",
+      "levels": [2],
+      "category": "family",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/cousin_wedding_sewing",
+      "follow_up_only": true,
+      "calendar_note": "Seragam nikahan sepupu",
+      "text": "Keluarga setuju sumbanganmu berupa seragam penerima tamu. Kainnya kamu yang beli.",
+      "choices": [
+        {
+          "label": "Jahit sendiri tiga malam",
+          "effects": {"money": -50000, "energy": -22, "mood": 3, "relationships": 7}
+        },
+        {"label": "Beli yang sudah jadi", "effects": {"money": -150000, "relationships": 5}},
+        {
+          "label": "Jahit dua potong, sisanya sewa",
+          "effects": {"money": -95000, "energy": -10, "mood": 1, "relationships": 3}
+        }
+      ]
+    }
+  ],
+  "tuning_notes": "Efek, jarak hari, dan biaya krisis [TUNING]."
+}

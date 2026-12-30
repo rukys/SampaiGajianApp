@@ -95,7 +95,11 @@
       "text": "Gerobak nasi goreng lewat. Baunya sampai ke kamar.",
       "choices": [
         {"label": "Beli satu porsi", "effects": {"money": -15000, "energy": 2, "mood": 4}},
-        {"label": "Minum air putih lalu tidur", "effects": {"energy": 4, "mood": -2}}
+        {"label": "Minum air putih lalu tidur", "effects": {"energy": 4, "mood": -2}},
+        {
+          "label": "Bagi dua dengan teman sebelah",
+          "effects": {"money": -8000, "energy": 1, "mood": 2, "relationships": 1}
+        }
       ]
     },
     {
@@ -110,7 +114,8 @@
       "text": "Ibu menelepon, cuma mau tahu kabarmu hari ini.",
       "choices": [
         {"label": "Angkat dan ngobrol", "effects": {"energy": -3, "mood": 3, "relationships": 4}},
-        {"label": "Balas besok pagi", "effects": {"energy": 2, "mood": -1, "relationships": -5}}
+        {"label": "Balas besok pagi", "effects": {"energy": 2, "mood": -1, "relationships": -5}},
+        {"label": "Jawab seperlunya sambil rebahan", "effects": {"mood": 1, "relationships": -1}}
       ]
     },
     {

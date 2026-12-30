@@ -14,7 +14,11 @@
           "label": "Kejar bonusnya",
           "effects": {"money": 90000, "energy": -22, "mood": -2, "relationships": -3}
         },
-        {"label": "Antar sesuai jatah", "effects": {"mood": 1, "relationships": 1}}
+        {"label": "Antar sesuai jatah", "effects": {"mood": 1, "relationships": 1}},
+        {
+          "label": "Bagi rutenya dengan kurir lain",
+          "effects": {"money": 40000, "energy": -11, "relationships": 1}
+        }
       ]
     },
     {
@@ -195,6 +199,10 @@
         {
           "label": "Titip ke Wulan, kamu tidur duluan",
           "effects": {"energy": 6, "mood": -2, "relationships": -5}
+        },
+        {
+          "label": "Cerita pendek tanpa buku",
+          "effects": {"energy": -2, "mood": 2, "relationships": 1}
         }
       ]
     },
@@ -237,7 +245,8 @@
           "label": "Tunda dulu",
           "effects": {"mood": -3},
           "follow_up": {"event_id": "motorbike_breakdown", "after_days": 6}
-        }
+        },
+        {"label": "Ganti olinya sendiri", "effects": {"money": -40000, "energy": -9}}
       ]
     },
     {
@@ -274,6 +283,10 @@
         {
           "label": "Pulang, makan malam di rumah",
           "effects": {"energy": 3, "mood": 2, "relationships": 4}
+        },
+        {
+          "label": "Ambil rute yang dekat saja",
+          "effects": {"money": 35000, "energy": -9, "relationships": -3}
         }
       ]
     },
@@ -335,7 +348,7 @@
             "id": "commute",
             "category": "transport",
             "label": "Bensin penuh, rute biasa",
-            "effects": {"money": -13000, "energy": -3},
+            "effects": {"money": -15000, "energy": -3},
             "effects_when_broke": {"energy": -14, "mood": -2}
           }
         },
@@ -345,7 +358,7 @@
             "id": "commute",
             "category": "transport",
             "label": "Bensin setengah, rute rapat",
-            "effects": {"money": -8000, "energy": -7},
+            "effects": {"money": -10000, "energy": -7},
             "effects_when_broke": {"energy": -14, "mood": -2}
           }
         },
@@ -355,7 +368,7 @@
             "id": "commute",
             "category": "transport",
             "label": "Gabung rute dengan kurir lain",
-            "effects": {"money": -5000, "energy": -5, "relationships": -1},
+            "effects": {"money": -7000, "energy": -5, "relationships": -1},
             "effects_when_broke": {"energy": -14, "mood": -2}
           }
         }

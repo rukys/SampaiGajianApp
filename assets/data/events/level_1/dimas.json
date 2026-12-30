@@ -15,7 +15,11 @@
           "label": "Ambil lembur",
           "effects": {"money": 70000, "energy": -22, "mood": -3, "relationships": -3}
         },
-        {"label": "Pulang tepat waktu", "effects": {"energy": 1, "mood": 2}}
+        {"label": "Pulang tepat waktu", "effects": {"energy": 1, "mood": 2}},
+        {
+          "label": "Sampai jam delapan saja",
+          "effects": {"money": 30000, "energy": -10, "mood": -1, "relationships": -1}
+        }
       ]
     },
     {
@@ -29,7 +33,8 @@
       "text": "Pelanggan marah karena harga di rak beda dengan harga di kasir.",
       "choices": [
         {"label": "Layani dengan sabar", "effects": {"energy": -5, "mood": -7, "relationships": 1}},
-        {"label": "Panggil Pak Hendra", "effects": {"mood": -2, "relationships": -3}}
+        {"label": "Panggil Pak Hendra", "effects": {"mood": -2, "relationships": -3}},
+        {"label": "Tutup selisihnya dari kantongmu", "effects": {"money": -15000, "mood": -2}}
       ]
     },
     {
@@ -46,7 +51,8 @@
         {
           "label": "Minta hitung ulang bersama",
           "effects": {"energy": -9, "mood": -3, "relationships": -2}
-        }
+        },
+        {"label": "Catat apa adanya, siap ditegur", "effects": {"mood": -4, "relationships": -8}}
       ]
     },
     {
@@ -60,7 +66,8 @@
       "text": "Malam ini ada penghitungan stok. Yang ikut dapat tambahan Rp65.000.",
       "choices": [
         {"label": "Ikut hitung stok", "effects": {"money": 65000, "energy": -18, "mood": -2}},
-        {"label": "Pulang duluan", "effects": {"energy": 1, "mood": 1, "relationships": -2}}
+        {"label": "Pulang duluan", "effects": {"energy": 1, "mood": 1, "relationships": -2}},
+        {"label": "Ikut separuh malam", "effects": {"money": 30000, "energy": -9, "mood": -1}}
       ]
     },
     {
@@ -73,7 +80,11 @@
       "conditions": {"max_occurrences": 2},
       "text": "Teman satu toko minta tukar sif karena anaknya sakit. Sifmu jadi lebih panjang.",
       "choices": [
-        {"label": "Ambil sifnya", "effects": {"energy": -15, "mood": -1, "relationships": 6}},
+        {
+          "label": "Ambil sifnya",
+          "effects": {"energy": -15, "mood": -1, "relationships": 6},
+          "set_flags": ["covered_shift"]
+        },
         {"label": "Bilang tidak bisa", "effects": {"mood": -2, "relationships": -7}}
       ]
     },
@@ -95,6 +106,10 @@
         {
           "label": "Pertahankan hari libur",
           "effects": {"energy": 6, "mood": 4, "relationships": -3}
+        },
+        {
+          "label": "Tawar jadi setengah hari",
+          "effects": {"money": 40000, "energy": -10, "mood": -2, "relationships": -2}
         }
       ]
     },
@@ -109,7 +124,8 @@
       "text": "Karyawan dapat potongan harga khusus minggu ini. Kemeja yang kamu suka jadi Rp120.000.",
       "choices": [
         {"label": "Beli kemejanya", "effects": {"money": -120000, "mood": 6}},
-        {"label": "Taruh lagi di rak", "effects": {"mood": -2}}
+        {"label": "Taruh lagi di rak", "effects": {"mood": -2}},
+        {"label": "Minta disisihkan sampai gajian", "effects": {"mood": 1, "relationships": -2}}
       ]
     },
     {
@@ -203,7 +219,7 @@
       "text": "Tempat kebugaran di seberang toko membuka promo Rp150.000 sebulan.",
       "choices": [
         {"label": "Daftar sebulan", "effects": {"money": -150000, "energy": 6, "mood": 5}},
-        {"label": "Lari sore di lapangan", "effects": {"energy": 2, "mood": 4}},
+        {"label": "Lari sore di lapangan", "effects": {"energy": -6, "mood": 4}},
         {"label": "Tolak brosurnya"}
       ]
     },

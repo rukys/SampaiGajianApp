@@ -1,0 +1,331 @@
+{
+  "events": [
+    {
+      "id": "wrong_change",
+      "levels": [1],
+      "category": "work",
+      "phase": "midday",
+      "weight": 9,
+      "illustration": "events/wrong_change",
+      "conditions": {"max_energy": 35, "max_occurrences": 2},
+      "text": "Matamu tinggal setengah. Kembalian pelanggan tadi kelebihan Rp40.000, dan orangnya sudah di pintu.",
+      "choices": [
+        {"label": "Kejar sampai ke parkiran", "effects": {"energy": -9, "mood": -2}},
+        {"label": "Ganti dari uangmu", "effects": {"money": -40000, "mood": -2}},
+        {"label": "Lapor ke Pak Hendra", "effects": {"mood": -3, "relationships": -5}}
+      ]
+    },
+    {
+      "id": "crooked_seams",
+      "levels": [2],
+      "category": "work",
+      "phase": "midday",
+      "weight": 9,
+      "illustration": "events/crooked_seams",
+      "conditions": {"max_energy": 35, "max_occurrences": 2},
+      "text": "Dua puluh potong jahitanmu miring. Semuanya harus dibongkar sebelum sif selesai.",
+      "choices": [
+        {"label": "Bongkar sendiri sampai malam", "effects": {"energy": -11, "mood": -3}},
+        {"label": "Minta bantuan teman semeja", "effects": {"energy": -3, "relationships": -6}},
+        {"label": "Minta jatah harian dipotong Rp35.000", "effects": {"money": -35000, "mood": -2}}
+      ]
+    },
+    {
+      "id": "swapped_parcels",
+      "levels": [3],
+      "category": "work",
+      "phase": "midday",
+      "weight": 9,
+      "illustration": "events/swapped_parcels",
+      "conditions": {"max_energy": 35, "max_occurrences": 2},
+      "text": "Kamu mengantuk dan menukar dua paket. Kedua penerimanya sudah menelepon.",
+      "choices": [
+        {"label": "Putar balik sekarang juga", "effects": {"money": -10000, "energy": -10}},
+        {"label": "Minta kurir lain mengambilkan", "effects": {"mood": -1, "relationships": -6}},
+        {"label": "Antar besok pagi, siap dimarahi", "effects": {"mood": -7}}
+      ]
+    },
+    {
+      "id": "kinan_asks",
+      "levels": [3],
+      "category": "family",
+      "phase": "events",
+      "weight": 9,
+      "illustration": "events/kinan_asks",
+      "npc_id": "kinan",
+      "conditions": {"max_mood": 40, "max_occurrences": 2},
+      "text": "\"Ayah marah, ya?\" tanya Kinan. Sejak pulang tadi kamu belum bicara apa-apa.",
+      "choices": [
+        {
+          "label": "Duduk di lantai dan main sebentar",
+          "effects": {"energy": -8, "mood": 7, "relationships": 4}
+        },
+        {"label": "Bilang Ayah cuma capek", "effects": {"mood": -2, "relationships": -2}},
+        {
+          "label": "Belikan es krim di warung depan",
+          "effects": {"money": -10000, "mood": 4, "relationships": 2}
+        }
+      ]
+    },
+    {
+      "id": "fresh_morning",
+      "levels": [1, 2, 3],
+      "category": "other",
+      "phase": "events",
+      "weight": 4,
+      "illustration": "events/fresh_morning",
+      "conditions": {"min_energy": 75, "max_occurrences": 3},
+      "text": "Badanmu segar hari ini. Sore masih panjang, dan tidak ada yang menunggu.",
+      "choices": [
+        {
+          "label": "Bantu warung sebelah, dapat Rp35.000",
+          "effects": {"money": 35000, "energy": -13}
+        },
+        {"label": "Rapikan semua yang tertunda", "effects": {"energy": -9, "mood": 6}},
+        {"label": "Mampir ke rumah teman", "effects": {"energy": -6, "mood": 2, "relationships": 6}}
+      ]
+    },
+    {
+      "id": "mother_hears_it",
+      "levels": [1, 2, 3],
+      "category": "family",
+      "phase": "night",
+      "weight": 8,
+      "illustration": "events/call_from_mother",
+      "npc_id": "ibu",
+      "conditions": {"max_mood": 42, "max_occurrences": 2},
+      "text": "\"Suaramu beda,\" kata Ibu di telepon. \"Kamu makan, kan?\"",
+      "choices": [
+        {
+          "label": "Ceritakan yang sebenarnya",
+          "effects": {"energy": -4, "mood": 8, "relationships": 4}
+        },
+        {"label": "Bilang semuanya baik", "effects": {"mood": -4, "relationships": -1}},
+        {"label": "Alihkan ke kabar tetangga", "effects": {"energy": -1, "mood": 2}}
+      ]
+    },
+    {
+      "id": "bayu_pays_coffee",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 7,
+      "illustration": "events/bayu_pays_coffee",
+      "npc_id": "bayu",
+      "conditions": {"min_relationships": 68, "max_money_rupiah": 600000, "max_occurrences": 2},
+      "text": "Bayu menaruh dua gelas kopi di meja. \"Kali ini aku yang bayar,\" katanya.",
+      "choices": [
+        {
+          "label": "Duduk dan ngobrol sampai malam",
+          "effects": {"energy": -7, "mood": 8, "relationships": 3}
+        },
+        {"label": "Minum cepat, lalu pulang istirahat", "effects": {"energy": 3, "mood": 2}},
+        {
+          "label": "Balas dengan gorengan",
+          "effects": {"money": -10000, "energy": -2, "mood": 6, "relationships": 5}
+        }
+      ]
+    },
+    {
+      "id": "left_out",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "midday",
+      "weight": 9,
+      "illustration": "events/left_out",
+      "conditions": {"max_relationships": 38, "max_occurrences": 2},
+      "text": "Teman-teman kerja sudah makan siang di luar. Tidak ada yang memberi tahu kamu.",
+      "choices": [
+        {
+          "label": "Susul mereka dan ikut patungan",
+          "effects": {"money": -20000, "mood": -1, "relationships": 7}
+        },
+        {"label": "Makan sendiri di belakang", "effects": {"energy": 3, "mood": -4}},
+        {
+          "label": "Tanya baik-baik ke salah satunya",
+          "effects": {"energy": -2, "mood": -5, "relationships": 4}
+        }
+      ]
+    },
+    {
+      "id": "pounding_head",
+      "levels": [1, 2, 3],
+      "category": "health",
+      "phase": "night",
+      "weight": 9,
+      "illustration": "events/pounding_head",
+      "conditions": {"max_energy": 25, "max_occurrences": 2},
+      "text": "Kepalamu berdenyut sejak sore. Kalender di dinding terasa jauh sekali.",
+      "choices": [
+        {"label": "Minum obat, lalu tidur", "effects": {"money": -7000, "energy": 9}},
+        {
+          "label": "Matikan lampu, batalkan semua janji",
+          "effects": {"energy": 12, "relationships": -5}
+        },
+        {"label": "Selesaikan cucian dulu", "effects": {"energy": -6, "mood": 4}}
+      ]
+    },
+    {
+      "id": "comfort_cart",
+      "levels": [1, 2, 3],
+      "category": "shopping",
+      "phase": "night",
+      "weight": 8,
+      "illustration": "events/comfort_cart",
+      "conditions": {"max_mood": 42, "min_money_rupiah": 150000, "max_occurrences": 2},
+      "text": "Hari yang berat. Tanpa sadar kamu sudah mengisi keranjang belanja Rp90.000.",
+      "choices": [
+        {"label": "Bayar saja", "effects": {"money": -90000, "mood": 10}},
+        {"label": "Kosongkan keranjangnya", "effects": {"mood": -3}},
+        {"label": "Beli satu yang paling kecil", "effects": {"money": -20000, "mood": 4}}
+      ]
+    },
+    {
+      "id": "betting_noticed",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 12,
+      "illustration": "events/betting_noticed",
+      "npc_id": "bayu",
+      "conditions": {"requires_flags": ["tried_betting"], "max_occurrences": 1},
+      "text": "Layar HP-mu menyala di meja. Bayu membaca nama situs itu keras-keras, lalu diam.",
+      "choices": [
+        {
+          "label": "Ceritakan berapa yang sudah hilang",
+          "effects": {"mood": -9, "relationships": 4}
+        },
+        {"label": "Bilang itu cuma iklan", "effects": {"mood": -4, "relationships": -9}},
+        {
+          "label": "Balikkan HP dan pulang",
+          "effects": {"energy": -3, "mood": -6, "relationships": -5}
+        }
+      ]
+    },
+    {
+      "id": "friend_new_job",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 12,
+      "illustration": "events/friend_new_job",
+      "conditions": {"requires_flags": ["comforted_friend"], "min_day": 10, "max_occurrences": 1},
+      "text": "Teman yang dulu kena PHK sudah bekerja lagi. Ia masih ingat malam kamu mendengarkannya.",
+      "choices": [
+        {
+          "label": "Terima ajakan makannya",
+          "effects": {"energy": -4, "mood": 6, "relationships": 5}
+        },
+        {
+          "label": "Terima titipan kerja lepas Rp85.000",
+          "effects": {"money": 85000, "energy": -15, "relationships": 2}
+        },
+        {"label": "Minta ia menabung dulu saja", "effects": {"mood": 4, "relationships": 3}}
+      ]
+    },
+    {
+      "id": "neighbor_returns_favor",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 12,
+      "illustration": "events/neighbor_returns_favor",
+      "conditions": {"requires_flags": ["helped_neighbor"], "min_day": 9, "max_occurrences": 1},
+      "text": "Tetangga yang dulu kamu bantu pindahan datang membawa kipas dan rak bekas.",
+      "choices": [
+        {"label": "Pakai sendiri di kamar", "effects": {"energy": 5, "mood": 5}},
+        {
+          "label": "Jual lagi, dapat Rp60.000",
+          "effects": {"money": 60000, "energy": -4, "relationships": -5}
+        },
+        {
+          "label": "Berikan ke tetangga yang lebih butuh",
+          "effects": {"mood": 3, "relationships": 7}
+        }
+      ]
+    },
+    {
+      "id": "sister_sends_food",
+      "levels": [1, 2, 3],
+      "category": "family",
+      "phase": "events",
+      "weight": 10,
+      "illustration": "events/sister_sends_food",
+      "npc_id": "mbak_tari",
+      "conditions": {"requires_flags": ["lent_to_sister"], "min_day": 8, "max_occurrences": 1},
+      "text": "Kiriman dari Mbak Tari: lauk kering satu toples dan secarik kertas. \"Ganti bunga pinjaman,\" tulisnya.",
+      "choices": [
+        {"label": "Irit lauk seminggu, hemat Rp45.000", "effects": {"money": 45000, "mood": 1}},
+        {
+          "label": "Bagi dengan orang sekitar",
+          "effects": {"energy": 4, "mood": 3, "relationships": 6}
+        },
+        {
+          "label": "Telepon dan ketawa bareng",
+          "effects": {"energy": -3, "mood": 6, "relationships": 3}
+        }
+      ]
+    },
+    {
+      "id": "shift_repaid",
+      "levels": [1],
+      "category": "work",
+      "phase": "midday",
+      "weight": 12,
+      "illustration": "events/shift_repaid",
+      "conditions": {"requires_flags": ["covered_shift"], "max_occurrences": 1},
+      "text": "\"Giliranku,\" kata teman yang sifnya dulu kamu ambil. Ia menawarkan menggantikanmu hari ini.",
+      "choices": [
+        {"label": "Pulang dan tidur", "effects": {"energy": 18, "mood": 2}},
+        {
+          "label": "Tetap kerja, minta gantinya lain kali",
+          "effects": {"mood": 1, "relationships": 5}
+        },
+        {"label": "Pakai waktunya untuk kerja lepas", "effects": {"money": 55000, "energy": -8}}
+      ]
+    },
+    {
+      "id": "roommate_cooks",
+      "levels": [2],
+      "category": "social",
+      "phase": "events",
+      "weight": 12,
+      "illustration": "events/roommate_cooks",
+      "conditions": {"requires_flags": ["nursed_roommate"], "max_occurrences": 1},
+      "text": "Teman kamar sebelah sudah sehat. Ia mengetuk pintumu membawa nasi, telur balado, dan gosip pabrik.",
+      "choices": [
+        {
+          "label": "Makan bareng sampai larut",
+          "effects": {"energy": -2, "mood": 7, "relationships": 5}
+        },
+        {
+          "label": "Simpan untuk besok, hemat Rp20.000",
+          "effects": {"money": 20000, "energy": 3, "relationships": -1}
+        },
+        {
+          "label": "Ajak penghuni lain sekalian",
+          "effects": {"energy": -5, "mood": 4, "relationships": 9}
+        }
+      ]
+    },
+    {
+      "id": "bayu_keeps_distance",
+      "levels": [1, 2, 3],
+      "category": "social",
+      "phase": "events",
+      "weight": 8,
+      "illustration": "events/bayu_keeps_distance",
+      "conditions": {"requires_flags": ["refused_bayu"], "min_day": 6, "max_occurrences": 1},
+      "text": "Bayu pergi menonton bola dengan yang lain. Kamu tahu dari fotonya.",
+      "choices": [
+        {"label": "Kirim pesan duluan", "effects": {"mood": -1, "relationships": 5}},
+        {
+          "label": "Datang membawa kacang rebus",
+          "effects": {"money": -15000, "energy": -5, "mood": 3, "relationships": 9}
+        },
+        {"label": "Biarkan dulu", "effects": {"mood": -4}}
+      ]
+    }
+  ],
+  "tuning_notes": "Syarat, bobot, dan efek [TUNING]."
+}

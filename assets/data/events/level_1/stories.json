@@ -1,0 +1,279 @@
+{
+  "events": [
+    {
+      "id": "kitten_on_porch",
+      "levels": [1],
+      "category": "other",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/kitten_on_porch",
+      "follow_up_only": true,
+      "text": "Anak kucing kurus tidur di atas sandalmu. Sudah dua malam ia di sana.",
+      "choices": [
+        {
+          "label": "Beri makan sisa ikan",
+          "effects": {"money": -4000, "mood": 3},
+          "follow_up": {"event_id": "kitten_waits", "after_days": 3}
+        },
+        {
+          "label": "Angkat pelan, ambil sandalnya",
+          "effects": {"mood": -2},
+          "follow_up": {"event_id": "kitten_in_rain", "after_days": 3}
+        }
+      ]
+    },
+    {
+      "id": "kitten_waits",
+      "levels": [1],
+      "category": "other",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/kitten_on_porch",
+      "follow_up_only": true,
+      "text": "Anak kucing itu sekarang menunggumu pulang di depan pagar kos.",
+      "choices": [
+        {
+          "label": "Beli sekantong makanan kucing",
+          "effects": {"money": -28000, "mood": 6},
+          "follow_up": {"event_id": "kitten_sick", "after_days": 5}
+        },
+        {
+          "label": "Titip sisa makan ke Bu Ratmi",
+          "effects": {"mood": 2, "relationships": 2},
+          "follow_up": {"event_id": "kitten_adopted", "after_days": 7}
+        }
+      ]
+    },
+    {
+      "id": "kitten_in_rain",
+      "levels": [1],
+      "category": "other",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/kitten_in_rain",
+      "follow_up_only": true,
+      "text": "Hujan deras sejak magrib. Ada suara kecil dari bawah motor di halaman.",
+      "choices": [
+        {
+          "label": "Bawa masuk dan keringkan",
+          "effects": {"energy": -6, "mood": 4},
+          "follow_up": {"event_id": "kitten_sick", "after_days": 4}
+        },
+        {
+          "label": "Bangunkan Bu Ratmi, minta kardus",
+          "effects": {"energy": -2, "relationships": -2},
+          "follow_up": {"event_id": "kitten_adopted", "after_days": 6}
+        },
+        {
+          "label": "Tutup jendela",
+          "effects": {"mood": -5},
+          "follow_up": {"event_id": "kitten_gone", "after_days": 3}
+        }
+      ]
+    },
+    {
+      "id": "kitten_sick",
+      "levels": [1],
+      "category": "other",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/kitten_sick",
+      "follow_up_only": true,
+      "text": "Kucing itu tidak mau makan sejak kemarin. Klinik hewan minta Rp90.000.",
+      "choices": [
+        {
+          "label": "Bawa ke klinik",
+          "effects": {"money": -90000, "mood": 3},
+          "follow_up": {"event_id": "kitten_stays", "after_days": 5}
+        },
+        {
+          "label": "Suapi sendiri semalaman",
+          "effects": {"energy": -16},
+          "follow_up": {"event_id": "kitten_stays", "after_days": 5}
+        },
+        {
+          "label": "Titipkan ke Bu Ratmi saja",
+          "effects": {"mood": -4, "relationships": -1},
+          "follow_up": {"event_id": "kitten_adopted", "after_days": 4}
+        }
+      ]
+    },
+    {
+      "id": "kitten_stays",
+      "levels": [1],
+      "category": "other",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/kitten_stays",
+      "follow_up_only": true,
+      "text": "Kucing itu sembuh dan tidur di bantalmu. Anak-anak kos memanggilnya Receh.",
+      "choices": [
+        {
+          "label": "Belikan kalung kecil",
+          "effects": {"money": -15000, "mood": 10, "relationships": 1}
+        },
+        {"label": "Biarkan ia pindah-pindah kamar", "effects": {"mood": 6, "relationships": 5}}
+      ]
+    },
+    {
+      "id": "kitten_adopted",
+      "levels": [1],
+      "category": "other",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/kitten_stays",
+      "follow_up_only": true,
+      "npc_id": "bu_ratmi",
+      "text": "Kucing itu tinggal di dapur Bu Ratmi sekarang. Badannya bulat, dan ia galak ke semua tamu kecuali kamu.",
+      "choices": [
+        {"label": "Mampir setiap sore", "effects": {"energy": -3, "mood": 6, "relationships": 3}},
+        {
+          "label": "Titip uang makannya Rp10.000",
+          "effects": {"money": -10000, "mood": 3, "relationships": 6}
+        }
+      ]
+    },
+    {
+      "id": "kitten_gone",
+      "levels": [1],
+      "category": "other",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/kitten_gone",
+      "follow_up_only": true,
+      "text": "Sandalmu kosong pagi ini. Kata anak kos, kucing itu sudah dua hari tidak kelihatan.",
+      "choices": [
+        {"label": "Cari ke gang sebelah", "effects": {"energy": -8, "mood": 2, "relationships": 1}},
+        {"label": "Taruh mangkuk air di teras", "effects": {"mood": -2}}
+      ]
+    },
+    {
+      "id": "stock_gap",
+      "levels": [1],
+      "category": "work",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/stock_gap",
+      "follow_up_only": true,
+      "npc_id": "pak_hendra",
+      "text": "Selisih stok bulan ini besar. Pak Hendra meminta semua kasir mengecek catatannya sendiri.",
+      "choices": [
+        {
+          "label": "Periksa catatanmu malam ini",
+          "effects": {"energy": -9},
+          "follow_up": {"event_id": "stock_loss_cleared", "after_days": 5}
+        },
+        {
+          "label": "Percaya semuanya beres",
+          "effects": {"mood": 1},
+          "follow_up": {"event_id": "stock_loss_shared", "after_days": 5}
+        }
+      ]
+    },
+    {
+      "id": "stock_loss_shared",
+      "levels": [1],
+      "category": "work",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/stock_gap",
+      "follow_up_only": true,
+      "calendar_note": "Hasil hitung stok toko",
+      "text": "Barang yang hilang ditanggung semua karyawan. Bagianmu Rp240.000.",
+      "choices": [
+        {"label": "Bayar penuh hari ini", "effects": {"money": -240000, "mood": -2}},
+        {
+          "label": "Ganti dengan lembur seminggu",
+          "effects": {"money": -90000, "energy": -26, "mood": -4}
+        },
+        {
+          "label": "Protes bersama karyawan lain",
+          "effects": {"money": -150000, "energy": -5, "mood": -3, "relationships": -8}
+        }
+      ]
+    },
+    {
+      "id": "stock_loss_cleared",
+      "levels": [1],
+      "category": "work",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/stock_gap",
+      "follow_up_only": true,
+      "calendar_note": "Hasil hitung stok toko",
+      "text": "Catatanmu lengkap, jadi kamu cuma ikut iuran Rp60.000. Teman di kasir sebelah kena paling besar.",
+      "choices": [
+        {"label": "Bayar bagianmu", "effects": {"money": -60000, "mood": 1}},
+        {
+          "label": "Tambah Rp50.000 untuk temanmu",
+          "effects": {"money": -110000, "mood": 4, "relationships": 9}
+        },
+        {
+          "label": "Bantu ia menelusuri catatannya",
+          "effects": {"money": -60000, "energy": -14, "relationships": 7}
+        }
+      ]
+    },
+    {
+      "id": "mosquito_season",
+      "levels": [1],
+      "category": "health",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/mosquito_season",
+      "follow_up_only": true,
+      "text": "Tiga penghuni kos kena demam berdarah minggu ini. Bak mandi belakang penuh jentik.",
+      "choices": [
+        {
+          "label": "Kuras bak dan beli losion",
+          "effects": {"money": -20000, "energy": -10, "relationships": 2},
+          "follow_up": {"event_id": "dengue_mild", "after_days": 6}
+        },
+        {
+          "label": "Nanti juga ada yang membersihkan",
+          "effects": {"mood": 1},
+          "follow_up": {"event_id": "dengue_admitted", "after_days": 6}
+        }
+      ]
+    },
+    {
+      "id": "dengue_admitted",
+      "levels": [1],
+      "category": "health",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/dengue_admitted",
+      "follow_up_only": true,
+      "text": "Kamu dirawat tiga hari. Obat dan biaya yang tidak ditanggung Rp260.000.",
+      "choices": [
+        {
+          "label": "Rawat sampai benar-benar pulih",
+          "effects": {"money": -260000, "energy": 14, "mood": -3}
+        },
+        {
+          "label": "Pulang lebih cepat, rawat jalan",
+          "effects": {"money": -140000, "energy": -24, "mood": -5}
+        },
+        {
+          "label": "Minta Ibu datang menjaga",
+          "effects": {"money": -190000, "energy": 2, "mood": 3, "relationships": -7}
+        }
+      ]
+    },
+    {
+      "id": "dengue_mild",
+      "levels": [1],
+      "category": "health",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/mosquito_season",
+      "follow_up_only": true,
+      "text": "Kamu ikut demam, tapi ketahuan sejak hari pertama. Obat dan jus jambu Rp70.000.",
+      "choices": [
+        {"label": "Istirahat dua hari", "effects": {"money": -90000, "energy": 10, "mood": 1}},
+        {"label": "Minum obat, tetap masuk kerja", "effects": {"money": -70000, "energy": -14}}
+      ]
+    }
+  ],
+  "tuning_notes": "Efek, jarak hari, dan biaya krisis [TUNING]."
+}

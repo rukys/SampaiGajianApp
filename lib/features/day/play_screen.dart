@@ -7,6 +7,7 @@ import '../../app/widgets/content_gate.dart';
 import '../../app/widgets/game_feedback_scope.dart';
 import '../../app/widgets/shaker.dart';
 import '../../core/content/day_phase.dart';
+import '../../core/engine/personal_goal_rules.dart';
 import '../../core/engine/player_action.dart';
 import '../../core/engine/run_log_entry.dart';
 import '../../core/session/active_run.dart';
@@ -59,7 +60,7 @@ class _PlayViewState extends ConsumerState<_PlayView> {
   void _celebrateReachedGoal(ActiveRun run) {
     final bundle = widget.content.bundle;
     final level = bundle.levelOrNull(run.state.levelId);
-    final goal = level == null ? null : bundle.goalOrNull(level.number);
+    final goal = level == null ? null : reachedGoals(run.state, level, bundle).lastOrNull;
     if (goal != null && run.lastStepEntries.any((entry) => entry is GoalReached)) {
       showGoalCelebration(context, goal);
     }

@@ -32,6 +32,7 @@ Pagi. Syarat: mulai hari 5, maks 2 kali, level 1 dan 2.
 
 - **Naik ojek lewat jalan memutar**: uang -22.000, tenaga -2
 - **Gulung celana dan jalan terus**: tenaga -13, mental -3
+- **Tunggu surut, masuk siang**: tenaga +1, mental -1, hubungan -6
 
 ### `mild_flu`
 
@@ -109,6 +110,7 @@ Kejadian. Syarat: maks 1 kali.
 
 - **Urus semua surat yang hilang**: uang -75.000, tenaga -9, mental -6
 - **Telusuri jalan yang tadi dilewati**: uang -50.000, tenaga -16, mental -3
+- **Urus KTP dulu, sisanya menyusul**: uang -60.000, tenaga -5, mental -9
 
 ### `sleepless_worry`
 
@@ -116,8 +118,8 @@ Malam. Syarat: mental paling tinggi 50, maks 3 kali.
 
 > Kamu susah tidur karena menghitung sisa uang sampai akhir bulan.
 
-- **Catat pengeluaran di buku**: tenaga -5, mental +4
-- **Tonton video sampai mengantuk**: tenaga -10, mental +2
+- **Catat pengeluaran di buku**: tenaga -9, mental +4
+- **Tonton video sampai mengantuk**: tenaga -6, mental +2
 - **Pejamkan mata saja**: tenaga +1, mental -5
 
 ### `prize_phone_call`

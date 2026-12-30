@@ -4,6 +4,7 @@ import '../../app/formatting/rupiah_format.dart';
 import '../../core/content/content_bundle.dart';
 import '../../core/content/event_category.dart';
 import '../../core/content/fixed_expense.dart';
+import '../../core/engine/personal_goal_rules.dart';
 import '../../core/engine/run_log_entry.dart';
 import '../../core/session/active_run.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -36,7 +37,7 @@ class _SummaryLineBuilder {
 
   static String _goalTitleOf(ActiveRun run, ContentBundle content) {
     final level = content.levelOrNull(run.state.levelId);
-    return level == null ? '' : content.goalOrNull(level.number)?.title ?? '';
+    return level == null ? '' : reachedGoals(run.state, level, content).lastOrNull?.title ?? '';
   }
 
   final ContentBundle content;

@@ -11,7 +11,7 @@ const _firstSeed = 1;
 const _runCount = 200;
 const _minCasualFinishedPercent = 95;
 const _minBalancedSecurePercent = 85;
-const _maxGamblerSecurePercent = 30;
+const _maxGamblerSecurePercent = 25;
 const _minBorrowerInDebtPercent = 60;
 
 void testLevelBalance({

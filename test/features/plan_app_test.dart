@@ -20,6 +20,7 @@ import '../app/widgets/component_harness.dart';
 import '../tool/directory_bundle.dart';
 
 const _savedRupiah = 100000;
+const _levelNumber = 1;
 const _savingsActionId = DailyActionId('fill_piggy_bank');
 
 GameState _state({int moneyRupiah = 1500000}) {
@@ -84,9 +85,18 @@ void main() {
     await tester.tap(withdrawButton);
     expect(requestedActions, [const PlayerAction.goalSavingsWithdrawalRequested()]);
 
-    await pumpPhone(tester, _state().copyWith(hasReachedGoal: true));
+    final goalCount = content.goalsOf(_levelNumber).length;
+    await pumpPhone(tester, _state().copyWith(reachedGoalCount: goalCount));
     expect(find.byType(StampLabel), findsOneWidget);
     expect(find.text('Isi celengan'), findsNothing);
+  });
+
+  testWidgets('the next wish opens after the first one is reached', (tester) async {
+    await pumpPhone(tester, _state().copyWith(reachedGoalCount: 1));
+    expect(find.text('Keinginan berikutnya'), findsOneWidget);
+    expect(find.text('Kelas menyeduh kopi'), findsOneWidget);
+    expect(find.byType(StampLabel), findsNothing);
+    expect(find.text('Isi celengan'), findsOneWidget);
   });
 
   testWidgets('the calendar announces a coming event', (tester) async {

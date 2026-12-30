@@ -1,9 +1,19 @@
 import 'dart:math' as math;
 
+import '../content/content_bundle.dart';
+import '../content/level_definition.dart';
 import '../content/personal_goal.dart';
 import 'game_state.dart';
 import 'run_log_entry.dart';
 import 'stat_changes.dart';
+
+PersonalGoal? activeGoalOrNull(GameState state, LevelDefinition level, ContentBundle content) {
+  return content.goalsOf(level.number).elementAtOrNull(state.reachedGoalCount);
+}
+
+List<PersonalGoal> reachedGoals(GameState state, LevelDefinition level, ContentBundle content) {
+  return content.goalsOf(level.number).take(state.reachedGoalCount).toList();
+}
 
 int goalDepositRupiah(GameState state, PersonalGoal goal, int plannedRupiah) {
   return math.min(plannedRupiah, goal.priceRupiah - state.goalSavingsRupiah);
@@ -38,7 +48,11 @@ GameState saveToGoal({
       relationshipsDelta: reward.appliedEffects.relationships,
     ),
   );
-  return savedState.copyWith(goalSavingsRupiah: 0, hasReachedGoal: true, stats: reward.stats);
+  return savedState.copyWith(
+    goalSavingsRupiah: 0,
+    reachedGoalCount: state.reachedGoalCount + 1,
+    stats: reward.stats,
+  );
 }
 
 GameState withdrawGoalSavings(GameState state, List<RunLogEntry> logEntries) {

@@ -956,4 +956,37 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsSoundDescription => 'Bunyi tombol, uang, bintang, dan malam.';
+
+  @override
+  String get planNextGoalTitle => 'Keinginan berikutnya';
+
+  @override
+  String guideTitle(int step, int total) {
+    return 'Petunjuk $step dari $total';
+  }
+
+  @override
+  String get guideStatsStep =>
+      'Uang, tenaga, mental, dan hubungan berubah di setiap pilihan. Kalau mental atau hubungan habis, bulan ini berakhir lebih cepat.';
+
+  @override
+  String get guidePlanStep =>
+      'Buka Rencana untuk memilih satu kegiatan bebas setiap hari. Isi celengan di sana kalau mau membeli keinginanmu.';
+
+  @override
+  String get guidePhoneStep =>
+      'Chat berisi kabar orang. Dompet mencatat utang. Kalender menandai jatuh tempo dan acara yang akan datang.';
+
+  @override
+  String get guideNightStep =>
+      'Tombol besar di bawah melanjutkan hari. Setiap kali kamu tidur, permainan tersimpan.';
+
+  @override
+  String get guideNextButton => 'Lanjut';
+
+  @override
+  String get guideSkipButton => 'Lewati';
+
+  @override
+  String get guideDoneButton => 'Mulai main';
 }

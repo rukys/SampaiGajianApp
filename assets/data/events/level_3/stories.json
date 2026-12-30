@@ -1,0 +1,243 @@
+{
+  "events": [
+    {
+      "id": "grandmother_porch",
+      "levels": [3],
+      "category": "work",
+      "phase": "midday",
+      "weight": 0,
+      "illustration": "events/grandmother_porch",
+      "follow_up_only": true,
+      "text": "Bu Sumi di ujung rute selalu memintamu duduk sebentar setiap paketnya datang.",
+      "choices": [
+        {
+          "label": "Duduk sepuluh menit, bonus hari ini lewat",
+          "effects": {"money": -10000, "mood": 5, "relationships": 1},
+          "follow_up": {"event_id": "grandmother_medicine", "after_days": 4}
+        },
+        {
+          "label": "Minta tanda tangan, lanjut jalan",
+          "effects": {"mood": -2},
+          "follow_up": {"event_id": "grandmother_parcels", "after_days": 5}
+        }
+      ]
+    },
+    {
+      "id": "grandmother_medicine",
+      "levels": [3],
+      "category": "work",
+      "phase": "midday",
+      "weight": 0,
+      "illustration": "events/grandmother_medicine",
+      "follow_up_only": true,
+      "text": "Bu Sumi menitip obat tensi. Uangnya menyusul, katanya.",
+      "choices": [
+        {
+          "label": "Belikan Rp35.000",
+          "effects": {"money": -35000, "mood": 3},
+          "follow_up": {"event_id": "grandmother_son", "after_days": 8}
+        },
+        {
+          "label": "Antar resepnya ke puskesmas",
+          "effects": {"energy": -13, "mood": 2},
+          "follow_up": {"event_id": "grandmother_son", "after_days": 8}
+        },
+        {
+          "label": "Bilang tidak searah",
+          "effects": {"mood": -4},
+          "follow_up": {"event_id": "grandmother_door", "after_days": 6}
+        }
+      ]
+    },
+    {
+      "id": "grandmother_parcels",
+      "levels": [3],
+      "category": "work",
+      "phase": "midday",
+      "weight": 0,
+      "illustration": "events/grandmother_porch",
+      "follow_up_only": true,
+      "text": "Paket Bu Sumi menumpuk di teras. Kata tetangganya, ia jatuh di kamar mandi kemarin.",
+      "choices": [
+        {
+          "label": "Jenguk sepulang kerja",
+          "effects": {"energy": -10, "mood": 3, "relationships": -3},
+          "follow_up": {"event_id": "grandmother_son", "after_days": 7}
+        },
+        {
+          "label": "Titip paketnya ke tetangga",
+          "effects": {"mood": -4},
+          "follow_up": {"event_id": "grandmother_door", "after_days": 5}
+        }
+      ]
+    },
+    {
+      "id": "grandmother_son",
+      "levels": [3],
+      "category": "work",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/grandmother_son",
+      "follow_up_only": true,
+      "text": "Anak Bu Sumi pulang dari luar kota dan mencarimu. Ia menyodorkan amplop berisi Rp100.000.",
+      "choices": [
+        {"label": "Terima amplopnya", "effects": {"money": 100000, "mood": 3}},
+        {
+          "label": "Ambil separuh, sisanya untuk obat Bu Sumi",
+          "effects": {"money": 50000, "mood": 8, "relationships": 2}
+        },
+        {"label": "Tolak, minta doanya saja", "effects": {"mood": 9, "relationships": 4}}
+      ]
+    },
+    {
+      "id": "grandmother_door",
+      "levels": [3],
+      "category": "work",
+      "phase": "midday",
+      "weight": 0,
+      "illustration": "events/grandmother_door",
+      "follow_up_only": true,
+      "text": "Rumah Bu Sumi terkunci. Kata tetangga, anaknya menjemputnya ke luar kota kemarin.",
+      "choices": [
+        {"label": "Titip salam lewat tetangga", "effects": {"energy": -4, "mood": 2}},
+        {"label": "Lanjut ke paket berikutnya", "effects": {"mood": -5}}
+      ]
+    },
+    {
+      "id": "bike_inspection_notice",
+      "levels": [3],
+      "category": "transport",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/bike_inspection",
+      "follow_up_only": true,
+      "text": "Kantor akan mengecek motor semua kurir. Yang tidak lolos tidak boleh jalan.",
+      "choices": [
+        {
+          "label": "Cek ke bengkel sekarang, Rp45.000",
+          "effects": {"money": -45000, "energy": -4},
+          "follow_up": {"event_id": "bike_inspection_passed", "after_days": 5}
+        },
+        {
+          "label": "Pinjam kunci pas, cek sendiri",
+          "effects": {"energy": -12},
+          "follow_up": {"event_id": "bike_inspection_passed", "after_days": 6}
+        },
+        {
+          "label": "Tunggu jadwalnya",
+          "effects": {"mood": 1},
+          "follow_up": {"event_id": "bike_inspection_failed", "after_days": 6}
+        }
+      ]
+    },
+    {
+      "id": "bike_inspection_failed",
+      "levels": [3],
+      "category": "transport",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/bike_inspection",
+      "follow_up_only": true,
+      "calendar_note": "Cek kelayakan motor",
+      "text": "Motormu tidak lolos. Ban dan rem harus diganti, Rp310.000, sebelum boleh jalan lagi.",
+      "choices": [
+        {"label": "Ganti semuanya di bengkel", "effects": {"money": -310000, "mood": 1}},
+        {
+          "label": "Cari suku cadang bekas",
+          "effects": {"money": -180000, "energy": -22, "mood": -3}
+        },
+        {
+          "label": "Sewa motor teman sampai gajian",
+          "effects": {"money": -150000, "mood": -4, "relationships": -11}
+        }
+      ]
+    },
+    {
+      "id": "bike_inspection_passed",
+      "levels": [3],
+      "category": "transport",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/bike_inspection",
+      "follow_up_only": true,
+      "calendar_note": "Cek kelayakan motor",
+      "text": "Motormu hampir lolos. Tinggal ganti kampas rem, Rp120.000.",
+      "choices": [
+        {"label": "Ganti di bengkel kantor", "effects": {"money": -120000, "mood": 3}},
+        {
+          "label": "Pasang sendiri di rumah",
+          "effects": {"money": -65000, "energy": -12, "mood": 2}
+        },
+        {"label": "Tunda dulu, jalan pelan-pelan", "effects": {"energy": -9, "mood": -4}}
+      ]
+    },
+    {
+      "id": "missing_parcel",
+      "levels": [3],
+      "category": "work",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/missing_parcel",
+      "follow_up_only": true,
+      "text": "Satu paket kemarin tidak ada tanda terimanya. Kamu ingat memegangnya di rute terakhir.",
+      "choices": [
+        {
+          "label": "Telusuri ulang malam ini",
+          "effects": {"energy": -14, "relationships": -3},
+          "follow_up": {"event_id": "parcel_found", "after_days": 2}
+        },
+        {
+          "label": "Tanya di grup kurir",
+          "effects": {"energy": -2, "relationships": -2},
+          "follow_up": {"event_id": "parcel_found", "after_days": 4}
+        },
+        {
+          "label": "Laporkan besok saja",
+          "effects": {"mood": -2},
+          "follow_up": {"event_id": "parcel_charged", "after_days": 6}
+        }
+      ]
+    },
+    {
+      "id": "parcel_charged",
+      "levels": [3],
+      "category": "work",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/missing_parcel",
+      "follow_up_only": true,
+      "calendar_note": "Keputusan paket hilang",
+      "text": "Paket itu berisi HP. Kantor menagih Rp320.000 ke kurirnya.",
+      "choices": [
+        {"label": "Bayar supaya selesai", "effects": {"money": -320000, "mood": -2}},
+        {
+          "label": "Ajukan keberatan dengan catatan rute",
+          "effects": {"money": -170000, "energy": -14, "mood": -8}
+        },
+        {
+          "label": "Bayar dengan antaran malam seminggu",
+          "effects": {"money": -160000, "energy": -22, "relationships": -9}
+        }
+      ]
+    },
+    {
+      "id": "parcel_found",
+      "levels": [3],
+      "category": "work",
+      "phase": "events",
+      "weight": 0,
+      "illustration": "events/missing_parcel",
+      "follow_up_only": true,
+      "text": "Paketnya ada di rumah bernomor mirip, tapi kotaknya sudah penyok.",
+      "choices": [
+        {"label": "Ganti kemasannya Rp90.000", "effects": {"money": -90000, "mood": 4}},
+        {"label": "Antar apa adanya dan minta maaf", "effects": {"energy": -3, "mood": -6}},
+        {
+          "label": "Beri potongan dari kantongmu",
+          "effects": {"money": -140000, "mood": 3, "relationships": 3}
+        }
+      ]
+    }
+  ],
+  "tuning_notes": "Efek, jarak hari, dan biaya krisis [TUNING]."
+}

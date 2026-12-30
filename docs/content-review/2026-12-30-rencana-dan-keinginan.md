@@ -8,7 +8,7 @@ Kelompok ini berisi 4 kartu rencana, 11 kegiatan harian, dan 3 keinginan. File: 
 ## Yang perlu diputuskan
 
 1. Setujui atau ubah semua teks di bawah.
-2. Setujui tiga keinginan. Apakah sepatu futsal, jaket hangat, dan kue ulang tahun cocok dengan Dimas, Sri, dan Yoga?
+2. Setujui tiga keinginan pertama. Keinginan kedua ada di `2026-12-30-pilihan-ketiga-dan-keinginan-kedua.md`. Apakah sepatu futsal, jaket hangat, dan kue ulang tahun cocok dengan Dimas, Sri, dan Yoga?
 3. Keinginan tidak mengubah jumlah bintang. Setuju?
 4. Kartu makan dan transport lama (`breakfast`, `breakfast_porridge`, `lunch`, `commute`, `factory_commute`, `family_groceries`, `family_leftovers`, `route_lunch`, `courier_fuel`) dihapus dan diganti kartu rencana. Setuju?
 
@@ -62,9 +62,9 @@ Pagi. Syarat: hanya lewat jadwal atau kejadian lanjutan.
 
 > Bensin kamu tanggung sendiri. Mau atur rute antaran bagaimana dua minggu ini?
 
-- **Bensin penuh, rute biasa**: setiap hari uang -13.000, tenaga -3. Jika uang tidak cukup: tenaga -14, mental -2
-- **Bensin setengah, rute rapat**: setiap hari uang -8.000, tenaga -7. Jika uang tidak cukup: tenaga -14, mental -2
-- **Gabung rute dengan kurir lain**: setiap hari uang -5.000, tenaga -5, hubungan -1. Jika uang tidak cukup: tenaga -14, mental -2
+- **Bensin penuh, rute biasa**: setiap hari uang -15.000, tenaga -3. Jika uang tidak cukup: tenaga -14, mental -2
+- **Bensin setengah, rute rapat**: setiap hari uang -10.000, tenaga -7. Jika uang tidak cukup: tenaga -14, mental -2
+- **Gabung rute dengan kurir lain**: setiap hari uang -7.000, tenaga -5, hubungan -1. Jika uang tidak cukup: tenaga -14, mental -2
 
 ## Kegiatan harian
 
@@ -106,7 +106,7 @@ Harga Rp250.000. Saat tercapai: mental +15, hubungan +12.
 
 ### Level 3: Kue ulang tahun Kinan
 
-Harga Rp200.000. Saat tercapai: mental +15, hubungan +12.
+Harga Rp150.000 (semula Rp200.000). Saat tercapai: mental +15, hubungan +12.
 
 > Bulan ini Kinan berumur empat tahun. Ia minta kue bergambar kelinci.
 

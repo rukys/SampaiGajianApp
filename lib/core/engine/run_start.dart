@@ -2,6 +2,7 @@ import '../content/content_bundle.dart';
 import '../content/content_ids.dart';
 import '../content/day_phase.dart';
 import '../content/level_definition.dart';
+import '../content/scheduled_event.dart';
 import '../rng/run_rng.dart';
 import 'day_cycle.dart';
 import 'game_state.dart';
@@ -64,12 +65,19 @@ List<ScheduledFollowUp> _scheduledEventsOf(LevelDefinition level, RunRng rng) {
   return [
     for (final event in level.scheduledEvents)
       ScheduledFollowUp(
-        eventId: event.eventId,
+        eventId: _pickedEventId(event, rng),
         dueDay: event.minDay == event.maxDay
             ? event.minDay
             : rng.nextIntInRange(min: event.minDay, max: event.maxDay),
       ),
   ];
+}
+
+EventId _pickedEventId(ScheduledEvent event, RunRng rng) {
+  final possibleEventIds = event.possibleEventIds;
+  return possibleEventIds.length == 1
+      ? event.eventId
+      : possibleEventIds[rng.nextIntBelow(possibleEventIds.length)];
 }
 
 GameState _initialState(LevelDefinition level, int salaryRupiah, int seed) {

@@ -168,7 +168,9 @@ ContentLoadResult loadContentBundle(ContentFiles files) {
   );
   reader.reportDuplicates(
     kind: 'keinginan level',
-    locatedIds: [for (final goal in personalGoals) (ContentFiles.plansPath, '${goal.level}')],
+    locatedIds: [
+      for (final goal in personalGoals) (ContentFiles.plansPath, '${goal.level} ${goal.title}'),
+    ],
   );
   reader.reportDuplicates(
     kind: 'sumber',

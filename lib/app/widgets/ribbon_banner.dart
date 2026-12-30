@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/game_theme_context.dart';
 import 'outlined_text.dart';
 
+const _largestEndingTextScale = 1.4;
+
 enum RibbonTone { accent, neutral }
 
 enum RibbonSize { title, display, ending }
@@ -57,7 +59,10 @@ class RibbonBanner extends StatelessWidget {
             sizes.ribbonTail + spacing.mediumSmall,
             sizes.ribbonDrop + spacing.small,
           ),
-          child: OutlinedText(text.toUpperCase(), style: style),
+          child: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: size == RibbonSize.ending ? _largestEndingTextScale : double.infinity,
+            child: OutlinedText(text.toUpperCase(), style: style),
+          ),
         ),
       ),
     );

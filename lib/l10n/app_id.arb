@@ -929,5 +929,24 @@
       }
     }
   },
-  "settingsSoundDescription": "Bunyi tombol, uang, bintang, dan malam."
+  "settingsSoundDescription": "Bunyi tombol, uang, bintang, dan malam.",
+  "planNextGoalTitle": "Keinginan berikutnya",
+  "guideTitle": "Petunjuk {step} dari {total}",
+  "@guideTitle": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "guideStatsStep": "Uang, tenaga, mental, dan hubungan berubah di setiap pilihan. Kalau mental atau hubungan habis, bulan ini berakhir lebih cepat.",
+  "guidePlanStep": "Buka Rencana untuk memilih satu kegiatan bebas setiap hari. Isi celengan di sana kalau mau membeli keinginanmu.",
+  "guidePhoneStep": "Chat berisi kabar orang. Dompet mencatat utang. Kalender menandai jatuh tempo dan acara yang akan datang.",
+  "guideNightStep": "Tombol besar di bawah melanjutkan hari. Setiap kali kamu tidur, permainan tersimpan.",
+  "guideNextButton": "Lanjut",
+  "guideSkipButton": "Lewati",
+  "guideDoneButton": "Mulai main"
 }

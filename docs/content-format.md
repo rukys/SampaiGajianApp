@@ -72,7 +72,9 @@ Angka yang tidak punya sumber resmi (pulsa, kiriman keluarga, bunga paylater dan
   "starting_routines": [
     {"id": "meals", "category": "food", "label": "...", "effects": {"money": -20000, "energy": 6}, "effects_when_broke": {"energy": -12}}
   ],
-  "scheduled_events": [{"event_id": "...", "min_day": 8, "max_day": 10}],
+  "scheduled_events": [
+    {"event_id": "...", "min_day": 8, "max_day": 10, "alternative_event_ids": ["...", "..."]}
+  ],
   "exhausted_event_id": "...",
   "tuning_notes": "..."
 }
@@ -81,7 +83,7 @@ Angka yang tidak punya sumber resmi (pulsa, kiriman keluarga, bunga paylater dan
 `character_summary` dan `portrait` boleh tidak ada. Keduanya tampil di lembar level pada peta kota. `portrait` adalah jalur file di `assets/svg/` tanpa `.svg`, dan filenya wajib ada. `expressions` juga boleh tidak ada. Isinya potret pengganti saat status pemain sangat baik atau buruk.
 
 - `starting_routines`: rutinitas yang berjalan setiap pagi sejak hari 1. `id` yang sama hanya boleh ada satu. `effects_when_broke` dipakai jika uang tidak cukup, dan tidak boleh mengurangi uang.
-- `scheduled_events`: kartu yang pasti muncul di satu hari antara `min_day` dan `max_day`. Harinya diundi saat ronde dimulai.
+- `scheduled_events`: kartu yang pasti muncul di satu hari antara `min_day` dan `max_day`. Harinya diundi saat ronde dimulai. `alternative_event_ids` boleh tidak ada. Jika diisi, satu kartu dipilih acak dari `event_id` dan semua alternatifnya.
 
 Urutan tarik kartu di setiap fase:
 
@@ -191,10 +193,10 @@ Satu kartu paling banyak muncul sekali dalam sehari.
 ```
 
 - Pemain memilih paling banyak satu `daily_actions` setiap hari.
-- `save_to_goal_rupiah` memindahkan uang ke celengan. Kegiatan ini hilang setelah keinginan tercapai.
+- `save_to_goal_rupiah` memindahkan uang ke celengan. Kegiatan ini hilang setelah semua keinginan tercapai.
 - `repays_debt_early` hanya tampil saat pemain punya utang.
 - `covers_routine_tomorrow` berisi `id` rutinitas yang besok tidak dibayar.
-- Setiap level paling banyak punya satu `personal_goals`.
+- Setiap level boleh punya beberapa `personal_goals`. Urutannya mengikuti urutan di file: yang berikutnya terbuka setelah yang sebelumnya tercapai. `title` di satu level harus berbeda.
 
 ## `temptations.json`
 

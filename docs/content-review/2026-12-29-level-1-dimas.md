@@ -32,6 +32,7 @@ Siang, Pak Hendra. Syarat: maks 5 kali.
 
 - **Ambil lembur**: uang +70.000, tenaga -22, mental -3, hubungan -3
 - **Pulang tepat waktu**: tenaga +1, mental +2
+- **Sampai jam delapan saja**: uang +30.000, tenaga -10, mental -1, hubungan -1
 
 ### `angry_customer`
 
@@ -41,6 +42,7 @@ Siang. Syarat: maks 2 kali.
 
 - **Layani dengan sabar**: tenaga -5, mental -7, hubungan +1
 - **Panggil Pak Hendra**: mental -2, hubungan -3
+- **Tutup selisihnya dari kantongmu**: uang -15.000, mental -2
 
 ### `cash_shortage`
 
@@ -50,6 +52,7 @@ Siang. Syarat: maks 1 kali.
 
 - **Ganti dari uang sendiri**: uang -60.000, mental -5
 - **Minta hitung ulang bersama**: tenaga -9, mental -3, hubungan -2
+- **Catat apa adanya, siap ditegur**: mental -4, hubungan -8
 
 ### `stock_count_night`
 
@@ -59,6 +62,7 @@ Siang. Syarat: maks 2 kali.
 
 - **Ikut hitung stok**: uang +65.000, tenaga -18, mental -2
 - **Pulang duluan**: tenaga +1, mental +1, hubungan -2
+- **Ikut separuh malam**: uang +30.000, tenaga -9, mental -1
 
 ### `shift_swap`
 
@@ -77,6 +81,7 @@ Kejadian, Pak Hendra. Syarat: maks 2 kali.
 
 - **Terima**: uang +90.000, tenaga -20, mental -6, hubungan -2
 - **Pertahankan hari libur**: tenaga +6, mental +4, hubungan -3
+- **Tawar jadi setengah hari**: uang +40.000, tenaga -10, mental -2, hubungan -2
 
 ### `staff_discount`
 
@@ -86,6 +91,7 @@ Kejadian. Syarat: maks 2 kali.
 
 - **Beli kemejanya**: uang -120.000, mental +6
 - **Taruh lagi di rak**: mental -2
+- **Minta disisihkan sampai gajian**: mental +1, hubungan -2
 
 ### `shared_wifi`
 
@@ -142,7 +148,7 @@ Kejadian. Syarat: maks 1 kali.
 > Tempat kebugaran di seberang toko membuka promo Rp150.000 sebulan.
 
 - **Daftar sebulan**: uang -150.000, tenaga +6, mental +5
-- **Lari sore di lapangan**: tenaga +2, mental +4
+- **Lari sore di lapangan**: tenaga -6, mental +4
 - **Tolak brosurnya**: tanpa efek
 
 ### `beach_trip`

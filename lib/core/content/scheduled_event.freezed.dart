@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$ScheduledEvent {
 
- EventId get eventId; int get minDay; int get maxDay;
+ EventId get eventId; List<EventId> get alternativeEventIds; int get minDay; int get maxDay;
 /// Create a copy of ScheduledEvent
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $ScheduledEventCopyWith<ScheduledEvent> get copyWith => _$ScheduledEventCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as ScheduledEvent;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScheduledEvent&&(identical(other.eventId, _this.eventId) || other.eventId == _this.eventId)&&(identical(other.minDay, _this.minDay) || other.minDay == _this.minDay)&&(identical(other.maxDay, _this.maxDay) || other.maxDay == _this.maxDay));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ScheduledEvent&&(identical(other.eventId, _this.eventId) || other.eventId == _this.eventId)&&const DeepCollectionEquality().equals(other.alternativeEventIds, _this.alternativeEventIds)&&(identical(other.minDay, _this.minDay) || other.minDay == _this.minDay)&&(identical(other.maxDay, _this.maxDay) || other.maxDay == _this.maxDay));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as ScheduledEvent;
-  return Object.hash(runtimeType,_this.eventId,_this.minDay,_this.maxDay);
+  return Object.hash(runtimeType,_this.eventId,const DeepCollectionEquality().hash(_this.alternativeEventIds),_this.minDay,_this.maxDay);
 }
 
 @override
 String toString() {
   final _this = this as ScheduledEvent;
-  return 'ScheduledEvent(eventId: ${_this.eventId}, minDay: ${_this.minDay}, maxDay: ${_this.maxDay})';
+  return 'ScheduledEvent(eventId: ${_this.eventId}, alternativeEventIds: ${_this.alternativeEventIds}, minDay: ${_this.minDay}, maxDay: ${_this.maxDay})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $ScheduledEventCopyWith<$Res>  {
   factory $ScheduledEventCopyWith(ScheduledEvent value, $Res Function(ScheduledEvent) _then) = _$ScheduledEventCopyWithImpl;
 @useResult
 $Res call({
- EventId eventId, int minDay, int maxDay
+ EventId eventId, List<EventId> alternativeEventIds, int minDay, int maxDay
 });
 
 
@@ -71,10 +71,11 @@ class _$ScheduledEventCopyWithImpl<$Res>
 
 /// Create a copy of ScheduledEvent
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? eventId = null,Object? minDay = null,Object? maxDay = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? eventId = null,Object? alternativeEventIds = null,Object? minDay = null,Object? maxDay = null,}) {
   return _then(ScheduledEvent(
 eventId: null == eventId ? _self.eventId : eventId // ignore: cast_nullable_to_non_nullable
-as EventId,minDay: null == minDay ? _self.minDay : minDay // ignore: cast_nullable_to_non_nullable
+as EventId,alternativeEventIds: null == alternativeEventIds ? _self.alternativeEventIds : alternativeEventIds // ignore: cast_nullable_to_non_nullable
+as List<EventId>,minDay: null == minDay ? _self.minDay : minDay // ignore: cast_nullable_to_non_nullable
 as int,maxDay: null == maxDay ? _self.maxDay : maxDay // ignore: cast_nullable_to_non_nullable
 as int,
   ));
@@ -161,10 +162,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( EventId eventId,  int minDay,  int maxDay)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( EventId eventId,  List<EventId> alternativeEventIds,  int minDay,  int maxDay)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ScheduledEvent() when $default != null:
-return $default(_that.eventId,_that.minDay,_that.maxDay);case _:
+return $default(_that.eventId,_that.alternativeEventIds,_that.minDay,_that.maxDay);case _:
   return orElse();
 
 }
@@ -182,10 +183,10 @@ return $default(_that.eventId,_that.minDay,_that.maxDay);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( EventId eventId,  int minDay,  int maxDay)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( EventId eventId,  List<EventId> alternativeEventIds,  int minDay,  int maxDay)  $default,) {final _that = this;
 switch (_that) {
 case _ScheduledEvent():
-return $default(_that.eventId,_that.minDay,_that.maxDay);case _:
+return $default(_that.eventId,_that.alternativeEventIds,_that.minDay,_that.maxDay);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -202,10 +203,10 @@ return $default(_that.eventId,_that.minDay,_that.maxDay);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( EventId eventId,  int minDay,  int maxDay)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( EventId eventId,  List<EventId> alternativeEventIds,  int minDay,  int maxDay)?  $default,) {final _that = this;
 switch (_that) {
 case _ScheduledEvent() when $default != null:
-return $default(_that.eventId,_that.minDay,_that.maxDay);case _:
+return $default(_that.eventId,_that.alternativeEventIds,_that.minDay,_that.maxDay);case _:
   return null;
 
 }
@@ -216,11 +217,18 @@ return $default(_that.eventId,_that.minDay,_that.maxDay);case _:
 /// @nodoc
 @JsonSerializable()
 
-class _ScheduledEvent implements ScheduledEvent {
-  const _ScheduledEvent({required this.eventId, required this.minDay, required this.maxDay});
+class _ScheduledEvent extends ScheduledEvent {
+  const _ScheduledEvent({required this.eventId,  List<EventId> alternativeEventIds = const <EventId>[], required this.minDay, required this.maxDay}): _alternativeEventIds = alternativeEventIds,super._();
   factory _ScheduledEvent.fromJson(Map<String, dynamic> json) => _$ScheduledEventFromJson(json);
 
 @override final  EventId eventId;
+ final  List<EventId> _alternativeEventIds;
+@override@JsonKey() List<EventId> get alternativeEventIds {
+  if (_alternativeEventIds is EqualUnmodifiableListView) return _alternativeEventIds;
+  // ignore: implicit_dynamic_type
+  return EqualUnmodifiableListView(_alternativeEventIds);
+}
+
 @override final  int minDay;
 @override final  int maxDay;
 
@@ -237,18 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScheduledEvent&&(identical(other.eventId, eventId) || other.eventId == eventId)&&(identical(other.minDay, minDay) || other.minDay == minDay)&&(identical(other.maxDay, maxDay) || other.maxDay == maxDay));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ScheduledEvent&&(identical(other.eventId, eventId) || other.eventId == eventId)&&const DeepCollectionEquality().equals(other.alternativeEventIds, _alternativeEventIds)&&(identical(other.minDay, minDay) || other.minDay == minDay)&&(identical(other.maxDay, maxDay) || other.maxDay == maxDay));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,eventId,minDay,maxDay);
+    return Object.hash(runtimeType,eventId,const DeepCollectionEquality().hash(_alternativeEventIds),minDay,maxDay);
 }
 
 @override
 String toString() {
-    return 'ScheduledEvent(eventId: $eventId, minDay: $minDay, maxDay: $maxDay)';
+    return 'ScheduledEvent(eventId: $eventId, alternativeEventIds: $alternativeEventIds, minDay: $minDay, maxDay: $maxDay)';
 }
 
 
@@ -259,7 +267,7 @@ abstract mixin class _$ScheduledEventCopyWith<$Res> implements $ScheduledEventCo
   factory _$ScheduledEventCopyWith(_ScheduledEvent value, $Res Function(_ScheduledEvent) _then) = __$ScheduledEventCopyWithImpl;
 @override @useResult
 $Res call({
- EventId eventId, int minDay, int maxDay
+ EventId eventId, List<EventId> alternativeEventIds, int minDay, int maxDay
 });
 
 
@@ -276,10 +284,11 @@ class __$ScheduledEventCopyWithImpl<$Res>
 
 /// Create a copy of ScheduledEvent
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? eventId = null,Object? minDay = null,Object? maxDay = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? eventId = null,Object? alternativeEventIds = null,Object? minDay = null,Object? maxDay = null,}) {
   return _then(_ScheduledEvent(
 eventId: null == eventId ? _self.eventId : eventId // ignore: cast_nullable_to_non_nullable
-as EventId,minDay: null == minDay ? _self.minDay : minDay // ignore: cast_nullable_to_non_nullable
+as EventId,alternativeEventIds: null == alternativeEventIds ? _self._alternativeEventIds : alternativeEventIds // ignore: cast_nullable_to_non_nullable
+as List<EventId>,minDay: null == minDay ? _self.minDay : minDay // ignore: cast_nullable_to_non_nullable
 as int,maxDay: null == maxDay ? _self.maxDay : maxDay // ignore: cast_nullable_to_non_nullable
 as int,
   ));

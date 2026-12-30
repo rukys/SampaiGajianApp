@@ -14,6 +14,7 @@ import '../../../core/content/daily_routine.dart';
 import '../../../core/content/level_definition.dart';
 import '../../../core/engine/daily_action_rules.dart';
 import '../../../core/engine/game_state.dart';
+import '../../../core/engine/personal_goal_rules.dart';
 import '../../../core/engine/routine_rules.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import 'goal_panel.dart';
@@ -41,7 +42,8 @@ class PlanApp extends StatelessWidget {
     final strings = AppLocalizations.of(context);
     final spacing = context.gameSpacing;
     final typography = context.gameTypography;
-    final goal = content.goalOrNull(level.number);
+    final activeGoal = activeGoalOrNull(state, level, content);
+    final goal = activeGoal ?? reachedGoals(state, level, content).lastOrNull;
     final actions = offeredDailyActions(state, level, content);
     final routines = activeRoutines(state, level);
     return Column(
@@ -51,7 +53,8 @@ class PlanApp extends StatelessWidget {
           GoalPanel(
             goal: goal,
             savedRupiah: state.goalSavingsRupiah,
-            isReached: state.hasReachedGoal,
+            isReached: activeGoal == null,
+            isFirstGoal: !state.hasReachedGoal,
           ),
           const DashedDivider(),
         ],
@@ -78,7 +81,7 @@ class PlanApp extends StatelessWidget {
           Text(strings.planRoutinesTitle, style: typography.titleMedium),
           for (final routine in routines) _RoutineRow(routine: routine, state: state),
         ],
-        if (goal != null && state.goalSavingsRupiah > 0 && !state.hasReachedGoal) ...[
+        if (activeGoal != null && state.goalSavingsRupiah > 0) ...[
           const DashedDivider(),
           SavingsWithdrawal(savedRupiah: state.goalSavingsRupiah, onWithdrawn: onSavingsWithdrawn),
         ],

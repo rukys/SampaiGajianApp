@@ -3,7 +3,7 @@
 Tanggal: 30 Desember 2026
 Status: **menunggu persetujuan pemilik produk**
 
-Setiap level punya satu cerita berantai di tengah bulan. Tandanya muncul di hari 8 sampai 10. Pemain yang menanggapi tandanya mendapat pilihan yang lebih ringan.
+File ini berisi krisis pertama setiap level. Dua krisis lainnya ada di `2026-12-30-cerita-panjang-dan-krisis-baru.md`. Satu ronde mendapat satu krisis secara acak. Tandanya muncul di hari 8 sampai 10. Pemain yang menanggapi tandanya mendapat pilihan yang lebih ringan.
 
 ## Yang perlu diputuskan
 

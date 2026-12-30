@@ -54,7 +54,13 @@
         {"event_id": "meal_plan", "min_day": 15, "max_day": 15},
         {"event_id": "commute_plan", "min_day": 15, "max_day": 15},
         {"event_id": "meal_plan", "min_day": 22, "max_day": 22},
-        {"event_id": "empty_shelves", "min_day": 8, "max_day": 10}
+        {
+          "event_id": "empty_shelves",
+          "min_day": 8,
+          "max_day": 10,
+          "alternative_event_ids": ["stock_gap", "mosquito_season"]
+        },
+        {"event_id": "kitten_on_porch", "min_day": 3, "max_day": 5}
       ],
       "day_plan": {
         "morning": {"slots": [{"category": "transport", "chance_percent": 20}]},
@@ -127,7 +133,13 @@
         {"event_id": "meal_plan", "min_day": 15, "max_day": 15},
         {"event_id": "factory_commute_plan", "min_day": 15, "max_day": 15},
         {"event_id": "meal_plan", "min_day": 22, "max_day": 22},
-        {"event_id": "father_cough", "min_day": 8, "max_day": 10}
+        {
+          "event_id": "father_cough",
+          "min_day": 8,
+          "max_day": 10,
+          "alternative_event_ids": ["yellow_rice_field", "cousin_wedding_talk"]
+        },
+        {"event_id": "brother_wants_work", "min_day": 3, "max_day": 5}
       ],
       "day_plan": {
         "morning": {"slots": [{"category": "transport", "chance_percent": 20}]},
@@ -182,7 +194,7 @@
           "id": "commute",
           "category": "transport",
           "label": "Bensin penuh, rute biasa",
-          "effects": {"money": -13000, "energy": -3},
+          "effects": {"money": -15000, "energy": -3},
           "effects_when_broke": {"energy": -14, "mood": -2}
         }
       ],
@@ -193,7 +205,13 @@
         {"event_id": "family_meal_plan", "min_day": 15, "max_day": 15},
         {"event_id": "courier_route_plan", "min_day": 15, "max_day": 15},
         {"event_id": "family_meal_plan", "min_day": 22, "max_day": 22},
-        {"event_id": "house_measured", "min_day": 8, "max_day": 10}
+        {
+          "event_id": "house_measured",
+          "min_day": 8,
+          "max_day": 10,
+          "alternative_event_ids": ["bike_inspection_notice", "missing_parcel"]
+        },
+        {"event_id": "grandmother_porch", "min_day": 3, "max_day": 5}
       ],
       "day_plan": {
         "morning": {},

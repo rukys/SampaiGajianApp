@@ -104,6 +104,17 @@
       "illustration": "goals/futsal_shoes"
     },
     {
+      "level": 1,
+      "category": "other",
+      "title": "Kelas menyeduh kopi",
+      "reason": "Kelas akhir pekan di kafe dekat terminal. Kamu ingin bisa sesuatu selain menjaga kasir.",
+      "reached_text": "Kelas kopinya sudah kamu ikuti. Gelas pertamamu pahit sekali, dan Bayu tetap menghabiskannya.",
+      "missed_text": "Kelas kopinya belum jadi. Brosurnya masih kamu simpan di laci.",
+      "price_rupiah": 450000,
+      "reward": {"mood": 20, "relationships": 4},
+      "illustration": "goals/coffee_class"
+    },
+    {
       "level": 2,
       "category": "family",
       "title": "Jaket hangat untuk Bapak",
@@ -115,15 +126,37 @@
       "illustration": "goals/warm_jacket"
     },
     {
+      "level": 2,
+      "category": "shopping",
+      "title": "Mesin jahit bekas",
+      "reason": "Selama ini jahitan tetangga kamu kerjakan dengan mesin pinjaman.",
+      "reached_text": "Mesin jahitnya sudah di kamar. Bunyinya berisik, dan kamu senang mendengarnya.",
+      "missed_text": "Mesin jahitnya belum terbeli. Penjualnya bilang masih mau menunggu.",
+      "price_rupiah": 400000,
+      "reward": {"mood": 20, "relationships": 4},
+      "illustration": "goals/sewing_machine"
+    },
+    {
       "level": 3,
       "category": "family",
       "title": "Kue ulang tahun Kinan",
       "reason": "Bulan ini Kinan berumur empat tahun. Ia minta kue bergambar kelinci.",
       "reached_text": "Kue kelincinya jadi. Kinan meniup lilin yang sama tiga kali.",
       "missed_text": "Kue kelincinya belum terbeli. Kinan masih ingat, dan kamu juga.",
-      "price_rupiah": 200000,
+      "price_rupiah": 150000,
       "reward": {"mood": 15, "relationships": 12},
       "illustration": "goals/bunny_cake"
+    },
+    {
+      "level": 3,
+      "category": "family",
+      "title": "Foto bertiga di studio",
+      "reason": "Foto terakhir kalian bertiga diambil waktu Kinan masih bayi.",
+      "reached_text": "Fotonya sudah tergantung di ruang depan. Kinan merem, dan kalian memilih yang itu.",
+      "missed_text": "Foto studionya belum jadi. Wulan tetap memotret kalian di teras.",
+      "price_rupiah": 250000,
+      "reward": {"mood": 16, "relationships": 14},
+      "illustration": "goals/family_photo"
     }
   ],
   "tuning_notes": "Semua efek, harga keinginan, dan setoran celengan [TUNING]."

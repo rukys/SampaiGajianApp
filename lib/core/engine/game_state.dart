@@ -34,7 +34,7 @@ abstract class GameState with _$GameState {
     @Default(0) int lastDailyActionDay,
     @Default(<String, int>{}) Map<String, int> usesByDailyActionId,
     @Default(0) int goalSavingsRupiah,
-    @Default(false) bool hasReachedGoal,
+    @Default(0) int reachedGoalCount,
     required int rngState,
     @Default(0) int betRngState,
     EndingType? ending,
@@ -47,6 +47,8 @@ abstract class GameState with _$GameState {
   bool get hasPendingCard => pendingEventIds.isNotEmpty;
 
   EventId? get currentEventIdOrNull => pendingEventIds.isEmpty ? null : pendingEventIds.first;
+
+  bool get hasReachedGoal => reachedGoalCount > 0;
 
   bool hasFlag(String flag) => flags.contains(flag);
 

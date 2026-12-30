@@ -32,7 +32,11 @@
       "text": "Jalan di depan gang tergenang setinggi betis.",
       "choices": [
         {"label": "Naik ojek lewat jalan memutar", "effects": {"money": -22000, "energy": -2}},
-        {"label": "Gulung celana dan jalan terus", "effects": {"energy": -13, "mood": -3}}
+        {"label": "Gulung celana dan jalan terus", "effects": {"energy": -13, "mood": -3}},
+        {
+          "label": "Tunggu surut, masuk siang",
+          "effects": {"energy": 1, "mood": -1, "relationships": -6}
+        }
       ]
     },
     {
@@ -175,6 +179,10 @@
         {
           "label": "Telusuri jalan yang tadi dilewati",
           "effects": {"money": -50000, "energy": -16, "mood": -3}
+        },
+        {
+          "label": "Urus KTP dulu, sisanya menyusul",
+          "effects": {"money": -60000, "energy": -5, "mood": -9}
         }
       ]
     },
@@ -188,8 +196,8 @@
       "conditions": {"max_mood": 50, "max_occurrences": 3},
       "text": "Kamu susah tidur karena menghitung sisa uang sampai akhir bulan.",
       "choices": [
-        {"label": "Catat pengeluaran di buku", "effects": {"energy": -5, "mood": 4}},
-        {"label": "Tonton video sampai mengantuk", "effects": {"energy": -10, "mood": 2}},
+        {"label": "Catat pengeluaran di buku", "effects": {"energy": -9, "mood": 4}},
+        {"label": "Tonton video sampai mengantuk", "effects": {"energy": -6, "mood": 2}},
         {"label": "Pejamkan mata saja", "effects": {"energy": 1, "mood": -5}}
       ]
     },

@@ -20,6 +20,7 @@ import '../event_card/event_card_view.dart';
 import '../night_summary/night_summary_view.dart';
 import 'coin_motion.dart';
 import 'effect_strip.dart';
+import 'first_day_guide.dart';
 import 'money_counter.dart';
 import 'phone/day_phone.dart';
 import 'portrait_for_stats.dart';
@@ -99,6 +100,8 @@ class DayView extends ConsumerWidget {
           involvesTemptation: involvesTemptation(run.lastStepEntries, content),
           avatarKey: sleeperKey,
         ),
+        if (card == null && isGuideNeeded(state, ref.watch(progressProvider).value))
+          const FirstDayGuide(),
         if (isNight && card == null) NightSummaryView(run: run, content: content),
         DayPhone(
           run: run,

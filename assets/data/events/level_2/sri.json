@@ -12,7 +12,8 @@
       "text": "Pesanan harus dikirim lusa. Pabrik membuka lembur, Rp80.000 untuk tiga jam.",
       "choices": [
         {"label": "Ambil lemburnya", "effects": {"money": 80000, "energy": -22, "mood": -3}},
-        {"label": "Pulang sesuai sif", "effects": {"energy": 2, "mood": 2}}
+        {"label": "Pulang sesuai sif", "effects": {"energy": 2, "mood": 2}},
+        {"label": "Satu jam saja", "effects": {"money": 25000, "energy": -8, "mood": -1}}
       ]
     },
     {
@@ -32,6 +33,10 @@
         {
           "label": "Kerja dengan kecepatan biasa",
           "effects": {"energy": -3, "mood": -7, "relationships": -3}
+        },
+        {
+          "label": "Bagi sisa target dengan teman semeja",
+          "effects": {"energy": -9, "mood": -2, "relationships": -2}
         }
       ]
     },
@@ -49,7 +54,11 @@
           "label": "Terima sif malam",
           "effects": {"money": 110000, "energy": -26, "mood": -7, "relationships": -3}
         },
-        {"label": "Tetap di sif pagi", "effects": {"mood": 1}}
+        {"label": "Tetap di sif pagi", "effects": {"mood": 1}},
+        {
+          "label": "Satu malam saja",
+          "effects": {"money": 35000, "energy": -11, "mood": -2, "relationships": -1}
+        }
       ]
     },
     {
@@ -62,8 +71,14 @@
       "conditions": {"max_occurrences": 1},
       "text": "Jarimu tertusuk jarum mesin. Klinik pabrik buka, tapi mesinmu akan berhenti sebentar.",
       "choices": [
-        {"label": "Obati di klinik pabrik", "effects": {"energy": 1, "mood": -2}},
-        {"label": "Tempel plester dan lanjut", "effects": {"energy": -12, "mood": -5}}
+        {
+          "label": "Obati di klinik pabrik",
+          "effects": {"energy": 1, "mood": -2, "relationships": -3}
+        },
+        {
+          "label": "Tempel plester dan lanjut",
+          "effects": {"energy": -12, "mood": -1, "relationships": 1}
+        }
       ]
     },
     {
@@ -209,10 +224,15 @@
       "conditions": {"max_occurrences": 1},
       "text": "Teman kamar sebelah demam dan tidak ada yang menemani.",
       "choices": [
-        {"label": "Temani semalaman", "effects": {"energy": -12, "mood": 1, "relationships": 7}},
+        {
+          "label": "Temani semalaman",
+          "effects": {"energy": -12, "mood": 1, "relationships": 7},
+          "set_flags": ["nursed_roommate"]
+        },
         {
           "label": "Belikan obat dan bubur",
-          "effects": {"money": -28000, "energy": -2, "mood": 1, "relationships": 5}
+          "effects": {"money": -28000, "energy": -2, "mood": 1, "relationships": 5},
+          "set_flags": ["nursed_roommate"]
         },
         {"label": "Titip pesan ke Bu Ratmi", "effects": {"mood": -2, "relationships": -2}}
       ]

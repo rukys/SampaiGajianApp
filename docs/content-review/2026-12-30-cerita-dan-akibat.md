@@ -66,6 +66,7 @@ Siang. Syarat: tenaga maksimal 35, maks 3 kali.
 
 - **Minta istirahat sepuluh menit**: tenaga +9, hubungan -3
 - **Seduh kopi sachet, lalu lanjut**: uang -3.000, tenaga +5, mental -3
+- **Tahan sampai jam pulang**: tenaga -6, hubungan +1
 
 ### `friend_notices`
 
@@ -75,6 +76,7 @@ Kejadian, Bayu. Syarat: mental maksimal 42, maks 2 kali.
 
 - **Cerita sambil jalan kaki**: tenaga -3, mental +11, hubungan +5
 - **Bilang tidak apa-apa**: mental -3, hubungan -3
+- **Ajak makan gorengan, bahas yang lain**: uang -8.000, mental +5, hubungan +2
 
 ### `snapped_on_phone`
 
@@ -116,10 +118,10 @@ Siang. Syarat: tenaga minimal 45, mental minimal 70, maks 2 kali.
 
 Siang. Syarat: uang maksimal 120.000, maks 2 kali.
 
-> Teman kerja menyodorkan separuh bekalnya tanpa bertanya apa-apa.
+> Teman kerja menyodorkan separuh bekalnya tanpa bertanya apa-apa. Bekalnya sendiri tidak banyak.
 
-- **Terima dan bilang terima kasih**: tenaga +8, mental +3, hubungan +2
-- **Tolak, bilang sudah makan**: tenaga -4, mental -3
+- **Terima dan bilang terima kasih**: tenaga +8, mental -2, hubungan +2
+- **Tolak, bilang sudah makan**: tenaga -6, mental +1
 
 ### `midmonth_sale`
 
@@ -129,6 +131,7 @@ Kejadian. Syarat: hari 13 sampai 18, maks 1 kali.
 
 - **Beli sekarang**: uang -120.000, mental +9
 - **Masukkan keranjang, tutup aplikasinya**: mental -3
+- **Jual barang lama dulu, baru beli**: uang -60.000, tenaga -7, mental +5
 
 ### `last_stretch`
 

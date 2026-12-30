@@ -326,13 +326,20 @@ class _ContentValidator {
 
   void _validateScheduledEvents(LevelDefinition level, String location) {
     for (final scheduled in level.scheduledEvents) {
-      final eventId = scheduled.eventId;
-      final eventLocation = '$location scheduled_events ${eventId.value}';
-      final card = bundle.eventCardOrNull(eventId);
-      if (card == null) {
-        _error(eventLocation, 'kartu tidak ada');
-      } else if (!card.levels.contains(level.number)) {
-        _error(eventLocation, 'kartu bukan untuk level ${level.number}');
+      final eventLocation = '$location scheduled_events ${scheduled.eventId.value}';
+      for (final eventId in scheduled.possibleEventIds) {
+        final card = bundle.eventCardOrNull(eventId);
+        if (card == null) {
+          _error('$location scheduled_events ${eventId.value}', 'kartu tidak ada');
+        } else if (!card.levels.contains(level.number)) {
+          _error(
+            '$location scheduled_events ${eventId.value}',
+            'kartu bukan untuk level ${level.number}',
+          );
+        }
+      }
+      if (scheduled.possibleEventIds.toSet().length < scheduled.possibleEventIds.length) {
+        _error(eventLocation, 'alternative_event_ids memuat kartu yang sama');
       }
       if (scheduled.minDay < 1 ||
           scheduled.minDay > scheduled.maxDay ||
@@ -370,7 +377,7 @@ class _ContentValidator {
       if (routineId != null && !level.startingRoutines.any((routine) => routine.id == routineId)) {
         _error(location, 'covers_routine_tomorrow "$routineId" tidak ada di level $levelNumber');
       }
-      if (action.saveToGoalRupiah != null && bundle.goalOrNull(levelNumber) == null) {
+      if (action.saveToGoalRupiah != null && bundle.goalsOf(levelNumber).isEmpty) {
         _error(location, 'level $levelNumber belum punya personal_goals');
       }
     }
@@ -378,7 +385,8 @@ class _ContentValidator {
 
   void validatePersonalGoals() {
     for (final goal in bundle.personalGoals) {
-      final location = '${ContentFiles.plansPath} personal_goals level ${goal.level}';
+      final location =
+          '${ContentFiles.plansPath} personal_goals level ${goal.level} "${goal.title}"';
       if (!_levelNumbers.contains(goal.level)) {
         _error(location, 'level ${goal.level} tidak ada di levels.json');
       }

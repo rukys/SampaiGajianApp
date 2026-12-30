@@ -21,7 +21,11 @@
           "effects": {"money": -50000, "relationships": 2},
           "follow_up": {"event_id": "bayu_returns_early", "after_days": 5}
         },
-        {"label": "Bilang kamu juga sedang seret", "effects": {"mood": -1, "relationships": -5}}
+        {
+          "label": "Bilang kamu juga sedang seret",
+          "effects": {"mood": -1, "relationships": -5},
+          "set_flags": ["refused_bayu"]
+        }
       ]
     },
     {
@@ -120,7 +124,8 @@
         {
           "label": "Seduh kopi sachet, lalu lanjut",
           "effects": {"money": -3000, "energy": 5, "mood": -3}
-        }
+        },
+        {"label": "Tahan sampai jam pulang", "effects": {"energy": -6, "relationships": 1}}
       ]
     },
     {
@@ -138,7 +143,11 @@
           "label": "Cerita sambil jalan kaki",
           "effects": {"energy": -3, "mood": 11, "relationships": 5}
         },
-        {"label": "Bilang tidak apa-apa", "effects": {"mood": -3, "relationships": -3}}
+        {"label": "Bilang tidak apa-apa", "effects": {"mood": -3, "relationships": -3}},
+        {
+          "label": "Ajak makan gorengan, bahas yang lain",
+          "effects": {"money": -8000, "mood": 5, "relationships": 2}
+        }
       ]
     },
     {
@@ -218,13 +227,13 @@
       "weight": 8,
       "illustration": "events/shared_lunch",
       "conditions": {"max_money_rupiah": 120000, "max_occurrences": 2},
-      "text": "Teman kerja menyodorkan separuh bekalnya tanpa bertanya apa-apa.",
+      "text": "Teman kerja menyodorkan separuh bekalnya tanpa bertanya apa-apa. Bekalnya sendiri tidak banyak.",
       "choices": [
         {
           "label": "Terima dan bilang terima kasih",
-          "effects": {"energy": 8, "mood": 3, "relationships": 2}
+          "effects": {"energy": 8, "mood": -2, "relationships": 2}
         },
-        {"label": "Tolak, bilang sudah makan", "effects": {"energy": -4, "mood": -3}}
+        {"label": "Tolak, bilang sudah makan", "effects": {"energy": -6, "mood": 1}}
       ]
     },
     {
@@ -238,7 +247,11 @@
       "text": "Promo tengah bulan. Barang yang kamu incar sejak lama turun jadi Rp120.000.",
       "choices": [
         {"label": "Beli sekarang", "effects": {"money": -120000, "mood": 9}},
-        {"label": "Masukkan keranjang, tutup aplikasinya", "effects": {"mood": -3}}
+        {"label": "Masukkan keranjang, tutup aplikasinya", "effects": {"mood": -3}},
+        {
+          "label": "Jual barang lama dulu, baru beli",
+          "effects": {"money": -60000, "energy": -7, "mood": 5}
+        }
       ]
     },
     {

@@ -19,7 +19,7 @@ bool isDailyActionOffered(
 ) {
   final maxUses = action.conditions.maxOccurrences;
   final isUsedUp = maxUses != null && state.usesOfDailyAction(action.id) >= maxUses;
-  final hasGoalToSaveFor = !state.hasReachedGoal && content.goalOrNull(level.number) != null;
+  final hasGoalToSaveFor = activeGoalOrNull(state, level, content) != null;
   return action.levels.contains(level.number) &&
       !isUsedUp &&
       (action.saveToGoalRupiah == null || hasGoalToSaveFor) &&
@@ -33,7 +33,7 @@ int dailyActionCostRupiah(
   LevelDefinition level,
   ContentBundle content,
 ) {
-  final goal = content.goalOrNull(level.number);
+  final goal = activeGoalOrNull(state, level, content);
   final plannedDepositRupiah = action.saveToGoalRupiah;
   final depositRupiah = goal == null || plannedDepositRupiah == null
       ? 0
@@ -84,7 +84,7 @@ StepResult takeDailyAction({
     coveredDayByRoutineId: {...state.coveredDayByRoutineId, ?coveredRoutineId: state.dayNumber + 1},
   );
   final repaidState = action.repaysDebtEarly ? _repayNextDebt(actedState, logEntries) : actedState;
-  final goal = content.goalOrNull(level.number);
+  final goal = activeGoalOrNull(state, level, content);
   final plannedDepositRupiah = action.saveToGoalRupiah;
   return StepApplied(
     state: goal == null || plannedDepositRupiah == null

@@ -99,6 +99,7 @@ Malam. Syarat: maks 5 kali.
 
 - **Beli satu porsi**: uang -15.000, tenaga +2, mental +4
 - **Minum air putih lalu tidur**: tenaga +4, mental -2
+- **Bagi dua dengan teman sebelah**: uang -8.000, tenaga +1, mental +2, hubungan +1
 
 ### `call_from_mother`
 
@@ -108,6 +109,7 @@ Malam, Ibu. Syarat: maks 4 kali.
 
 - **Angkat dan ngobrol**: tenaga -3, mental +3, hubungan +4
 - **Balas besok pagi**: tenaga +2, mental -1, hubungan -5
+- **Jawab seperlunya sambil rebahan**: mental +1, hubungan -1
 
 ### `sick_day`
 

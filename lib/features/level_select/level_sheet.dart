@@ -79,7 +79,7 @@ class _PlayableLevelDetails extends ConsumerWidget {
     final spacing = context.gameSpacing;
     final portrait = level.portrait;
     final salary = level.salaryRupiah;
-    final goal = ref.watch(contentProvider).value?.bundle.goalOrNull(level.number);
+    final goal = ref.watch(contentProvider).value?.bundle.goalsOf(level.number).firstOrNull;
     final hasReachedGoal = ref.watch(progressProvider).value?.hasReachedGoalOf(level.id) ?? false;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

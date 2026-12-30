@@ -72,11 +72,13 @@
         {
           "label": "Pinjamkan Rp200.000",
           "effects": {"money": -200000, "mood": -2, "relationships": 6},
-          "follow_up": {"event_id": "sibling_loan_returned", "after_days": 9}
+          "follow_up": {"event_id": "sibling_loan_returned", "after_days": 9},
+          "set_flags": ["lent_to_sister"]
         },
         {
           "label": "Beri Rp50.000, tidak perlu kembali",
-          "effects": {"money": -50000, "mood": 1, "relationships": 3}
+          "effects": {"money": -50000, "mood": 1, "relationships": 3},
+          "set_flags": ["lent_to_sister"]
         },
         {"label": "Bilang belum bisa", "effects": {"mood": -3, "relationships": -9}}
       ]
@@ -98,7 +100,7 @@
         },
         {
           "label": "Tanya tanggal pastinya",
-          "effects": {"money": 150000, "mood": -2, "relationships": -6}
+          "effects": {"money": 150000, "mood": 4, "relationships": -6}
         }
       ]
     },
@@ -153,11 +155,13 @@
       "choices": [
         {
           "label": "Bantu sampai selesai",
-          "effects": {"energy": -14, "mood": 3, "relationships": 6}
+          "effects": {"energy": -14, "mood": 3, "relationships": 6},
+          "set_flags": ["helped_neighbor"]
         },
         {
           "label": "Bantu angkat lemarinya saja",
-          "effects": {"energy": -6, "mood": 1, "relationships": 3}
+          "effects": {"energy": -6, "mood": 1, "relationships": 3},
+          "set_flags": ["helped_neighbor"]
         },
         {"label": "Pura-pura tidak lihat", "effects": {"mood": -3, "relationships": -5}}
       ]
@@ -188,11 +192,13 @@
       "choices": [
         {
           "label": "Temani sambil traktir makan Rp40.000",
-          "effects": {"money": -40000, "energy": -6, "mood": 1, "relationships": 7}
+          "effects": {"money": -40000, "energy": -6, "mood": 1, "relationships": 7},
+          "set_flags": ["comforted_friend"]
         },
         {
           "label": "Dengarkan lewat telepon",
-          "effects": {"energy": -5, "mood": -2, "relationships": 4}
+          "effects": {"energy": -5, "mood": -2, "relationships": 4},
+          "set_flags": ["comforted_friend"]
         },
         {"label": "Bilang sedang capek", "effects": {"energy": 2, "mood": -3, "relationships": -8}}
       ]

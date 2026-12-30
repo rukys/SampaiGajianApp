@@ -69,7 +69,11 @@
       "text": "Langganan film Rp55.000 akan diperpanjang otomatis besok.",
       "choices": [
         {"label": "Biarkan diperpanjang", "effects": {"money": -55000, "mood": 4}},
-        {"label": "Hentikan langganannya", "effects": {"mood": -3}}
+        {"label": "Hentikan langganannya", "effects": {"mood": -3}},
+        {
+          "label": "Patungan akun dengan teman kerja",
+          "effects": {"money": -25000, "mood": 2, "relationships": -1}
+        }
       ]
     },
     {
@@ -241,12 +245,15 @@
       "conditions": {"max_money_rupiah": 30000, "max_occurrences": 3},
       "text": "Saldo di rekening tidak cukup untuk besok.",
       "choices": [
-        {"label": "Jual barang bekas Rp120.000", "effects": {"money": 120000, "mood": -8}},
+        {
+          "label": "Jual barang bekas Rp120.000",
+          "effects": {"money": 120000, "energy": -5, "mood": -10}
+        },
         {
           "label": "Pinjam Rp100.000 ke teman kerja",
           "effects": {"money": 100000, "mood": -5, "relationships": -12}
         },
-        {"label": "Makan seadanya dulu", "effects": {"energy": -16, "mood": -8}}
+        {"label": "Makan seadanya dulu", "effects": {"energy": -15, "mood": -4}}
       ]
     },
     {
@@ -263,7 +270,11 @@
           "label": "Ambil kerjaannya",
           "effects": {"money": 90000, "energy": -18, "mood": -2, "relationships": -3}
         },
-        {"label": "Pakai akhir pekan untuk istirahat", "effects": {"energy": 7, "mood": 3}}
+        {"label": "Pakai akhir pekan untuk istirahat", "effects": {"energy": 7, "mood": 3}},
+        {
+          "label": "Ambil setengah hari",
+          "effects": {"money": 40000, "energy": -9, "mood": -1, "relationships": -1}
+        }
       ]
     }
   ],
