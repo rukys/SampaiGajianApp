@@ -10,7 +10,10 @@ _GameSettings _$GameSettingsFromJson(Map<String, dynamic> json) => $checkedCreat
   '_GameSettings',
   json,
   ($checkedConvert) {
-    $checkKeys(json, allowedKeys: const ['text_size', 'is_sound_on', 'is_vibration_on']);
+    $checkKeys(
+      json,
+      allowedKeys: const ['text_size', 'is_sound_on', 'is_vibration_on', 'is_city_moving'],
+    );
     final val = _GameSettings(
       textSize: $checkedConvert(
         'text_size',
@@ -18,6 +21,7 @@ _GameSettings _$GameSettingsFromJson(Map<String, dynamic> json) => $checkedCreat
       ),
       isSoundOn: $checkedConvert('is_sound_on', (v) => v as bool? ?? true),
       isVibrationOn: $checkedConvert('is_vibration_on', (v) => v as bool? ?? true),
+      isCityMoving: $checkedConvert('is_city_moving', (v) => v as bool? ?? true),
     );
     return val;
   },
@@ -25,6 +29,7 @@ _GameSettings _$GameSettingsFromJson(Map<String, dynamic> json) => $checkedCreat
     'textSize': 'text_size',
     'isSoundOn': 'is_sound_on',
     'isVibrationOn': 'is_vibration_on',
+    'isCityMoving': 'is_city_moving',
   },
 );
 
@@ -32,6 +37,7 @@ Map<String, dynamic> _$GameSettingsToJson(_GameSettings instance) => <String, dy
   'text_size': _$TextSizeOptionEnumMap[instance.textSize]!,
   'is_sound_on': instance.isSoundOn,
   'is_vibration_on': instance.isVibrationOn,
+  'is_city_moving': instance.isCityMoving,
 };
 
 const _$TextSizeOptionEnumMap = {

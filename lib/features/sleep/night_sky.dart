@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/game_colors.dart';
 import '../../app/theme/game_theme_context.dart';
-import '../menu/city_panorama.dart';
+import '../menu/city/city_panorama.dart';
 
 class NightSky extends StatelessWidget {
   const NightSky({super.key, required this.nightShare, required this.child});

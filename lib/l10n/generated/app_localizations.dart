@@ -1202,6 +1202,18 @@ abstract class AppLocalizations {
   /// **'Getar'**
   String get settingsVibration;
 
+  /// No description provided for @settingsMovingCity.
+  ///
+  /// In id, this message translates to:
+  /// **'Kota bergerak'**
+  String get settingsMovingCity;
+
+  /// No description provided for @settingsMovingCityDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Angkot, awan, dan asap pabrik di menu utama.'**
+  String get settingsMovingCityDescription;
+
   /// No description provided for @settingsResetTitle.
   ///
   /// In id, this message translates to:

@@ -66,6 +66,14 @@ class SettingsScreen extends ConsumerWidget {
                       controller.change((current) => current.copyWith(isVibrationOn: isOn)),
                 ),
               ],
+              const DashedDivider(),
+              SettingSwitchRow(
+                label: strings.settingsMovingCity,
+                description: strings.settingsMovingCityDescription,
+                value: settings.isCityMoving,
+                onChanged: (isOn) =>
+                    controller.change((current) => current.copyWith(isCityMoving: isOn)),
+              ),
             ],
           ),
         ),

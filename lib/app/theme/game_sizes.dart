@@ -32,6 +32,8 @@ class GameSizes extends ThemeExtension<GameSizes> {
     required this.avatarFaceScale,
     required this.loadingIllustrationWidth,
     required this.panoramaWidth,
+    required this.cloud,
+    required this.piggyBank,
     required this.mapVehicle,
     required this.mapLandmark,
     required this.endingIllustrationAspect,
@@ -71,6 +73,8 @@ class GameSizes extends ThemeExtension<GameSizes> {
     avatarFaceScale: 1.9,
     loadingIllustrationWidth: 240,
     panoramaWidth: 420,
+    cloud: 112,
+    piggyBank: 48,
     mapVehicle: 48,
     mapLandmark: 64,
     endingIllustrationAspect: 0.75,
@@ -109,6 +113,8 @@ class GameSizes extends ThemeExtension<GameSizes> {
   final double avatarFaceScale;
   final double loadingIllustrationWidth;
   final double panoramaWidth;
+  final double cloud;
+  final double piggyBank;
   final double mapVehicle;
   final double mapLandmark;
   final double endingIllustrationAspect;
@@ -148,6 +154,8 @@ class GameSizes extends ThemeExtension<GameSizes> {
     double? avatarFaceScale,
     double? loadingIllustrationWidth,
     double? panoramaWidth,
+    double? cloud,
+    double? piggyBank,
     double? mapVehicle,
     double? mapLandmark,
     double? endingIllustrationAspect,
@@ -186,6 +194,8 @@ class GameSizes extends ThemeExtension<GameSizes> {
       avatarFaceScale: avatarFaceScale ?? this.avatarFaceScale,
       loadingIllustrationWidth: loadingIllustrationWidth ?? this.loadingIllustrationWidth,
       panoramaWidth: panoramaWidth ?? this.panoramaWidth,
+      cloud: cloud ?? this.cloud,
+      piggyBank: piggyBank ?? this.piggyBank,
       mapVehicle: mapVehicle ?? this.mapVehicle,
       mapLandmark: mapLandmark ?? this.mapLandmark,
       endingIllustrationAspect: endingIllustrationAspect ?? this.endingIllustrationAspect,

@@ -677,6 +677,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsVibration => 'Getar';
 
   @override
+  String get settingsMovingCity => 'Kota bergerak';
+
+  @override
+  String get settingsMovingCityDescription => 'Angkot, awan, dan asap pabrik di menu utama.';
+
+  @override
   String get settingsResetTitle => 'Reset progres';
 
   @override

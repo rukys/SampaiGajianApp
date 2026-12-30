@@ -7,6 +7,7 @@ import '../../app/route_paths.dart';
 import '../../app/theme/game_motion.dart';
 import '../../app/theme/game_scene.dart';
 import '../../app/theme/game_theme_context.dart';
+import '../../app/widgets/ambient_clock.dart';
 import '../../app/widgets/chunky_button.dart';
 import '../../app/widgets/circle_icon_button.dart';
 import '../../app/widgets/content_gate.dart';
@@ -16,21 +17,30 @@ import '../../app/widgets/game_dialog.dart';
 import '../../app/widgets/game_screen_frame.dart';
 import '../../app/widgets/game_svg.dart';
 import '../../app/widgets/ribbon_banner.dart';
+import '../../app/widgets/text_size_check.dart';
+import '../../core/content/content_bundle.dart';
+import '../../core/platform/sound_service.dart';
 import '../../core/session/session_providers.dart';
+import '../../core/settings/settings_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
-import 'city_panorama.dart';
+import 'city/city_life.dart';
+import 'city/city_panorama.dart';
+import 'city/drifting_clouds.dart';
+import 'city/resident_portrait.dart';
 
 class MenuScreen extends StatelessWidget {
   const MenuScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ContentGate(builder: (context, content) => const _MenuView());
+    return ContentGate(builder: (context, content) => _MenuView(content: content.bundle));
   }
 }
 
 class _MenuView extends ConsumerStatefulWidget {
-  const _MenuView();
+  const _MenuView({required this.content});
+
+  final ContentBundle content;
 
   @override
   ConsumerState<_MenuView> createState() => _MenuViewState();
@@ -52,7 +62,7 @@ class _MenuViewState extends ConsumerState<_MenuView> {
     final hasRunInProgress = session?.run != null;
     return GameScreenFrame(
       scene: GameScene.day,
-      backdrop: _MenuCity(buttonRowCount: hasRunInProgress ? 3 : 2),
+      backdrop: _MenuCity(content: widget.content, buttonRowCount: hasRunInProgress ? 3 : 2),
       header: Padding(
         padding: EdgeInsets.only(top: spacing.small),
         child: Row(
@@ -128,6 +138,14 @@ class _MenuButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final spacing = context.gameSpacing;
+    final sourcesButton = ChunkyButton(
+      label: strings.sourcesScreenTitle,
+      onPressed: () => context.go(RoutePaths.sources),
+    );
+    final helpButton = ChunkyButton(
+      label: strings.helpScreenTitle,
+      onPressed: () => context.go(RoutePaths.help),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -145,55 +163,80 @@ class _MenuButtons extends StatelessWidget {
           onPressed: () => context.go(RoutePaths.levelSelect),
         ),
         SizedBox(height: spacing.mediumSmall),
-        IntrinsicHeight(
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Expanded(
-                flex: strings.sourcesScreenTitle.length,
-                child: ChunkyButton(
-                  label: strings.sourcesScreenTitle,
-                  onPressed: () => context.go(RoutePaths.sources),
-                ),
-              ),
-              SizedBox(width: spacing.mediumSmall),
-              Expanded(
-                flex: strings.helpScreenTitle.length,
-                child: ChunkyButton(
-                  label: strings.helpScreenTitle,
-                  onPressed: () => context.go(RoutePaths.help),
-                ),
-              ),
-            ],
+        if (isTextTooLargeForRow(context)) ...[
+          sourcesButton,
+          SizedBox(height: spacing.mediumSmall),
+          helpButton,
+        ] else
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(flex: strings.sourcesScreenTitle.length, child: sourcesButton),
+                SizedBox(width: spacing.mediumSmall),
+                Expanded(flex: strings.helpScreenTitle.length, child: helpButton),
+              ],
+            ),
           ),
-        ),
       ],
     );
   }
 }
 
-class _MenuCity extends StatelessWidget {
-  const _MenuCity({required this.buttonRowCount});
+class _MenuCity extends ConsumerWidget {
+  const _MenuCity({required this.content, required this.buttonRowCount});
 
+  final ContentBundle content;
   final int buttonRowCount;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final spacing = context.gameSpacing;
     final rowHeight = context.gameSizes.buttonMinHeight + spacing.mediumSmall;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const CityPanorama(),
-        ColoredBox(
-          color: context.gameColors.adGrey,
-          child: SizedBox(
-            width: double.infinity,
-            height:
-                rowHeight * buttonRowCount + spacing.medium + MediaQuery.paddingOf(context).bottom,
+    final session = ref.watch(runSessionProvider).value;
+    final progress = ref.watch(progressProvider).value;
+    final isResidentKnown = session != null && progress != null;
+    return AmbientClock(
+      isRunning: ref.watch(isCityMovingProvider),
+      builder: (context, seconds) => Stack(
+        fit: StackFit.expand,
+        children: [
+          DriftingClouds(seconds: seconds),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CityPanorama(
+                  life: CityLife(
+                    seconds: seconds,
+                    onHornHonked: () => ref.read(gameSoundProvider)(GameSound.horn),
+                    residentPortrait: isResidentKnown
+                        ? residentPortrait(
+                            content: content,
+                            savedRun: session.run?.state,
+                            lastPlayedLevelId: progress.lastPlayedLevelId,
+                          )
+                        : null,
+                  ),
+                ),
+                ColoredBox(
+                  color: context.gameColors.adGrey,
+                  child: SizedBox(
+                    width: double.infinity,
+                    height:
+                        rowHeight * buttonRowCount +
+                        spacing.medium +
+                        MediaQuery.paddingOf(context).bottom,
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

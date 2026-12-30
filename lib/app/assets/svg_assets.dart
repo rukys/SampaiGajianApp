@@ -36,6 +36,9 @@ abstract final class SvgAssets {
   static const market = 'assets/svg/landmarks/market.svg';
   static const baksoCart = 'assets/svg/landmarks/bakso_cart.svg';
   static const angkot = 'assets/svg/landmarks/angkot.svg';
+  static const angkotBody = 'assets/svg/landmarks/angkot_body.svg';
+  static const angkotWheel = 'assets/svg/landmarks/angkot_wheel.svg';
+  static const cloud = 'assets/svg/landmarks/cloud.svg';
   static const cityPanorama = 'assets/svg/scenery/city_panorama.svg';
   static const newMonth = 'assets/svg/scenery/new_month.svg';
 

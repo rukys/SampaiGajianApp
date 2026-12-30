@@ -20,6 +20,7 @@ abstract class GameSettings with _$GameSettings {
     @Default(TextSizeOption.normal) TextSizeOption textSize,
     @Default(true) bool isSoundOn,
     @Default(true) bool isVibrationOn,
+    @Default(true) bool isCityMoving,
   }) = _GameSettings;
 
   factory GameSettings.fromJson(Map<String, Object?> json) => _$GameSettingsFromJson(json);

@@ -7,6 +7,14 @@ abstract final class GameMotion {
   static const cardEnterCurve = Curves.easeOutBack;
   static const cardExit = Duration(milliseconds: 240);
   static const cardExitCurve = Curves.easeIn;
+  static const cardPicturePop = Duration(milliseconds: 250);
+  static const cardPicturePopCurve = Curves.easeOutBack;
+  static const cardTypingPerCharacter = Duration(milliseconds: 14);
+  static const cardTypingLongest = Duration(milliseconds: 1200);
+  static const cardChoiceGap = Duration(milliseconds: 100);
+  static const cardChoiceRise = Duration(milliseconds: 200);
+  static const cardChoiceRiseCurve = Curves.easeOutCubic;
+  static const revealSkip = Duration(milliseconds: 200);
   static const statBarChange = Duration(milliseconds: 400);
   static const statBarCurve = Curves.easeInOut;
   static const effectChipEnter = Duration(milliseconds: 150);
@@ -75,6 +83,26 @@ abstract final class GameMotion {
   static const endingRaysTurn = Duration(milliseconds: 1600);
   static const endingRaysTurnCurve = Curves.easeOutCubic;
   static const coinRain = Duration(milliseconds: 2600);
+
+  static const receiptDelay = Duration(milliseconds: 240);
+  static const receiptLine = Duration(milliseconds: 200);
+  static const receiptLineGap = Duration(milliseconds: 140);
+  static const receiptLinesLongest = Duration(milliseconds: 1000);
+  static const receiptLineCurve = Curves.easeOut;
+
+  static const savingsDrop = Duration(milliseconds: 1000);
+
+  static const levelUnlock = Duration(milliseconds: 1600);
+  static const mapScroll = Duration(milliseconds: 400);
+  static const mapScrollCurve = Curves.easeInOut;
+
+  static const angkotUnitsPerSecond = 62.0;
+  static const angkotHop = Duration(milliseconds: 600);
+  static const smokePuff = Duration(seconds: 6);
+  static const cloudWidthsPerSecond = 0.05;
+  static const towerWobble = Duration(milliseconds: 1200);
+  static const cartSteam = Duration(milliseconds: 1800);
+  static const breath = Duration(seconds: 4);
 
   static const reportBarGrow = Duration(milliseconds: 600);
   static const reportBarGap = Duration(milliseconds: 80);

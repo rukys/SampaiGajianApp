@@ -12,7 +12,8 @@ enum GameSound {
   night('night'),
   goal('goal'),
   payday('payday'),
-  alert('alert');
+  alert('alert'),
+  horn('horn');
 
   const GameSound(this.fileName);
 

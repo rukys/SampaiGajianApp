@@ -50,11 +50,18 @@ def mix(*layers):
 
 BELL = ((1, 1.0), (2, 0.35), (3, 0.12))
 WOOD = ((1, 1.0), (2.8, 0.25))
+REED = ((1, 1.0), (2, 0.6), (3, 0.45), (4, 0.2), (5, 0.12))
 SOFT = ((1, 1.0), (2, 0.15))
 
 
 def coin(seconds, hz):
     return tone(seconds, hz, decay=5, harmonics=((1, 1.0), (2.4, 0.4), (4.1, 0.15)))
+
+
+def horn_note(seconds):
+    return mix(*[
+        (0, 1.0, tone(seconds, hz, attack=0.012, decay=0.6, harmonics=REED)) for hz in (415, 523)
+    ])
 
 
 SOUNDS = {
@@ -84,6 +91,10 @@ SOUNDS = {
     'alert': (0.6, mix(
         (0, 1.0, tone(0.22, 294, 277, decay=3, harmonics=SOFT)),
         (0.2, 1.0, tone(0.36, 233, 208, decay=3, harmonics=SOFT)),
+    )),
+    'horn': (0.45, mix(
+        (0, 1.0, horn_note(0.12)),
+        (0.17, 1.0, horn_note(0.26)),
     )),
 }
 

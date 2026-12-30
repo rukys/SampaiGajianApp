@@ -14,12 +14,16 @@ import '../../app/widgets/game_screen_frame.dart';
 import '../../app/widgets/game_svg.dart';
 import '../../app/widgets/level_node.dart';
 import '../../app/widgets/screen_header.dart';
+import '../../core/content/content_ids.dart';
 import '../../core/content/ending_definition.dart';
+import '../../core/platform/sound_service.dart';
 import '../../core/session/level_access.dart';
 import '../../core/session/loaded_content.dart';
 import '../../core/session/player_progress.dart';
 import '../../core/session/session_providers.dart';
+import '../../core/settings/settings_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'breaking_lock.dart';
 import 'city_map_path.dart';
 import 'level_sheet.dart';
 import 'map_stop.dart';
@@ -48,20 +52,61 @@ class _CityMapView extends ConsumerStatefulWidget {
   ConsumerState<_CityMapView> createState() => _CityMapViewState();
 }
 
-class _CityMapViewState extends ConsumerState<_CityMapView> with SingleTickerProviderStateMixin {
+class _CityMapViewState extends ConsumerState<_CityMapView> with TickerProviderStateMixin {
+  final _unlockedIslandKey = GlobalKey();
   late final AnimationController _walkProgress;
+  late final AnimationController _unlockProgress;
   MapWalk? _walk;
+  int? _unlockedLevelNumber;
 
   @override
   void initState() {
     super.initState();
     _walkProgress = AnimationController(vsync: this, duration: GameMotion.mapWalk);
+    _unlockProgress = AnimationController(vsync: this, duration: GameMotion.levelUnlock);
   }
 
   @override
   void dispose() {
     _walkProgress.dispose();
+    _unlockProgress.dispose();
     super.dispose();
+  }
+
+  void _celebrateUnlockOf(MapStop stop, LevelPlayable access) {
+    _unlockedLevelNumber = stop.levelNumber;
+    WidgetsBinding.instance.addPostFrameCallback((_) => _breakLock(access.level.id));
+  }
+
+  Future<void> _breakLock(LevelId levelId) async {
+    final islandContext = _unlockedIslandKey.currentContext;
+    if (!mounted) {
+      return;
+    }
+    if (islandContext == null) {
+      _unlockProgress.value = 1;
+      return;
+    }
+    await ref.read(progressProvider.notifier).recordUnlockSeen(levelId);
+    if (!mounted || !islandContext.mounted) {
+      return;
+    }
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _unlockProgress.value = 1;
+      return;
+    }
+    await Scrollable.ensureVisible(
+      islandContext,
+      alignment: 0.5,
+      duration: GameMotion.mapScroll,
+      curve: GameMotion.mapScrollCurve,
+    );
+    if (!mounted) {
+      return;
+    }
+    await _unlockProgress.animateTo(lockBreaksAt);
+    ref.read(gameSoundProvider)(GameSound.goal);
+    await _unlockProgress.forward();
   }
 
   Future<void> _openStop(MapStop stop, List<MapStop> stops) async {
@@ -126,6 +171,12 @@ class _CityMapViewState extends ConsumerState<_CityMapView> with SingleTickerPro
     final progress = ref.watch(progressProvider).value ?? const PlayerProgress();
     final bundle = widget.content.bundle;
     final stops = mapStopsFor(bundle, progress);
+    for (final stop in stops) {
+      if (stop.access case final LevelPlayable access
+          when stop.isNewlyUnlocked && _unlockedLevelNumber == null) {
+        _celebrateUnlockOf(stop, access);
+      }
+    }
     final maxStars = stops.length * maxEndingStars;
     final isWalking = _walk != null;
     return AbsorbPointer(
@@ -157,6 +208,10 @@ class _CityMapViewState extends ConsumerState<_CityMapView> with SingleTickerPro
                 walker: _walkerOnRoadAbove(stop.levelNumber),
               ),
             _MapIsland(
+              key: stop.levelNumber == _unlockedLevelNumber ? _unlockedIslandKey : null,
+              unlockProgress: stop.levelNumber == _unlockedLevelNumber
+                  ? _unlockProgress
+                  : kAlwaysCompleteAnimation,
               stop: stop,
               alignment: index.isEven ? Alignment.centerRight : Alignment.centerLeft,
               isCharacterAway: isWalking,
@@ -171,12 +226,15 @@ class _CityMapViewState extends ConsumerState<_CityMapView> with SingleTickerPro
 
 class _MapIsland extends StatelessWidget {
   const _MapIsland({
+    super.key,
+    required this.unlockProgress,
     required this.stop,
     required this.alignment,
     required this.isCharacterAway,
     required this.onPressed,
   });
 
+  final Animation<double> unlockProgress;
   final MapStop stop;
   final Alignment alignment;
   final bool isCharacterAway;
@@ -201,47 +259,99 @@ class _MapIsland extends StatelessWidget {
       LevelLocked() => strings.levelNodeLocked(stop.levelNumber),
       LevelInPreparation() => strings.levelNodePreparing(stop.levelNumber),
     };
+    final openColor = nodeState == LevelNodeState.locked ? colors.sand : colors.good;
     return Align(
       alignment: alignment,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: nodeState == LevelNodeState.locked ? colors.sand : colors.good,
-          borderRadius: BorderRadius.circular(shapes.radiusLarge),
-          border: Border.all(color: colors.ink, width: shapes.outlineThick),
-        ),
-        child: Padding(
-          padding: EdgeInsets.all(spacing.medium),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (stop.lastPlayedPortrait case final portrait?) ...[
-                Visibility.maintain(
-                  visible: !isCharacterAway,
-                  child: CharacterAvatar(
-                    portrait: portrait,
-                    diameter: context.gameSizes.avatarLarge,
+      child: AnimatedBuilder(
+        animation: unlockProgress,
+        builder: (context, child) => DecoratedBox(
+          decoration: BoxDecoration(
+            color: Color.lerp(colors.sand, openColor, unlockedShareAt(unlockProgress.value)),
+            borderRadius: BorderRadius.circular(shapes.radiusLarge),
+            border: Border.all(color: colors.ink, width: shapes.outlineThick),
+          ),
+          child: Padding(
+            padding: EdgeInsets.all(spacing.medium),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (stop.lastPlayedPortrait case final portrait?) ...[
+                  Visibility.maintain(
+                    visible: !isCharacterAway,
+                    child: CharacterAvatar(
+                      portrait: portrait,
+                      diameter: context.gameSizes.avatarLarge,
+                    ),
+                  ),
+                  SizedBox(height: spacing.extraSmall),
+                ],
+                _UnlockingNode(
+                  share: unlockProgress.value,
+                  levelNumber: stop.levelNumber,
+                  state: nodeState,
+                  bestStars: stop.bestStars,
+                  semanticLabel: semanticLabel,
+                  onPressed: onPressed,
+                ),
+                SizedBox(height: spacing.small),
+                ExcludeSemantics(
+                  child: Text(
+                    stop.locationName,
+                    style: context.gameTypography.titleMedium,
+                    textAlign: TextAlign.center,
                   ),
                 ),
-                SizedBox(height: spacing.extraSmall),
               ],
-              LevelNode(
-                levelNumber: stop.levelNumber,
-                state: nodeState,
-                bestStars: stop.bestStars,
-                semanticLabel: semanticLabel,
-                onPressed: onPressed,
-              ),
-              SizedBox(height: spacing.small),
-              ExcludeSemantics(
-                child: Text(
-                  stop.locationName,
-                  style: context.gameTypography.titleMedium,
-                  textAlign: TextAlign.center,
-                ),
-              ),
-            ],
+            ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _UnlockingNode extends StatelessWidget {
+  const _UnlockingNode({
+    required this.share,
+    required this.levelNumber,
+    required this.state,
+    required this.bestStars,
+    required this.semanticLabel,
+    required this.onPressed,
+  });
+
+  static const _startScale = 0.8;
+
+  final double share;
+  final int levelNumber;
+  final LevelNodeState state;
+  final int bestStars;
+  final String semanticLabel;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    final broken = unlockedShareAt(share);
+    final isStillLocked = share < lockBreaksAt;
+    final popped = GameMotion.badgePopCurve.transform(broken);
+    return Transform.translate(
+      offset: Offset(lockShakeAt(share), 0),
+      child: Stack(
+        alignment: Alignment.center,
+        clipBehavior: Clip.none,
+        children: [
+          Transform.scale(
+            scale: isStillLocked ? 1 : _startScale + (1 - _startScale) * popped,
+            child: LevelNode(
+              levelNumber: levelNumber,
+              state: isStillLocked ? LevelNodeState.locked : state,
+              bestStars: bestStars,
+              semanticLabel: semanticLabel,
+              onPressed: onPressed,
+            ),
+          ),
+          if (!isStillLocked && broken < 1) BreakingLock(brokenShare: broken),
+        ],
       ),
     );
   }

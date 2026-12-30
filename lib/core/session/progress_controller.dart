@@ -21,6 +21,11 @@ class ProgressController extends AsyncNotifier<PlayerProgress> {
     await _store(current.withGuideSeen());
   }
 
+  Future<void> recordUnlockSeen(LevelId levelId) async {
+    final current = await future;
+    await _store(current.withUnlockSeen(levelId));
+  }
+
   Future<void> recordRunEnded({
     required LevelId levelId,
     required EndingType ending,

@@ -61,6 +61,9 @@ class GameScreenFrame extends StatelessWidget {
                                 excluding: isContentBlocked,
                                 child: ListView(
                                   reverse: startsAtBottom,
+                                  hitTestBehavior: backdrop == null
+                                      ? HitTestBehavior.opaque
+                                      : HitTestBehavior.translucent,
                                   padding: EdgeInsets.symmetric(vertical: spacing.medium),
                                   children: startsAtBottom
                                       ? spacedChildren.reversed.toList()

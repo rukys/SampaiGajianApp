@@ -39,6 +39,10 @@ final gameSoundProvider = Provider<void Function(GameSound)>((ref) {
   return isSoundOn ? player.play : (sound) {};
 });
 
+final isCityMovingProvider = Provider<bool>(
+  (ref) => ref.watch(settingsProvider).value?.isCityMoving ?? false,
+);
+
 final buttonFeedbackProvider = Provider<VoidCallback>((ref) {
   final isVibrationOn = ref.watch(settingsProvider).value?.isVibrationOn ?? true;
   final haptics = ref.watch(hapticServiceProvider);

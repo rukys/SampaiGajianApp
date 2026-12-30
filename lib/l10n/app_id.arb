@@ -623,6 +623,8 @@
   "textSizeLarge": "Besar",
   "settingsSound": "Suara",
   "settingsVibration": "Getar",
+  "settingsMovingCity": "Kota bergerak",
+  "settingsMovingCityDescription": "Angkot, awan, dan asap pabrik di menu utama.",
   "settingsResetTitle": "Reset progres",
   "settingsResetDescription": "Menghapus bintang, level yang terbuka, dan ronde yang sedang berjalan.",
   "resetProgressConfirmMessage": "Semua bintang, level yang terbuka, dan ronde yang sedang berjalan akan dihapus. Ini tidak bisa dibatalkan.",

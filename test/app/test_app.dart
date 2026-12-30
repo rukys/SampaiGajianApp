@@ -18,6 +18,8 @@ Future<GoRouter> pumpTestApp(
   required MemoryKeyValueStore store,
   bool includeDebugRoutes = true,
   Size viewSize = _tallViewSize,
+  bool isCityMoving = false,
+  SoundPlayer soundPlayer = const SilentSoundPlayer(),
 }) async {
   tester.view.physicalSize = viewSize;
   tester.view.devicePixelRatio = 1;
@@ -31,11 +33,24 @@ Future<GoRouter> pumpTestApp(
         assetBundleProvider.overrideWithValue(PlatformAssetBundle()),
         keyValueStoreProvider.overrideWithValue(store),
         seedSourceProvider.overrideWithValue(() => testRunSeed),
-        soundPlayerProvider.overrideWithValue(const SilentSoundPlayer()),
+        soundPlayerProvider.overrideWithValue(soundPlayer),
+        if (!isCityMoving) isCityMovingProvider.overrideWithValue(false),
       ],
       child: const SampaiGajianApp(),
     ),
   );
-  await tester.pumpAndSettle();
+  if (isCityMoving) {
+    await _pumpUntilMenuIsBuilt(tester);
+  } else {
+    await tester.pumpAndSettle();
+  }
   return router;
+}
+
+Future<void> _pumpUntilMenuIsBuilt(WidgetTester tester) async {
+  const frameCount = 30;
+  const frame = Duration(milliseconds: 50);
+  for (var index = 0; index < frameCount; index++) {
+    await tester.pump(frame);
+  }
 }

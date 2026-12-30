@@ -9,6 +9,7 @@ typedef MapStop = ({
   int bestStars,
   bool isCompleted,
   String? lastPlayedPortrait,
+  bool isNewlyUnlocked,
 });
 
 List<MapStop> mapStopsFor(ContentBundle content, PlayerProgress progress) {
@@ -25,15 +26,21 @@ MapStop _stopFor(int levelNumber, ContentBundle content, PlayerProgress progress
     LevelPlayable(:final level) => level,
     LevelLocked() || LevelInPreparation() => null,
   };
+  final isLastPlayed = level != null && progress.lastPlayedLevelId == level.id.value;
   final bestStars = level == null ? 0 : progress.bestStarsFor(level.id);
+  final isCompleted = level != null && (bestStars > 0 || progress.hasFinished(level.id));
   return (
     levelNumber: levelNumber,
     locationName: content.city?.locationNameFor(levelNumber) ?? '',
     access: access,
     bestStars: bestStars,
-    isCompleted: level != null && (bestStars > 0 || progress.hasFinished(level.id)),
-    lastPlayedPortrait: level != null && progress.lastPlayedLevelId == level.id.value
-        ? level.portrait
-        : null,
+    isCompleted: isCompleted,
+    lastPlayedPortrait: isLastPlayed ? level.portrait : null,
+    isNewlyUnlocked:
+        level != null &&
+        levelNumber > firstLevelNumber &&
+        !isCompleted &&
+        !isLastPlayed &&
+        !progress.hasSeenUnlockOf(level.id),
   );
 }

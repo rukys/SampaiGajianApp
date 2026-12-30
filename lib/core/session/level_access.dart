@@ -23,7 +23,7 @@ final class LevelInPreparation extends LevelAccess {
   const LevelInPreparation();
 }
 
-const _firstLevelNumber = 1;
+const firstLevelNumber = 1;
 
 LevelAccess levelAccessFor({
   required int levelNumber,
@@ -31,7 +31,7 @@ LevelAccess levelAccessFor({
   required PlayerProgress progress,
 }) {
   final level = _levelByNumber(content, levelNumber);
-  if (levelNumber > _firstLevelNumber) {
+  if (levelNumber > firstLevelNumber) {
     final unlockLevelId = level?.unlockAfterLevelId;
     final unlockLevel = unlockLevelId == null
         ? _levelByNumber(content, levelNumber - 1)

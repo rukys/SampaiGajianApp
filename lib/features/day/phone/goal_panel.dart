@@ -9,6 +9,7 @@ import '../../../app/widgets/stamp_label.dart';
 import '../../../app/widgets/thumbnail_row.dart';
 import '../../../core/content/personal_goal.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import 'savings_piggy.dart';
 
 class GoalPanel extends StatelessWidget {
   const GoalPanel({
@@ -113,9 +114,17 @@ class _Savings extends StatelessWidget {
             ),
           ),
           SizedBox(height: context.gameSpacing.extraSmall),
-          ProgressTrack(
-            fraction: (savedRupiah / goal.priceRupiah).clamp(0.0, 1.0),
-            fillColor: context.gameColors.good,
+          Row(
+            children: [
+              Expanded(
+                child: ProgressTrack(
+                  fraction: (savedRupiah / goal.priceRupiah).clamp(0.0, 1.0),
+                  fillColor: context.gameColors.good,
+                ),
+              ),
+              SizedBox(width: context.gameSpacing.small),
+              SavingsPiggy(savedRupiah: savedRupiah),
+            ],
           ),
         ],
       ),
