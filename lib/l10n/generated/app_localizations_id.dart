@@ -755,4 +755,72 @@ class AppLocalizationsId extends AppLocalizations {
   String walletInvestmentNote(String amount) {
     return 'Saldo menurut aplikasinya. Uang yang kamu setor $amount.';
   }
+
+  @override
+  String sleepDay(int day) {
+    return 'Hari $day';
+  }
+
+  @override
+  String sleepDaysUntilPayday(int days) {
+    String _temp0 = intl.Intl.pluralLogic(
+      days,
+      locale: localeName,
+      other: '$days hari lagi gajian',
+      one: 'Besok gajian',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sleepPayday => 'Hari gajian';
+
+  @override
+  String sleepAllDaysPassed(int total) {
+    return '$total hari terlewati';
+  }
+
+  @override
+  String get sleepSkip => 'Ketuk untuk lewati';
+
+  @override
+  String chatTyping(String name) {
+    return '$name sedang mengetik';
+  }
+
+  @override
+  String get sleepRestless => 'Susah tidur. Pikiran ke mana-mana.';
+
+  @override
+  String greetCharacter(String name) {
+    return 'Sapa $name';
+  }
+
+  @override
+  String get greetingHappy => 'Lagi enak badan, enak pikiran.';
+
+  @override
+  String get greetingCalm => 'Aman. Masih bisa jalan.';
+
+  @override
+  String get greetingStressed => 'Kepala lagi penuh. Pengen jeda sebentar.';
+
+  @override
+  String get greetingSick => 'Badan rasanya remuk. Pengen rebahan.';
+
+  @override
+  String get calendarPassed => 'Sudah lewat';
+
+  @override
+  String calendarDayPassedSemantics(int day) {
+    return 'Hari $day, sudah lewat';
+  }
+
+  @override
+  String get debtPaidOff => 'Lunas';
+
+  @override
+  String debtPaidOffSemantics(String lender, String amount) {
+    return '$lender, lunas, $amount';
+  }
 }

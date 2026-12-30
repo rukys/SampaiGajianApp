@@ -6,16 +6,27 @@ import '../../../app/widgets/credit_score_meter.dart';
 import '../../../app/widgets/dashed_divider.dart';
 import '../../../app/widgets/debt_row.dart';
 import '../../../app/widgets/labeled_amount_row.dart';
+import '../../../app/widgets/paid_debt_row.dart';
+import '../../../app/widgets/rolling_rupiah.dart';
 import '../../../core/content/content_bundle.dart';
 import '../../../core/session/active_run.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../night_summary/day_summary_lines.dart';
+import 'settled_debts.dart';
 
 class WalletApp extends StatelessWidget {
-  const WalletApp({super.key, required this.run, required this.content});
+  const WalletApp({
+    super.key,
+    required this.run,
+    required this.content,
+    this.stampedDebtNumbers = const {},
+    this.isCovered = false,
+  });
 
   final ActiveRun run;
   final ContentBundle content;
+  final Set<int> stampedDebtNumbers;
+  final bool isCovered;
 
   @override
   Widget build(BuildContext context) {
@@ -24,12 +35,20 @@ class WalletApp extends StatelessWidget {
     final spacing = context.gameSpacing;
     final state = run.state;
     final creditScore = state.stats.creditScore;
+    final settledDebts = debtsSettledToday(run, content);
     final lines = daySummaryLines(run: run, content: content, strings: strings);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(strings.walletBalanceLabel, style: typography.labelMedium),
-        Text(formatRupiah(state.stats.moneyRupiah), style: typography.displayMedium),
+        RollingRupiah(
+          amountRupiah: state.stats.moneyRupiah,
+          builder: (context, amount) => Text(
+            amount,
+            style: typography.displayMedium,
+            semanticsLabel: formatRupiah(state.stats.moneyRupiah),
+          ),
+        ),
         if (creditScore != null) ...[
           SizedBox(height: spacing.medium),
           CreditScoreMeter(
@@ -41,7 +60,16 @@ class WalletApp extends StatelessWidget {
         SizedBox(height: spacing.medium),
         Text(strings.walletDebtsTitle, style: typography.titleMedium),
         SizedBox(height: spacing.small),
-        if (!state.debtLedger.hasDebts) Text(strings.walletNoDebt, style: typography.bodyMedium),
+        for (final debt in settledDebts)
+          PaidDebtRow(
+            key: ValueKey(debt.debtNumber),
+            lenderName: debt.lenderName,
+            amount: formatRupiah(debt.amountRupiah),
+            isStampAnimated: !stampedDebtNumbers.contains(debt.debtNumber),
+            isReady: !isCovered,
+          ),
+        if (!state.debtLedger.hasDebts && settledDebts.isEmpty)
+          Text(strings.walletNoDebt, style: typography.bodyMedium),
         for (final (index, debt) in state.debtLedger.debts.indexed) ...[
           if (index > 0) SizedBox(height: spacing.small),
           DebtRow(

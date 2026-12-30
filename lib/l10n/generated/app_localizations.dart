@@ -1321,6 +1321,102 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Saldo menurut aplikasinya. Uang yang kamu setor {amount}.'**
   String walletInvestmentNote(String amount);
+
+  /// No description provided for @sleepDay.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari {day}'**
+  String sleepDay(int day);
+
+  /// No description provided for @sleepDaysUntilPayday.
+  ///
+  /// In id, this message translates to:
+  /// **'{days, plural, =1{Besok gajian} other{{days} hari lagi gajian}}'**
+  String sleepDaysUntilPayday(int days);
+
+  /// No description provided for @sleepPayday.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari gajian'**
+  String get sleepPayday;
+
+  /// No description provided for @sleepAllDaysPassed.
+  ///
+  /// In id, this message translates to:
+  /// **'{total} hari terlewati'**
+  String sleepAllDaysPassed(int total);
+
+  /// No description provided for @sleepSkip.
+  ///
+  /// In id, this message translates to:
+  /// **'Ketuk untuk lewati'**
+  String get sleepSkip;
+
+  /// No description provided for @chatTyping.
+  ///
+  /// In id, this message translates to:
+  /// **'{name} sedang mengetik'**
+  String chatTyping(String name);
+
+  /// No description provided for @sleepRestless.
+  ///
+  /// In id, this message translates to:
+  /// **'Susah tidur. Pikiran ke mana-mana.'**
+  String get sleepRestless;
+
+  /// No description provided for @greetCharacter.
+  ///
+  /// In id, this message translates to:
+  /// **'Sapa {name}'**
+  String greetCharacter(String name);
+
+  /// No description provided for @greetingHappy.
+  ///
+  /// In id, this message translates to:
+  /// **'Lagi enak badan, enak pikiran.'**
+  String get greetingHappy;
+
+  /// No description provided for @greetingCalm.
+  ///
+  /// In id, this message translates to:
+  /// **'Aman. Masih bisa jalan.'**
+  String get greetingCalm;
+
+  /// No description provided for @greetingStressed.
+  ///
+  /// In id, this message translates to:
+  /// **'Kepala lagi penuh. Pengen jeda sebentar.'**
+  String get greetingStressed;
+
+  /// No description provided for @greetingSick.
+  ///
+  /// In id, this message translates to:
+  /// **'Badan rasanya remuk. Pengen rebahan.'**
+  String get greetingSick;
+
+  /// No description provided for @calendarPassed.
+  ///
+  /// In id, this message translates to:
+  /// **'Sudah lewat'**
+  String get calendarPassed;
+
+  /// No description provided for @calendarDayPassedSemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari {day}, sudah lewat'**
+  String calendarDayPassedSemantics(int day);
+
+  /// No description provided for @debtPaidOff.
+  ///
+  /// In id, this message translates to:
+  /// **'Lunas'**
+  String get debtPaidOff;
+
+  /// No description provided for @debtPaidOffSemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'{lender}, lunas, {amount}'**
+  String debtPaidOffSemantics(String lender, String amount);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

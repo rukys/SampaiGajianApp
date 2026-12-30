@@ -7,6 +7,7 @@ import '../../core/content/fixed_expense.dart';
 import '../../core/engine/run_log_entry.dart';
 import '../../core/session/active_run.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../day/phone/settled_debts.dart';
 
 typedef DaySummaryLine = ({String label, String amount, String iconPath});
 
@@ -25,12 +26,7 @@ List<DaySummaryLine> daySummaryLines({
 
 class _SummaryLineBuilder {
   _SummaryLineBuilder({required ActiveRun run, required this.content, required this.strings})
-    : _lenderNames = {
-        for (final entry in run.logEntries.whereType<LoanTaken>())
-          entry.debtNumber:
-              content.loanProductOrNull(entry.loanProductId)?.lenderName ??
-              entry.loanProductId.value,
-      },
+    : _lenderNames = lenderNamesByDebtNumber(run, content),
       _expenseLabels = {
         for (final expense
             in content.levelOrNull(run.state.levelId)?.fixedExpenses ?? const <FixedExpense>[])

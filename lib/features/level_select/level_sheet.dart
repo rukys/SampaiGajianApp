@@ -1,10 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/assets/svg_assets.dart';
 import '../../app/formatting/rupiah_format.dart';
-import '../../app/route_paths.dart';
 import '../../app/theme/game_theme_context.dart';
 import '../../app/widgets/chunky_button.dart';
 import '../../app/widgets/game_dialog.dart';
@@ -17,13 +15,14 @@ import '../../core/session/session_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'map_stop.dart';
 
-Future<void> showLevelSheet(BuildContext context, {required MapStop stop}) {
-  return showModalBottomSheet<void>(
+Future<bool> showLevelSheet(BuildContext context, {required MapStop stop}) async {
+  final isStartRequested = await showModalBottomSheet<bool>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
     builder: (sheetContext) => _LevelSheet(stop: stop),
   );
+  return isStartRequested ?? false;
 }
 
 class _LevelSheet extends StatelessWidget {
@@ -112,28 +111,20 @@ class _PlayableLevelDetails extends ConsumerWidget {
         ChunkyButton(
           label: strings.startLevelButton(level.characterName),
           variant: ChunkyButtonVariant.primary,
-          onPressed: () => _startLevel(context, ref),
+          onPressed: () => _requestStart(context, ref),
         ),
       ],
     );
   }
 
-  Future<void> _startLevel(BuildContext context, WidgetRef ref) async {
+  Future<void> _requestStart(BuildContext context, WidgetRef ref) async {
     final strings = AppLocalizations.of(context);
-    final router = GoRouter.of(context);
     final navigator = Navigator.of(context);
-    final messenger = ScaffoldMessenger.of(context);
     final hasRunInProgress = ref.read(runSessionProvider).value?.hasRunInProgress ?? false;
     if (hasRunInProgress && !await _confirmReplaceRun(context, strings)) {
       return;
     }
-    final isStarted = await ref.read(runSessionProvider.notifier).startNewRun(level.id);
-    navigator.pop();
-    if (isStarted) {
-      router.go(RoutePaths.play);
-      return;
-    }
-    messenger.showSnackBar(SnackBar(content: Text(strings.runStartFailed)));
+    navigator.pop(true);
   }
 
   Future<bool> _confirmReplaceRun(BuildContext context, AppLocalizations strings) async {

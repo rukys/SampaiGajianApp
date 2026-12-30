@@ -14,6 +14,7 @@ class GameScreenFrame extends StatelessWidget {
     this.overlay,
     this.backdrop,
     this.isContentBlocked = false,
+    this.startsAtBottom = false,
   });
 
   final GameScene scene;
@@ -23,10 +24,17 @@ class GameScreenFrame extends StatelessWidget {
   final Widget? overlay;
   final Widget? backdrop;
   final bool isContentBlocked;
+  final bool startsAtBottom;
 
   @override
   Widget build(BuildContext context) {
     final spacing = context.gameSpacing;
+    final spacedChildren = [
+      for (final (index, child) in children.indexed) ...[
+        if (index > 0) SizedBox(height: spacing.gapBetweenCards),
+        child,
+      ],
+    ];
     return Scaffold(
       backgroundColor: context.gameColors.backgroundFor(scene),
       body: SceneBackground(
@@ -52,13 +60,11 @@ class GameScreenFrame extends StatelessWidget {
                               ExcludeSemantics(
                                 excluding: isContentBlocked,
                                 child: ListView(
+                                  reverse: startsAtBottom,
                                   padding: EdgeInsets.symmetric(vertical: spacing.medium),
-                                  children: [
-                                    for (final (index, child) in children.indexed) ...[
-                                      if (index > 0) SizedBox(height: spacing.gapBetweenCards),
-                                      child,
-                                    ],
-                                  ],
+                                  children: startsAtBottom
+                                      ? spacedChildren.reversed.toList()
+                                      : spacedChildren,
                                 ),
                               ),
                               ?overlay,

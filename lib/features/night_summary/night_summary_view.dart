@@ -43,6 +43,7 @@ class NightSummaryView extends StatelessWidget {
           LabeledAmountRow(
             label: strings.summaryRemaining,
             amount: formatRupiah(state.stats.moneyRupiah),
+            isTotal: true,
           ),
           SizedBox(height: spacing.medium),
           Text(strings.dueTomorrowTitle, style: typography.labelMedium),

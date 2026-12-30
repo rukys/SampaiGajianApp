@@ -2,18 +2,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/formatting/rupiah_format.dart';
 import '../../app/route_paths.dart';
+import '../../app/theme/game_motion.dart';
 import '../../app/theme/game_scene.dart';
 import '../../app/theme/game_theme_context.dart';
 import '../../app/widgets/bunting_flags.dart';
 import '../../app/widgets/chunky_button.dart';
 import '../../app/widgets/dashed_divider.dart';
+import '../../app/widgets/entrance_motion.dart';
 import '../../app/widgets/framed_illustration.dart';
 import '../../app/widgets/game_card.dart';
 import '../../app/widgets/game_screen_frame.dart';
 import '../../app/widgets/labeled_amount_row.dart';
 import '../../app/widgets/ribbon_banner.dart';
+import '../../app/widgets/rolling_rupiah.dart';
 import '../../app/widgets/star_row.dart';
 import '../../core/content/content_bundle.dart';
 import '../../core/content/ending_type.dart';
@@ -21,11 +23,20 @@ import '../../core/engine/run_report.dart';
 import '../../core/session/active_run.dart';
 import '../../core/session/session_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'coin_rain.dart';
 
 bool isCelebratedEnding(EndingType? ending) {
   return switch (ending) {
     EndingType.secure || EndingType.gettingBy => true,
     EndingType.inDebt || EndingType.burnout || EndingType.estrangedFamily || null => false,
+  };
+}
+
+int coinRainCountFor(EndingType? ending) {
+  return switch (ending) {
+    EndingType.secure => 24,
+    EndingType.gettingBy => 8,
+    EndingType.inDebt || EndingType.burnout || EndingType.estrangedFamily || null => 0,
   };
 }
 
@@ -48,6 +59,7 @@ class EndingView extends ConsumerWidget {
     final illustration = definition?.illustration;
     return GameScreenFrame(
       scene: isCelebrated ? GameScene.ending : GameScene.endingPlain,
+      overlay: CoinRain(coinCount: coinRainCountFor(ending)),
       footer: Row(
         children: [
           Expanded(
@@ -68,11 +80,19 @@ class EndingView extends ConsumerWidget {
       ),
       children: [
         if (isCelebrated) const BuntingFlags() else SizedBox(height: spacing.medium),
-        Center(
-          child: RibbonBanner(
-            text: definition?.title ?? '',
-            tone: isCelebrated ? RibbonTone.accent : RibbonTone.neutral,
-            size: RibbonSize.display,
+        EntranceMotion(
+          duration: GameMotion.titleDrop,
+          curve: isCelebrated ? GameMotion.titleDropCurve : Curves.easeOut,
+          builder: (context, share, child) => Transform.scale(
+            scale: isCelebrated ? share : 1,
+            child: Opacity(opacity: share.clamp(0, 1), child: child),
+          ),
+          child: Center(
+            child: RibbonBanner(
+              text: definition?.title ?? '',
+              tone: isCelebrated ? RibbonTone.accent : RibbonTone.neutral,
+              size: RibbonSize.ending,
+            ),
           ),
         ),
         GameCard(
@@ -141,7 +161,12 @@ class _OutcomeRows extends StatelessWidget {
       children: [
         for (final (index, row) in rows.indexed) ...[
           if (index > 0) const DashedDivider(),
-          LabeledAmountRow(label: row.label, amount: formatRupiah(row.amount)),
+          RollingRupiah(
+            amountRupiah: row.amount,
+            startsAtZero: true,
+            builder: (context, amount) =>
+                LabeledAmountRow(label: row.label, amount: amount, isTotal: index == 0),
+          ),
         ],
       ],
     );

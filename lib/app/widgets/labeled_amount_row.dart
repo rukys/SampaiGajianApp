@@ -4,21 +4,33 @@ import '../theme/game_theme_context.dart';
 import 'game_svg.dart';
 
 class LabeledAmountRow extends StatelessWidget {
-  const LabeledAmountRow({super.key, required this.label, required this.amount, this.iconPath});
+  const LabeledAmountRow({
+    super.key,
+    required this.label,
+    required this.amount,
+    this.iconPath,
+    this.isTotal = false,
+  });
 
   final String label;
   final String amount;
   final String? iconPath;
+  final bool isTotal;
 
   @override
   Widget build(BuildContext context) {
     final typography = context.gameTypography;
     final row = Wrap(
       alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
       spacing: context.gameSpacing.small,
       children: [
-        Text(label, style: typography.bodyMedium),
-        Text(amount, style: typography.titleMedium, textAlign: TextAlign.end),
+        Text(label, style: isTotal ? typography.titleMedium : typography.bodyMedium),
+        Text(
+          amount,
+          style: isTotal ? typography.titleLarge : typography.titleMedium,
+          textAlign: TextAlign.end,
+        ),
       ],
     );
     final iconPath = this.iconPath;

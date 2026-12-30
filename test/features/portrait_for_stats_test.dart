@@ -1,5 +1,6 @@
 import 'package:sampai_gajian/core/content/character_expressions.dart';
 import 'package:sampai_gajian/core/engine/player_stats.dart';
+import 'package:sampai_gajian/features/day/character_condition.dart';
 import 'package:sampai_gajian/features/day/portrait_for_stats.dart';
 import 'package:test/test.dart';
 

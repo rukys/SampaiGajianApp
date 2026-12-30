@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/theme/game_motion.dart';
 import '../../../app/theme/game_theme_context.dart';
+import '../../../app/widgets/entrance_motion.dart';
+import '../../../app/widgets/marker_cross.dart';
 import '../../../l10n/generated/app_localizations.dart';
 
-enum CalendarDayMark { plain, today, due }
+enum CalendarDayMark { plain, passed, today, due }
 
 class CalendarApp extends StatelessWidget {
   const CalendarApp({
@@ -11,11 +14,27 @@ class CalendarApp extends StatelessWidget {
     required this.today,
     required this.daysPerRun,
     required this.dueDays,
+    this.isCrossingYesterday = false,
+    this.isCovered = false,
+    this.onYesterdayCrossed,
   });
 
   final int today;
   final int daysPerRun;
   final Set<int> dueDays;
+  final bool isCrossingYesterday;
+  final bool isCovered;
+  final VoidCallback? onYesterdayCrossed;
+
+  CalendarDayMark _markOf(int day) {
+    if (day == today) {
+      return CalendarDayMark.today;
+    }
+    if (dueDays.contains(day)) {
+      return CalendarDayMark.due;
+    }
+    return day < today ? CalendarDayMark.passed : CalendarDayMark.plain;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,20 +46,27 @@ class CalendarApp extends StatelessWidget {
       children: [
         Text(strings.calendarTitle(today, daysPerRun), style: typography.titleMedium),
         SizedBox(height: spacing.small),
-        Wrap(
-          spacing: spacing.extraSmall,
-          runSpacing: spacing.extraSmall,
-          children: [
-            for (var day = 1; day <= daysPerRun; day++)
-              _CalendarCell(
-                day: day,
-                mark: day == today
-                    ? CalendarDayMark.today
-                    : dueDays.contains(day)
-                    ? CalendarDayMark.due
-                    : CalendarDayMark.plain,
-              ),
-          ],
+        LayoutBuilder(
+          builder: (context, constraints) {
+            const gapsPerWeek = DateTime.daysPerWeek - 1;
+            final gridWidth = constraints.maxWidth - gapsPerWeek * spacing.extraSmall;
+            final cellWidth = (gridWidth / DateTime.daysPerWeek).floorToDouble();
+            return Wrap(
+              spacing: spacing.extraSmall,
+              runSpacing: spacing.extraSmall,
+              children: [
+                for (var day = 1; day <= daysPerRun; day++)
+                  _CalendarCell(
+                    day: day,
+                    width: cellWidth,
+                    mark: _markOf(day),
+                    isBeingCrossed: isCrossingYesterday && day == today - 1,
+                    isCovered: isCovered,
+                    onCrossed: onYesterdayCrossed,
+                  ),
+              ],
+            );
+          },
         ),
         SizedBox(height: spacing.mediumSmall),
         ExcludeSemantics(
@@ -49,6 +75,7 @@ class CalendarApp extends StatelessWidget {
             runSpacing: spacing.small,
             children: [
               _LegendItem(mark: CalendarDayMark.today, label: strings.calendarToday),
+              _LegendItem(mark: CalendarDayMark.passed, label: strings.calendarPassed),
               _LegendItem(mark: CalendarDayMark.due, label: strings.calendarDue),
             ],
           ),
@@ -61,43 +88,89 @@ class CalendarApp extends StatelessWidget {
 }
 
 class _CalendarCell extends StatelessWidget {
-  const _CalendarCell({required this.day, required this.mark});
+  const _CalendarCell({
+    required this.day,
+    required this.width,
+    required this.mark,
+    required this.isBeingCrossed,
+    required this.isCovered,
+    required this.onCrossed,
+  });
 
   final int day;
+  final double width;
   final CalendarDayMark mark;
+  final bool isBeingCrossed;
+  final bool isCovered;
+  final VoidCallback? onCrossed;
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
-    final colors = context.gameColors;
-    final shapes = context.gameShapes;
     final semanticLabel = switch (mark) {
       CalendarDayMark.plain => strings.calendarDaySemantics(day),
+      CalendarDayMark.passed => strings.calendarDayPassedSemantics(day),
       CalendarDayMark.today => strings.calendarDayTodaySemantics(day),
       CalendarDayMark.due => strings.calendarDayDueSemantics(day),
     };
-    final (fill, borderWidth) = switch (mark) {
-      CalendarDayMark.plain => (colors.card, shapes.outlineThin),
-      CalendarDayMark.today => (colors.primary, shapes.outlineThick),
-      CalendarDayMark.due => (colors.accent, shapes.outlineThick),
-    };
-    final cellSize = context.gameSizes.calendarCell;
     return Semantics(
       label: semanticLabel,
       excludeSemantics: true,
-      child: Container(
-        constraints: BoxConstraints(minWidth: cellSize, minHeight: cellSize),
-        decoration: BoxDecoration(
-          color: fill,
-          borderRadius: BorderRadius.circular(shapes.radiusSmall),
-          border: Border.all(color: colors.ink, width: borderWidth),
-        ),
-        child: Center(
-          widthFactor: 1,
-          heightFactor: 1,
-          child: Text('$day', style: context.gameTypography.labelMedium),
-        ),
+      child: _MarkedBox(
+        mark: mark,
+        width: width,
+        height: context.gameSizes.calendarCell,
+        child: _numberWithCross(Text('$day', style: context.gameTypography.labelMedium)),
       ),
+    );
+  }
+
+  Widget _numberWithCross(Widget number) {
+    if (mark != CalendarDayMark.passed) {
+      return FittedBox(fit: BoxFit.scaleDown, child: number);
+    }
+    if (!isBeingCrossed) {
+      return MarkerCross(drawnShare: 1, child: number);
+    }
+    return EntranceMotion(
+      duration: GameMotion.dayCrossed,
+      delay: GameMotion.phoneAppSwitch,
+      curve: GameMotion.dayCrossedCurve,
+      isReady: !isCovered,
+      onFinished: onCrossed,
+      builder: (context, share, child) => MarkerCross(drawnShare: share, child: number),
+    );
+  }
+}
+
+class _MarkedBox extends StatelessWidget {
+  const _MarkedBox({required this.mark, required this.width, required this.height, this.child});
+
+  final CalendarDayMark mark;
+  final double width;
+  final double height;
+  final Widget? child;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.gameColors;
+    final shapes = context.gameShapes;
+    final (fill, borderWidth) = switch (mark) {
+      CalendarDayMark.plain => (colors.card, shapes.outlineThin),
+      CalendarDayMark.passed => (colors.sheet, shapes.outlineThin),
+      CalendarDayMark.today => (colors.primary, shapes.outlineThick),
+      CalendarDayMark.due => (colors.accent, shapes.outlineThick),
+    };
+    return Container(
+      width: width,
+      height: height,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        color: fill,
+        borderRadius: BorderRadius.circular(shapes.radiusSmall),
+        border: Border.all(color: colors.ink, width: borderWidth),
+      ),
+      child: child,
     );
   }
 }
@@ -110,24 +183,15 @@ class _LegendItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.gameColors;
-    final shapes = context.gameShapes;
     final swatchSize = context.gameSizes.statusIcon;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Container(
+        _MarkedBox(
+          mark: mark,
           width: swatchSize,
           height: swatchSize,
-          decoration: BoxDecoration(
-            color: switch (mark) {
-              CalendarDayMark.plain => colors.card,
-              CalendarDayMark.today => colors.primary,
-              CalendarDayMark.due => colors.accent,
-            },
-            borderRadius: BorderRadius.circular(shapes.radiusSmall),
-            border: Border.all(color: colors.ink, width: shapes.outlineThick),
-          ),
+          child: mark == CalendarDayMark.passed ? const MarkerCross(drawnShare: 1) : null,
         ),
         SizedBox(width: context.gameSpacing.extraSmall),
         Text(label, style: context.gameTypography.labelMedium),

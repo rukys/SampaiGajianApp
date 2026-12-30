@@ -35,6 +35,9 @@ class GameSizes extends ThemeExtension<GameSizes> {
     required this.mapLandmark,
     required this.endingIllustrationAspect,
     required this.endingIllustrationWidth,
+    required this.sleepClock,
+    required this.sleepOrb,
+    required this.sleepReminderWidth,
   });
 
   static const standard = GameSizes(
@@ -70,6 +73,9 @@ class GameSizes extends ThemeExtension<GameSizes> {
     mapLandmark: 64,
     endingIllustrationAspect: 0.75,
     endingIllustrationWidth: 180,
+    sleepClock: 120,
+    sleepOrb: 72,
+    sleepReminderWidth: 280,
   );
 
   final double touchTarget;
@@ -104,6 +110,9 @@ class GameSizes extends ThemeExtension<GameSizes> {
   final double mapLandmark;
   final double endingIllustrationAspect;
   final double endingIllustrationWidth;
+  final double sleepClock;
+  final double sleepOrb;
+  final double sleepReminderWidth;
 
   @override
   GameSizes copyWith({
@@ -139,6 +148,9 @@ class GameSizes extends ThemeExtension<GameSizes> {
     double? mapLandmark,
     double? endingIllustrationAspect,
     double? endingIllustrationWidth,
+    double? sleepClock,
+    double? sleepOrb,
+    double? sleepReminderWidth,
   }) {
     return GameSizes(
       touchTarget: touchTarget ?? this.touchTarget,
@@ -173,6 +185,9 @@ class GameSizes extends ThemeExtension<GameSizes> {
       mapLandmark: mapLandmark ?? this.mapLandmark,
       endingIllustrationAspect: endingIllustrationAspect ?? this.endingIllustrationAspect,
       endingIllustrationWidth: endingIllustrationWidth ?? this.endingIllustrationWidth,
+      sleepClock: sleepClock ?? this.sleepClock,
+      sleepOrb: sleepOrb ?? this.sleepOrb,
+      sleepReminderWidth: sleepReminderWidth ?? this.sleepReminderWidth,
     );
   }
 

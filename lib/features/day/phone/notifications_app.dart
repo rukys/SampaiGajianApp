@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../app/formatting/rupiah_format.dart';
 import '../../../app/theme/game_theme_context.dart';
 import '../../../app/widgets/card_tag.dart';
+import '../../../app/widgets/drop_in.dart';
 import '../../../app/widgets/game_card.dart';
 import '../../../app/widgets/temptation_ad.dart';
 import '../../../core/content/content_bundle.dart';
@@ -38,11 +39,22 @@ List<DayNotification> todayNotifications(
   ContentBundle content,
   AppLocalizations strings,
 ) {
-  final state = run.state;
-  final today = state.dayNumber;
+  return [
+    ..._billNotifications(run, strings),
+    for (final entry in run.logEntries.whereType<CardDrawn>())
+      if (entry.dayNumber == run.state.dayNumber) ?_offerOrNull(entry, content),
+  ];
+}
+
+String? firstBillTextOrNull(ActiveRun run, AppLocalizations strings) {
+  return _billNotifications(run, strings).firstOrNull?.text;
+}
+
+List<BillNotification> _billNotifications(ActiveRun run, AppLocalizations strings) {
+  final today = run.state.dayNumber;
   final tomorrow = today + 1;
   return [
-    for (final debt in state.debtLedger.debts)
+    for (final debt in run.state.debtLedger.debts)
       if (debt.isOverdueOn(today))
         BillNotification(
           strings.billOverdue(debt.lenderName, formatRupiah(debt.amountDueRupiah), debt.dueDay),
@@ -53,8 +65,6 @@ List<DayNotification> todayNotifications(
         BillNotification(
           strings.billDueTomorrow(debt.lenderName, formatRupiah(debt.amountDueRupiah)),
         ),
-    for (final entry in run.logEntries.whereType<CardDrawn>())
-      if (entry.dayNumber == today) ?_offerOrNull(entry, content),
   ];
 }
 
@@ -90,26 +100,29 @@ class NotificationsApp extends StatelessWidget {
       children: [
         for (final (index, notification) in notifications.indexed) ...[
           if (index > 0) SizedBox(height: spacing.small),
-          switch (notification) {
-            BillNotification(:final text) => GameCard(
-              color: context.gameColors.sheet,
-              child: Text(text, style: typography.bodyMedium),
-            ),
-            LoanOfferNotification(:final text) => GameCard(
-              color: context.gameColors.sheet,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  CardTag(text: AppLocalizations.of(context).loanOfferLabel),
-                  SizedBox(height: spacing.small),
-                  Text(text, style: typography.bodyMedium),
-                ],
+          DropIn(
+            order: index,
+            child: switch (notification) {
+              BillNotification(:final text) => GameCard(
+                color: context.gameColors.sheet,
+                child: Text(text, style: typography.bodyMedium),
               ),
-            ),
-            AdNotification(:final text) => TemptationAd(
-              child: Text(text, style: typography.bodyMedium),
-            ),
-          },
+              LoanOfferNotification(:final text) => GameCard(
+                color: context.gameColors.sheet,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    CardTag(text: AppLocalizations.of(context).loanOfferLabel),
+                    SizedBox(height: spacing.small),
+                    Text(text, style: typography.bodyMedium),
+                  ],
+                ),
+              ),
+              AdNotification(:final text) => TemptationAd(
+                child: Text(text, style: typography.bodyMedium),
+              ),
+            },
+          ),
         ],
       ],
     );

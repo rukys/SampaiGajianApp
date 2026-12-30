@@ -7,6 +7,7 @@ import '../../app/theme/game_theme_context.dart';
 import '../../app/widgets/dashed_divider.dart';
 import '../../app/widgets/game_card.dart';
 import '../../app/widgets/labeled_amount_row.dart';
+import '../../app/widgets/rolling_rupiah.dart';
 import '../../core/content/content_bundle.dart';
 import '../../core/engine/key_decision.dart';
 import '../../core/engine/run_report.dart';
@@ -42,20 +43,26 @@ class ReportView extends StatelessWidget {
           Text(strings.reportSpendingTitle, style: typography.titleMedium),
           SizedBox(height: spacing.small),
           if (spending.isEmpty) Text(strings.reportNoSpending, style: typography.bodyMedium),
-          for (final MapEntry(key: category, value: amount) in spending) ...[
+          for (final (index, MapEntry(key: category, value: amount)) in spending.indexed) ...[
             CategoryBar(
               iconPath: categoryIconPath(category),
               label: strings.categoryLabel(category),
-              amount: formatRupiah(amount),
+              amountRupiah: amount,
+              order: index,
               fraction: largestSpending == 0 ? 0 : amount / largestSpending,
             ),
             SizedBox(height: spacing.small),
           ],
           SizedBox(height: spacing.medium),
           Text(strings.reportTotalsTitle, style: typography.titleMedium),
+          SizedBox(height: spacing.small),
           for (final (index, loss) in losses.indexed) ...[
             if (index > 0) const DashedDivider(),
-            LabeledAmountRow(label: loss.label, amount: formatRupiah(loss.amount)),
+            RollingRupiah(
+              amountRupiah: loss.amount,
+              startsAtZero: true,
+              builder: (context, amount) => LabeledAmountRow(label: loss.label, amount: amount),
+            ),
           ],
           SizedBox(height: spacing.medium),
           Text(strings.reportKeyDecisionsTitle, style: typography.titleMedium),

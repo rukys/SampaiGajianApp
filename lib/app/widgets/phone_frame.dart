@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
+import '../theme/game_motion.dart';
 import '../theme/game_theme_context.dart';
 import 'phone_app_tab.dart';
 import 'pressable_depth.dart';
@@ -107,7 +108,7 @@ class _AppDockTile extends StatelessWidget {
                 Positioned(
                   top: -context.gameSpacing.small,
                   right: -context.gameSpacing.small,
-                  child: _Badge(app.badgeCount),
+                  child: _PoppingBadge(app.badgeCount),
                 ),
             ],
           ),
@@ -115,6 +116,24 @@ class _AppDockTile extends StatelessWidget {
         SizedBox(height: context.gameSpacing.extraSmall),
         ExcludeSemantics(child: Text(app.label, style: context.gameTypography.caption)),
       ],
+    );
+  }
+}
+
+class _PoppingBadge extends StatelessWidget {
+  const _PoppingBadge(this.count);
+
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(count),
+      tween: Tween(begin: 0, end: 1),
+      duration: context.motionDuration(GameMotion.badgePop),
+      curve: GameMotion.badgePopCurve,
+      builder: (context, scale, child) => Transform.scale(scale: scale, child: child),
+      child: _Badge(count),
     );
   }
 }

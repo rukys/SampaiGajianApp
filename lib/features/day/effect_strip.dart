@@ -4,6 +4,7 @@ import '../../app/formatting/rupiah_format.dart';
 import '../../app/theme/game_motion.dart';
 import '../../app/theme/game_theme_context.dart';
 import '../../app/widgets/effect_chip.dart';
+import '../../app/widgets/entrance_motion.dart';
 import '../../core/content/content_bundle.dart';
 import '../../core/engine/run_log_entry.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -117,7 +118,14 @@ class _EffectStripState extends State<EffectStrip> with SingleTickerProviderStat
           spacing: spacing.small,
           runSpacing: spacing.small,
           children: [
-            for (final label in widget.labels) EffectChip(text: label.text, tone: label.tone),
+            for (final (index, label) in widget.labels.indexed)
+              EntranceMotion(
+                duration: GameMotion.effectChipEnter,
+                delay: GameMotion.effectChipGap * index,
+                curve: GameMotion.effectChipPopCurve,
+                builder: (context, share, child) => Transform.scale(scale: share, child: child),
+                child: EffectChip(text: label.text, tone: label.tone),
+              ),
           ],
         ),
       ),

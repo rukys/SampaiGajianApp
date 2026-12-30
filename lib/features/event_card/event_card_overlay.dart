@@ -2,14 +2,19 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../app/theme/game_motion.dart';
 import '../../app/theme/game_theme_context.dart';
-
-const _entryOffset = Offset(0, 0.15);
+import 'card_exit.dart';
 
 class EventCardOverlay extends StatelessWidget {
-  const EventCardOverlay({super.key, required this.card, required this.effects});
+  const EventCardOverlay({
+    super.key,
+    required this.card,
+    required this.effects,
+    required this.exit,
+  });
 
   final Widget? card;
   final Widget effects;
+  final CardExit exit;
 
   @override
   Widget build(BuildContext context) {
@@ -20,10 +25,18 @@ class EventCardOverlay extends StatelessWidget {
       children: [
         _Dimmer(isVisible: card != null),
         AnimatedSwitcher(
+          layoutBuilder: (currentChild, previousChildren) => Stack(
+            alignment: Alignment.bottomCenter,
+            children: [...previousChildren, ?currentChild],
+          ),
           duration: context.motionDuration(GameMotion.cardEnter),
           reverseDuration: context.motionDuration(GameMotion.cardExit),
-          transitionBuilder: (child, animation) =>
-              _CardTransition(animation: animation, child: child),
+          transitionBuilder: (child, animation) => _CardTransition(
+            animation: animation,
+            exit: exit,
+            isLeaving: child.key != card?.key,
+            child: child,
+          ),
           child: card == null
               ? const SizedBox.shrink()
               : SingleChildScrollView(
@@ -34,9 +47,9 @@ class EventCardOverlay extends StatelessWidget {
         ),
         IgnorePointer(
           child: Align(
-            alignment: Alignment.bottomCenter,
+            alignment: card == null ? Alignment.bottomCenter : Alignment.topCenter,
             child: Padding(
-              padding: EdgeInsets.only(bottom: spacing.medium),
+              padding: EdgeInsets.symmetric(vertical: spacing.medium),
               child: effects,
             ),
           ),
@@ -47,33 +60,61 @@ class EventCardOverlay extends StatelessWidget {
 }
 
 class _CardTransition extends StatelessWidget {
-  const _CardTransition({required this.animation, required this.child});
+  const _CardTransition({
+    required this.animation,
+    required this.exit,
+    required this.isLeaving,
+    required this.child,
+  });
+
+  static const _entryDrop = 0.35;
+  static const _entryTilt = -0.06;
+  static const _exitTilt = 0.18;
+  static const _exitReach = 1.2;
+  static const _fadeShare = 0.4;
 
   final Animation<double> animation;
+  final CardExit exit;
+  final bool isLeaving;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    final slide = animation.drive(
-      Tween<Offset>(
-        begin: _entryOffset,
-        end: Offset.zero,
-      ).chain(CurveTween(curve: GameMotion.cardEnterCurve)),
-    );
     return AnimatedBuilder(
       animation: animation,
       builder: (context, child) {
         final isMoving = !animation.isCompleted;
+        final (offset, tilt) = isLeaving ? _leavingPose() : _enteringPose();
         return IgnorePointer(
           ignoring: isMoving,
-          child: ExcludeFocus(excluding: isMoving, child: child ?? const SizedBox.shrink()),
+          child: ExcludeFocus(
+            excluding: isMoving,
+            child: Opacity(
+              opacity: (animation.value / _fadeShare).clamp(0, 1),
+              child: FractionalTranslation(
+                translation: offset,
+                child: Transform.rotate(angle: tilt, child: child),
+              ),
+            ),
+          ),
         );
       },
-      child: FadeTransition(
-        opacity: animation,
-        child: SlideTransition(position: slide, child: child),
-      ),
+      child: child,
     );
+  }
+
+  (Offset, double) _enteringPose() {
+    final distanceLeft = 1 - GameMotion.cardEnterCurve.transform(animation.value);
+    return (Offset(0, _entryDrop * distanceLeft), _entryTilt * distanceLeft);
+  }
+
+  (Offset, double) _leavingPose() {
+    final travelled = GameMotion.cardExitCurve.transform(1 - animation.value);
+    return switch (exit) {
+      CardExit.left => (Offset(-_exitReach * travelled, 0), -_exitTilt * travelled),
+      CardExit.up => (Offset(0, -_exitReach * travelled), 0),
+      CardExit.right => (Offset(_exitReach * travelled, 0), _exitTilt * travelled),
+    };
   }
 }
 

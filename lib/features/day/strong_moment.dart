@@ -28,6 +28,11 @@ bool isStrongMoment(ActiveRun run, ContentBundle content) {
   );
 }
 
+bool isScreenShaking(ActiveRun run, ContentBundle content) {
+  final hasDayJustStarted = run.lastStepEntries.any((entry) => entry is DayStarted);
+  return !hasDayJustStarted && isStrongMoment(run, content);
+}
+
 bool _isStrongChoice(ChoiceMade entry, ContentBundle content) {
   final card = content.eventCardOrNull(entry.eventId);
   if (card != null && isGamblingCard(card)) {

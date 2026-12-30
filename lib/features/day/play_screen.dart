@@ -5,11 +5,16 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/route_paths.dart';
 import '../../app/widgets/content_gate.dart';
 import '../../app/widgets/game_feedback_scope.dart';
+import '../../app/widgets/shaker.dart';
+import '../../core/engine/player_action.dart';
 import '../../core/session/loaded_content.dart';
 import '../../core/session/run_session.dart';
 import '../../core/session/session_providers.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../ending/ending_view.dart';
+import '../sleep/sleep_transition.dart';
 import 'day_view.dart';
+import 'phone/notifications_app.dart';
 import 'strong_moment.dart';
 
 class PlayScreen extends StatelessWidget {
@@ -21,19 +26,30 @@ class PlayScreen extends StatelessWidget {
   }
 }
 
-class _PlayView extends ConsumerWidget {
+class _PlayView extends ConsumerStatefulWidget {
   const _PlayView({required this.content});
 
   final LoadedContent content;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_PlayView> createState() => _PlayViewState();
+}
+
+class _PlayViewState extends ConsumerState<_PlayView> {
+  var _shakeNumber = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final content = widget.content;
     ref.listen<AsyncValue<RunSession>>(runSessionProvider, (previous, next) {
       final run = next.value?.run;
       if (run != null &&
           !identical(run, previous?.value?.run) &&
           isStrongMoment(run, content.bundle)) {
         GameFeedbackScope.maybeOf(context)?.onStrongEvent();
+        if (isScreenShaking(run, content.bundle)) {
+          setState(() => _shakeNumber++);
+        }
       }
     });
     final sessionValue = ref.watch(runSessionProvider);
@@ -60,9 +76,26 @@ class _PlayView extends ConsumerWidget {
           context.go(RoutePaths.menu);
         }
       },
-      child: run.state.hasEnded
-          ? EndingView(run: run, content: content.bundle)
-          : DayView(run: run, content: content.bundle),
+      child: SleepTransition(
+        run: run,
+        billReminder: firstBillTextOrNull(run, AppLocalizations.of(context)),
+        daysPerRun:
+            content.bundle.levelOrNull(run.state.levelId)?.daysPerRun ?? run.state.dayNumber,
+        onDayEnded: () =>
+            ref.read(runSessionProvider.notifier).perform(const PlayerAction.dayEnded()),
+        builder: (context, sleep) => run.state.hasEnded
+            ? EndingView(run: run, content: content.bundle)
+            : Shaker(
+                shakeNumber: _shakeNumber,
+                child: DayView(
+                  run: run,
+                  content: content.bundle,
+                  onSleep: sleep.onSleep,
+                  isSleeping: sleep.isSleeping,
+                  sleeperKey: sleep.sleeperKey,
+                ),
+              ),
+      ),
     );
   }
 }

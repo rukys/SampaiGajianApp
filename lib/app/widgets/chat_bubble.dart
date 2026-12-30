@@ -11,12 +11,18 @@ class ChatBubble extends StatelessWidget {
     required this.sender,
     this.senderName,
     this.avatar,
-  });
+  }) : dots = null;
+
+  const ChatBubble.typing({super.key, required Widget this.dots, this.avatar})
+    : text = '',
+      sender = ChatSender.contact,
+      senderName = null;
 
   final String text;
   final ChatSender sender;
   final String? senderName;
   final Widget? avatar;
+  final Widget? dots;
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +51,7 @@ class ChatBubble extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             if (senderName case final name?) Text(name, style: context.gameTypography.labelMedium),
-            Text(text, style: context.gameTypography.bodyMedium),
+            dots ?? Text(text, style: context.gameTypography.bodyMedium),
           ],
         ),
       ),

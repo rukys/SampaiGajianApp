@@ -707,5 +707,73 @@
         "type": "String"
       }
     }
+  },
+  "sleepDay": "Hari {day}",
+  "@sleepDay": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepDaysUntilPayday": "{days, plural, =1{Besok gajian} other{{days} hari lagi gajian}}",
+  "@sleepDaysUntilPayday": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepPayday": "Hari gajian",
+  "sleepAllDaysPassed": "{total} hari terlewati",
+  "@sleepAllDaysPassed": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sleepSkip": "Ketuk untuk lewati",
+  "chatTyping": "{name} sedang mengetik",
+  "@chatTyping": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sleepRestless": "Susah tidur. Pikiran ke mana-mana.",
+  "greetCharacter": "Sapa {name}",
+  "@greetCharacter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingHappy": "Lagi enak badan, enak pikiran.",
+  "greetingCalm": "Aman. Masih bisa jalan.",
+  "greetingStressed": "Kepala lagi penuh. Pengen jeda sebentar.",
+  "greetingSick": "Badan rasanya remuk. Pengen rebahan.",
+  "calendarPassed": "Sudah lewat",
+  "calendarDayPassedSemantics": "Hari {day}, sudah lewat",
+  "@calendarDayPassedSemantics": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
+  "debtPaidOff": "Lunas",
+  "debtPaidOffSemantics": "{lender}, lunas, {amount}",
+  "@debtPaidOffSemantics": {
+    "placeholders": {
+      "lender": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -1,14 +1,19 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/assets/svg_assets.dart';
 import '../../app/theme/game_motion.dart';
 import '../../app/theme/game_theme_context.dart';
+import '../../app/widgets/character_avatar.dart';
 import '../../app/widgets/dashed_path.dart';
 import '../../app/widgets/game_svg.dart';
 
 const _roadSideInset = 0.25;
 
 typedef MapLandmarks = ({String upper, String lower});
+
+typedef MapWalker = ({String portrait, Animation<double> share, bool isGoingUp});
 
 Path _roadPath(Size size, {required bool isLeftToRight}) {
   final leftX = size.width * _roadSideInset;
@@ -26,11 +31,13 @@ class CityMapPath extends StatelessWidget {
     required this.isLeftToRight,
     required this.landmarks,
     this.hasPassingAngkot = false,
+    this.walker,
   });
 
   final bool isLeftToRight;
   final MapLandmarks landmarks;
   final bool hasPassingAngkot;
+  final MapWalker? walker;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +47,7 @@ class CityMapPath extends StatelessWidget {
       child: SizedBox(
         height: context.gameSizes.levelNode,
         child: Stack(
+          clipBehavior: Clip.none,
           children: [
             Positioned.fill(
               child: CustomPaint(
@@ -61,6 +69,8 @@ class CityMapPath extends StatelessWidget {
               child: GameSvg(assetPath: landmarks.lower, size: landmarkSize),
             ),
             if (hasPassingAngkot) _PassingAngkot(isLeftToRight: isLeftToRight),
+            if (walker case final walker?)
+              _WalkingCharacter(walker: walker, isLeftToRight: isLeftToRight),
           ],
         ),
       ),
@@ -108,6 +118,50 @@ class _PassingAngkot extends StatelessWidget {
             );
           },
           child: angkot,
+        );
+      },
+    );
+  }
+}
+
+class _WalkingCharacter extends StatelessWidget {
+  const _WalkingCharacter({required this.walker, required this.isLeftToRight});
+
+  static const _stepCount = 4;
+  static const _stepHeight = 8.0;
+
+  final MapWalker walker;
+  final bool isLeftToRight;
+
+  @override
+  Widget build(BuildContext context) {
+    final diameter = context.gameSizes.mapVehicle;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final road = _roadPath(constraints.biggest, isLeftToRight: isLeftToRight);
+        final metric = road.computeMetrics().first;
+        return AnimatedBuilder(
+          animation: walker.share,
+          builder: (context, child) {
+            final share = walker.share.value;
+            if (share <= 0 || share >= 1) {
+              return const SizedBox.shrink();
+            }
+            final roadShare = walker.isGoingUp ? 1 - share : share;
+            final position =
+                metric.getTangentForOffset(metric.length * roadShare)?.position ?? Offset.zero;
+            final step = math.sin(share * _stepCount * math.pi).abs() * _stepHeight;
+            return Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned(
+                  left: position.dx - diameter / 2,
+                  top: position.dy - diameter / 2 - step,
+                  child: CharacterAvatar(portrait: walker.portrait, diameter: diameter),
+                ),
+              ],
+            );
+          },
         );
       },
     );
