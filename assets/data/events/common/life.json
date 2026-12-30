@@ -8,6 +8,7 @@
       "weight": 1,
       "illustration": "events/rainy_morning",
       "conditions": {"max_occurrences": 3},
+      "title": "Hujan sejak subuh",
       "text": "Hujan deras sejak subuh. Jam masuk kerja tidak ikut mundur.",
       "choices": [
         {"label": "Pesan mobil online", "effects": {"money": -28000, "energy": 1}},
@@ -29,6 +30,7 @@
       "weight": 1,
       "illustration": "events/flooded_street",
       "conditions": {"min_day": 5, "max_occurrences": 2},
+      "title": "Gang tergenang",
       "text": "Jalan di depan gang tergenang setinggi betis.",
       "choices": [
         {"label": "Naik ojek lewat jalan memutar", "effects": {"money": -22000, "energy": -2}},
@@ -47,6 +49,7 @@
       "weight": 2,
       "illustration": "events/mild_flu",
       "conditions": {"max_occurrences": 2},
+      "title": "Hidung mampet",
       "text": "Hidung mampet dan badan pegal sejak bangun tidur.",
       "choices": [
         {"label": "Beli obat dan vitamin", "effects": {"money": -25000, "energy": 6}},
@@ -65,6 +68,7 @@
       "weight": 1,
       "illustration": "events/toothache",
       "conditions": {"max_day": 20, "max_occurrences": 1},
+      "title": "Gigi ngilu",
       "text": "Gigi gerahammu ngilu setiap kali minum dingin. Tambal di puskesmas Rp60.000.",
       "choices": [
         {"label": "Tambal sekarang", "effects": {"money": -60000, "energy": -3, "mood": 2}},
@@ -88,6 +92,7 @@
       "weight": 0,
       "illustration": "events/toothache",
       "follow_up_only": true,
+      "title": "Gigi bengkak",
       "text": "Gigimu bengkak dan kamu susah makan. Dokter gigi menyebut biaya Rp200.000.",
       "choices": [
         {"label": "Rawat sampai selesai", "effects": {"money": -200000, "energy": -5, "mood": 2}},
@@ -102,7 +107,8 @@
       "weight": 1,
       "illustration": "events/free_health_check",
       "conditions": {"max_occurrences": 1},
-      "text": "Puskesmas membuka cek kesehatan gratis sampai siang. Antreannya panjang.",
+      "title": "Cek kesehatan gratis",
+      "text": "Puskesmas membuka cek kesehatan gratis sampai jam lima. Antreannya panjang.",
       "choices": [
         {"label": "Antre dan periksa", "effects": {"energy": -5, "mood": 5}},
         {"label": "Pulang saja", "effects": {"energy": 2, "mood": -1}}
@@ -116,6 +122,7 @@
       "weight": 2,
       "illustration": "events/afternoon_walk",
       "conditions": {"max_occurrences": 3},
+      "title": "Sore di lapangan",
       "text": "Sore ini cerah. Lapangan dekat pasar ramai orang jalan-jalan.",
       "choices": [
         {
@@ -137,6 +144,7 @@
       "weight": 1,
       "illustration": "events/messy_room",
       "conditions": {"max_occurrences": 2},
+      "title": "Kamar berantakan",
       "text": "Kamar berantakan dan cucian menumpuk.",
       "choices": [
         {"label": "Bereskan sampai rapi", "effects": {"energy": -9, "mood": 6}},
@@ -152,6 +160,7 @@
       "weight": 1,
       "illustration": "events/community_cleanup",
       "conditions": {"max_occurrences": 1},
+      "title": "Kerja bakti",
       "text": "Minggu pagi ada kerja bakti. Yang tidak datang diminta iuran Rp15.000.",
       "choices": [
         {"label": "Ikut kerja bakti", "effects": {"energy": -10, "mood": 2, "relationships": 5}},
@@ -170,6 +179,7 @@
       "weight": 1,
       "illustration": "events/lost_wallet",
       "conditions": {"max_occurrences": 1},
+      "title": "Dompet hilang",
       "text": "Dompetmu tidak ada di tas. Isinya Rp50.000, KTP, dan kartu ATM.",
       "choices": [
         {
@@ -194,6 +204,7 @@
       "weight": 2,
       "illustration": "events/sleepless_worry",
       "conditions": {"max_mood": 50, "max_occurrences": 3},
+      "title": "Susah tidur",
       "text": "Kamu susah tidur karena menghitung sisa uang sampai akhir bulan.",
       "choices": [
         {"label": "Catat pengeluaran di buku", "effects": {"energy": -9, "mood": 4}},
@@ -209,6 +220,7 @@
       "weight": 1,
       "illustration": "events/prize_phone_call",
       "conditions": {"min_money_rupiah": 250000, "max_occurrences": 1},
+      "title": "Telepon undian",
       "text": "Penelepon bilang kamu menang undian Rp10.000.000. Kamu diminta membacakan kode yang baru masuk ke HP.",
       "choices": [
         {"label": "Bacakan kodenya", "effects": {"money": -250000, "mood": -16}},
@@ -223,6 +235,7 @@
       "weight": 1,
       "illustration": "events/wrong_transfer",
       "conditions": {"max_day": 24, "max_occurrences": 1},
+      "title": "Uang tak dikenal",
       "text": "Ada Rp150.000 masuk ke rekeningmu dari nama yang tidak kamu kenal.",
       "choices": [
         {"label": "Lapor ke bank dan tunggu kabar", "effects": {"energy": -3, "mood": 1}},
@@ -241,6 +254,7 @@
       "weight": 0,
       "illustration": "events/wrong_transfer",
       "follow_up_only": true,
+      "title": "Kabar dari bank",
       "text": "Pihak bank menghubungimu. Pengirim Rp150.000 itu salah nomor rekening dan minta uangnya kembali.",
       "choices": [
         {"label": "Kembalikan hari ini", "effects": {"money": -150000, "mood": -5}},

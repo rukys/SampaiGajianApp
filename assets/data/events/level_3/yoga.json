@@ -8,6 +8,7 @@
       "weight": 4,
       "illustration": "events/delivery_bonus",
       "conditions": {"max_occurrences": 6},
+      "title": "Bonus 60 paket",
       "text": "Kantor memberi bonus Rp90.000 kalau kamu mengantar 60 paket hari ini.",
       "choices": [
         {
@@ -29,6 +30,7 @@
       "weight": 2,
       "illustration": "events/flat_tire",
       "conditions": {"max_occurrences": 2},
+      "title": "Ban bocor",
       "text": "Ban motormu bocor di tengah rute, dan sore masih ada paket.",
       "choices": [
         {"label": "Tambal di pinggir jalan", "effects": {"money": -20000, "energy": -5}},
@@ -44,6 +46,7 @@
       "weight": 2,
       "illustration": "events/cash_on_delivery_refused",
       "conditions": {"max_occurrences": 2},
+      "title": "Paket ditolak dibayar",
       "text": "Pelanggan menolak membayar paketnya, padahal barang sudah dibuka.",
       "choices": [
         {"label": "Telepon dan jelaskan pelan-pelan", "effects": {"energy": -8, "mood": -5}},
@@ -62,6 +65,7 @@
       "weight": 1,
       "illustration": "events/heavy_rain_route",
       "conditions": {"max_occurrences": 2},
+      "title": "Hujan di tengah rute",
       "text": "Hujan deras turun saat paketmu masih separuh.",
       "choices": [
         {"label": "Terus jalan pakai jas hujan", "effects": {"energy": -16, "mood": -2}},
@@ -80,6 +84,7 @@
       "illustration": "events/milk_runs_out",
       "npc_id": "wulan",
       "conditions": {"max_occurrences": 3},
+      "title": "Susu dan popok menipis",
       "text": "Susu dan popok Kinan tinggal untuk dua hari.",
       "choices": [
         {
@@ -102,6 +107,7 @@
       "illustration": "events/kinan_fever",
       "npc_id": "wulan",
       "conditions": {"max_occurrences": 1},
+      "title": "Kinan demam",
       "text": "Badan Kinan panas sejak siang. Dia rewel dan tidak mau makan.",
       "choices": [
         {
@@ -128,6 +134,7 @@
       "illustration": "events/kinan_fever_returns",
       "follow_up_only": true,
       "npc_id": "wulan",
+      "title": "Panas Kinan naik lagi",
       "text": "Tengah malam panas Kinan naik lagi. Klinik 24 jam meminta biaya Rp190.000.",
       "choices": [
         {
@@ -149,6 +156,7 @@
       "illustration": "events/wulan_interview",
       "npc_id": "wulan",
       "conditions": {"max_day": 22, "max_occurrences": 1},
+      "title": "Wawancara kerja",
       "text": "Wulan dapat panggilan wawancara kerja. Dia butuh ongkos dan biaya cetak berkas.",
       "choices": [
         {
@@ -173,6 +181,7 @@
       "illustration": "events/wulan_interview",
       "follow_up_only": true,
       "npc_id": "wulan",
+      "title": "Kabar wawancara",
       "text": "Kabar dari wawancara Wulan: belum diterima, tapi berkasnya disimpan untuk lowongan berikutnya.",
       "choices": [
         {
@@ -190,6 +199,7 @@
       "weight": 3,
       "illustration": "events/bedtime_story",
       "conditions": {"max_occurrences": 6},
+      "title": "Cerita sebelum tidur",
       "text": "Kinan membawa buku gambarnya dan minta dibacakan cerita.",
       "choices": [
         {
@@ -214,6 +224,7 @@
       "weight": 2,
       "illustration": "events/rented_house_leak",
       "conditions": {"max_occurrences": 1},
+      "title": "Atap kontrakan bocor",
       "text": "Atap kontrakan bocor tepat di atas kasur.",
       "choices": [
         {
@@ -238,6 +249,7 @@
       "weight": 4,
       "illustration": "events/motorbike_service",
       "conditions": {"max_day": 20, "max_occurrences": 1},
+      "title": "Rem mulai bunyi",
       "text": "Rem motormu mulai bunyi dan oli sudah waktunya diganti. Biayanya Rp85.000.",
       "choices": [
         {"label": "Servis sekarang", "effects": {"money": -85000, "mood": 1}},
@@ -257,6 +269,7 @@
       "weight": 0,
       "illustration": "events/motorbike_breakdown",
       "follow_up_only": true,
+      "title": "Motor mogok",
       "text": "Motormu mogok di tengah rute. Bengkel menyebut biaya Rp200.000.",
       "choices": [
         {"label": "Perbaiki sampai beres", "effects": {"money": -200000, "energy": -7, "mood": -3}},
@@ -274,6 +287,7 @@
       "weight": 3,
       "illustration": "events/evening_delivery",
       "conditions": {"max_occurrences": 4},
+      "title": "Antaran malam",
       "text": "Gudang butuh kurir tambahan sampai jam sembilan malam. Bayarannya Rp80.000.",
       "choices": [
         {
@@ -298,6 +312,7 @@
       "weight": 0,
       "illustration": "events/family_meal_plan",
       "follow_up_only": true,
+      "title": "Belanja dapur",
       "text": "Wulan menanyakan belanja dapur minggu ini untuk kalian bertiga. Rencananya dipakai setiap hari.",
       "choices": [
         {
@@ -340,6 +355,7 @@
       "weight": 0,
       "illustration": "events/courier_route_plan",
       "follow_up_only": true,
+      "title": "Rencana rute antaran",
       "text": "Bensin kamu tanggung sendiri. Mau atur rute antaran bagaimana dua minggu ini?",
       "choices": [
         {
@@ -382,6 +398,7 @@
       "weight": 0,
       "illustration": "events/house_measured",
       "follow_up_only": true,
+      "title": "Halaman diukur",
       "text": "Ada orang mengukur halaman kontrakan. Pemilik rumah cuma tersenyum waktu kamu lewat.",
       "choices": [
         {
@@ -404,6 +421,7 @@
       "weight": 0,
       "illustration": "events/house_measured",
       "follow_up_only": true,
+      "title": "Uang tanda jadi",
       "text": "Pemilik mau memperpanjang kontrak, asal kamu membayar uang tanda jadi Rp300.000.",
       "choices": [
         {
@@ -427,6 +445,7 @@
       "illustration": "events/rent_deposit_due",
       "follow_up_only": true,
       "calendar_note": "Tanda jadi kontrakan",
+      "title": "Tanda jadi kontrakan",
       "text": "Pemilik kontrakan datang menagih tanda jadi Rp300.000. Ada keluarga lain yang sudah menanyakan rumah ini.",
       "choices": [
         {
@@ -455,6 +474,7 @@
       "illustration": "events/rent_deposit_due",
       "follow_up_only": true,
       "calendar_note": "Separuh tanda jadi kontrakan",
+      "title": "Separuh tanda jadi",
       "text": "Hari ini jatuh tempo separuh pertama tanda jadi kontrakan, Rp150.000.",
       "choices": [
         {
@@ -479,6 +499,7 @@
       "follow_up_only": true,
       "npc_id": "kinan",
       "calendar_note": "Tanda tangan kontrak",
+      "title": "Tanda tangan kontrak",
       "text": "Kontrak satu tahun sudah ditandatangani. Kinan langsung menempel gambar di dinding.",
       "choices": [
         {"label": "Biarkan gambarnya di sana", "effects": {"mood": 7, "relationships": 5}},

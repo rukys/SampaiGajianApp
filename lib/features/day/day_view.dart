@@ -47,6 +47,7 @@ class DayView extends ConsumerWidget {
     final strings = AppLocalizations.of(context);
     final state = run.state;
     final level = content.levelOrNull(state.levelId);
+    final progress = ref.watch(progressProvider).value;
     final daysPerRun = level?.daysPerRun ?? state.dayNumber;
     final eventId = state.currentEventIdOrNull;
     final card = eventId == null ? null : content.eventCardOrNull(eventId);
@@ -84,7 +85,6 @@ class DayView extends ConsumerWidget {
             : EventCardView(
                 key: ValueKey('${state.dayNumber}-${card.id.value}-${run.logEntries.length}'),
                 card: card,
-                phase: state.phase,
                 content: content,
                 moneyRupiah: state.stats.moneyRupiah,
                 onChoose: (choiceIndex) =>
@@ -94,14 +94,15 @@ class DayView extends ConsumerWidget {
       children: [
         StatPanel(
           stats: state.stats,
-          characterName: level?.characterName ?? '',
+          characterName: level == null
+              ? ''
+              : progress?.characterNameFor(level) ?? level.characterName,
           portrait: level == null ? null : portraitForStats(level, state.stats),
           isCovered: card != null || isSleeping,
           involvesTemptation: involvesTemptation(run.lastStepEntries, content),
           avatarKey: sleeperKey,
         ),
-        if (card == null && isGuideNeeded(state, ref.watch(progressProvider).value))
-          const FirstDayGuide(),
+        if (card == null && isGuideNeeded(state, progress)) const FirstDayGuide(),
         if (isNight && card == null) NightSummaryView(run: run, content: content),
         DayPhone(
           run: run,

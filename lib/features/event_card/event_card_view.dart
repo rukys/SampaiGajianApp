@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../app/labels/game_labels.dart';
 import '../../app/theme/game_motion.dart';
 import '../../app/theme/game_theme_context.dart';
 import '../../app/widgets/card_tag.dart';
@@ -8,12 +7,11 @@ import '../../app/widgets/character_avatar.dart';
 import '../../app/widgets/chunky_button.dart';
 import '../../app/widgets/framed_illustration.dart';
 import '../../app/widgets/game_card.dart';
-import '../../app/widgets/ribbon_banner.dart';
 import '../../app/widgets/staged_reveal.dart';
 import '../../app/widgets/temptation_ad.dart';
 import '../../core/content/content_bundle.dart';
-import '../../core/content/day_phase.dart';
 import '../../core/content/event_card.dart';
+import '../../core/content/supporting_character.dart';
 import '../../core/engine/choice_affordability.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../day/advertised_temptation.dart';
@@ -24,14 +22,12 @@ class EventCardView extends StatelessWidget {
   const EventCardView({
     super.key,
     required this.card,
-    required this.phase,
     required this.content,
     required this.moneyRupiah,
     required this.onChoose,
   });
 
   final EventCard card;
-  final DayPhase phase;
   final ContentBundle content;
   final int moneyRupiah;
   final ValueChanged<int> onChoose;
@@ -60,29 +56,21 @@ class EventCardView extends StatelessWidget {
       timeline: timeline,
       reveal: progress,
     );
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Center(child: RibbonBanner(text: strings.phaseLabel(phase))),
-        SizedBox(height: spacing.small),
-        if (isAdvertisedTemptation(card, content))
-          TemptationAd(child: body)
-        else
-          GameCard(
-            child: isLegalLoanOffer(card, content)
-                ? Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      CardTag(text: strings.loanOfferLabel),
-                      SizedBox(height: spacing.small),
-                      body,
-                    ],
-                  )
-                : body,
-          ),
-      ],
+    if (isAdvertisedTemptation(card, content)) {
+      return TemptationAd(child: body);
+    }
+    return GameCard(
+      child: isLegalLoanOffer(card, content)
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                CardTag(text: strings.loanOfferLabel),
+                SizedBox(height: spacing.small),
+                body,
+              ],
+            )
+          : body,
     );
   }
 }
@@ -121,10 +109,8 @@ class _EventCardBody extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (character != null) ...[
-          _CharacterLine(name: character.name, portrait: character.portrait),
-          SizedBox(height: spacing.small),
-        ],
+        _CardHeading(title: card.title, sender: character),
+        SizedBox(height: spacing.small),
         if (illustration != null) ...[
           AnimatedBuilder(
             animation: reveal,
@@ -183,25 +169,39 @@ class _EventCardBody extends StatelessWidget {
   }
 }
 
-class _CharacterLine extends StatelessWidget {
-  const _CharacterLine({required this.name, required this.portrait});
+class _CardHeading extends StatelessWidget {
+  const _CardHeading({required this.title, required this.sender});
 
-  final String name;
-  final String? portrait;
+  final String title;
+  final SupportingCharacter? sender;
 
   @override
   Widget build(BuildContext context) {
-    final portrait = this.portrait;
+    final sender = this.sender;
+    final portrait = sender?.portrait;
+    final titleText = Semantics(
+      header: true,
+      child: Text(title, style: context.gameTypography.titleLarge),
+    );
+    if (sender == null) {
+      return titleText;
+    }
     return Row(
       children: [
         if (portrait != null) ...[
-          CharacterAvatar(portrait: portrait, diameter: context.gameSizes.avatarSmall),
+          CharacterAvatar(portrait: portrait, diameter: context.gameSizes.touchTarget),
           SizedBox(width: context.gameSpacing.small),
         ],
         Expanded(
-          child: Text(
-            AppLocalizations.of(context).eventFromCharacter(name),
-            style: context.gameTypography.labelMedium,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              titleText,
+              Text(
+                AppLocalizations.of(context).eventFromCharacter(sender.name),
+                style: context.gameTypography.labelMedium,
+              ),
+            ],
           ),
         ),
       ],

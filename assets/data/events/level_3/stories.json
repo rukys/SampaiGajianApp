@@ -8,6 +8,7 @@
       "weight": 0,
       "illustration": "events/grandmother_porch",
       "follow_up_only": true,
+      "title": "Teras Bu Sumi",
       "text": "Bu Sumi di ujung rute selalu memintamu duduk sebentar setiap paketnya datang.",
       "choices": [
         {
@@ -30,6 +31,7 @@
       "weight": 0,
       "illustration": "events/grandmother_medicine",
       "follow_up_only": true,
+      "title": "Titipan obat Bu Sumi",
       "text": "Bu Sumi menitip obat tensi. Uangnya menyusul, katanya.",
       "choices": [
         {
@@ -57,6 +59,7 @@
       "weight": 0,
       "illustration": "events/grandmother_porch",
       "follow_up_only": true,
+      "title": "Paket Bu Sumi menumpuk",
       "text": "Paket Bu Sumi menumpuk di teras. Kata tetangganya, ia jatuh di kamar mandi kemarin.",
       "choices": [
         {
@@ -79,6 +82,7 @@
       "weight": 0,
       "illustration": "events/grandmother_son",
       "follow_up_only": true,
+      "title": "Anak Bu Sumi",
       "text": "Anak Bu Sumi pulang dari luar kota dan mencarimu. Ia menyodorkan amplop berisi Rp100.000.",
       "choices": [
         {"label": "Terima amplopnya", "effects": {"money": 100000, "mood": 3}},
@@ -97,6 +101,7 @@
       "weight": 0,
       "illustration": "events/grandmother_door",
       "follow_up_only": true,
+      "title": "Rumah Bu Sumi terkunci",
       "text": "Rumah Bu Sumi terkunci. Kata tetangga, anaknya menjemputnya ke luar kota kemarin.",
       "choices": [
         {"label": "Titip salam lewat tetangga", "effects": {"energy": -4, "mood": 2}},
@@ -111,6 +116,7 @@
       "weight": 0,
       "illustration": "events/bike_inspection",
       "follow_up_only": true,
+      "title": "Motor akan dicek",
       "text": "Kantor akan mengecek motor semua kurir. Yang tidak lolos tidak boleh jalan.",
       "choices": [
         {
@@ -139,6 +145,7 @@
       "illustration": "events/bike_inspection",
       "follow_up_only": true,
       "calendar_note": "Cek kelayakan motor",
+      "title": "Cek kelayakan motor",
       "text": "Motormu tidak lolos. Ban dan rem harus diganti, Rp310.000, sebelum boleh jalan lagi.",
       "choices": [
         {"label": "Ganti semuanya di bengkel", "effects": {"money": -310000, "mood": 1}},
@@ -161,6 +168,7 @@
       "illustration": "events/bike_inspection",
       "follow_up_only": true,
       "calendar_note": "Cek kelayakan motor",
+      "title": "Cek kelayakan motor",
       "text": "Motormu hampir lolos. Tinggal ganti kampas rem, Rp120.000.",
       "choices": [
         {"label": "Ganti di bengkel kantor", "effects": {"money": -120000, "mood": 3}},
@@ -179,6 +187,7 @@
       "weight": 0,
       "illustration": "events/missing_parcel",
       "follow_up_only": true,
+      "title": "Paket tanpa tanda terima",
       "text": "Satu paket kemarin tidak ada tanda terimanya. Kamu ingat memegangnya di rute terakhir.",
       "choices": [
         {
@@ -207,6 +216,7 @@
       "illustration": "events/missing_parcel",
       "follow_up_only": true,
       "calendar_note": "Keputusan paket hilang",
+      "title": "Keputusan paket hilang",
       "text": "Paket itu berisi HP. Kantor menagih Rp320.000 ke kurirnya.",
       "choices": [
         {"label": "Bayar supaya selesai", "effects": {"money": -320000, "mood": -2}},
@@ -228,6 +238,7 @@
       "weight": 0,
       "illustration": "events/missing_parcel",
       "follow_up_only": true,
+      "title": "Paketnya ketemu",
       "text": "Paketnya ada di rumah bernomor mirip, tapi kotaknya sudah penyok.",
       "choices": [
         {"label": "Ganti kemasannya Rp90.000", "effects": {"money": -90000, "mood": 4}},

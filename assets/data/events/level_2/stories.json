@@ -8,6 +8,7 @@
       "weight": 0,
       "illustration": "events/brother_wants_work",
       "follow_up_only": true,
+      "title": "Adik mau kerja",
       "text": "Adikmu mengirim pesan: mau berhenti sekolah dan ikut kerja di pabrikmu.",
       "choices": [
         {
@@ -30,6 +31,7 @@
       "weight": 0,
       "illustration": "events/brother_wants_work",
       "follow_up_only": true,
+      "title": "Alasan adikmu",
       "text": "Ternyata ia malu. Sepatunya jebol, dan buku paketnya masih pinjam.",
       "choices": [
         {
@@ -58,6 +60,7 @@
       "illustration": "events/brother_wants_work",
       "follow_up_only": true,
       "npc_id": "ibu",
+      "title": "Adik tidak masuk sekolah",
       "text": "Kata Ibu, adikmu sudah dua hari tidak masuk sekolah.",
       "choices": [
         {
@@ -86,6 +89,7 @@
       "illustration": "events/brother_report_card",
       "follow_up_only": true,
       "calendar_note": "Pembagian rapor adik",
+      "title": "Rapor adikmu",
       "text": "Adikmu mengirim foto rapor. Di pojoknya ia menulis: peringkat sebelas, jangan ketawa.",
       "choices": [
         {
@@ -106,6 +110,7 @@
       "weight": 0,
       "illustration": "events/brother_arrives",
       "follow_up_only": true,
+      "title": "Adik di depan kos",
       "text": "Adikmu berdiri di depan kos membawa ransel. Katanya cuma mau lihat-lihat pabrik.",
       "choices": [
         {
@@ -128,6 +133,7 @@
       "illustration": "events/yellow_rice_field",
       "follow_up_only": true,
       "npc_id": "ibu",
+      "title": "Foto sawah",
       "text": "Ibu mengirim foto sawah. Padinya menguning sebelum waktunya.",
       "choices": [
         {
@@ -157,6 +163,7 @@
       "follow_up_only": true,
       "npc_id": "ibu",
       "calendar_note": "Hasil panen di kampung",
+      "title": "Hasil panen di kampung",
       "text": "Panen gagal. Keluarga butuh Rp350.000 untuk beras dan bibit baru.",
       "choices": [
         {"label": "Kirim semuanya", "effects": {"money": -350000, "mood": -2, "relationships": 9}},
@@ -180,6 +187,7 @@
       "follow_up_only": true,
       "npc_id": "ibu",
       "calendar_note": "Hasil panen di kampung",
+      "title": "Hasil panen di kampung",
       "text": "Separuh panen selamat. Keluarga tinggal butuh Rp130.000 untuk bibit.",
       "choices": [
         {"label": "Kirim Rp130.000", "effects": {"money": -130000, "mood": 2, "relationships": 6}},
@@ -196,6 +204,7 @@
       "illustration": "events/cousin_wedding",
       "follow_up_only": true,
       "npc_id": "ibu",
+      "title": "Sepupumu menikah",
       "text": "Sepupumu menikah bulan ini. Kata Ibu, keluarga sudah menghitung sumbanganmu.",
       "choices": [
         {
@@ -219,6 +228,7 @@
       "illustration": "events/cousin_wedding",
       "follow_up_only": true,
       "calendar_note": "Sumbangan nikahan sepupu",
+      "title": "Buku sumbangan keluarga",
       "text": "Namamu tertulis Rp350.000 di buku sumbangan keluarga. Semua orang sudah melihatnya.",
       "choices": [
         {
@@ -244,6 +254,7 @@
       "illustration": "events/cousin_wedding_sewing",
       "follow_up_only": true,
       "calendar_note": "Seragam nikahan sepupu",
+      "title": "Seragam nikahan sepupu",
       "text": "Keluarga setuju sumbanganmu berupa seragam penerima tamu. Kainnya kamu yang beli.",
       "choices": [
         {

@@ -97,7 +97,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get phaseMidday => 'Siang';
 
   @override
-  String get phaseEvents => 'Kejadian';
+  String get phaseEvents => 'Sore';
 
   @override
   String get phaseNight => 'Malam';
@@ -683,15 +683,46 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsMovingCityDescription => 'Angkot, awan, dan asap pabrik di menu utama.';
 
   @override
+  String get characterNameFieldLabel => 'Nama panggilan';
+
+  @override
+  String characterNameFieldHelper(String name) {
+    return 'Kosongkan untuk memakai $name.';
+  }
+
+  @override
+  String get settingsCharacterNames => 'Nama karakter';
+
+  @override
+  String get settingsCharacterNamesDescription =>
+      'Disimpan di perangkat ini dan tidak dikirim ke kami.';
+
+  @override
+  String get renameCharacterTitle => 'Ganti nama';
+
+  @override
+  String renameCharacterHint(int number) {
+    return 'Level $number · Ganti nama';
+  }
+
+  @override
+  String renameCharacterSemantics(String name, int number) {
+    return 'Ganti nama $name, Level $number';
+  }
+
+  @override
+  String get saveNameButton => 'Simpan nama';
+
+  @override
   String get settingsResetTitle => 'Reset progres';
 
   @override
   String get settingsResetDescription =>
-      'Menghapus bintang, level yang terbuka, dan ronde yang sedang berjalan.';
+      'Menghapus bintang, level yang terbuka, nama karakter, dan ronde yang sedang berjalan.';
 
   @override
   String get resetProgressConfirmMessage =>
-      'Semua bintang, level yang terbuka, dan ronde yang sedang berjalan akan dihapus. Ini tidak bisa dibatalkan.';
+      'Semua bintang, level yang terbuka, nama karakter, dan ronde yang sedang berjalan akan dihapus. Ini tidak bisa dibatalkan.';
 
   @override
   String get resetProgressConfirmButton => 'Hapus progres';

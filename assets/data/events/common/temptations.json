@@ -8,6 +8,7 @@
       "weight": 3,
       "illustration": "events/legal_loan_notification",
       "conditions": {"max_money_rupiah": 400000, "max_credit_score": 2, "max_occurrences": 2},
+      "title": "Tawaran pinjaman",
       "text": "Notifikasi Kas Tengah Bulan: pinjaman Rp500.000 bisa cair hari ini. Dibayar penuh 14 hari lagi, ditambah bunga harian.",
       "choices": [
         {"label": "Ajukan pinjaman", "take_loan": "app_cash_loan"},
@@ -22,6 +23,7 @@
       "weight": 0,
       "illustration": "events/legal_loan_overdue",
       "follow_up_only": true,
+      "title": "Pembayaran belum masuk",
       "text": "Kas Tengah Bulan mengirim pesan: pembayaran hari ini belum masuk. Keterlambatan dicatat di skor kreditmu dan denda mulai dihitung besok.",
       "choices": [
         {
@@ -39,6 +41,7 @@
       "weight": 3,
       "illustration": "events/fast_loan_sms",
       "conditions": {"max_money_rupiah": 300000, "max_occurrences": 3},
+      "title": "SMS dari Cair Kilat",
       "text": "SMS masuk: Cair Kilat, pinjaman Rp1.000.000 cair 5 menit tanpa syarat. Potongan administrasi Rp250.000, kembali dalam 7 hari.",
       "choices": [
         {
@@ -57,6 +60,7 @@
       "weight": 6,
       "illustration": "events/fast_loan_sms",
       "conditions": {"min_credit_score": 2, "max_occurrences": 2},
+      "title": "Notifikasi Cair Kilat",
       "text": "Notifikasi Cair Kilat: ditolak di tempat lain? Di sini skor kredit tidak dicek. Rp1.000.000, potongan Rp250.000.",
       "choices": [
         {
@@ -75,6 +79,7 @@
       "weight": 0,
       "illustration": "events/debt_collector_message",
       "follow_up_only": true,
+      "title": "Pesan penagih",
       "text": "Pesan dari nomor tak dikenal: tagihan Cair Kilat lewat jatuh tempo. Daftar kontak di HP kamu sudah mereka simpan.",
       "choices": [
         {"label": "Balas dan minta waktu", "effects": {"mood": -15}},
@@ -89,6 +94,7 @@
       "weight": 8,
       "illustration": "events/collector_calls_family",
       "conditions": {"requires_overdue_debt_type": "illegal_online_loan", "max_occurrences": 2},
+      "title": "Penagih menelepon Ibu",
       "text": "Penagih Cair Kilat menelepon Ibu dan beberapa teman kerjamu. Mereka menyebut namamu dan jumlah utangmu.",
       "choices": [
         {"label": "Ceritakan semuanya ke Ibu", "effects": {"mood": -15, "relationships": -15}},
@@ -107,6 +113,7 @@
         "max_credit_score": 2,
         "max_occurrences": 1
       },
+      "title": "Limit NantiAja naik",
       "text": "NantiAja menaikkan limitmu. Headset yang pernah kamu lihat muncul lagi, Rp400.000, bisa dicicil 2 kali.",
       "choices": [
         {
@@ -125,6 +132,7 @@
       "weight": 0,
       "illustration": "events/legal_loan_overdue",
       "follow_up_only": true,
+      "title": "Pengingat cicilan",
       "text": "Pengingat NantiAja: cicilan hari ini belum masuk. Denda dihitung mulai besok.",
       "choices": [
         {
@@ -142,6 +150,7 @@
       "weight": 4,
       "illustration": "events/betting_group_ad",
       "conditions": {"max_occurrences": 2, "excludes_flags": ["tried_betting"]},
+      "title": "Pesan di grup chat",
       "text": "Iklan di grup chat: pasang Rp50.000, kalau menang jadi Rp80.000. Katanya member baru sering menang.",
       "choices": [
         {
@@ -162,6 +171,7 @@
       "weight": 0,
       "illustration": "events/betting_group_ad",
       "follow_up_only": true,
+      "title": "Pesan admin situs",
       "text": "Admin situs kemarin mengirim pesan pribadi. Pasang Rp200.000 hari ini, kalau menang jadi Rp450.000.",
       "choices": [
         {
@@ -185,6 +195,7 @@
       "weight": 16,
       "illustration": "events/betting_group_ad",
       "conditions": {"requires_flags": ["tried_betting"], "max_occurrences": 10},
+      "title": "Iklan itu muncul lagi",
       "text": "Di sela video pendek, iklan situs itu muncul lagi. Isinya daftar nama orang yang katanya baru menang.",
       "choices": [
         {
@@ -208,6 +219,7 @@
       "weight": 13,
       "illustration": "events/betting_late_night",
       "conditions": {"min_gambling_addiction": 30, "max_occurrences": 8},
+      "title": "Notifikasi tengah malam",
       "text": "Jam satu malam, notifikasi situs itu masuk: bonus berakhir 10 menit lagi. Kamu masih menghitung uang yang belum kembali.",
       "choices": [
         {
@@ -226,6 +238,7 @@
       "weight": 2,
       "illustration": "events/scheme_group_invite",
       "conditions": {"max_day": 12, "min_money_rupiah": 600000, "max_occurrences": 1},
+      "title": "Grup Untung Bareng",
       "text": "Kamu dimasukkan ke grup Untung Bareng. Adminnya menulis: profit 10% per minggu, setoran mulai Rp500.000.",
       "choices": [
         {
@@ -245,6 +258,7 @@
       "weight": 0,
       "illustration": "events/scheme_group_invite",
       "follow_up_only": true,
+      "title": "Saldo naik 10%",
       "text": "Seminggu berlalu. Saldo Untung Bareng kamu tertulis naik 10%. Admin bilang setoran tambahan dan member baru dapat profit lebih besar.",
       "choices": [
         {
@@ -273,6 +287,7 @@
       "weight": 0,
       "illustration": "events/scheme_collapse",
       "follow_up_only": true,
+      "title": "Grup sudah dihapus",
       "text": "Grup Untung Bareng sudah dihapus. Aplikasinya tidak bisa dibuka dan nomor adminnya tidak aktif. Semua setoranmu ada di sana.",
       "choices": [
         {"label": "Cari info di media sosial", "effects": {"energy": -10, "mood": -12}},
@@ -288,6 +303,7 @@
       "illustration": "events/scheme_collapse",
       "follow_up_only": true,
       "npc_id": "bayu",
+      "title": "Grup sudah dihapus",
       "text": "Bayu menelepon. Grup Untung Bareng sudah dihapus, dan uang Bayu hilang bersama setoranmu. Bayu ikut karena ajakanmu.",
       "choices": [
         {"label": "Minta maaf ke Bayu", "effects": {"mood": -15, "relationships": -15}},

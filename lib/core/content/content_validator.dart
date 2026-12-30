@@ -22,6 +22,7 @@ import 'temptation_type.dart';
 
 const _minChoicesPerCard = 2;
 const _maxChoicesPerCard = 3;
+const eventTitleMaxLength = 24;
 const _minStatValue = 0;
 const _maxStatValue = 100;
 const _maxChancePercent = 100;
@@ -67,6 +68,10 @@ class _ContentValidator {
       final location = '${ContentFiles.eventsDirectory} ${card.id.value}';
       _validateCardShape(card, location);
       _validatePlayerText(card.text, location);
+      _validatePlayerText(card.title, '$location title');
+      if (card.title.length > eventTitleMaxLength) {
+        _error(location, 'title paling panjang $eventTitleMaxLength huruf');
+      }
       _validateIllustration(card.illustration, location);
       _validateNpc(card.npcId, location);
       if (card.calendarNote case final note?) {

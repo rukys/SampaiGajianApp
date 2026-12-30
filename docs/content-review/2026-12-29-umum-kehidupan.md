@@ -67,7 +67,7 @@ Kejadian. Syarat: hanya lanjutan.
 
 Kejadian. Syarat: maks 1 kali.
 
-> Puskesmas membuka cek kesehatan gratis sampai siang. Antreannya panjang.
+> Puskesmas membuka cek kesehatan gratis sampai jam lima. Antreannya panjang.
 
 - **Antre dan periksa**: tenaga -5, mental +5
 - **Pulang saja**: tenaga +2, mental -1

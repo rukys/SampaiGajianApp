@@ -8,6 +8,7 @@
       "weight": 0,
       "illustration": "events/kitten_on_porch",
       "follow_up_only": true,
+      "title": "Tamu di atas sandal",
       "text": "Anak kucing kurus tidur di atas sandalmu. Sudah dua malam ia di sana.",
       "choices": [
         {
@@ -30,6 +31,7 @@
       "weight": 0,
       "illustration": "events/kitten_on_porch",
       "follow_up_only": true,
+      "title": "Ditunggu di pagar",
       "text": "Anak kucing itu sekarang menunggumu pulang di depan pagar kos.",
       "choices": [
         {
@@ -52,7 +54,8 @@
       "weight": 0,
       "illustration": "events/kitten_in_rain",
       "follow_up_only": true,
-      "text": "Hujan deras sejak magrib. Ada suara kecil dari bawah motor di halaman.",
+      "title": "Suara dari bawah motor",
+      "text": "Hujan deras sejak siang. Ada suara kecil dari bawah motor di halaman.",
       "choices": [
         {
           "label": "Bawa masuk dan keringkan",
@@ -79,6 +82,7 @@
       "weight": 0,
       "illustration": "events/kitten_sick",
       "follow_up_only": true,
+      "title": "Kucing tidak mau makan",
       "text": "Kucing itu tidak mau makan sejak kemarin. Klinik hewan minta Rp90.000.",
       "choices": [
         {
@@ -106,6 +110,7 @@
       "weight": 0,
       "illustration": "events/kitten_stays",
       "follow_up_only": true,
+      "title": "Namanya Receh",
       "text": "Kucing itu sembuh dan tidur di bantalmu. Anak-anak kos memanggilnya Receh.",
       "choices": [
         {
@@ -124,6 +129,7 @@
       "illustration": "events/kitten_stays",
       "follow_up_only": true,
       "npc_id": "bu_ratmi",
+      "title": "Kucing dapur",
       "text": "Kucing itu tinggal di dapur Bu Ratmi sekarang. Badannya bulat, dan ia galak ke semua tamu kecuali kamu.",
       "choices": [
         {"label": "Mampir setiap sore", "effects": {"energy": -3, "mood": 6, "relationships": 3}},
@@ -141,7 +147,8 @@
       "weight": 0,
       "illustration": "events/kitten_gone",
       "follow_up_only": true,
-      "text": "Sandalmu kosong pagi ini. Kata anak kos, kucing itu sudah dua hari tidak kelihatan.",
+      "title": "Sandal kosong",
+      "text": "Sandalmu kosong hari ini. Kata anak kos, kucing itu sudah dua hari tidak kelihatan.",
       "choices": [
         {"label": "Cari ke gang sebelah", "effects": {"energy": -8, "mood": 2, "relationships": 1}},
         {"label": "Taruh mangkuk air di teras", "effects": {"mood": -2}}
@@ -156,6 +163,7 @@
       "illustration": "events/stock_gap",
       "follow_up_only": true,
       "npc_id": "pak_hendra",
+      "title": "Selisih stok",
       "text": "Selisih stok bulan ini besar. Pak Hendra meminta semua kasir mengecek catatannya sendiri.",
       "choices": [
         {
@@ -179,6 +187,7 @@
       "illustration": "events/stock_gap",
       "follow_up_only": true,
       "calendar_note": "Hasil hitung stok toko",
+      "title": "Hasil hitung stok toko",
       "text": "Barang yang hilang ditanggung semua karyawan. Bagianmu Rp240.000.",
       "choices": [
         {"label": "Bayar penuh hari ini", "effects": {"money": -240000, "mood": -2}},
@@ -201,6 +210,7 @@
       "illustration": "events/stock_gap",
       "follow_up_only": true,
       "calendar_note": "Hasil hitung stok toko",
+      "title": "Hasil hitung stok toko",
       "text": "Catatanmu lengkap, jadi kamu cuma ikut iuran Rp60.000. Teman di kasir sebelah kena paling besar.",
       "choices": [
         {"label": "Bayar bagianmu", "effects": {"money": -60000, "mood": 1}},
@@ -222,6 +232,7 @@
       "weight": 0,
       "illustration": "events/mosquito_season",
       "follow_up_only": true,
+      "title": "Musim demam berdarah",
       "text": "Tiga penghuni kos kena demam berdarah minggu ini. Bak mandi belakang penuh jentik.",
       "choices": [
         {
@@ -244,6 +255,7 @@
       "weight": 0,
       "illustration": "events/dengue_admitted",
       "follow_up_only": true,
+      "title": "Dirawat tiga hari",
       "text": "Kamu dirawat tiga hari. Obat dan biaya yang tidak ditanggung Rp260.000.",
       "choices": [
         {
@@ -268,6 +280,7 @@
       "weight": 0,
       "illustration": "events/mosquito_season",
       "follow_up_only": true,
+      "title": "Ikut demam",
       "text": "Kamu ikut demam, tapi ketahuan sejak hari pertama. Obat dan jus jambu Rp70.000.",
       "choices": [
         {"label": "Istirahat dua hari", "effects": {"money": -90000, "energy": 10, "mood": 1}},

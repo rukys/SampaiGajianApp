@@ -9,6 +9,7 @@
       "illustration": "events/overtime_offer",
       "npc_id": "pak_hendra",
       "conditions": {"max_occurrences": 5},
+      "title": "Tawaran lembur",
       "text": "Pak Hendra bertanya, ada yang mau lembur sampai jam sepuluh malam? Uang lemburnya Rp70.000.",
       "choices": [
         {
@@ -30,6 +31,7 @@
       "weight": 2,
       "illustration": "events/angry_customer",
       "conditions": {"max_occurrences": 2},
+      "title": "Pelanggan marah",
       "text": "Pelanggan marah karena harga di rak beda dengan harga di kasir.",
       "choices": [
         {"label": "Layani dengan sabar", "effects": {"energy": -5, "mood": -7, "relationships": 1}},
@@ -45,6 +47,7 @@
       "weight": 1,
       "illustration": "events/cash_shortage",
       "conditions": {"max_occurrences": 1},
+      "title": "Uang kasir kurang",
       "text": "Uang di laci kasirmu kurang Rp60.000 saat dihitung.",
       "choices": [
         {"label": "Ganti dari uang sendiri", "effects": {"money": -60000, "mood": -5}},
@@ -63,6 +66,7 @@
       "weight": 1,
       "illustration": "events/stock_count_night",
       "conditions": {"max_occurrences": 2},
+      "title": "Hitung stok malam ini",
       "text": "Malam ini ada penghitungan stok. Yang ikut dapat tambahan Rp65.000.",
       "choices": [
         {"label": "Ikut hitung stok", "effects": {"money": 65000, "energy": -18, "mood": -2}},
@@ -78,6 +82,7 @@
       "weight": 1,
       "illustration": "events/shift_swap",
       "conditions": {"max_occurrences": 2},
+      "title": "Tukar sif",
       "text": "Teman satu toko minta tukar sif karena anaknya sakit. Sifmu jadi lebih panjang.",
       "choices": [
         {
@@ -97,6 +102,7 @@
       "illustration": "events/saturday_alone",
       "npc_id": "pak_hendra",
       "conditions": {"max_occurrences": 2},
+      "title": "Jaga toko di hari libur",
       "text": "Pak Hendra minta kamu jaga toko di hari liburmu. Bayarannya Rp90.000.",
       "choices": [
         {
@@ -121,6 +127,7 @@
       "weight": 1,
       "illustration": "events/staff_discount",
       "conditions": {"max_occurrences": 2},
+      "title": "Diskon karyawan",
       "text": "Karyawan dapat potongan harga khusus minggu ini. Kemeja yang kamu suka jadi Rp120.000.",
       "choices": [
         {"label": "Beli kemejanya", "effects": {"money": -120000, "mood": 6}},
@@ -136,6 +143,7 @@
       "weight": 1,
       "illustration": "events/shared_wifi",
       "conditions": {"max_day": 12, "max_occurrences": 1},
+      "title": "Patungan wifi",
       "text": "Anak-anak kos mau patungan wifi, Rp40.000 per orang untuk sebulan.",
       "choices": [
         {"label": "Ikut patungan", "effects": {"money": -40000, "mood": 5, "relationships": 3}},
@@ -150,6 +158,7 @@
       "weight": 1,
       "illustration": "events/torn_uniform",
       "conditions": {"max_occurrences": 1},
+      "title": "Seragam sobek",
       "text": "Lengan seragam tokomu sobek kena rak. Seragam pengganti dipotong Rp65.000.",
       "choices": [
         {"label": "Ambil seragam baru", "effects": {"money": -65000, "mood": 1}},
@@ -166,6 +175,7 @@
       "illustration": "events/concert_ticket",
       "npc_id": "bayu",
       "conditions": {"max_occurrences": 1},
+      "title": "Tiket konser",
       "text": "Bayu dapat info tiket konser band kesukaanmu, Rp250.000 per orang.",
       "choices": [
         {
@@ -187,6 +197,7 @@
       "weight": 1,
       "illustration": "events/broken_fan",
       "conditions": {"max_occurrences": 1},
+      "title": "Kipas angin mati",
       "text": "Kipas angin di kamar kos mati total. Malam-malam ini panas sekali.",
       "choices": [
         {"label": "Beli kipas baru", "effects": {"money": -130000, "energy": 3, "mood": 3}},
@@ -202,6 +213,7 @@
       "weight": 1,
       "illustration": "events/free_evening_class",
       "conditions": {"max_occurrences": 1},
+      "title": "Kelas komputer gratis",
       "text": "Balai warga membuka kelas komputer gratis setiap sore selama seminggu.",
       "choices": [
         {"label": "Daftar dan ikut", "effects": {"energy": -13, "mood": 6, "relationships": 2}},
@@ -216,6 +228,7 @@
       "weight": 1,
       "illustration": "events/gym_promo",
       "conditions": {"max_occurrences": 1},
+      "title": "Promo tempat kebugaran",
       "text": "Tempat kebugaran di seberang toko membuka promo Rp150.000 sebulan.",
       "choices": [
         {"label": "Daftar sebulan", "effects": {"money": -150000, "energy": 6, "mood": 5}},
@@ -232,6 +245,7 @@
       "illustration": "events/beach_trip",
       "npc_id": "bayu",
       "conditions": {"max_occurrences": 1},
+      "title": "Ajakan ke pantai",
       "text": "Bayu mengajak ke pantai naik motor hari Minggu. Patungannya Rp110.000.",
       "choices": [
         {
@@ -253,6 +267,7 @@
       "weight": 0,
       "illustration": "events/commute_plan",
       "follow_up_only": true,
+      "title": "Rencana berangkat kerja",
       "text": "Toko buka jam delapan. Mau berangkat kerja naik apa dua minggu ini?",
       "choices": [
         {
@@ -295,6 +310,7 @@
       "weight": 0,
       "illustration": "events/empty_shelves",
       "follow_up_only": true,
+      "title": "Rak mulai kosong",
       "text": "Rak di toko mulai kosong dan belum diisi lagi. Pak Hendra sudah tiga kali rapat minggu ini.",
       "choices": [
         {
@@ -318,6 +334,7 @@
       "illustration": "events/empty_shelves",
       "follow_up_only": true,
       "npc_id": "pak_hendra",
+      "title": "Rencana renovasi toko",
       "text": "\"Toko tutup lima hari untuk renovasi. Selama itu uang hadir tidak dibayar, kira-kira Rp250.000.\"",
       "choices": [
         {
@@ -341,6 +358,7 @@
       "illustration": "events/store_closed",
       "follow_up_only": true,
       "calendar_note": "Toko tutup renovasi",
+      "title": "Toko tutup renovasi",
       "text": "Toko tutup untuk renovasi. Uang hadir lima hari hilang, Rp250.000.",
       "choices": [
         {
@@ -369,6 +387,7 @@
       "illustration": "events/store_closed",
       "follow_up_only": true,
       "calendar_note": "Toko tutup renovasi",
+      "title": "Toko tutup renovasi",
       "text": "Toko tutup untuk renovasi, tapi kamu sudah dapat kerja sementara di dapur katering.",
       "choices": [
         {
@@ -392,6 +411,7 @@
       "illustration": "events/store_closed",
       "follow_up_only": true,
       "calendar_note": "Toko buka lagi",
+      "title": "Toko buka lagi",
       "text": "Toko buka lagi. Raknya baru, dan pelanggan antre sejak pagi.",
       "choices": [
         {

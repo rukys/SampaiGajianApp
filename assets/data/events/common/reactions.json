@@ -8,6 +8,7 @@
       "weight": 9,
       "illustration": "events/wrong_change",
       "conditions": {"max_energy": 35, "max_occurrences": 2},
+      "title": "Kembalian kelebihan",
       "text": "Matamu tinggal setengah. Kembalian pelanggan tadi kelebihan Rp40.000, dan orangnya sudah di pintu.",
       "choices": [
         {"label": "Kejar sampai ke parkiran", "effects": {"energy": -9, "mood": -2}},
@@ -23,6 +24,7 @@
       "weight": 9,
       "illustration": "events/crooked_seams",
       "conditions": {"max_energy": 35, "max_occurrences": 2},
+      "title": "Jahitan miring",
       "text": "Dua puluh potong jahitanmu miring. Semuanya harus dibongkar sebelum sif selesai.",
       "choices": [
         {"label": "Bongkar sendiri sampai malam", "effects": {"energy": -11, "mood": -3}},
@@ -38,6 +40,7 @@
       "weight": 9,
       "illustration": "events/swapped_parcels",
       "conditions": {"max_energy": 35, "max_occurrences": 2},
+      "title": "Paket tertukar",
       "text": "Kamu mengantuk dan menukar dua paket. Kedua penerimanya sudah menelepon.",
       "choices": [
         {"label": "Putar balik sekarang juga", "effects": {"money": -10000, "energy": -10}},
@@ -54,6 +57,7 @@
       "illustration": "events/kinan_asks",
       "npc_id": "kinan",
       "conditions": {"max_mood": 40, "max_occurrences": 2},
+      "title": "Pertanyaan kecil",
       "text": "\"Ayah marah, ya?\" tanya Kinan. Sejak pulang tadi kamu belum bicara apa-apa.",
       "choices": [
         {
@@ -75,6 +79,7 @@
       "weight": 4,
       "illustration": "events/fresh_morning",
       "conditions": {"min_energy": 75, "max_occurrences": 3},
+      "title": "Badan segar",
       "text": "Badanmu segar hari ini. Sore masih panjang, dan tidak ada yang menunggu.",
       "choices": [
         {
@@ -94,6 +99,7 @@
       "illustration": "events/call_from_mother",
       "npc_id": "ibu",
       "conditions": {"max_mood": 42, "max_occurrences": 2},
+      "title": "Suaramu beda",
       "text": "\"Suaramu beda,\" kata Ibu di telepon. \"Kamu makan, kan?\"",
       "choices": [
         {
@@ -113,6 +119,7 @@
       "illustration": "events/bayu_pays_coffee",
       "npc_id": "bayu",
       "conditions": {"min_relationships": 68, "max_money_rupiah": 600000, "max_occurrences": 2},
+      "title": "Dua gelas kopi",
       "text": "Bayu menaruh dua gelas kopi di meja. \"Kali ini aku yang bayar,\" katanya.",
       "choices": [
         {
@@ -134,6 +141,7 @@
       "weight": 9,
       "illustration": "events/left_out",
       "conditions": {"max_relationships": 38, "max_occurrences": 2},
+      "title": "Makan siang tanpa kamu",
       "text": "Teman-teman kerja sudah makan siang di luar. Tidak ada yang memberi tahu kamu.",
       "choices": [
         {
@@ -155,6 +163,7 @@
       "weight": 9,
       "illustration": "events/pounding_head",
       "conditions": {"max_energy": 25, "max_occurrences": 2},
+      "title": "Kepala berdenyut",
       "text": "Kepalamu berdenyut sejak sore. Kalender di dinding terasa jauh sekali.",
       "choices": [
         {"label": "Minum obat, lalu tidur", "effects": {"money": -7000, "energy": 9}},
@@ -173,6 +182,7 @@
       "weight": 8,
       "illustration": "events/comfort_cart",
       "conditions": {"max_mood": 42, "min_money_rupiah": 150000, "max_occurrences": 2},
+      "title": "Keranjang belanja",
       "text": "Hari yang berat. Tanpa sadar kamu sudah mengisi keranjang belanja Rp90.000.",
       "choices": [
         {"label": "Bayar saja", "effects": {"money": -90000, "mood": 10}},
@@ -189,6 +199,7 @@
       "illustration": "events/betting_noticed",
       "npc_id": "bayu",
       "conditions": {"requires_flags": ["tried_betting"], "max_occurrences": 1},
+      "title": "Layar HP menyala",
       "text": "Layar HP-mu menyala di meja. Bayu membaca nama situs itu keras-keras, lalu diam.",
       "choices": [
         {
@@ -210,6 +221,7 @@
       "weight": 12,
       "illustration": "events/friend_new_job",
       "conditions": {"requires_flags": ["comforted_friend"], "min_day": 10, "max_occurrences": 1},
+      "title": "Teman dapat kerja",
       "text": "Teman yang dulu kena PHK sudah bekerja lagi. Ia masih ingat malam kamu mendengarkannya.",
       "choices": [
         {
@@ -231,6 +243,7 @@
       "weight": 12,
       "illustration": "events/neighbor_returns_favor",
       "conditions": {"requires_flags": ["helped_neighbor"], "min_day": 9, "max_occurrences": 1},
+      "title": "Kipas dan rak bekas",
       "text": "Tetangga yang dulu kamu bantu pindahan datang membawa kipas dan rak bekas.",
       "choices": [
         {"label": "Pakai sendiri di kamar", "effects": {"energy": 5, "mood": 5}},
@@ -253,6 +266,7 @@
       "illustration": "events/sister_sends_food",
       "npc_id": "mbak_tari",
       "conditions": {"requires_flags": ["lent_to_sister"], "min_day": 8, "max_occurrences": 1},
+      "title": "Kiriman lauk",
       "text": "Kiriman dari Mbak Tari: lauk kering satu toples dan secarik kertas. \"Ganti bunga pinjaman,\" tulisnya.",
       "choices": [
         {"label": "Irit lauk seminggu, hemat Rp45.000", "effects": {"money": 45000, "mood": 1}},
@@ -274,6 +288,7 @@
       "weight": 12,
       "illustration": "events/shift_repaid",
       "conditions": {"requires_flags": ["covered_shift"], "max_occurrences": 1},
+      "title": "Giliran teman",
       "text": "\"Giliranku,\" kata teman yang sifnya dulu kamu ambil. Ia menawarkan menggantikanmu hari ini.",
       "choices": [
         {"label": "Pulang dan tidur", "effects": {"energy": 18, "mood": 2}},
@@ -292,6 +307,7 @@
       "weight": 12,
       "illustration": "events/roommate_cooks",
       "conditions": {"requires_flags": ["nursed_roommate"], "max_occurrences": 1},
+      "title": "Masakan teman kos",
       "text": "Teman kamar sebelah sudah sehat. Ia mengetuk pintumu membawa nasi, telur balado, dan gosip pabrik.",
       "choices": [
         {
@@ -316,6 +332,7 @@
       "weight": 8,
       "illustration": "events/bayu_keeps_distance",
       "conditions": {"requires_flags": ["refused_bayu"], "min_day": 6, "max_occurrences": 1},
+      "title": "Foto dari Bayu",
       "text": "Bayu pergi menonton bola dengan yang lain. Kamu tahu dari fotonya.",
       "choices": [
         {"label": "Kirim pesan duluan", "effects": {"mood": -1, "relationships": 5}},

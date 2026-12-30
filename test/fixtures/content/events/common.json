@@ -6,6 +6,7 @@
       "category": "food",
       "phase": "morning",
       "weight": 3,
+      "title": "Judul contoh",
       "text": "Perut keroncongan sebelum berangkat.",
       "choices": [
         {"label": "Beli nasi uduk", "effects": {"money": -15000, "energy": 10}},
@@ -18,6 +19,7 @@
       "category": "transport",
       "phase": "morning",
       "weight": 2,
+      "title": "Judul contoh",
       "text": "Hujan turun dan kantor masih jauh.",
       "choices": [
         {"label": "Naik ojek", "effects": {"money": -25000}},
@@ -31,6 +33,7 @@
       "phase": "morning",
       "weight": 0,
       "follow_up_only": true,
+      "title": "Judul contoh",
       "text": "Badanmu menolak bangun pagi ini.",
       "choices": [
         {"label": "Izin istirahat", "effects": {"money": -50000, "energy": 40, "mood": -5}},
@@ -43,6 +46,7 @@
       "category": "food",
       "phase": "midday",
       "weight": 1,
+      "title": "Judul contoh",
       "text": "Jam makan siang tiba.",
       "choices": [
         {"label": "Makan di warteg", "effects": {"money": -25000, "energy": 10}},
@@ -56,6 +60,7 @@
       "category": "social",
       "phase": "events",
       "weight": 3,
+      "title": "Judul contoh",
       "text": "Teman kantor mengajak nongkrong sepulang kerja.",
       "choices": [
         {"label": "Ikut", "effects": {"money": -100000, "mood": 15, "energy": -5}},
@@ -68,6 +73,7 @@
       "category": "shopping",
       "phase": "events",
       "weight": 2,
+      "title": "Judul contoh",
       "text": "Notifikasi diskon besar muncul, tinggal satu jam.",
       "choices": [
         {"label": "Checkout sekarang", "effects": {"money": -250000, "mood": 10}},
@@ -86,6 +92,7 @@
       "category": "family",
       "phase": "events",
       "weight": 2,
+      "title": "Judul contoh",
       "text": "Ibu mengabari atap rumah bocor.",
       "choices": [
         {"label": "Kirim uang", "effects": {"money": -200000, "relationships": 15}},
@@ -98,6 +105,7 @@
       "category": "family",
       "phase": "night",
       "weight": 1,
+      "title": "Judul contoh",
       "text": "Sudah lama tidak menelepon rumah.",
       "choices": [
         {"label": "Telepon sebentar", "effects": {"relationships": 10, "energy": -5}},

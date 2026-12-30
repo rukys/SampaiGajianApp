@@ -9,6 +9,7 @@
       "illustration": "events/cafe_hangout",
       "npc_id": "bayu",
       "conditions": {"max_occurrences": 3},
+      "title": "Ajakan ke kafe",
       "text": "Bayu mengajak nongkrong di kafe baru dekat terminal angkot. Sekali duduk biasanya habis Rp60.000.",
       "choices": [
         {
@@ -30,6 +31,7 @@
       "weight": 1,
       "illustration": "events/coworker_gift",
       "conditions": {"max_occurrences": 1},
+      "title": "Patungan kado",
       "text": "Ada patungan kado untuk teman kerja yang baru melahirkan, Rp50.000 per orang.",
       "choices": [
         {"label": "Ikut patungan", "effects": {"money": -50000, "mood": 1, "relationships": 6}},
@@ -48,6 +50,7 @@
       "weight": 2,
       "illustration": "events/wedding_invitation",
       "conditions": {"max_occurrences": 1},
+      "title": "Undangan nikah",
       "text": "Undangan nikah teman lama datang. Acaranya hari Minggu ini.",
       "choices": [
         {
@@ -67,6 +70,7 @@
       "illustration": "events/sibling_loan",
       "npc_id": "mbak_tari",
       "conditions": {"min_money_rupiah": 250000, "max_occurrences": 1},
+      "title": "Mau pinjam uang",
       "text": "Mbak Tari mau pinjam Rp200.000. Katanya minggu depan dikembalikan.",
       "choices": [
         {
@@ -92,6 +96,7 @@
       "illustration": "events/sibling_loan",
       "follow_up_only": true,
       "npc_id": "mbak_tari",
+      "title": "Baru dibayar sebagian",
       "text": "Mbak Tari mengirim Rp150.000. Sisanya minta waktu sampai bulan depan.",
       "choices": [
         {
@@ -112,6 +117,7 @@
       "weight": 1,
       "illustration": "events/birthday_treat",
       "conditions": {"min_day": 4, "max_occurrences": 1},
+      "title": "Hari ulang tahunmu",
       "text": "Hari ini ulang tahunmu. Teman-teman bercanda minta ditraktir.",
       "choices": [
         {
@@ -133,6 +139,7 @@
       "weight": 2,
       "illustration": "events/futsal_invite",
       "conditions": {"max_occurrences": 2},
+      "title": "Kurang satu pemain",
       "text": "Grup tetangga kurang satu orang untuk main futsal nanti malam. Patungan lapangan Rp25.000.",
       "choices": [
         {
@@ -151,6 +158,7 @@
       "weight": 1,
       "illustration": "events/neighbor_moving",
       "conditions": {"max_occurrences": 1},
+      "title": "Tetangga pindahan",
       "text": "Tetangga sebelah pindahan dan mengangkat lemari sendirian.",
       "choices": [
         {
@@ -174,6 +182,7 @@
       "weight": 1,
       "illustration": "events/neighborhood_dues",
       "conditions": {"max_occurrences": 2},
+      "title": "Iuran kebersihan",
       "text": "Ketua RT menagih iuran kebersihan Rp20.000.",
       "choices": [
         {"label": "Bayar sekarang", "effects": {"money": -20000, "relationships": 2}},
@@ -188,6 +197,7 @@
       "weight": 1,
       "illustration": "events/friend_laid_off",
       "conditions": {"max_occurrences": 1},
+      "title": "Teman kena PHK",
       "text": "Teman dekatmu baru kena PHK dan ingin cerita malam ini.",
       "choices": [
         {
@@ -211,6 +221,7 @@
       "weight": 1,
       "illustration": "events/school_reunion",
       "conditions": {"max_occurrences": 1},
+      "title": "Reuni sekolah",
       "text": "Grup sekolah mengadakan reuni. Iurannya Rp150.000 per orang.",
       "choices": [
         {
@@ -233,6 +244,7 @@
       "illustration": "events/mother_roof_leak",
       "npc_id": "ibu",
       "conditions": {"max_occurrences": 1},
+      "title": "Atap rumah bocor",
       "text": "Ibu menelepon. Atap rumah bocor dan tukang minta uang muka Rp150.000.",
       "choices": [
         {"label": "Kirim Rp150.000", "effects": {"money": -150000, "mood": 1, "relationships": 8}},
@@ -251,6 +263,7 @@
       "weight": 1,
       "illustration": "events/neighbor_donation",
       "conditions": {"max_occurrences": 1},
+      "title": "Sumbangan warga",
       "text": "Warga mengumpulkan uang untuk tetangga yang sedang dirawat di rumah sakit.",
       "choices": [
         {"label": "Ikut Rp30.000", "effects": {"money": -30000, "mood": 2, "relationships": 4}},
@@ -267,6 +280,7 @@
       "illustration": "events/landlady_soup",
       "npc_id": "bu_ratmi",
       "conditions": {"max_occurrences": 2},
+      "title": "Sayur asem",
       "text": "Bu Ratmi memasak sayur asem kebanyakan dan mengetuk pintu kamarmu.",
       "choices": [
         {

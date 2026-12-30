@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sampai_gajian/app/theme/game_motion.dart';
 import 'package:sampai_gajian/app/widgets/chunky_button.dart';
-import 'package:sampai_gajian/core/content/day_phase.dart';
+import 'package:sampai_gajian/app/widgets/ribbon_banner.dart';
 import 'package:sampai_gajian/core/content/event_card.dart';
 import 'package:sampai_gajian/core/content/event_category.dart';
 import 'package:sampai_gajian/features/event_card/card_reveal_timeline.dart';
@@ -30,7 +30,6 @@ Future<List<int>> _pumpCard(
   final shownCard = card ?? _card;
   final view = EventCardView(
     card: shownCard,
-    phase: DayPhase.events,
     content: testBundle(cards: [shownCard]),
     moneyRupiah: 1000000,
     onChoose: chosen.add,
@@ -99,6 +98,18 @@ void main() {
       );
       expect([for (var index = 0; index < 3; index++) timeline.choiceShareAt(1, index)], [1, 1, 1]);
     });
+  });
+
+  testWidgets('the title is readable from the first frame, without a second ribbon', (
+    tester,
+  ) async {
+    await _pumpCard(tester);
+    expect(find.text(_card.title), findsOneWidget);
+    expect(find.byType(RibbonBanner), findsNothing);
+    expect(
+      tester.getRect(find.text(_card.title)).bottom,
+      lessThan(tester.getRect(find.byType(TypedText)).top),
+    );
   });
 
   testWidgets('choices appear one by one after the text, without moving the card', (tester) async {

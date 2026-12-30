@@ -6,6 +6,7 @@ import '../../../app/formatting/rupiah_format.dart';
 import '../../../app/theme/game_theme_context.dart';
 import '../../../app/widgets/activity_row.dart';
 import '../../../app/widgets/dashed_divider.dart';
+import '../../../app/widgets/game_svg.dart';
 import '../../../app/widgets/labeled_amount_row.dart';
 import '../../../core/content/content_bundle.dart';
 import '../../../core/content/content_ids.dart';
@@ -120,9 +121,12 @@ class _DailyActionRow extends StatelessWidget {
       label: action.label,
       description: description,
       semanticLabel: strings.planActionSemantics(action.label, description),
-      iconPath: action.saveToGoalRupiah == null
-          ? categoryIconPath(action.category)
-          : SvgAssets.piggyBank,
+      leading: GameSvg(
+        assetPath: action.saveToGoalRupiah == null
+            ? categoryIconPath(action.category)
+            : SvgAssets.piggyBank,
+        size: Size.square(context.gameSizes.appIcon),
+      ),
       onPressed: isAffordable ? onSelected : null,
     );
   }

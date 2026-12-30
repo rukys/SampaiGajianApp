@@ -22,6 +22,10 @@ ThemeData buildAppTheme() {
     outline: colors.ink,
   );
   const shapes = GameShapes.standard;
+  OutlineInputBorder fieldBorder(Color color, double width) => OutlineInputBorder(
+    borderRadius: BorderRadius.circular(shapes.radiusMedium),
+    borderSide: BorderSide(color: color, width: width),
+  );
   return ThemeData(
     useMaterial3: true,
     colorScheme: colorScheme,
@@ -39,6 +43,22 @@ ThemeData buildAppTheme() {
         side: BorderSide(color: colors.ink, width: shapes.outlineThick),
         borderRadius: BorderRadius.vertical(top: Radius.circular(shapes.radiusLarge)),
       ),
+    ),
+    inputDecorationTheme: InputDecorationThemeData(
+      filled: true,
+      fillColor: colors.card,
+      labelStyle: typography.bodyMedium,
+      floatingLabelStyle: typography.labelMedium,
+      helperStyle: typography.caption,
+      helperMaxLines: 3,
+      counterStyle: typography.caption,
+      enabledBorder: fieldBorder(colors.ink, shapes.outlineThin),
+      focusedBorder: fieldBorder(colors.info, shapes.outlineThick),
+    ),
+    textSelectionTheme: TextSelectionThemeData(
+      cursorColor: colors.ink,
+      selectionColor: colors.primary,
+      selectionHandleColor: colors.info,
     ),
     extensions: [colors, typography, shapes, GameSpacing.standard, GameSizes.standard],
   );

@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/game_theme_context.dart';
-import 'game_svg.dart';
 import 'pressable_depth.dart';
 
 class ActivityRow extends StatelessWidget {
@@ -10,14 +9,14 @@ class ActivityRow extends StatelessWidget {
     required this.label,
     required this.description,
     required this.semanticLabel,
-    required this.iconPath,
+    required this.leading,
     required this.onPressed,
   });
 
   final String label;
   final String description;
   final String semanticLabel;
-  final String iconPath;
+  final Widget? leading;
   final VoidCallback? onPressed;
 
   @override
@@ -27,6 +26,7 @@ class ActivityRow extends StatelessWidget {
     final spacing = context.gameSpacing;
     final typography = context.gameTypography;
     final isEnabled = onPressed != null;
+    final leading = this.leading;
     return PressableDepth(
       semanticLabel: semanticLabel,
       onPressed: onPressed,
@@ -40,8 +40,7 @@ class ActivityRow extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: spacing.mediumSmall, vertical: spacing.small),
           child: Row(
             children: [
-              GameSvg(assetPath: iconPath, size: Size.square(context.gameSizes.appIcon)),
-              SizedBox(width: spacing.mediumSmall),
+              if (leading != null) ...[leading, SizedBox(width: spacing.mediumSmall)],
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

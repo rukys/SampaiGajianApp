@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../content/content_ids.dart';
 import '../content/ending_type.dart';
+import '../content/level_definition.dart';
 import 'player_progress.dart';
 import 'session_providers.dart';
 
@@ -24,6 +25,11 @@ class ProgressController extends AsyncNotifier<PlayerProgress> {
   Future<void> recordUnlockSeen(LevelId levelId) async {
     final current = await future;
     await _store(current.withUnlockSeen(levelId));
+  }
+
+  Future<void> renameCharacter(LevelDefinition level, String typedName) async {
+    final current = await future;
+    await _store(current.withCharacterName(level, typedName));
   }
 
   Future<void> recordRunEnded({

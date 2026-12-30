@@ -4,7 +4,6 @@ import 'package:sampai_gajian/app/widgets/effect_chip.dart';
 import 'package:sampai_gajian/app/widgets/temptation_ad.dart';
 import 'package:sampai_gajian/core/content/content_bundle.dart';
 import 'package:sampai_gajian/core/content/content_ids.dart';
-import 'package:sampai_gajian/core/content/day_phase.dart';
 import 'package:sampai_gajian/core/content/event_card.dart';
 import 'package:sampai_gajian/core/content/event_category.dart';
 import 'package:sampai_gajian/core/content/temptation_type.dart';
@@ -59,13 +58,7 @@ Future<void> _pumpCard(
 }) {
   return pumpComponent(
     tester,
-    EventCardView(
-      card: card,
-      phase: DayPhase.events,
-      content: content,
-      moneyRupiah: moneyRupiah,
-      onChoose: (_) {},
-    ),
+    EventCardView(card: card, content: content, moneyRupiah: moneyRupiah, onChoose: (_) {}),
   );
 }
 

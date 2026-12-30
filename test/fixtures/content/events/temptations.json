@@ -7,6 +7,7 @@
       "phase": "events",
       "weight": 2,
       "conditions": {"max_money_rupiah": 1000000},
+      "title": "Judul contoh",
       "text": "Pesan masuk: cair dalam lima menit, tanpa syarat.",
       "choices": [
         {
@@ -24,6 +25,7 @@
       "phase": "events",
       "weight": 1,
       "conditions": {"max_occurrences": 3},
+      "title": "Judul contoh",
       "text": "Iklan menjanjikan uang berlipat dari modal kecil.",
       "choices": [
         {
@@ -40,6 +42,7 @@
       "phase": "events",
       "weight": 1,
       "conditions": {"max_occurrences": 1, "excludes_flags": ["joined_scam"]},
+      "title": "Judul contoh",
       "text": "Kenalan menawarkan investasi untung pasti tiap minggu.",
       "choices": [
         {
@@ -58,6 +61,7 @@
       "phase": "events",
       "weight": 0,
       "follow_up_only": true,
+      "title": "Judul contoh",
       "text": "Grup investasi itu mendadak sepi dan admin menghilang.",
       "choices": [
         {"label": "Lapor ke pihak berwenang", "effects": {"mood": -10, "energy": -5}},

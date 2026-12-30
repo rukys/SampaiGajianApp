@@ -43,6 +43,17 @@ void main() {
     expect(_errorsFor(testBundle(cards: [testCard('lunch')])), isEmpty);
   });
 
+  test('a card needs a title that fits on one line', () {
+    List<String> errorsForTitle(String title) {
+      return _errorsFor(testBundle(cards: [testCard('lunch').copyWith(title: title)]));
+    }
+
+    expect(errorsForTitle(' '), [contains('title: teks kosong')]);
+    expect(errorsForTitle('Judul yang terlalu panjang untuk satu baris'), [
+      contains('title paling panjang'),
+    ]);
+  });
+
   test('a card needs two or three choices', () {
     expect(_errorsFor(_bundleWithCards([testChoice()])), [contains('jumlah pilihan')]);
   });

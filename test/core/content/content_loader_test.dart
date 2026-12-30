@@ -61,6 +61,7 @@ const _lunchEventsJson = '''
       "category": "food",
       "phase": "midday",
       "weight": 2,
+      "title": "Makan siang",
       "text": "Waktunya makan siang.",
       "choices": [
         {"label": "Warteg", "effects": {"money": -25000, "energy": 10}},

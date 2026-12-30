@@ -4,12 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/assets/svg_assets.dart';
 import '../../app/formatting/rupiah_format.dart';
 import '../../app/theme/game_theme_context.dart';
+import '../../app/widgets/character_name_field.dart';
 import '../../app/widgets/chunky_button.dart';
 import '../../app/widgets/game_dialog.dart';
 import '../../app/widgets/game_svg.dart';
 import '../../app/widgets/ribbon_banner.dart';
 import '../../app/widgets/star_row.dart';
 import '../../core/content/level_definition.dart';
+import '../../core/session/character_name.dart';
 import '../../core/session/level_access.dart';
 import '../../core/session/session_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
@@ -33,32 +35,35 @@ class _LevelSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final spacing = context.gameSpacing;
-    return SafeArea(
-      child: Center(
-        heightFactor: 1,
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: spacing.maxContentWidth),
-          child: SingleChildScrollView(
-            padding: EdgeInsets.fromLTRB(
-              spacing.screenEdgePhone,
-              0,
-              spacing.screenEdgePhone,
-              spacing.large,
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: SafeArea(
+        child: Center(
+          heightFactor: 1,
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: spacing.maxContentWidth),
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(
+                spacing.screenEdgePhone,
+                0,
+                spacing.screenEdgePhone,
+                spacing.large,
+              ),
+              child: switch (stop.access) {
+                LevelPlayable(:final level) => _PlayableLevelDetails(stop: stop, level: level),
+                LevelLocked(:final previousLevelNumber, :final requiredDay) => _ClosedLevelDetails(
+                  stop: stop,
+                  title: AppLocalizations.of(context).lockedLevelTitle,
+                  message: AppLocalizations.of(context)
+                      .lockedLevelMessage(previousLevelNumber, requiredDay),
+                ),
+                LevelInPreparation() => _ClosedLevelDetails(
+                  stop: stop,
+                  title: AppLocalizations.of(context).levelInPreparationTitle,
+                  message: AppLocalizations.of(context).levelInPreparationMessage,
+                ),
+              },
             ),
-            child: switch (stop.access) {
-              LevelPlayable(:final level) => _PlayableLevelDetails(stop: stop, level: level),
-              LevelLocked(:final previousLevelNumber, :final requiredDay) => _ClosedLevelDetails(
-                stop: stop,
-                title: AppLocalizations.of(context).lockedLevelTitle,
-                message: AppLocalizations.of(context)
-                    .lockedLevelMessage(previousLevelNumber, requiredDay),
-              ),
-              LevelInPreparation() => _ClosedLevelDetails(
-                stop: stop,
-                title: AppLocalizations.of(context).levelInPreparationTitle,
-                message: AppLocalizations.of(context).levelInPreparationMessage,
-              ),
-            },
           ),
         ),
       ),
@@ -66,14 +71,38 @@ class _LevelSheet extends StatelessWidget {
   }
 }
 
-class _PlayableLevelDetails extends ConsumerWidget {
+class _PlayableLevelDetails extends ConsumerStatefulWidget {
   const _PlayableLevelDetails({required this.stop, required this.level});
 
   final MapStop stop;
   final LevelDefinition level;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_PlayableLevelDetails> createState() => _PlayableLevelDetailsState();
+}
+
+class _PlayableLevelDetailsState extends ConsumerState<_PlayableLevelDetails> {
+  late final TextEditingController _name;
+
+  @override
+  void initState() {
+    super.initState();
+    final progress = ref.read(progressProvider).value;
+    _name = TextEditingController(
+      text: progress?.characterNameFor(widget.level) ?? widget.level.characterName,
+    );
+  }
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final stop = widget.stop;
+    final level = widget.level;
     final strings = AppLocalizations.of(context);
     final typography = context.gameTypography;
     final spacing = context.gameSpacing;
@@ -96,7 +125,8 @@ class _PlayableLevelDetails extends ConsumerWidget {
             ),
           ),
         SizedBox(height: spacing.small),
-        Text(level.characterName, style: typography.titleLarge, textAlign: TextAlign.center),
+        CharacterNameField(controller: _name, originalName: level.characterName),
+        SizedBox(height: spacing.small),
         if (level.characterSummary case final summary?)
           Text(summary, style: typography.bodyMedium, textAlign: TextAlign.center),
         SizedBox(height: spacing.small),
@@ -118,26 +148,33 @@ class _PlayableLevelDetails extends ConsumerWidget {
         SizedBox(height: spacing.extraSmall),
         Center(child: StarRow(filledCount: stop.bestStars)),
         SizedBox(height: spacing.large),
-        ChunkyButton(
-          label: strings.startLevelButton(level.characterName),
-          variant: ChunkyButtonVariant.primary,
-          onPressed: () => _requestStart(context, ref),
+        ValueListenableBuilder(
+          valueListenable: _name,
+          builder: (context, typed, child) {
+            final name = tidyCharacterName(typed.text);
+            return ChunkyButton(
+              label: strings.startLevelButton(name.isEmpty ? level.characterName : name),
+              variant: ChunkyButtonVariant.primary,
+              onPressed: () => _requestStart(level),
+            );
+          },
         ),
       ],
     );
   }
 
-  Future<void> _requestStart(BuildContext context, WidgetRef ref) async {
+  Future<void> _requestStart(LevelDefinition level) async {
     final strings = AppLocalizations.of(context);
     final navigator = Navigator.of(context);
     final hasRunInProgress = ref.read(runSessionProvider).value?.hasRunInProgress ?? false;
-    if (hasRunInProgress && !await _confirmReplaceRun(context, strings)) {
+    if (hasRunInProgress && !await _confirmReplaceRun(strings)) {
       return;
     }
+    await ref.read(progressProvider.notifier).renameCharacter(level, _name.text);
     navigator.pop(true);
   }
 
-  Future<bool> _confirmReplaceRun(BuildContext context, AppLocalizations strings) async {
+  Future<bool> _confirmReplaceRun(AppLocalizations strings) async {
     final isConfirmed = await showGameDialog<bool>(
       context,
       builder: (dialogContext) => GameDialog(

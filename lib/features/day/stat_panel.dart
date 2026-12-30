@@ -76,7 +76,21 @@ class _StatPanelState extends State<StatPanel> {
                   ),
                   SizedBox(width: spacing.mediumSmall),
                 ],
-                Expanded(child: _StatBars(stats: widget.stats)),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ExcludeSemantics(
+                        child: Text(
+                          widget.characterName,
+                          style: context.gameTypography.titleMedium,
+                        ),
+                      ),
+                      SizedBox(height: spacing.extraSmall),
+                      _StatBars(stats: widget.stats),
+                    ],
+                  ),
+                ),
               ],
             ),
             AnimatedSize(

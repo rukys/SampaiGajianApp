@@ -15,6 +15,7 @@ import '../../core/session/session_providers.dart';
 import '../../core/settings/game_settings.dart';
 import '../../core/settings/settings_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'character_names_card.dart';
 import 'setting_switch_row.dart';
 import 'text_size_picker.dart';
 
@@ -28,6 +29,7 @@ class SettingsScreen extends ConsumerWidget {
     final spacing = context.gameSpacing;
     final settings = ref.watch(settingsProvider).value ?? const GameSettings();
     final controller = ref.read(settingsProvider.notifier);
+    final content = ref.watch(contentProvider).value?.bundle;
     final canVibrate = ref.watch(hapticServiceProvider).isSupported;
     return GameScreenFrame(
       scene: GameScene.day,
@@ -77,6 +79,7 @@ class SettingsScreen extends ConsumerWidget {
             ],
           ),
         ),
+        if (content != null) CharacterNamesCard(content: content),
         GameCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,

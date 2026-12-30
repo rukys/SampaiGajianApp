@@ -7,6 +7,7 @@
       "phase": "midday",
       "weight": 1,
       "illustration": "events/lunch_group_order",
+      "title": "Pesan nasi kotak",
       "text": "Ada yang mengajak pesan nasi kotak ramai-ramai, Rp28.000 per orang.",
       "choices": [
         {
@@ -28,6 +29,7 @@
       "phase": "midday",
       "weight": 1,
       "illustration": "events/lunch_leftovers",
+      "title": "Sisa nasi kotak",
       "text": "Ada sisa nasi kotak dari acara di tempat kerja. Siapa saja boleh ambil.",
       "choices": [
         {"label": "Ambil satu kotak", "effects": {"energy": 6, "mood": 1}},
@@ -42,6 +44,7 @@
       "phase": "night",
       "weight": 3,
       "illustration": "events/late_scroll",
+      "title": "Satu video lagi",
       "text": "Sudah jam sebelas malam, tapi video pendek terus bermunculan.",
       "choices": [
         {"label": "Scroll sebentar lagi", "effects": {"energy": -9, "mood": 3}},
@@ -57,6 +60,7 @@
       "weight": 1,
       "illustration": "events/power_outage",
       "conditions": {"max_occurrences": 2},
+      "title": "Listrik padam",
       "text": "Listrik padam satu gang. Udara di kamar mulai panas.",
       "choices": [
         {
@@ -74,6 +78,7 @@
       "weight": 1,
       "illustration": "events/noisy_neighbor",
       "conditions": {"max_occurrences": 2},
+      "title": "Musik tetangga",
       "text": "Tetangga menyetel musik keras. Sudah lewat jam sepuluh malam.",
       "choices": [
         {"label": "Minta tolong dikecilkan", "effects": {"energy": 4, "relationships": -3}},
@@ -92,6 +97,7 @@
       "weight": 2,
       "illustration": "events/night_snack",
       "conditions": {"max_occurrences": 4},
+      "title": "Nasi goreng lewat",
       "text": "Gerobak nasi goreng lewat. Baunya sampai ke kamar.",
       "choices": [
         {"label": "Beli satu porsi", "effects": {"money": -15000, "energy": 2, "mood": 4}},
@@ -111,6 +117,7 @@
       "illustration": "events/call_from_mother",
       "npc_id": "ibu",
       "conditions": {"max_occurrences": 4},
+      "title": "Telepon malam",
       "text": "Ibu menelepon, cuma mau tahu kabarmu hari ini.",
       "choices": [
         {"label": "Angkat dan ngobrol", "effects": {"energy": -3, "mood": 3, "relationships": 4}},
@@ -126,6 +133,7 @@
       "weight": 0,
       "illustration": "events/sick_day",
       "follow_up_only": true,
+      "title": "Badan demam",
       "text": "Badanmu demam dan kepala berat. Tenagamu sudah habis.",
       "choices": [
         {"label": "Berobat ke klinik", "effects": {"money": -75000, "energy": 40, "mood": -3}},
@@ -140,6 +148,7 @@
       "weight": 0,
       "illustration": "events/meal_plan",
       "follow_up_only": true,
+      "title": "Rencana makan",
       "text": "Mau makan bagaimana minggu ini? Rencananya dipakai setiap hari sampai kamu mengubahnya.",
       "choices": [
         {

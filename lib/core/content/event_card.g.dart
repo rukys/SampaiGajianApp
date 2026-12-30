@@ -24,6 +24,7 @@ _EventCard _$EventCardFromJson(Map<String, dynamic> json) => $checkedCreate(
         'illustration',
         'pack_id',
         'calendar_note',
+        'title',
         'text',
         'choices',
       ],
@@ -48,6 +49,7 @@ _EventCard _$EventCardFromJson(Map<String, dynamic> json) => $checkedCreate(
       illustration: $checkedConvert('illustration', (v) => v as String?),
       packId: $checkedConvert('pack_id', (v) => v as String?),
       calendarNote: $checkedConvert('calendar_note', (v) => v as String?),
+      title: $checkedConvert('title', (v) => v as String),
       text: $checkedConvert('text', (v) => v as String),
       choices: $checkedConvert(
         'choices',
@@ -76,6 +78,7 @@ Map<String, dynamic> _$EventCardToJson(_EventCard instance) => <String, dynamic>
   'illustration': instance.illustration,
   'pack_id': instance.packId,
   'calendar_note': instance.calendarNote,
+  'title': instance.title,
   'text': instance.text,
   'choices': instance.choices.map((e) => e.toJson()).toList(),
 };

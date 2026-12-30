@@ -37,7 +37,7 @@ Kejadian. Syarat: hanya lewat jadwal atau kejadian lanjutan.
 
 Kejadian. Syarat: hanya lewat jadwal atau kejadian lanjutan.
 
-> Hujan deras sejak magrib. Ada suara kecil dari bawah motor di halaman.
+> Hujan deras sejak siang. Ada suara kecil dari bawah motor di halaman.
 
 - **Bawa masuk dan keringkan**: tenaga -6, mental +4, lalu `kitten_sick` 4 hari kemudian
 - **Bangunkan Bu Ratmi, minta kardus**: tenaga -2, hubungan -2, lalu `kitten_adopted` 6 hari kemudian
@@ -75,7 +75,7 @@ Kejadian, Bu Ratmi. Syarat: hanya lewat jadwal atau kejadian lanjutan.
 
 Kejadian. Syarat: hanya lewat jadwal atau kejadian lanjutan.
 
-> Sandalmu kosong pagi ini. Kata anak kos, kucing itu sudah dua hari tidak kelihatan.
+> Sandalmu kosong hari ini. Kata anak kos, kucing itu sudah dua hari tidak kelihatan.
 
 - **Cari ke gang sebelah**: tenaga -8, mental +2, hubungan +1
 - **Taruh mangkuk air di teras**: mental -2

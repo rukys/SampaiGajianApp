@@ -63,7 +63,7 @@
   },
   "phaseMorning": "Pagi",
   "phaseMidday": "Siang",
-  "phaseEvents": "Kejadian",
+  "phaseEvents": "Sore",
   "phaseNight": "Malam",
   "statMoney": "Uang",
   "statEnergy": "Tenaga",
@@ -625,9 +625,41 @@
   "settingsVibration": "Getar",
   "settingsMovingCity": "Kota bergerak",
   "settingsMovingCityDescription": "Angkot, awan, dan asap pabrik di menu utama.",
+  "characterNameFieldLabel": "Nama panggilan",
+  "characterNameFieldHelper": "Kosongkan untuk memakai {name}.",
+  "@characterNameFieldHelper": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsCharacterNames": "Nama karakter",
+  "settingsCharacterNamesDescription": "Disimpan di perangkat ini dan tidak dikirim ke kami.",
+  "renameCharacterTitle": "Ganti nama",
+  "renameCharacterHint": "Level {number} · Ganti nama",
+  "@renameCharacterHint": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "renameCharacterSemantics": "Ganti nama {name}, Level {number}",
+  "@renameCharacterSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "saveNameButton": "Simpan nama",
   "settingsResetTitle": "Reset progres",
-  "settingsResetDescription": "Menghapus bintang, level yang terbuka, dan ronde yang sedang berjalan.",
-  "resetProgressConfirmMessage": "Semua bintang, level yang terbuka, dan ronde yang sedang berjalan akan dihapus. Ini tidak bisa dibatalkan.",
+  "settingsResetDescription": "Menghapus bintang, level yang terbuka, nama karakter, dan ronde yang sedang berjalan.",
+  "resetProgressConfirmMessage": "Semua bintang, level yang terbuka, nama karakter, dan ronde yang sedang berjalan akan dihapus. Ini tidak bisa dibatalkan.",
   "resetProgressConfirmButton": "Hapus progres",
   "resetProgressDone": "Progres sudah dihapus.",
   "aboutVersion": "Versi {version}",

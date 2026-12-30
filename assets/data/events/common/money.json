@@ -8,6 +8,7 @@
       "weight": 2,
       "illustration": "events/shoe_flash_sale",
       "conditions": {"max_occurrences": 2},
+      "title": "Diskon satu jam",
       "text": "Notifikasi masuk: sepatu incaranmu diskon 50%, harganya Rp250.000, tinggal satu jam.",
       "choices": [
         {"label": "Bayar sekarang", "effects": {"money": -250000, "mood": 7}},
@@ -28,6 +29,7 @@
       "weight": 1,
       "illustration": "events/cracked_phone",
       "conditions": {"max_occurrences": 1},
+      "title": "Layar HP retak",
       "text": "HP kamu jatuh dari saku. Layarnya retak sampai susah dipakai. Ganti layar Rp250.000.",
       "choices": [
         {"label": "Ganti layar di konter", "effects": {"money": -250000, "mood": 1}},
@@ -48,6 +50,7 @@
       "weight": 2,
       "illustration": "events/free_shipping_cart",
       "conditions": {"max_occurrences": 2},
+      "title": "Kurang sedikit lagi",
       "text": "Belanja online kurang Rp55.000 lagi supaya gratis ongkir. Yang kamu butuhkan cuma sabun dan sampo Rp45.000.",
       "choices": [
         {"label": "Tambah barang sampai Rp100.000", "effects": {"money": -100000, "mood": 4}},
@@ -66,6 +69,7 @@
       "weight": 1,
       "illustration": "events/subscription_renewal",
       "conditions": {"max_occurrences": 1},
+      "title": "Langganan film",
       "text": "Langganan film Rp55.000 akan diperpanjang otomatis besok.",
       "choices": [
         {"label": "Biarkan diperpanjang", "effects": {"money": -55000, "mood": 4}},
@@ -84,6 +88,7 @@
       "weight": 1,
       "illustration": "events/old_jacket_buyer",
       "conditions": {"max_occurrences": 1},
+      "title": "Jaket lama ditawar",
       "text": "Ada yang menawar jaket lamamu Rp80.000 di grup jual beli.",
       "choices": [
         {"label": "Jual jaketnya", "effects": {"money": 80000, "energy": -3, "mood": -1}},
@@ -103,6 +108,7 @@
         "excludes_flags": ["has_emergency_savings"],
         "max_occurrences": 2
       },
+      "title": "Tabungan terpisah",
       "text": "Uang gaji masih cukup longgar. Ada fitur tabungan terpisah di aplikasi Dompet.",
       "choices": [
         {
@@ -125,6 +131,7 @@
         "max_money_rupiah": 250000,
         "max_occurrences": 3
       },
+      "title": "Saldo menipis",
       "text": "Saldo rekening menipis. Tabungan terpisahmu masih ada Rp200.000.",
       "choices": [
         {
@@ -147,6 +154,7 @@
         "min_day": 25,
         "max_occurrences": 1
       },
+      "title": "Tabungan masih utuh",
       "text": "Bulan hampir selesai dan tabunganmu Rp200.000 masih utuh.",
       "choices": [
         {
@@ -165,6 +173,7 @@
       "weight": 4,
       "illustration": "events/arisan_invite",
       "conditions": {"max_day": 8, "max_occurrences": 1},
+      "title": "Ajakan arisan",
       "text": "Ibu-ibu gang membuka arisan kecil: 4 orang, setor Rp100.000 tiap minggu.",
       "choices": [
         {
@@ -183,6 +192,7 @@
       "weight": 0,
       "illustration": "events/arisan_invite",
       "follow_up_only": true,
+      "title": "Arisan minggu kedua",
       "text": "Arisan minggu kedua. Namamu belum keluar, dan waktunya setor Rp100.000 lagi.",
       "choices": [
         {
@@ -204,6 +214,7 @@
       "weight": 0,
       "illustration": "events/arisan_invite",
       "follow_up_only": true,
+      "title": "Dapat arisan",
       "text": "Namamu keluar di arisan minggu ini. Kamu menerima Rp400.000, dipotong setoran minggu ini Rp100.000.",
       "choices": [
         {
@@ -226,6 +237,7 @@
       "weight": 0,
       "illustration": "events/arisan_invite",
       "follow_up_only": true,
+      "title": "Setoran terakhir arisan",
       "text": "Minggu terakhir arisan. Giliranmu sudah lewat, tapi setoran terakhir Rp100.000 tetap ditunggu.",
       "choices": [
         {
@@ -243,6 +255,7 @@
       "weight": 10,
       "illustration": "events/empty_wallet",
       "conditions": {"max_money_rupiah": 30000, "max_occurrences": 3},
+      "title": "Saldo tidak cukup",
       "text": "Saldo di rekening tidak cukup untuk besok.",
       "choices": [
         {
@@ -264,6 +277,7 @@
       "weight": 2,
       "illustration": "events/weekend_side_job",
       "conditions": {"max_occurrences": 2},
+      "title": "Kerja akhir pekan",
       "text": "Toko online di dekat rumah butuh orang untuk mengepak barang akhir pekan. Bayarannya Rp90.000.",
       "choices": [
         {

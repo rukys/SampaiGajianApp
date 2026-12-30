@@ -94,6 +94,7 @@ EventCard testCard(
     weight: weight,
     conditions: conditions,
     followUpOnly: followUpOnly,
+    title: 'Judul uji',
     text: 'Kejadian $id',
     choices: choices ?? [testChoice(label: 'A'), testChoice(label: 'B')],
   );

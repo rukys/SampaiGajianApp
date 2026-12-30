@@ -9,6 +9,7 @@
       "illustration": "events/bayu_borrows",
       "npc_id": "bayu",
       "conditions": {"min_day": 3, "max_day": 16, "min_money_rupiah": 300000, "max_occurrences": 1},
+      "title": "Mau pinjam uang",
       "text": "Bayu mau pinjam Rp150.000. Katanya minggu depan dikembalikan.",
       "choices": [
         {
@@ -36,6 +37,7 @@
       "weight": 0,
       "illustration": "events/bayu_borrows",
       "follow_up_only": true,
+      "title": "Pesan tidak dibalas",
       "text": "Sudah seminggu. Pesanmu ke Bayu dibaca, tapi tidak dibalas.",
       "choices": [
         {
@@ -59,6 +61,7 @@
       "illustration": "events/bayu_borrows",
       "follow_up_only": true,
       "npc_id": "bayu",
+      "title": "Baru ada sebagian",
       "text": "Bayu membuka pintu sambil minta maaf. Uangnya baru ada Rp100.000.",
       "choices": [
         {
@@ -80,6 +83,7 @@
       "illustration": "events/bayu_borrows",
       "follow_up_only": true,
       "npc_id": "bayu",
+      "title": "Martabak dan maaf",
       "text": "Bayu datang membawa martabak dan Rp150.000. Ternyata gajinya telat, dan ia malu mengabari.",
       "choices": [
         {
@@ -98,6 +102,7 @@
       "illustration": "events/bayu_borrows",
       "follow_up_only": true,
       "npc_id": "bayu",
+      "title": "Lebih cepat dari janji",
       "text": "Bayu mengembalikan Rp50.000 lebih cepat dari janjinya, plus sebungkus gorengan.",
       "choices": [
         {
@@ -118,6 +123,7 @@
       "weight": 9,
       "illustration": "events/dozing_at_work",
       "conditions": {"max_energy": 35, "max_occurrences": 3},
+      "title": "Mengantuk saat kerja",
       "text": "Matamu berat sejak pagi. Tanganmu hampir salah menghitung untuk ketiga kalinya.",
       "choices": [
         {"label": "Minta istirahat sepuluh menit", "effects": {"energy": 9, "relationships": -3}},
@@ -137,6 +143,7 @@
       "illustration": "events/friend_notices",
       "npc_id": "bayu",
       "conditions": {"max_mood": 42, "max_occurrences": 2},
+      "title": "Mau cerita?",
       "text": "\"Kamu kelihatan capek banget akhir-akhir ini,\" kata Bayu. \"Mau cerita?\"",
       "choices": [
         {
@@ -158,6 +165,7 @@
       "weight": 7,
       "illustration": "events/sibling_loan",
       "conditions": {"max_mood": 32, "max_occurrences": 2},
+      "title": "Telepon yang sunyi",
       "text": "Kamu membentak Mbak Tari di telepon karena hal kecil. Setelah itu sunyi.",
       "choices": [
         {
@@ -175,6 +183,7 @@
       "weight": 8,
       "illustration": "events/quiet_weekend",
       "conditions": {"max_relationships": 38, "max_occurrences": 2},
+      "title": "Akhir pekan sepi",
       "text": "Akhir pekan ini tidak ada satu pun pesan masuk.",
       "choices": [
         {
@@ -193,6 +202,7 @@
       "illustration": "events/neighbor_extra_food",
       "npc_id": "bu_ratmi",
       "conditions": {"min_relationships": 75, "max_occurrences": 2},
+      "title": "Masakan berlebih",
       "text": "Bu Ratmi mengetuk pintu. Masaknya kebanyakan, katanya.",
       "choices": [
         {"label": "Terima dan makan selagi hangat", "effects": {"energy": 7, "mood": 4}},
@@ -210,6 +220,7 @@
       "weight": 4,
       "illustration": "events/good_day",
       "conditions": {"min_mood": 70, "min_energy": 45, "max_occurrences": 2},
+      "title": "Kerjaan cepat beres",
       "text": "Semua pekerjaan beres sebelum jam tiga. Jarang-jarang.",
       "choices": [
         {"label": "Pulang lebih awal", "effects": {"energy": 6, "mood": 4}},
@@ -227,6 +238,7 @@
       "weight": 8,
       "illustration": "events/shared_lunch",
       "conditions": {"max_money_rupiah": 120000, "max_occurrences": 2},
+      "title": "Separuh bekal",
       "text": "Teman kerja menyodorkan separuh bekalnya tanpa bertanya apa-apa. Bekalnya sendiri tidak banyak.",
       "choices": [
         {
@@ -244,6 +256,7 @@
       "weight": 7,
       "illustration": "events/midmonth_sale",
       "conditions": {"min_day": 13, "max_day": 18, "max_occurrences": 1},
+      "title": "Promo tengah bulan",
       "text": "Promo tengah bulan. Barang yang kamu incar sejak lama turun jadi Rp120.000.",
       "choices": [
         {"label": "Beli sekarang", "effects": {"money": -120000, "mood": 9}},
@@ -262,6 +275,7 @@
       "weight": 9,
       "illustration": "events/last_stretch",
       "conditions": {"min_day": 25, "max_occurrences": 1},
+      "title": "Sebentar lagi gajian",
       "text": "Sebentar lagi gajian. Teman-teman kerja patungan Rp10.000 untuk masak mi ramai-ramai.",
       "choices": [
         {

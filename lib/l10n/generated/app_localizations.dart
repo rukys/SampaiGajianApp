@@ -245,7 +245,7 @@ abstract class AppLocalizations {
   /// No description provided for @phaseEvents.
   ///
   /// In id, this message translates to:
-  /// **'Kejadian'**
+  /// **'Sore'**
   String get phaseEvents;
 
   /// No description provided for @phaseNight.
@@ -1214,6 +1214,54 @@ abstract class AppLocalizations {
   /// **'Angkot, awan, dan asap pabrik di menu utama.'**
   String get settingsMovingCityDescription;
 
+  /// No description provided for @characterNameFieldLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama panggilan'**
+  String get characterNameFieldLabel;
+
+  /// No description provided for @characterNameFieldHelper.
+  ///
+  /// In id, this message translates to:
+  /// **'Kosongkan untuk memakai {name}.'**
+  String characterNameFieldHelper(String name);
+
+  /// No description provided for @settingsCharacterNames.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama karakter'**
+  String get settingsCharacterNames;
+
+  /// No description provided for @settingsCharacterNamesDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Disimpan di perangkat ini dan tidak dikirim ke kami.'**
+  String get settingsCharacterNamesDescription;
+
+  /// No description provided for @renameCharacterTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti nama'**
+  String get renameCharacterTitle;
+
+  /// No description provided for @renameCharacterHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Level {number} · Ganti nama'**
+  String renameCharacterHint(int number);
+
+  /// No description provided for @renameCharacterSemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'Ganti nama {name}, Level {number}'**
+  String renameCharacterSemantics(String name, int number);
+
+  /// No description provided for @saveNameButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Simpan nama'**
+  String get saveNameButton;
+
   /// No description provided for @settingsResetTitle.
   ///
   /// In id, this message translates to:
@@ -1223,13 +1271,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsResetDescription.
   ///
   /// In id, this message translates to:
-  /// **'Menghapus bintang, level yang terbuka, dan ronde yang sedang berjalan.'**
+  /// **'Menghapus bintang, level yang terbuka, nama karakter, dan ronde yang sedang berjalan.'**
   String get settingsResetDescription;
 
   /// No description provided for @resetProgressConfirmMessage.
   ///
   /// In id, this message translates to:
-  /// **'Semua bintang, level yang terbuka, dan ronde yang sedang berjalan akan dihapus. Ini tidak bisa dibatalkan.'**
+  /// **'Semua bintang, level yang terbuka, nama karakter, dan ronde yang sedang berjalan akan dihapus. Ini tidak bisa dibatalkan.'**
   String get resetProgressConfirmMessage;
 
   /// No description provided for @resetProgressConfirmButton.

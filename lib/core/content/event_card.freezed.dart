@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$EventCard {
 
- EventId get id; List<int> get levels; EventCategory get category; DayPhase get phase; int get weight; EventConditions get conditions; bool get followUpOnly; String? get npcId; String? get illustration; String? get packId; String? get calendarNote; String get text; List<Choice> get choices;
+ EventId get id; List<int> get levels; EventCategory get category; DayPhase get phase; int get weight; EventConditions get conditions; bool get followUpOnly; String? get npcId; String? get illustration; String? get packId; String? get calendarNote; String get title; String get text; List<Choice> get choices;
 /// Create a copy of EventCard
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $EventCardCopyWith<EventCard> get copyWith => _$EventCardCopyWithImpl<EventCard>
 @override
 bool operator ==(Object other) {
   final _this = this as EventCard;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventCard&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.levels, _this.levels)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.weight, _this.weight) || other.weight == _this.weight)&&(identical(other.conditions, _this.conditions) || other.conditions == _this.conditions)&&(identical(other.followUpOnly, _this.followUpOnly) || other.followUpOnly == _this.followUpOnly)&&(identical(other.npcId, _this.npcId) || other.npcId == _this.npcId)&&(identical(other.illustration, _this.illustration) || other.illustration == _this.illustration)&&(identical(other.packId, _this.packId) || other.packId == _this.packId)&&(identical(other.calendarNote, _this.calendarNote) || other.calendarNote == _this.calendarNote)&&(identical(other.text, _this.text) || other.text == _this.text)&&const DeepCollectionEquality().equals(other.choices, _this.choices));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventCard&&(identical(other.id, _this.id) || other.id == _this.id)&&const DeepCollectionEquality().equals(other.levels, _this.levels)&&(identical(other.category, _this.category) || other.category == _this.category)&&(identical(other.phase, _this.phase) || other.phase == _this.phase)&&(identical(other.weight, _this.weight) || other.weight == _this.weight)&&(identical(other.conditions, _this.conditions) || other.conditions == _this.conditions)&&(identical(other.followUpOnly, _this.followUpOnly) || other.followUpOnly == _this.followUpOnly)&&(identical(other.npcId, _this.npcId) || other.npcId == _this.npcId)&&(identical(other.illustration, _this.illustration) || other.illustration == _this.illustration)&&(identical(other.packId, _this.packId) || other.packId == _this.packId)&&(identical(other.calendarNote, _this.calendarNote) || other.calendarNote == _this.calendarNote)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.text, _this.text) || other.text == _this.text)&&const DeepCollectionEquality().equals(other.choices, _this.choices));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as EventCard;
-  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.levels),_this.category,_this.phase,_this.weight,_this.conditions,_this.followUpOnly,_this.npcId,_this.illustration,_this.packId,_this.calendarNote,_this.text,const DeepCollectionEquality().hash(_this.choices));
+  return Object.hash(runtimeType,_this.id,const DeepCollectionEquality().hash(_this.levels),_this.category,_this.phase,_this.weight,_this.conditions,_this.followUpOnly,_this.npcId,_this.illustration,_this.packId,_this.calendarNote,_this.title,_this.text,const DeepCollectionEquality().hash(_this.choices));
 }
 
 @override
 String toString() {
   final _this = this as EventCard;
-  return 'EventCard(id: ${_this.id}, levels: ${_this.levels}, category: ${_this.category}, phase: ${_this.phase}, weight: ${_this.weight}, conditions: ${_this.conditions}, followUpOnly: ${_this.followUpOnly}, npcId: ${_this.npcId}, illustration: ${_this.illustration}, packId: ${_this.packId}, calendarNote: ${_this.calendarNote}, text: ${_this.text}, choices: ${_this.choices})';
+  return 'EventCard(id: ${_this.id}, levels: ${_this.levels}, category: ${_this.category}, phase: ${_this.phase}, weight: ${_this.weight}, conditions: ${_this.conditions}, followUpOnly: ${_this.followUpOnly}, npcId: ${_this.npcId}, illustration: ${_this.illustration}, packId: ${_this.packId}, calendarNote: ${_this.calendarNote}, title: ${_this.title}, text: ${_this.text}, choices: ${_this.choices})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $EventCardCopyWith<$Res>  {
   factory $EventCardCopyWith(EventCard value, $Res Function(EventCard) _then) = _$EventCardCopyWithImpl;
 @useResult
 $Res call({
- EventId id, List<int> levels, EventCategory category, DayPhase phase, int weight, EventConditions conditions, bool followUpOnly, String? npcId, String? illustration, String? packId, String? calendarNote, String text, List<Choice> choices
+ EventId id, List<int> levels, EventCategory category, DayPhase phase, int weight, EventConditions conditions, bool followUpOnly, String? npcId, String? illustration, String? packId, String? calendarNote, String title, String text, List<Choice> choices
 });
 
 
@@ -71,7 +71,7 @@ class _$EventCardCopyWithImpl<$Res>
 
 /// Create a copy of EventCard
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? levels = null,Object? category = null,Object? phase = null,Object? weight = null,Object? conditions = null,Object? followUpOnly = null,Object? npcId = freezed,Object? illustration = freezed,Object? packId = freezed,Object? calendarNote = freezed,Object? text = null,Object? choices = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? levels = null,Object? category = null,Object? phase = null,Object? weight = null,Object? conditions = null,Object? followUpOnly = null,Object? npcId = freezed,Object? illustration = freezed,Object? packId = freezed,Object? calendarNote = freezed,Object? title = null,Object? text = null,Object? choices = null,}) {
   return _then(EventCard(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as EventId,levels: null == levels ? _self.levels : levels // ignore: cast_nullable_to_non_nullable
@@ -84,7 +84,8 @@ as bool,npcId: freezed == npcId ? _self.npcId : npcId // ignore: cast_nullable_t
 as String?,illustration: freezed == illustration ? _self.illustration : illustration // ignore: cast_nullable_to_non_nullable
 as String?,packId: freezed == packId ? _self.packId : packId // ignore: cast_nullable_to_non_nullable
 as String?,calendarNote: freezed == calendarNote ? _self.calendarNote : calendarNote // ignore: cast_nullable_to_non_nullable
-as String?,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as String?,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String,choices: null == choices ? _self.choices : choices // ignore: cast_nullable_to_non_nullable
 as List<Choice>,
   ));
@@ -180,10 +181,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( EventId id,  List<int> levels,  EventCategory category,  DayPhase phase,  int weight,  EventConditions conditions,  bool followUpOnly,  String? npcId,  String? illustration,  String? packId,  String? calendarNote,  String text,  List<Choice> choices)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( EventId id,  List<int> levels,  EventCategory category,  DayPhase phase,  int weight,  EventConditions conditions,  bool followUpOnly,  String? npcId,  String? illustration,  String? packId,  String? calendarNote,  String title,  String text,  List<Choice> choices)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EventCard() when $default != null:
-return $default(_that.id,_that.levels,_that.category,_that.phase,_that.weight,_that.conditions,_that.followUpOnly,_that.npcId,_that.illustration,_that.packId,_that.calendarNote,_that.text,_that.choices);case _:
+return $default(_that.id,_that.levels,_that.category,_that.phase,_that.weight,_that.conditions,_that.followUpOnly,_that.npcId,_that.illustration,_that.packId,_that.calendarNote,_that.title,_that.text,_that.choices);case _:
   return orElse();
 
 }
@@ -201,10 +202,10 @@ return $default(_that.id,_that.levels,_that.category,_that.phase,_that.weight,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( EventId id,  List<int> levels,  EventCategory category,  DayPhase phase,  int weight,  EventConditions conditions,  bool followUpOnly,  String? npcId,  String? illustration,  String? packId,  String? calendarNote,  String text,  List<Choice> choices)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( EventId id,  List<int> levels,  EventCategory category,  DayPhase phase,  int weight,  EventConditions conditions,  bool followUpOnly,  String? npcId,  String? illustration,  String? packId,  String? calendarNote,  String title,  String text,  List<Choice> choices)  $default,) {final _that = this;
 switch (_that) {
 case _EventCard():
-return $default(_that.id,_that.levels,_that.category,_that.phase,_that.weight,_that.conditions,_that.followUpOnly,_that.npcId,_that.illustration,_that.packId,_that.calendarNote,_that.text,_that.choices);case _:
+return $default(_that.id,_that.levels,_that.category,_that.phase,_that.weight,_that.conditions,_that.followUpOnly,_that.npcId,_that.illustration,_that.packId,_that.calendarNote,_that.title,_that.text,_that.choices);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -221,10 +222,10 @@ return $default(_that.id,_that.levels,_that.category,_that.phase,_that.weight,_t
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( EventId id,  List<int> levels,  EventCategory category,  DayPhase phase,  int weight,  EventConditions conditions,  bool followUpOnly,  String? npcId,  String? illustration,  String? packId,  String? calendarNote,  String text,  List<Choice> choices)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( EventId id,  List<int> levels,  EventCategory category,  DayPhase phase,  int weight,  EventConditions conditions,  bool followUpOnly,  String? npcId,  String? illustration,  String? packId,  String? calendarNote,  String title,  String text,  List<Choice> choices)?  $default,) {final _that = this;
 switch (_that) {
 case _EventCard() when $default != null:
-return $default(_that.id,_that.levels,_that.category,_that.phase,_that.weight,_that.conditions,_that.followUpOnly,_that.npcId,_that.illustration,_that.packId,_that.calendarNote,_that.text,_that.choices);case _:
+return $default(_that.id,_that.levels,_that.category,_that.phase,_that.weight,_that.conditions,_that.followUpOnly,_that.npcId,_that.illustration,_that.packId,_that.calendarNote,_that.title,_that.text,_that.choices);case _:
   return null;
 
 }
@@ -236,7 +237,7 @@ return $default(_that.id,_that.levels,_that.category,_that.phase,_that.weight,_t
 @JsonSerializable()
 
 class _EventCard implements EventCard {
-  const _EventCard({required this.id, required  List<int> levels, required this.category, required this.phase, required this.weight, this.conditions = const EventConditions(), this.followUpOnly = false, this.npcId, this.illustration, this.packId, this.calendarNote, required this.text, required  List<Choice> choices}): _levels = levels,_choices = choices;
+  const _EventCard({required this.id, required  List<int> levels, required this.category, required this.phase, required this.weight, this.conditions = const EventConditions(), this.followUpOnly = false, this.npcId, this.illustration, this.packId, this.calendarNote, required this.title, required this.text, required  List<Choice> choices}): _levels = levels,_choices = choices;
   factory _EventCard.fromJson(Map<String, dynamic> json) => _$EventCardFromJson(json);
 
 @override final  EventId id;
@@ -256,6 +257,7 @@ class _EventCard implements EventCard {
 @override final  String? illustration;
 @override final  String? packId;
 @override final  String? calendarNote;
+@override final  String title;
 @override final  String text;
  final  List<Choice> _choices;
 @override List<Choice> get choices {
@@ -278,18 +280,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventCard&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.levels, _levels)&&(identical(other.category, category) || other.category == category)&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.weight, weight) || other.weight == weight)&&(identical(other.conditions, conditions) || other.conditions == conditions)&&(identical(other.followUpOnly, followUpOnly) || other.followUpOnly == followUpOnly)&&(identical(other.npcId, npcId) || other.npcId == npcId)&&(identical(other.illustration, illustration) || other.illustration == illustration)&&(identical(other.packId, packId) || other.packId == packId)&&(identical(other.calendarNote, calendarNote) || other.calendarNote == calendarNote)&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other.choices, _choices));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventCard&&(identical(other.id, id) || other.id == id)&&const DeepCollectionEquality().equals(other.levels, _levels)&&(identical(other.category, category) || other.category == category)&&(identical(other.phase, phase) || other.phase == phase)&&(identical(other.weight, weight) || other.weight == weight)&&(identical(other.conditions, conditions) || other.conditions == conditions)&&(identical(other.followUpOnly, followUpOnly) || other.followUpOnly == followUpOnly)&&(identical(other.npcId, npcId) || other.npcId == npcId)&&(identical(other.illustration, illustration) || other.illustration == illustration)&&(identical(other.packId, packId) || other.packId == packId)&&(identical(other.calendarNote, calendarNote) || other.calendarNote == calendarNote)&&(identical(other.title, title) || other.title == title)&&(identical(other.text, text) || other.text == text)&&const DeepCollectionEquality().equals(other.choices, _choices));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_levels),category,phase,weight,conditions,followUpOnly,npcId,illustration,packId,calendarNote,text,const DeepCollectionEquality().hash(_choices));
+    return Object.hash(runtimeType,id,const DeepCollectionEquality().hash(_levels),category,phase,weight,conditions,followUpOnly,npcId,illustration,packId,calendarNote,title,text,const DeepCollectionEquality().hash(_choices));
 }
 
 @override
 String toString() {
-    return 'EventCard(id: $id, levels: $levels, category: $category, phase: $phase, weight: $weight, conditions: $conditions, followUpOnly: $followUpOnly, npcId: $npcId, illustration: $illustration, packId: $packId, calendarNote: $calendarNote, text: $text, choices: $choices)';
+    return 'EventCard(id: $id, levels: $levels, category: $category, phase: $phase, weight: $weight, conditions: $conditions, followUpOnly: $followUpOnly, npcId: $npcId, illustration: $illustration, packId: $packId, calendarNote: $calendarNote, title: $title, text: $text, choices: $choices)';
 }
 
 
@@ -300,7 +302,7 @@ abstract mixin class _$EventCardCopyWith<$Res> implements $EventCardCopyWith<$Re
   factory _$EventCardCopyWith(_EventCard value, $Res Function(_EventCard) _then) = __$EventCardCopyWithImpl;
 @override @useResult
 $Res call({
- EventId id, List<int> levels, EventCategory category, DayPhase phase, int weight, EventConditions conditions, bool followUpOnly, String? npcId, String? illustration, String? packId, String? calendarNote, String text, List<Choice> choices
+ EventId id, List<int> levels, EventCategory category, DayPhase phase, int weight, EventConditions conditions, bool followUpOnly, String? npcId, String? illustration, String? packId, String? calendarNote, String title, String text, List<Choice> choices
 });
 
 
@@ -317,7 +319,7 @@ class __$EventCardCopyWithImpl<$Res>
 
 /// Create a copy of EventCard
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? levels = null,Object? category = null,Object? phase = null,Object? weight = null,Object? conditions = null,Object? followUpOnly = null,Object? npcId = freezed,Object? illustration = freezed,Object? packId = freezed,Object? calendarNote = freezed,Object? text = null,Object? choices = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? levels = null,Object? category = null,Object? phase = null,Object? weight = null,Object? conditions = null,Object? followUpOnly = null,Object? npcId = freezed,Object? illustration = freezed,Object? packId = freezed,Object? calendarNote = freezed,Object? title = null,Object? text = null,Object? choices = null,}) {
   return _then(_EventCard(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as EventId,levels: null == levels ? _self._levels : levels // ignore: cast_nullable_to_non_nullable
@@ -330,7 +332,8 @@ as bool,npcId: freezed == npcId ? _self.npcId : npcId // ignore: cast_nullable_t
 as String?,illustration: freezed == illustration ? _self.illustration : illustration // ignore: cast_nullable_to_non_nullable
 as String?,packId: freezed == packId ? _self.packId : packId // ignore: cast_nullable_to_non_nullable
 as String?,calendarNote: freezed == calendarNote ? _self.calendarNote : calendarNote // ignore: cast_nullable_to_non_nullable
-as String?,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
+as String?,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
+as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String,choices: null == choices ? _self._choices : choices // ignore: cast_nullable_to_non_nullable
 as List<Choice>,
   ));

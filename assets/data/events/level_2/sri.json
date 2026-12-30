@@ -9,6 +9,7 @@
       "illustration": "events/factory_overtime",
       "npc_id": "pak_hendra",
       "conditions": {"max_occurrences": 6},
+      "title": "Lembur di pabrik",
       "text": "Pesanan harus dikirim lusa. Pabrik membuka lembur, Rp80.000 untuk tiga jam.",
       "choices": [
         {"label": "Ambil lemburnya", "effects": {"money": 80000, "energy": -22, "mood": -3}},
@@ -24,6 +25,7 @@
       "weight": 2,
       "illustration": "events/raised_target",
       "conditions": {"max_occurrences": 3},
+      "title": "Target jahitan naik",
       "text": "Target jahitan hari ini dinaikkan dari 80 menjadi 100 potong.",
       "choices": [
         {
@@ -48,6 +50,7 @@
       "weight": 1,
       "illustration": "events/night_shift_offer",
       "conditions": {"max_occurrences": 2},
+      "title": "Tawaran sif malam",
       "text": "Kamu ditawari masuk sif malam tiga hari. Tambahannya Rp110.000.",
       "choices": [
         {
@@ -69,6 +72,7 @@
       "weight": 1,
       "illustration": "events/needle_injury",
       "conditions": {"max_occurrences": 1},
+      "title": "Jari tertusuk jarum",
       "text": "Jarimu tertusuk jarum mesin. Klinik pabrik buka, tapi mesinmu akan berhenti sebentar.",
       "choices": [
         {
@@ -89,6 +93,7 @@
       "weight": 8,
       "illustration": "events/contract_rumor",
       "conditions": {"min_day": 3, "max_day": 9, "max_occurrences": 1},
+      "title": "Kabar di ruang loker",
       "text": "Di ruang loker ada kabar: tidak semua kontrak akan diperpanjang bulan ini. Kontrakmu termasuk yang habis.",
       "choices": [
         {
@@ -112,6 +117,7 @@
       "illustration": "events/contract_review",
       "follow_up_only": true,
       "npc_id": "pak_hendra",
+      "title": "Penilaian kontrak",
       "text": "Pak Hendra bilang penilaian kontrak berjalan minggu ini. Hadir penuh di hari Sabtu ikut dihitung.",
       "choices": [
         {
@@ -135,6 +141,7 @@
       "illustration": "events/contract_extended",
       "follow_up_only": true,
       "npc_id": "pak_hendra",
+      "title": "Surat kontrak",
       "text": "Kontrakmu diperpanjang enam bulan. Pak Hendra menyerahkan suratnya.",
       "choices": [
         {"label": "Kabari Ibu dan Bapak", "effects": {"mood": 8, "relationships": 4}},
@@ -150,6 +157,7 @@
       "illustration": "events/contract_extended",
       "follow_up_only": true,
       "npc_id": "pak_hendra",
+      "title": "Kontrak tiga bulan",
       "text": "Kontrakmu diperpanjang, tapi hanya tiga bulan. Setelah itu dinilai lagi.",
       "choices": [
         {"label": "Tanda tangan dulu", "effects": {"mood": -6}},
@@ -165,6 +173,7 @@
       "illustration": "events/village_school_fee",
       "npc_id": "ibu",
       "conditions": {"max_occurrences": 1},
+      "title": "Uang praktik adik",
       "text": "Ibu mengirim pesan. Adikmu harus bayar uang praktik sekolah Rp200.000 minggu ini.",
       "choices": [
         {"label": "Kirim Rp200.000", "effects": {"money": -200000, "mood": 1, "relationships": 8}},
@@ -184,6 +193,7 @@
       "illustration": "events/father_checkup",
       "npc_id": "bapak",
       "conditions": {"max_occurrences": 1},
+      "title": "Kontrol ke rumah sakit",
       "text": "Bapak harus kontrol ke rumah sakit kabupaten. Ongkos pulang pergi Rp90.000.",
       "choices": [
         {"label": "Kirim ongkosnya", "effects": {"money": -90000, "mood": 1, "relationships": 6}},
@@ -202,6 +212,7 @@
       "illustration": "events/village_rice",
       "npc_id": "bapak",
       "conditions": {"max_occurrences": 1},
+      "title": "Paket dari kampung",
       "text": "Paket dari kampung datang: beras, sambal, dan surat dari Bapak.",
       "choices": [
         {
@@ -222,6 +233,7 @@
       "weight": 2,
       "illustration": "events/roommate_fever",
       "conditions": {"max_occurrences": 1},
+      "title": "Teman kos demam",
       "text": "Teman kamar sebelah demam dan tidak ada yang menemani.",
       "choices": [
         {
@@ -245,6 +257,7 @@
       "weight": 2,
       "illustration": "events/sewing_order",
       "conditions": {"max_occurrences": 2},
+      "title": "Pesanan gorden",
       "text": "Tetangga minta kamu menjahit dua gorden. Bayarannya Rp70.000.",
       "choices": [
         {
@@ -262,6 +275,7 @@
       "weight": 2,
       "illustration": "events/weekend_trip_home",
       "conditions": {"max_occurrences": 1},
+      "title": "Pulang kampung",
       "text": "Akhir pekan ini bisa pulang kampung. Tiket busnya Rp160.000 pulang pergi.",
       "choices": [
         {
@@ -280,6 +294,7 @@
       "weight": 0,
       "illustration": "events/factory_commute_plan",
       "follow_up_only": true,
+      "title": "Rencana berangkat kerja",
       "text": "Bus jemputan pabrik lewat jam setengah enam pagi. Mau berangkat bagaimana dua minggu ini?",
       "choices": [
         {
@@ -323,6 +338,7 @@
       "illustration": "events/father_cough",
       "follow_up_only": true,
       "npc_id": "ibu",
+      "title": "Bapak batuk terus",
       "text": "Kata Ibu, Bapak batuk terus sejak minggu lalu, tapi menolak diperiksa.",
       "choices": [
         {
@@ -351,6 +367,7 @@
       "illustration": "events/father_cough",
       "follow_up_only": true,
       "npc_id": "ibu",
+      "title": "Bapak sudah diperiksa",
       "text": "Bapak sudah diperiksa. Ada infeksi ringan, dan obatnya Rp120.000 untuk dua minggu.",
       "choices": [
         {
@@ -374,6 +391,7 @@
       "illustration": "events/father_hospital",
       "follow_up_only": true,
       "npc_id": "ibu",
+      "title": "Bapak dirawat",
       "text": "Bapak dirawat di rumah sakit kabupaten. Ongkos jaga dan obat yang tidak ditanggung Rp400.000.",
       "choices": [
         {
@@ -403,6 +421,7 @@
       "follow_up_only": true,
       "npc_id": "bapak",
       "calendar_note": "Kabar dari Bapak",
+      "title": "Sudah bisa duduk",
       "text": "Bapak sudah bisa duduk di teras. Suaranya di telepon lebih keras dari biasanya.",
       "choices": [
         {

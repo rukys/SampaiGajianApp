@@ -2,6 +2,8 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 import '../content/content_ids.dart';
 import '../content/ending_type.dart';
+import '../content/level_definition.dart';
+import 'character_name.dart';
 
 part 'player_progress.freezed.dart';
 part 'player_progress.g.dart';
@@ -18,6 +20,7 @@ abstract class PlayerProgress with _$PlayerProgress {
     String? lastPlayedLevelId,
     @Default(false) bool hasSeenGuide,
     @Default(<String>[]) List<String> seenUnlockLevelIds,
+    @Default(<String, String>{}) Map<String, String> characterNamesByLevelId,
   }) = _PlayerProgress;
 
   factory PlayerProgress.fromJson(Map<String, Object?> json) => _$PlayerProgressFromJson(json);
@@ -30,6 +33,9 @@ abstract class PlayerProgress with _$PlayerProgress {
 
   bool hasSeenUnlockOf(LevelId levelId) => seenUnlockLevelIds.contains(levelId.value);
 
+  String characterNameFor(LevelDefinition level) =>
+      characterNamesByLevelId[level.id.value] ?? level.characterName;
+
   int get totalStars =>
       bestStarsByLevelId.values.fold<int>(0, (int total, int stars) => total + stars);
 
@@ -41,6 +47,18 @@ abstract class PlayerProgress with _$PlayerProgress {
     return hasSeenUnlockOf(levelId)
         ? this
         : copyWith(seenUnlockLevelIds: [...seenUnlockLevelIds, levelId.value]);
+  }
+
+  PlayerProgress withCharacterName(LevelDefinition level, String typedName) {
+    final name = tidyCharacterName(typedName);
+    final isOriginalName = name.isEmpty || name == level.characterName;
+    return copyWith(
+      characterNamesByLevelId: {
+        for (final MapEntry(key: levelId, value: savedName) in characterNamesByLevelId.entries)
+          if (levelId != level.id.value) levelId: savedName,
+        if (!isOriginalName) level.id.value: name,
+      },
+    );
   }
 
   PlayerProgress withRunEnded({
