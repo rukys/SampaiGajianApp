@@ -12,7 +12,14 @@ _RunSave _$RunSaveFromJson(Map<String, dynamic> json) => $checkedCreate(
   ($checkedConvert) {
     $checkKeys(
       json,
-      allowedKeys: const ['schema_version', 'content_fingerprint', 'seed', 'state', 'log_entries'],
+      allowedKeys: const [
+        'schema_version',
+        'content_fingerprint',
+        'seed',
+        'state',
+        'log_entries',
+        'challenge_date',
+      ],
     );
     final val = _RunSave(
       schemaVersion: $checkedConvert('schema_version', (v) => (v as num).toInt()),
@@ -25,6 +32,10 @@ _RunSave _$RunSaveFromJson(Map<String, dynamic> json) => $checkedCreate(
             .map((e) => RunLogEntry.fromJson(e as Map<String, dynamic>))
             .toList(),
       ),
+      challengeDate: $checkedConvert(
+        'challenge_date',
+        (v) => v == null ? null : ChallengeDate.fromJson(v as Map<String, dynamic>),
+      ),
     );
     return val;
   },
@@ -32,6 +43,7 @@ _RunSave _$RunSaveFromJson(Map<String, dynamic> json) => $checkedCreate(
     'schemaVersion': 'schema_version',
     'contentFingerprint': 'content_fingerprint',
     'logEntries': 'log_entries',
+    'challengeDate': 'challenge_date',
   },
 );
 
@@ -41,4 +53,5 @@ Map<String, dynamic> _$RunSaveToJson(_RunSave instance) => <String, dynamic>{
   'seed': instance.seed,
   'state': instance.state.toJson(),
   'log_entries': instance.logEntries.map((e) => e.toJson()).toList(),
+  'challenge_date': instance.challengeDate?.toJson(),
 };

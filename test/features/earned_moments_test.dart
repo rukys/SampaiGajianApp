@@ -127,7 +127,10 @@ void main() {
     final content = bundleFromDirectory(defaultContentRootPath);
 
     List<bool> newlyUnlocked(PlayerProgress progress) {
-      return [for (final stop in mapStopsFor(content, progress)) stop.isNewlyUnlocked];
+      return [
+        for (final stop in mapStopsFor(content, progress, unlockAllLevels: false))
+          stop.isNewlyUnlocked,
+      ];
     }
 
     test('is new only until it was celebrated or played', () {

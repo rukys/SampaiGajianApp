@@ -982,5 +982,117 @@
   "guideNightStep": "Tombol besar di bawah melanjutkan hari. Setiap kali kamu tidur, permainan tersimpan.",
   "guideNextButton": "Lanjut",
   "guideSkipButton": "Lewati",
-  "guideDoneButton": "Mulai main"
+  "guideDoneButton": "Mulai main",
+  "endingsSeenCounter": "{seen}/{total}",
+  "@endingsSeenCounter": {
+    "placeholders": {
+      "seen": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "endingsSeenSemantics": "{seen} dari {total} ending sudah didapat",
+  "@endingsSeenSemantics": {
+    "placeholders": {
+      "seen": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "endingGalleryEmpty": "Belum ada ending. Selesaikan satu bulan untuk membuka yang pertama.",
+  "endingTileSemantics": "{title}, sudah didapat. Buka untuk membaca lagi.",
+  "@endingTileSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "unseenEndingMark": "?",
+  "unseenEndingSemantics": "Ending belum didapat. Petunjuk: {hint}",
+  "@unseenEndingSemantics": {
+    "placeholders": {
+      "hint": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyChallengeMenuButton": "Tantangan",
+  "endingGalleryMenuButton": "Galeri",
+  "dailyChallengeTitle": "Tantangan harian",
+  "challengeDateLabel": "{date}",
+  "@challengeDateLabel": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMMd"
+      }
+    }
+  },
+  "challengeTag": "Tantangan harian {date}",
+  "@challengeTag": {
+    "placeholders": {
+      "date": {
+        "type": "DateTime",
+        "format": "yMMMMd"
+      }
+    }
+  },
+  "dailyChallengeExplanation": "Hari ini semua pemain mendapat undian kejadian yang sama di setiap level. Yang membedakan hasilnya hanya pilihanmu. Undiannya berganti setiap hari, dan kamu boleh mengulang.",
+  "challengeNotPlayedToday": "Belum selesai dimainkan hari ini",
+  "challengeBestToday": "Terbaik hari ini: {stars} bintang, sisa uang {money}, utang {debt}",
+  "@challengeBestToday": {
+    "placeholders": {
+      "stars": {
+        "type": "int"
+      },
+      "money": {
+        "type": "String"
+      },
+      "debt": {
+        "type": "String"
+      }
+    }
+  },
+  "challengeLevelSemantics": "{level}. {description}",
+  "@challengeLevelSemantics": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      },
+      "description": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUnlockAllLevels": "Buka semua level",
+  "settingsUnlockAllLevelsDescription": "Untuk guru dan fasilitator. Bintang dan progres tidak berubah.",
+  "shareButton": "Bagikan",
+  "shareReportTitle": "Bagikan rapor",
+  "shareReportNote": "Nama karaktermu tidak ikut di gambar ini.",
+  "shareReportImageLabel": "Gambar rapor: {ending}",
+  "@shareReportImageLabel": {
+    "placeholders": {
+      "ending": {
+        "type": "String"
+      }
+    }
+  },
+  "shareReportMessage": "Hasil bulan ini di Sampai Gajian: {ending}.",
+  "@shareReportMessage": {
+    "placeholders": {
+      "ending": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDownloaded": "Browser ini tidak bisa membagikan langsung. Gambar rapor sudah diunduh.",
+  "shareFailed": "Gambar rapor belum bisa dibagikan. Coba lagi.",
+  "shareDisclaimer": "Game ini simulasi, bukan saran keuangan."
 }

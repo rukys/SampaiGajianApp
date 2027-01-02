@@ -46,6 +46,7 @@ void main() {
         levelNumber: testLevelNumber,
         content: content,
         progress: const PlayerProgress(),
+        unlockAllLevels: false,
       );
 
       expect(access, isA<LevelPlayable>());
@@ -56,6 +57,7 @@ void main() {
         levelNumber: _secondLevelNumber,
         content: content,
         progress: finishedFirstLevel(reachedFinalDay: false),
+        unlockAllLevels: false,
       );
 
       expect(access, isA<LevelLocked>());
@@ -69,6 +71,7 @@ void main() {
         levelNumber: _secondLevelNumber,
         content: content,
         progress: finishedFirstLevel(reachedFinalDay: true),
+        unlockAllLevels: false,
       );
 
       expect(access, isA<LevelPlayable>());
@@ -82,6 +85,7 @@ void main() {
           levelNumber: _secondLevelNumber,
           content: onlyFirstLevel,
           progress: finishedFirstLevel(reachedFinalDay: true),
+          unlockAllLevels: false,
         ),
         isA<LevelInPreparation>(),
       );
@@ -90,6 +94,7 @@ void main() {
           levelNumber: _thirdLevelNumber,
           content: onlyFirstLevel,
           progress: finishedFirstLevel(reachedFinalDay: true),
+          unlockAllLevels: false,
         ),
         isA<LevelInPreparation>(),
       );

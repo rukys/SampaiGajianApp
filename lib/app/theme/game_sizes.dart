@@ -41,6 +41,8 @@ class GameSizes extends ThemeExtension<GameSizes> {
     required this.sleepClock,
     required this.sleepOrb,
     required this.sleepReminderWidth,
+    required this.shareCardWidth,
+    required this.shareIllustrationWidth,
   });
 
   static const standard = GameSizes(
@@ -82,6 +84,8 @@ class GameSizes extends ThemeExtension<GameSizes> {
     sleepClock: 120,
     sleepOrb: 72,
     sleepReminderWidth: 280,
+    shareIllustrationWidth: 120,
+    shareCardWidth: 360,
   );
 
   final double touchTarget;
@@ -122,6 +126,8 @@ class GameSizes extends ThemeExtension<GameSizes> {
   final double sleepClock;
   final double sleepOrb;
   final double sleepReminderWidth;
+  final double shareIllustrationWidth;
+  final double shareCardWidth;
 
   @override
   GameSizes copyWith({
@@ -163,6 +169,8 @@ class GameSizes extends ThemeExtension<GameSizes> {
     double? sleepClock,
     double? sleepOrb,
     double? sleepReminderWidth,
+    double? shareIllustrationWidth,
+    double? shareCardWidth,
   }) {
     return GameSizes(
       touchTarget: touchTarget ?? this.touchTarget,
@@ -203,6 +211,8 @@ class GameSizes extends ThemeExtension<GameSizes> {
       sleepClock: sleepClock ?? this.sleepClock,
       sleepOrb: sleepOrb ?? this.sleepOrb,
       sleepReminderWidth: sleepReminderWidth ?? this.sleepReminderWidth,
+      shareIllustrationWidth: shareIllustrationWidth ?? this.shareIllustrationWidth,
+      shareCardWidth: shareCardWidth ?? this.shareCardWidth,
     );
   }
 

@@ -5,12 +5,15 @@ import 'package:go_router/go_router.dart';
 import 'package:sampai_gajian/app/router.dart';
 import 'package:sampai_gajian/app/sampai_gajian_app.dart';
 import 'package:sampai_gajian/core/platform/sound_service.dart';
+import 'package:sampai_gajian/core/platform/image_sharer.dart';
+import 'package:sampai_gajian/core/session/daily_challenge.dart';
 import 'package:sampai_gajian/core/session/session_providers.dart';
 import 'package:sampai_gajian/core/settings/settings_providers.dart';
 
 import '../core/memory_key_value_store.dart';
 
 const testRunSeed = 7;
+const testToday = ChallengeDate(year: 2027, month: 1, day: 2);
 const _tallViewSize = Size(480, 3200);
 
 Future<GoRouter> pumpTestApp(
@@ -20,6 +23,7 @@ Future<GoRouter> pumpTestApp(
   Size viewSize = _tallViewSize,
   bool isCityMoving = false,
   SoundPlayer soundPlayer = const SilentSoundPlayer(),
+  ImageSharer? imageSharer,
 }) async {
   tester.view.physicalSize = viewSize;
   tester.view.devicePixelRatio = 1;
@@ -34,6 +38,8 @@ Future<GoRouter> pumpTestApp(
         keyValueStoreProvider.overrideWithValue(store),
         seedSourceProvider.overrideWithValue(() => testRunSeed),
         soundPlayerProvider.overrideWithValue(soundPlayer),
+        todaySourceProvider.overrideWithValue(() => testToday),
+        if (imageSharer != null) imageSharerProvider.overrideWithValue(imageSharer),
         if (!isCityMoving) isCityMovingProvider.overrideWithValue(false),
       ],
       child: const SampaiGajianApp(),

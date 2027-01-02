@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../platform/haptic_service.dart';
+import '../platform/image_sharer.dart';
 import '../platform/sound_service.dart';
 import '../save/json_document_store.dart';
 import '../session/session_providers.dart';
@@ -27,6 +28,8 @@ final settingsProvider = AsyncNotifierProvider<SettingsController, GameSettings>
 
 final hapticServiceProvider = Provider<HapticService>((ref) => const HapticService());
 
+final imageSharerProvider = Provider<ImageSharer>((ref) => const PlatformImageSharer());
+
 final soundPlayerProvider = Provider<SoundPlayer>((ref) {
   final service = SoundService();
   ref.onDispose(service.dispose);
@@ -41,6 +44,10 @@ final gameSoundProvider = Provider<void Function(GameSound)>((ref) {
 
 final isCityMovingProvider = Provider<bool>(
   (ref) => ref.watch(settingsProvider).value?.isCityMoving ?? false,
+);
+
+final unlockAllLevelsProvider = Provider<bool>(
+  (ref) => ref.watch(settingsProvider).value?.unlockAllLevels ?? false,
 );
 
 final buttonFeedbackProvider = Provider<VoidCallback>((ref) {

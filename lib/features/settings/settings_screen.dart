@@ -76,6 +76,14 @@ class SettingsScreen extends ConsumerWidget {
                 onChanged: (isOn) =>
                     controller.change((current) => current.copyWith(isCityMoving: isOn)),
               ),
+              const DashedDivider(),
+              SettingSwitchRow(
+                label: strings.settingsUnlockAllLevels,
+                description: strings.settingsUnlockAllLevelsDescription,
+                value: settings.unlockAllLevels,
+                onChanged: (isOn) =>
+                    controller.change((current) => current.copyWith(unlockAllLevels: isOn)),
+              ),
             ],
           ),
         ),

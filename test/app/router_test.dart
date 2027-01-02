@@ -6,6 +6,7 @@ import 'test_app.dart';
 
 const _titlesByPath = {
   RoutePaths.endingGallery: 'Galeri ending',
+  RoutePaths.dailyChallenge: 'Tantangan harian',
   RoutePaths.sources: 'Sumber data',
   RoutePaths.help: 'Butuh bantuan?',
   RoutePaths.settings: 'Pengaturan',

@@ -3,18 +3,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../features/about/about_screen.dart';
+import '../features/daily_challenge/daily_challenge_screen.dart';
 import '../features/day/exit_confirmation.dart';
 import '../features/day/play_screen.dart';
 import '../features/debug/asset_gallery_screen.dart';
+import '../features/gallery/ending_gallery_screen.dart';
 import '../features/help/help_screen.dart';
 import '../features/level_select/level_select_screen.dart';
 import '../features/menu/menu_screen.dart';
 import '../features/report/report_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/sources/sources_screen.dart';
-import '../l10n/generated/app_localizations.dart';
 import 'route_paths.dart';
-import 'route_placeholder_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final router = buildAppRouter(includeDebugRoutes: kDebugMode);
@@ -33,7 +33,14 @@ GoRouter buildAppRouter({required bool includeDebugRoutes}) {
         builder: (context, state) => const PlayScreen(),
         onExit: (context, state) => confirmLeavingRun(context),
       ),
-      _placeholderRoute(RoutePaths.endingGallery, (strings) => strings.endingGalleryScreenTitle),
+      GoRoute(
+        path: RoutePaths.endingGallery,
+        builder: (context, state) => const EndingGalleryScreen(),
+      ),
+      GoRoute(
+        path: RoutePaths.dailyChallenge,
+        builder: (context, state) => const DailyChallengeScreen(),
+      ),
       GoRoute(path: RoutePaths.report, builder: (context, state) => const ReportScreen()),
       GoRoute(path: RoutePaths.sources, builder: (context, state) => const SourcesScreen()),
       GoRoute(path: RoutePaths.help, builder: (context, state) => const HelpScreen()),
@@ -45,13 +52,5 @@ GoRouter buildAppRouter({required bool includeDebugRoutes}) {
           builder: (context, state) => const AssetGalleryScreen(),
         ),
     ],
-  );
-}
-
-GoRoute _placeholderRoute(String path, String Function(AppLocalizations strings) titleOf) {
-  return GoRoute(
-    path: path,
-    builder: (context, state) =>
-        RoutePlaceholderScreen(title: titleOf(AppLocalizations.of(context))),
   );
 }

@@ -179,6 +179,7 @@ List<EndingDefinition> testEndings() {
         title: 'Akhir ${type.name}',
         text: 'Cerita ${type.name}',
         closingLine: 'Penutup ${type.name}',
+        hint: 'Petunjuk ${type.name}',
       ),
   ];
 }

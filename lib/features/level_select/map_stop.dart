@@ -12,16 +12,39 @@ typedef MapStop = ({
   bool isNewlyUnlocked,
 });
 
-List<MapStop> mapStopsFor(ContentBundle content, PlayerProgress progress) {
+List<MapStop> mapStopsFor(
+  ContentBundle content,
+  PlayerProgress progress, {
+  required bool unlockAllLevels,
+}) {
   final levelNumbers = <int>{
     ...?content.city?.locations.map((location) => location.levelNumber),
     ...content.levels.map((level) => level.number),
   }.toList()..sort();
-  return [for (final levelNumber in levelNumbers) _stopFor(levelNumber, content, progress)];
+  return [
+    for (final levelNumber in levelNumbers)
+      _stopFor(levelNumber, content, progress, unlockAllLevels: unlockAllLevels),
+  ];
 }
 
-MapStop _stopFor(int levelNumber, ContentBundle content, PlayerProgress progress) {
-  final access = levelAccessFor(levelNumber: levelNumber, content: content, progress: progress);
+MapStop _stopFor(
+  int levelNumber,
+  ContentBundle content,
+  PlayerProgress progress, {
+  required bool unlockAllLevels,
+}) {
+  final access = levelAccessFor(
+    levelNumber: levelNumber,
+    content: content,
+    progress: progress,
+    unlockAllLevels: unlockAllLevels,
+  );
+  final earnedAccess = levelAccessFor(
+    levelNumber: levelNumber,
+    content: content,
+    progress: progress,
+    unlockAllLevels: false,
+  );
   final level = switch (access) {
     LevelPlayable(:final level) => level,
     LevelLocked() || LevelInPreparation() => null,
@@ -38,6 +61,7 @@ MapStop _stopFor(int levelNumber, ContentBundle content, PlayerProgress progress
     lastPlayedPortrait: isLastPlayed ? level.portrait : null,
     isNewlyUnlocked:
         level != null &&
+        earnedAccess is LevelPlayable &&
         levelNumber > firstLevelNumber &&
         !isCompleted &&
         !isLastPlayed &&

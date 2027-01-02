@@ -4,6 +4,7 @@ import '../content/content_ids.dart';
 import '../content/ending_type.dart';
 import '../content/level_definition.dart';
 import 'character_name.dart';
+import 'daily_challenge.dart';
 
 part 'player_progress.freezed.dart';
 part 'player_progress.g.dart';
@@ -21,6 +22,7 @@ abstract class PlayerProgress with _$PlayerProgress {
     @Default(false) bool hasSeenGuide,
     @Default(<String>[]) List<String> seenUnlockLevelIds,
     @Default(<String, String>{}) Map<String, String> characterNamesByLevelId,
+    @Default(<DailyChallengeResult>[]) List<DailyChallengeResult> dailyChallengeResults,
   }) = _PlayerProgress;
 
   factory PlayerProgress.fromJson(Map<String, Object?> json) => _$PlayerProgressFromJson(json);
@@ -58,6 +60,32 @@ abstract class PlayerProgress with _$PlayerProgress {
           if (levelId != level.id.value) levelId: savedName,
         if (!isOriginalName) level.id.value: name,
       },
+    );
+  }
+
+  DailyChallengeResult? dailyChallengeResultOrNull(ChallengeDate date, LevelId levelId) {
+    for (final result in dailyChallengeResults) {
+      if (result.isFor(date, levelId)) {
+        return result;
+      }
+    }
+    return null;
+  }
+
+  PlayerProgress withDailyChallengeResult(
+    DailyChallengeResult result, {
+    required ChallengeDate today,
+  }) {
+    final levelId = LevelId(result.levelId);
+    final previous = dailyChallengeResultOrNull(result.date, levelId);
+    return copyWith(
+      dailyChallengeResults: [
+        for (final saved in dailyChallengeResults)
+          if (!saved.isFor(result.date, levelId) &&
+              (saved.date == today || saved.date == result.date))
+            saved,
+        if (previous == null || result.isBetterThan(previous)) result else previous,
+      ],
     );
   }
 

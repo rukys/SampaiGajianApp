@@ -1026,4 +1026,109 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get guideDoneButton => 'Mulai main';
+
+  @override
+  String endingsSeenCounter(int seen, int total) {
+    return '$seen/$total';
+  }
+
+  @override
+  String endingsSeenSemantics(int seen, int total) {
+    return '$seen dari $total ending sudah didapat';
+  }
+
+  @override
+  String get endingGalleryEmpty =>
+      'Belum ada ending. Selesaikan satu bulan untuk membuka yang pertama.';
+
+  @override
+  String endingTileSemantics(String title) {
+    return '$title, sudah didapat. Buka untuk membaca lagi.';
+  }
+
+  @override
+  String get unseenEndingMark => '?';
+
+  @override
+  String unseenEndingSemantics(String hint) {
+    return 'Ending belum didapat. Petunjuk: $hint';
+  }
+
+  @override
+  String get dailyChallengeMenuButton => 'Tantangan';
+
+  @override
+  String get endingGalleryMenuButton => 'Galeri';
+
+  @override
+  String get dailyChallengeTitle => 'Tantangan harian';
+
+  @override
+  String challengeDateLabel(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return '$dateString';
+  }
+
+  @override
+  String challengeTag(DateTime date) {
+    final intl.DateFormat dateDateFormat = intl.DateFormat.yMMMMd(localeName);
+    final String dateString = dateDateFormat.format(date);
+
+    return 'Tantangan harian $dateString';
+  }
+
+  @override
+  String get dailyChallengeExplanation =>
+      'Hari ini semua pemain mendapat undian kejadian yang sama di setiap level. Yang membedakan hasilnya hanya pilihanmu. Undiannya berganti setiap hari, dan kamu boleh mengulang.';
+
+  @override
+  String get challengeNotPlayedToday => 'Belum selesai dimainkan hari ini';
+
+  @override
+  String challengeBestToday(int stars, String money, String debt) {
+    return 'Terbaik hari ini: $stars bintang, sisa uang $money, utang $debt';
+  }
+
+  @override
+  String challengeLevelSemantics(String level, String description) {
+    return '$level. $description';
+  }
+
+  @override
+  String get settingsUnlockAllLevels => 'Buka semua level';
+
+  @override
+  String get settingsUnlockAllLevelsDescription =>
+      'Untuk guru dan fasilitator. Bintang dan progres tidak berubah.';
+
+  @override
+  String get shareButton => 'Bagikan';
+
+  @override
+  String get shareReportTitle => 'Bagikan rapor';
+
+  @override
+  String get shareReportNote => 'Nama karaktermu tidak ikut di gambar ini.';
+
+  @override
+  String shareReportImageLabel(String ending) {
+    return 'Gambar rapor: $ending';
+  }
+
+  @override
+  String shareReportMessage(String ending) {
+    return 'Hasil bulan ini di Sampai Gajian: $ending.';
+  }
+
+  @override
+  String get shareDownloaded =>
+      'Browser ini tidak bisa membagikan langsung. Gambar rapor sudah diunduh.';
+
+  @override
+  String get shareFailed => 'Gambar rapor belum bisa dibagikan. Coba lagi.';
+
+  @override
+  String get shareDisclaimer => 'Game ini simulasi, bukan saran keuangan.';
 }

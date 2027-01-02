@@ -1741,6 +1741,156 @@ abstract class AppLocalizations {
   /// In id, this message translates to:
   /// **'Mulai main'**
   String get guideDoneButton;
+
+  /// No description provided for @endingsSeenCounter.
+  ///
+  /// In id, this message translates to:
+  /// **'{seen}/{total}'**
+  String endingsSeenCounter(int seen, int total);
+
+  /// No description provided for @endingsSeenSemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'{seen} dari {total} ending sudah didapat'**
+  String endingsSeenSemantics(int seen, int total);
+
+  /// No description provided for @endingGalleryEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada ending. Selesaikan satu bulan untuk membuka yang pertama.'**
+  String get endingGalleryEmpty;
+
+  /// No description provided for @endingTileSemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'{title}, sudah didapat. Buka untuk membaca lagi.'**
+  String endingTileSemantics(String title);
+
+  /// No description provided for @unseenEndingMark.
+  ///
+  /// In id, this message translates to:
+  /// **'?'**
+  String get unseenEndingMark;
+
+  /// No description provided for @unseenEndingSemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'Ending belum didapat. Petunjuk: {hint}'**
+  String unseenEndingSemantics(String hint);
+
+  /// No description provided for @dailyChallengeMenuButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Tantangan'**
+  String get dailyChallengeMenuButton;
+
+  /// No description provided for @endingGalleryMenuButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Galeri'**
+  String get endingGalleryMenuButton;
+
+  /// No description provided for @dailyChallengeTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Tantangan harian'**
+  String get dailyChallengeTitle;
+
+  /// No description provided for @challengeDateLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'{date}'**
+  String challengeDateLabel(DateTime date);
+
+  /// No description provided for @challengeTag.
+  ///
+  /// In id, this message translates to:
+  /// **'Tantangan harian {date}'**
+  String challengeTag(DateTime date);
+
+  /// No description provided for @dailyChallengeExplanation.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari ini semua pemain mendapat undian kejadian yang sama di setiap level. Yang membedakan hasilnya hanya pilihanmu. Undiannya berganti setiap hari, dan kamu boleh mengulang.'**
+  String get dailyChallengeExplanation;
+
+  /// No description provided for @challengeNotPlayedToday.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum selesai dimainkan hari ini'**
+  String get challengeNotPlayedToday;
+
+  /// No description provided for @challengeBestToday.
+  ///
+  /// In id, this message translates to:
+  /// **'Terbaik hari ini: {stars} bintang, sisa uang {money}, utang {debt}'**
+  String challengeBestToday(int stars, String money, String debt);
+
+  /// No description provided for @challengeLevelSemantics.
+  ///
+  /// In id, this message translates to:
+  /// **'{level}. {description}'**
+  String challengeLevelSemantics(String level, String description);
+
+  /// No description provided for @settingsUnlockAllLevels.
+  ///
+  /// In id, this message translates to:
+  /// **'Buka semua level'**
+  String get settingsUnlockAllLevels;
+
+  /// No description provided for @settingsUnlockAllLevelsDescription.
+  ///
+  /// In id, this message translates to:
+  /// **'Untuk guru dan fasilitator. Bintang dan progres tidak berubah.'**
+  String get settingsUnlockAllLevelsDescription;
+
+  /// No description provided for @shareButton.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagikan'**
+  String get shareButton;
+
+  /// No description provided for @shareReportTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagikan rapor'**
+  String get shareReportTitle;
+
+  /// No description provided for @shareReportNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Nama karaktermu tidak ikut di gambar ini.'**
+  String get shareReportNote;
+
+  /// No description provided for @shareReportImageLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Gambar rapor: {ending}'**
+  String shareReportImageLabel(String ending);
+
+  /// No description provided for @shareReportMessage.
+  ///
+  /// In id, this message translates to:
+  /// **'Hasil bulan ini di Sampai Gajian: {ending}.'**
+  String shareReportMessage(String ending);
+
+  /// No description provided for @shareDownloaded.
+  ///
+  /// In id, this message translates to:
+  /// **'Browser ini tidak bisa membagikan langsung. Gambar rapor sudah diunduh.'**
+  String get shareDownloaded;
+
+  /// No description provided for @shareFailed.
+  ///
+  /// In id, this message translates to:
+  /// **'Gambar rapor belum bisa dibagikan. Coba lagi.'**
+  String get shareFailed;
+
+  /// No description provided for @shareDisclaimer.
+  ///
+  /// In id, this message translates to:
+  /// **'Game ini simulasi, bukan saran keuangan.'**
+  String get shareDisclaimer;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

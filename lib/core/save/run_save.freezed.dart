@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$RunSave {
 
- int get schemaVersion; int get contentFingerprint; int get seed; GameState get state; List<RunLogEntry> get logEntries;
+ int get schemaVersion; int get contentFingerprint; int get seed; GameState get state; List<RunLogEntry> get logEntries; ChallengeDate? get challengeDate;
 /// Create a copy of RunSave
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $RunSaveCopyWith<RunSave> get copyWith => _$RunSaveCopyWithImpl<RunSave>(this as
 @override
 bool operator ==(Object other) {
   final _this = this as RunSave;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is RunSave&&(identical(other.schemaVersion, _this.schemaVersion) || other.schemaVersion == _this.schemaVersion)&&(identical(other.contentFingerprint, _this.contentFingerprint) || other.contentFingerprint == _this.contentFingerprint)&&(identical(other.seed, _this.seed) || other.seed == _this.seed)&&(identical(other.state, _this.state) || other.state == _this.state)&&const DeepCollectionEquality().equals(other.logEntries, _this.logEntries));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is RunSave&&(identical(other.schemaVersion, _this.schemaVersion) || other.schemaVersion == _this.schemaVersion)&&(identical(other.contentFingerprint, _this.contentFingerprint) || other.contentFingerprint == _this.contentFingerprint)&&(identical(other.seed, _this.seed) || other.seed == _this.seed)&&(identical(other.state, _this.state) || other.state == _this.state)&&const DeepCollectionEquality().equals(other.logEntries, _this.logEntries)&&(identical(other.challengeDate, _this.challengeDate) || other.challengeDate == _this.challengeDate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as RunSave;
-  return Object.hash(runtimeType,_this.schemaVersion,_this.contentFingerprint,_this.seed,_this.state,const DeepCollectionEquality().hash(_this.logEntries));
+  return Object.hash(runtimeType,_this.schemaVersion,_this.contentFingerprint,_this.seed,_this.state,const DeepCollectionEquality().hash(_this.logEntries),_this.challengeDate);
 }
 
 @override
 String toString() {
   final _this = this as RunSave;
-  return 'RunSave(schemaVersion: ${_this.schemaVersion}, contentFingerprint: ${_this.contentFingerprint}, seed: ${_this.seed}, state: ${_this.state}, logEntries: ${_this.logEntries})';
+  return 'RunSave(schemaVersion: ${_this.schemaVersion}, contentFingerprint: ${_this.contentFingerprint}, seed: ${_this.seed}, state: ${_this.state}, logEntries: ${_this.logEntries}, challengeDate: ${_this.challengeDate})';
 }
 
 
@@ -54,11 +54,11 @@ abstract mixin class $RunSaveCopyWith<$Res>  {
   factory $RunSaveCopyWith(RunSave value, $Res Function(RunSave) _then) = _$RunSaveCopyWithImpl;
 @useResult
 $Res call({
- int schemaVersion, int contentFingerprint, int seed, GameState state, List<RunLogEntry> logEntries
+ int schemaVersion, int contentFingerprint, int seed, GameState state, List<RunLogEntry> logEntries, ChallengeDate? challengeDate
 });
 
 
-$GameStateCopyWith<$Res> get state;
+$GameStateCopyWith<$Res> get state;$ChallengeDateCopyWith<$Res>? get challengeDate;
 
 }
 /// @nodoc
@@ -71,14 +71,15 @@ class _$RunSaveCopyWithImpl<$Res>
 
 /// Create a copy of RunSave
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? schemaVersion = null,Object? contentFingerprint = null,Object? seed = null,Object? state = null,Object? logEntries = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? schemaVersion = null,Object? contentFingerprint = null,Object? seed = null,Object? state = null,Object? logEntries = null,Object? challengeDate = freezed,}) {
   return _then(RunSave(
 schemaVersion: null == schemaVersion ? _self.schemaVersion : schemaVersion // ignore: cast_nullable_to_non_nullable
 as int,contentFingerprint: null == contentFingerprint ? _self.contentFingerprint : contentFingerprint // ignore: cast_nullable_to_non_nullable
 as int,seed: null == seed ? _self.seed : seed // ignore: cast_nullable_to_non_nullable
 as int,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as GameState,logEntries: null == logEntries ? _self.logEntries : logEntries // ignore: cast_nullable_to_non_nullable
-as List<RunLogEntry>,
+as List<RunLogEntry>,challengeDate: freezed == challengeDate ? _self.challengeDate : challengeDate // ignore: cast_nullable_to_non_nullable
+as ChallengeDate?,
   ));
 }
 /// Create a copy of RunSave
@@ -89,6 +90,18 @@ $GameStateCopyWith<$Res> get state {
   
   return $GameStateCopyWith<$Res>(_self.state, (value) {
     return _then(_self.copyWith(state: value));
+  });
+}/// Create a copy of RunSave
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ChallengeDateCopyWith<$Res>? get challengeDate {
+    if (_self.challengeDate == null) {
+    return null;
+  }
+
+  return $ChallengeDateCopyWith<$Res>(_self.challengeDate!, (value) {
+    return _then(_self.copyWith(challengeDate: value));
   });
 }
 }
@@ -172,10 +185,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int schemaVersion,  int contentFingerprint,  int seed,  GameState state,  List<RunLogEntry> logEntries)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( int schemaVersion,  int contentFingerprint,  int seed,  GameState state,  List<RunLogEntry> logEntries,  ChallengeDate? challengeDate)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _RunSave() when $default != null:
-return $default(_that.schemaVersion,_that.contentFingerprint,_that.seed,_that.state,_that.logEntries);case _:
+return $default(_that.schemaVersion,_that.contentFingerprint,_that.seed,_that.state,_that.logEntries,_that.challengeDate);case _:
   return orElse();
 
 }
@@ -193,10 +206,10 @@ return $default(_that.schemaVersion,_that.contentFingerprint,_that.seed,_that.st
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int schemaVersion,  int contentFingerprint,  int seed,  GameState state,  List<RunLogEntry> logEntries)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( int schemaVersion,  int contentFingerprint,  int seed,  GameState state,  List<RunLogEntry> logEntries,  ChallengeDate? challengeDate)  $default,) {final _that = this;
 switch (_that) {
 case _RunSave():
-return $default(_that.schemaVersion,_that.contentFingerprint,_that.seed,_that.state,_that.logEntries);case _:
+return $default(_that.schemaVersion,_that.contentFingerprint,_that.seed,_that.state,_that.logEntries,_that.challengeDate);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -213,10 +226,10 @@ return $default(_that.schemaVersion,_that.contentFingerprint,_that.seed,_that.st
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int schemaVersion,  int contentFingerprint,  int seed,  GameState state,  List<RunLogEntry> logEntries)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( int schemaVersion,  int contentFingerprint,  int seed,  GameState state,  List<RunLogEntry> logEntries,  ChallengeDate? challengeDate)?  $default,) {final _that = this;
 switch (_that) {
 case _RunSave() when $default != null:
-return $default(_that.schemaVersion,_that.contentFingerprint,_that.seed,_that.state,_that.logEntries);case _:
+return $default(_that.schemaVersion,_that.contentFingerprint,_that.seed,_that.state,_that.logEntries,_that.challengeDate);case _:
   return null;
 
 }
@@ -228,7 +241,7 @@ return $default(_that.schemaVersion,_that.contentFingerprint,_that.seed,_that.st
 @JsonSerializable()
 
 class _RunSave implements RunSave {
-  const _RunSave({required this.schemaVersion, required this.contentFingerprint, required this.seed, required this.state, required  List<RunLogEntry> logEntries}): _logEntries = logEntries;
+  const _RunSave({required this.schemaVersion, required this.contentFingerprint, required this.seed, required this.state, required  List<RunLogEntry> logEntries, this.challengeDate}): _logEntries = logEntries;
   factory _RunSave.fromJson(Map<String, dynamic> json) => _$RunSaveFromJson(json);
 
 @override final  int schemaVersion;
@@ -242,6 +255,7 @@ class _RunSave implements RunSave {
   return EqualUnmodifiableListView(_logEntries);
 }
 
+@override final  ChallengeDate? challengeDate;
 
 /// Create a copy of RunSave
 /// with the given fields replaced by the non-null parameter values.
@@ -256,18 +270,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RunSave&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.contentFingerprint, contentFingerprint) || other.contentFingerprint == contentFingerprint)&&(identical(other.seed, seed) || other.seed == seed)&&(identical(other.state, state) || other.state == state)&&const DeepCollectionEquality().equals(other.logEntries, _logEntries));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _RunSave&&(identical(other.schemaVersion, schemaVersion) || other.schemaVersion == schemaVersion)&&(identical(other.contentFingerprint, contentFingerprint) || other.contentFingerprint == contentFingerprint)&&(identical(other.seed, seed) || other.seed == seed)&&(identical(other.state, state) || other.state == state)&&const DeepCollectionEquality().equals(other.logEntries, _logEntries)&&(identical(other.challengeDate, challengeDate) || other.challengeDate == challengeDate));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,schemaVersion,contentFingerprint,seed,state,const DeepCollectionEquality().hash(_logEntries));
+    return Object.hash(runtimeType,schemaVersion,contentFingerprint,seed,state,const DeepCollectionEquality().hash(_logEntries),challengeDate);
 }
 
 @override
 String toString() {
-    return 'RunSave(schemaVersion: $schemaVersion, contentFingerprint: $contentFingerprint, seed: $seed, state: $state, logEntries: $logEntries)';
+    return 'RunSave(schemaVersion: $schemaVersion, contentFingerprint: $contentFingerprint, seed: $seed, state: $state, logEntries: $logEntries, challengeDate: $challengeDate)';
 }
 
 
@@ -278,11 +292,11 @@ abstract mixin class _$RunSaveCopyWith<$Res> implements $RunSaveCopyWith<$Res> {
   factory _$RunSaveCopyWith(_RunSave value, $Res Function(_RunSave) _then) = __$RunSaveCopyWithImpl;
 @override @useResult
 $Res call({
- int schemaVersion, int contentFingerprint, int seed, GameState state, List<RunLogEntry> logEntries
+ int schemaVersion, int contentFingerprint, int seed, GameState state, List<RunLogEntry> logEntries, ChallengeDate? challengeDate
 });
 
 
-@override $GameStateCopyWith<$Res> get state;
+@override $GameStateCopyWith<$Res> get state;@override $ChallengeDateCopyWith<$Res>? get challengeDate;
 
 }
 /// @nodoc
@@ -295,14 +309,15 @@ class __$RunSaveCopyWithImpl<$Res>
 
 /// Create a copy of RunSave
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? schemaVersion = null,Object? contentFingerprint = null,Object? seed = null,Object? state = null,Object? logEntries = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? schemaVersion = null,Object? contentFingerprint = null,Object? seed = null,Object? state = null,Object? logEntries = null,Object? challengeDate = freezed,}) {
   return _then(_RunSave(
 schemaVersion: null == schemaVersion ? _self.schemaVersion : schemaVersion // ignore: cast_nullable_to_non_nullable
 as int,contentFingerprint: null == contentFingerprint ? _self.contentFingerprint : contentFingerprint // ignore: cast_nullable_to_non_nullable
 as int,seed: null == seed ? _self.seed : seed // ignore: cast_nullable_to_non_nullable
 as int,state: null == state ? _self.state : state // ignore: cast_nullable_to_non_nullable
 as GameState,logEntries: null == logEntries ? _self._logEntries : logEntries // ignore: cast_nullable_to_non_nullable
-as List<RunLogEntry>,
+as List<RunLogEntry>,challengeDate: freezed == challengeDate ? _self.challengeDate : challengeDate // ignore: cast_nullable_to_non_nullable
+as ChallengeDate?,
   ));
 }
 
@@ -314,6 +329,18 @@ $GameStateCopyWith<$Res> get state {
   
   return $GameStateCopyWith<$Res>(_self.state, (value) {
     return _then(_self.copyWith(state: value));
+  });
+}/// Create a copy of RunSave
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$ChallengeDateCopyWith<$Res>? get challengeDate {
+    if (_self.challengeDate == null) {
+    return null;
+  }
+
+  return $ChallengeDateCopyWith<$Res>(_self.challengeDate!, (value) {
+    return _then(_self.copyWith(challengeDate: value));
   });
 }
 }

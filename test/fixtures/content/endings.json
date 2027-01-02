@@ -11,35 +11,40 @@
       "stars": 3,
       "title": "Aman Sampai Gajian",
       "text": "Uang masih ada dan tidak ada utang.",
-      "closing_line": "Bulan depan, ulangi caranya."
+      "closing_line": "Bulan depan, ulangi caranya.",
+      "hint": "Sampai hari gajian tanpa utang, dan uangnya masih longgar."
     },
     {
       "type": "getting_by",
       "stars": 2,
       "title": "Pas-pasan",
       "text": "Sampai juga, walau tipis.",
-      "closing_line": "Sedikit lagi bisa lebih lega."
+      "closing_line": "Sedikit lagi bisa lebih lega.",
+      "hint": "Sampai hari gajian dengan sisa tipis atau utang yang masih kecil."
     },
     {
       "type": "in_debt",
       "stars": 1,
       "title": "Terjerat Utang",
       "text": "Gajian datang, tapi utang lebih dulu menunggu.",
-      "closing_line": "Utang kecil bisa tumbuh cepat."
+      "closing_line": "Utang kecil bisa tumbuh cepat.",
+      "hint": "Sampai hari gajian, tapi utangnya sudah terlalu besar atau telat dibayar."
     },
     {
       "type": "burnout",
       "stars": 0,
       "title": "Habis Tenaga",
       "text": "Kamu terlalu lelah untuk melanjutkan.",
-      "closing_line": "Istirahat juga bagian dari rencana."
+      "closing_line": "Istirahat juga bagian dari rencana.",
+      "hint": "Mental habis sebelum hari gajian."
     },
     {
       "type": "estranged_family",
       "stars": 0,
       "title": "Jauh dari Keluarga",
       "text": "Rumah terasa makin jauh.",
-      "closing_line": "Kabar kecil untuk keluarga tetap berarti."
+      "closing_line": "Kabar kecil untuk keluarga tetap berarti.",
+      "hint": "Hubungan habis sebelum hari gajian."
     }
   ]
 }

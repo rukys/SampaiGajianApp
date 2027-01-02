@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$EndingDefinition {
 
- EndingType get type; int get stars; String get title; String get text; String get closingLine; String? get illustration;
+ EndingType get type; int get stars; String get title; String get text; String get closingLine; String get hint; String? get illustration;
 /// Create a copy of EndingDefinition
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $EndingDefinitionCopyWith<EndingDefinition> get copyWith => _$EndingDefinitionCo
 @override
 bool operator ==(Object other) {
   final _this = this as EndingDefinition;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EndingDefinition&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.stars, _this.stars) || other.stars == _this.stars)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.closingLine, _this.closingLine) || other.closingLine == _this.closingLine)&&(identical(other.illustration, _this.illustration) || other.illustration == _this.illustration));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EndingDefinition&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.stars, _this.stars) || other.stars == _this.stars)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.text, _this.text) || other.text == _this.text)&&(identical(other.closingLine, _this.closingLine) || other.closingLine == _this.closingLine)&&(identical(other.hint, _this.hint) || other.hint == _this.hint)&&(identical(other.illustration, _this.illustration) || other.illustration == _this.illustration));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as EndingDefinition;
-  return Object.hash(runtimeType,_this.type,_this.stars,_this.title,_this.text,_this.closingLine,_this.illustration);
+  return Object.hash(runtimeType,_this.type,_this.stars,_this.title,_this.text,_this.closingLine,_this.hint,_this.illustration);
 }
 
 @override
 String toString() {
   final _this = this as EndingDefinition;
-  return 'EndingDefinition(type: ${_this.type}, stars: ${_this.stars}, title: ${_this.title}, text: ${_this.text}, closingLine: ${_this.closingLine}, illustration: ${_this.illustration})';
+  return 'EndingDefinition(type: ${_this.type}, stars: ${_this.stars}, title: ${_this.title}, text: ${_this.text}, closingLine: ${_this.closingLine}, hint: ${_this.hint}, illustration: ${_this.illustration})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $EndingDefinitionCopyWith<$Res>  {
   factory $EndingDefinitionCopyWith(EndingDefinition value, $Res Function(EndingDefinition) _then) = _$EndingDefinitionCopyWithImpl;
 @useResult
 $Res call({
- EndingType type, int stars, String title, String text, String closingLine, String? illustration
+ EndingType type, int stars, String title, String text, String closingLine, String hint, String? illustration
 });
 
 
@@ -71,13 +71,14 @@ class _$EndingDefinitionCopyWithImpl<$Res>
 
 /// Create a copy of EndingDefinition
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? type = null,Object? stars = null,Object? title = null,Object? text = null,Object? closingLine = null,Object? illustration = freezed,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? type = null,Object? stars = null,Object? title = null,Object? text = null,Object? closingLine = null,Object? hint = null,Object? illustration = freezed,}) {
   return _then(EndingDefinition(
 type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as EndingType,stars: null == stars ? _self.stars : stars // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String,closingLine: null == closingLine ? _self.closingLine : closingLine // ignore: cast_nullable_to_non_nullable
+as String,hint: null == hint ? _self.hint : hint // ignore: cast_nullable_to_non_nullable
 as String,illustration: freezed == illustration ? _self.illustration : illustration // ignore: cast_nullable_to_non_nullable
 as String?,
   ));
@@ -164,10 +165,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( EndingType type,  int stars,  String title,  String text,  String closingLine,  String? illustration)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( EndingType type,  int stars,  String title,  String text,  String closingLine,  String hint,  String? illustration)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EndingDefinition() when $default != null:
-return $default(_that.type,_that.stars,_that.title,_that.text,_that.closingLine,_that.illustration);case _:
+return $default(_that.type,_that.stars,_that.title,_that.text,_that.closingLine,_that.hint,_that.illustration);case _:
   return orElse();
 
 }
@@ -185,10 +186,10 @@ return $default(_that.type,_that.stars,_that.title,_that.text,_that.closingLine,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( EndingType type,  int stars,  String title,  String text,  String closingLine,  String? illustration)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( EndingType type,  int stars,  String title,  String text,  String closingLine,  String hint,  String? illustration)  $default,) {final _that = this;
 switch (_that) {
 case _EndingDefinition():
-return $default(_that.type,_that.stars,_that.title,_that.text,_that.closingLine,_that.illustration);case _:
+return $default(_that.type,_that.stars,_that.title,_that.text,_that.closingLine,_that.hint,_that.illustration);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -205,10 +206,10 @@ return $default(_that.type,_that.stars,_that.title,_that.text,_that.closingLine,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( EndingType type,  int stars,  String title,  String text,  String closingLine,  String? illustration)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( EndingType type,  int stars,  String title,  String text,  String closingLine,  String hint,  String? illustration)?  $default,) {final _that = this;
 switch (_that) {
 case _EndingDefinition() when $default != null:
-return $default(_that.type,_that.stars,_that.title,_that.text,_that.closingLine,_that.illustration);case _:
+return $default(_that.type,_that.stars,_that.title,_that.text,_that.closingLine,_that.hint,_that.illustration);case _:
   return null;
 
 }
@@ -220,7 +221,7 @@ return $default(_that.type,_that.stars,_that.title,_that.text,_that.closingLine,
 @JsonSerializable()
 
 class _EndingDefinition implements EndingDefinition {
-  const _EndingDefinition({required this.type, required this.stars, required this.title, required this.text, required this.closingLine, this.illustration});
+  const _EndingDefinition({required this.type, required this.stars, required this.title, required this.text, required this.closingLine, required this.hint, this.illustration});
   factory _EndingDefinition.fromJson(Map<String, dynamic> json) => _$EndingDefinitionFromJson(json);
 
 @override final  EndingType type;
@@ -228,6 +229,7 @@ class _EndingDefinition implements EndingDefinition {
 @override final  String title;
 @override final  String text;
 @override final  String closingLine;
+@override final  String hint;
 @override final  String? illustration;
 
 /// Create a copy of EndingDefinition
@@ -243,18 +245,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EndingDefinition&&(identical(other.type, type) || other.type == type)&&(identical(other.stars, stars) || other.stars == stars)&&(identical(other.title, title) || other.title == title)&&(identical(other.text, text) || other.text == text)&&(identical(other.closingLine, closingLine) || other.closingLine == closingLine)&&(identical(other.illustration, illustration) || other.illustration == illustration));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _EndingDefinition&&(identical(other.type, type) || other.type == type)&&(identical(other.stars, stars) || other.stars == stars)&&(identical(other.title, title) || other.title == title)&&(identical(other.text, text) || other.text == text)&&(identical(other.closingLine, closingLine) || other.closingLine == closingLine)&&(identical(other.hint, hint) || other.hint == hint)&&(identical(other.illustration, illustration) || other.illustration == illustration));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,type,stars,title,text,closingLine,illustration);
+    return Object.hash(runtimeType,type,stars,title,text,closingLine,hint,illustration);
 }
 
 @override
 String toString() {
-    return 'EndingDefinition(type: $type, stars: $stars, title: $title, text: $text, closingLine: $closingLine, illustration: $illustration)';
+    return 'EndingDefinition(type: $type, stars: $stars, title: $title, text: $text, closingLine: $closingLine, hint: $hint, illustration: $illustration)';
 }
 
 
@@ -265,7 +267,7 @@ abstract mixin class _$EndingDefinitionCopyWith<$Res> implements $EndingDefiniti
   factory _$EndingDefinitionCopyWith(_EndingDefinition value, $Res Function(_EndingDefinition) _then) = __$EndingDefinitionCopyWithImpl;
 @override @useResult
 $Res call({
- EndingType type, int stars, String title, String text, String closingLine, String? illustration
+ EndingType type, int stars, String title, String text, String closingLine, String hint, String? illustration
 });
 
 
@@ -282,13 +284,14 @@ class __$EndingDefinitionCopyWithImpl<$Res>
 
 /// Create a copy of EndingDefinition
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? type = null,Object? stars = null,Object? title = null,Object? text = null,Object? closingLine = null,Object? illustration = freezed,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? type = null,Object? stars = null,Object? title = null,Object? text = null,Object? closingLine = null,Object? hint = null,Object? illustration = freezed,}) {
   return _then(_EndingDefinition(
 type: null == type ? _self.type : type // ignore: cast_nullable_to_non_nullable
 as EndingType,stars: null == stars ? _self.stars : stars // ignore: cast_nullable_to_non_nullable
 as int,title: null == title ? _self.title : title // ignore: cast_nullable_to_non_nullable
 as String,text: null == text ? _self.text : text // ignore: cast_nullable_to_non_nullable
 as String,closingLine: null == closingLine ? _self.closingLine : closingLine // ignore: cast_nullable_to_non_nullable
+as String,hint: null == hint ? _self.hint : hint // ignore: cast_nullable_to_non_nullable
 as String,illustration: freezed == illustration ? _self.illustration : illustration // ignore: cast_nullable_to_non_nullable
 as String?,
   ));

@@ -21,6 +21,7 @@ _PlayerProgress _$PlayerProgressFromJson(Map<String, dynamic> json) => $checkedC
         'has_seen_guide',
         'seen_unlock_level_ids',
         'character_names_by_level_id',
+        'daily_challenge_results',
       ],
     );
     final val = _PlayerProgress(
@@ -56,6 +57,14 @@ _PlayerProgress _$PlayerProgressFromJson(Map<String, dynamic> json) => $checkedC
             (v as Map<String, dynamic>?)?.map((k, e) => MapEntry(k, e as String)) ??
             const <String, String>{},
       ),
+      dailyChallengeResults: $checkedConvert(
+        'daily_challenge_results',
+        (v) =>
+            (v as List<dynamic>?)
+                ?.map((e) => DailyChallengeResult.fromJson(e as Map<String, dynamic>))
+                .toList() ??
+            const <DailyChallengeResult>[],
+      ),
     );
     return val;
   },
@@ -68,6 +77,7 @@ _PlayerProgress _$PlayerProgressFromJson(Map<String, dynamic> json) => $checkedC
     'hasSeenGuide': 'has_seen_guide',
     'seenUnlockLevelIds': 'seen_unlock_level_ids',
     'characterNamesByLevelId': 'character_names_by_level_id',
+    'dailyChallengeResults': 'daily_challenge_results',
   },
 );
 
@@ -80,6 +90,7 @@ Map<String, dynamic> _$PlayerProgressToJson(_PlayerProgress instance) => <String
   'has_seen_guide': instance.hasSeenGuide,
   'seen_unlock_level_ids': instance.seenUnlockLevelIds,
   'character_names_by_level_id': instance.characterNamesByLevelId,
+  'daily_challenge_results': instance.dailyChallengeResults.map((e) => e.toJson()).toList(),
 };
 
 const _$EndingTypeEnumMap = {

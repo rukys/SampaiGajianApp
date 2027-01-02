@@ -11,6 +11,7 @@ import '../../core/content/level_definition.dart';
 import '../../core/session/level_access.dart';
 import '../../core/session/player_progress.dart';
 import '../../core/session/session_providers.dart';
+import '../../core/settings/settings_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'rename_character_dialog.dart';
 
@@ -25,10 +26,15 @@ class CharacterNamesCard extends ConsumerWidget {
     final typography = context.gameTypography;
     final spacing = context.gameSpacing;
     final progress = ref.watch(progressProvider).value ?? const PlayerProgress();
+    final unlockAllLevels = ref.watch(unlockAllLevelsProvider);
     final playableLevels = [
       for (final level in content.levels)
-        if (levelAccessFor(levelNumber: level.number, content: content, progress: progress)
-            is LevelPlayable)
+        if (levelAccessFor(
+          levelNumber: level.number,
+          content: content,
+          progress: progress,
+          unlockAllLevels: unlockAllLevels,
+        ) is LevelPlayable)
           level,
     ];
     return GameCard(

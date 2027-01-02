@@ -5,6 +5,7 @@ import '../theme/game_theme_context.dart';
 import 'circle_icon_button.dart';
 import 'game_svg.dart';
 import 'ribbon_banner.dart';
+import 'text_size_check.dart';
 
 class ScreenHeader extends StatelessWidget {
   const ScreenHeader({
@@ -35,9 +36,10 @@ class ScreenHeader extends StatelessWidget {
       child: RibbonBanner(text: title, tone: tone),
     );
     final trailing = this.trailing;
+    final isRibbonBesideButton = trailing == null && !isTextTooLargeForRow(context);
     return Padding(
       padding: EdgeInsets.only(top: spacing.small),
-      child: trailing == null
+      child: isRibbonBesideButton
           ? Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -52,10 +54,12 @@ class ScreenHeader extends StatelessWidget {
                 Row(
                   children: [
                     backButton,
-                    SizedBox(width: spacing.small),
-                    Expanded(
-                      child: Align(alignment: Alignment.centerRight, child: trailing),
-                    ),
+                    if (trailing != null) ...[
+                      SizedBox(width: spacing.small),
+                      Expanded(
+                        child: Align(alignment: Alignment.centerRight, child: trailing),
+                      ),
+                    ],
                   ],
                 ),
                 SizedBox(height: spacing.extraSmall),

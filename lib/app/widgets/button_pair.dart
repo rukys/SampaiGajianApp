@@ -23,12 +23,15 @@ class ButtonPair extends StatelessWidget {
         ],
       );
     }
-    return Row(
-      children: [
-        Expanded(child: first),
-        SizedBox(width: spacing.small),
-        Expanded(child: second),
-      ],
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: first),
+          SizedBox(width: spacing.small),
+          Expanded(child: second),
+        ],
+      ),
     );
   }
 }

@@ -21,6 +21,7 @@ abstract class GameSettings with _$GameSettings {
     @Default(true) bool isSoundOn,
     @Default(true) bool isVibrationOn,
     @Default(true) bool isCityMoving,
+    @Default(false) bool unlockAllLevels,
   }) = _GameSettings;
 
   factory GameSettings.fromJson(Map<String, Object?> json) => _$GameSettingsFromJson(json);

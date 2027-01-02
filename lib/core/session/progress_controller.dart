@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../content/content_ids.dart';
 import '../content/ending_type.dart';
 import '../content/level_definition.dart';
+import 'daily_challenge.dart';
 import 'player_progress.dart';
 import 'session_providers.dart';
 
@@ -49,6 +50,11 @@ class ProgressController extends AsyncNotifier<PlayerProgress> {
         reachedGoal: reachedGoal,
       ),
     );
+  }
+
+  Future<void> recordDailyChallenge(DailyChallengeResult result) async {
+    final current = await future;
+    await _store(current.withDailyChallengeResult(result, today: ref.read(todaySourceProvider)()));
   }
 
   Future<void> reset() async {

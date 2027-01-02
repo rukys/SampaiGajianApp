@@ -3,6 +3,7 @@ import '../engine/game_engine.dart';
 import '../engine/game_state.dart';
 import '../engine/run_log_entry.dart';
 import '../save/run_save.dart';
+import 'daily_challenge.dart';
 
 class ActiveRun {
   ActiveRun({
@@ -10,6 +11,7 @@ class ActiveRun {
     required this.state,
     required List<RunLogEntry> logEntries,
     List<RunLogEntry> lastStepEntries = const [],
+    this.challengeDate,
   }) : logEntries = List.unmodifiable(logEntries),
        lastStepEntries = List.unmodifiable(lastStepEntries);
 
@@ -18,6 +20,7 @@ class ActiveRun {
       seed: save.seed,
       state: withoutUnknownPendingCards(save.state, content),
       logEntries: save.logEntries,
+      challengeDate: save.challengeDate,
     );
   }
 
@@ -25,6 +28,7 @@ class ActiveRun {
   final GameState state;
   final List<RunLogEntry> logEntries;
   final List<RunLogEntry> lastStepEntries;
+  final ChallengeDate? challengeDate;
 
   RunSave toSave({required int contentFingerprint}) {
     return RunSave(
@@ -33,6 +37,7 @@ class ActiveRun {
       seed: seed,
       state: state,
       logEntries: logEntries,
+      challengeDate: challengeDate,
     );
   }
 }

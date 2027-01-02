@@ -170,7 +170,11 @@ class _CityMapViewState extends ConsumerState<_CityMapView> with TickerProviderS
     final strings = AppLocalizations.of(context);
     final progress = ref.watch(progressProvider).value ?? const PlayerProgress();
     final bundle = widget.content.bundle;
-    final stops = mapStopsFor(bundle, progress);
+    final stops = mapStopsFor(
+      bundle,
+      progress,
+      unlockAllLevels: ref.watch(unlockAllLevelsProvider),
+    );
     for (final stop in stops) {
       if (stop.access case final LevelPlayable access
           when stop.isNewlyUnlocked && _unlockedLevelNumber == null) {

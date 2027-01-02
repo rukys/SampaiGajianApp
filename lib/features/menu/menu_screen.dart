@@ -16,6 +16,7 @@ import '../../app/widgets/entrance_motion.dart';
 import '../../app/widgets/game_dialog.dart';
 import '../../app/widgets/game_screen_frame.dart';
 import '../../app/widgets/game_svg.dart';
+import '../../app/widgets/height_reporter.dart';
 import '../../app/widgets/ribbon_banner.dart';
 import '../../app/widgets/text_size_check.dart';
 import '../../core/content/content_bundle.dart';
@@ -47,7 +48,14 @@ class _MenuView extends ConsumerStatefulWidget {
 }
 
 class _MenuViewState extends ConsumerState<_MenuView> {
+  final _buttonsHeight = ValueNotifier<double?>(null);
   var _isDiscardNoticeScheduled = false;
+
+  @override
+  void dispose() {
+    _buttonsHeight.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,9 +68,21 @@ class _MenuViewState extends ConsumerState<_MenuView> {
     }
     final iconSize = Size.square(context.gameSizes.appIcon);
     final hasRunInProgress = session?.run != null;
+    final areButtonsInList = isTextTooLargeForRow(context);
+    final buttons = HeightReporter(
+      height: _buttonsHeight,
+      child: _MenuButtons(hasRunInProgress: hasRunInProgress),
+    );
     return GameScreenFrame(
       scene: GameScene.day,
-      backdrop: _MenuCity(content: widget.content, buttonRowCount: hasRunInProgress ? 3 : 2),
+      backdrop: ValueListenableBuilder(
+        valueListenable: _buttonsHeight,
+        builder: (context, buttonsHeight, child) => _MenuCity(
+          content: widget.content,
+          buttonsHeight:
+              buttonsHeight ?? _shortestButtonsHeight(rowCount: hasRunInProgress ? 4 : 3),
+        ),
+      ),
       header: Padding(
         padding: EdgeInsets.only(top: spacing.small),
         child: Row(
@@ -82,7 +102,7 @@ class _MenuViewState extends ConsumerState<_MenuView> {
           ],
         ),
       ),
-      footer: _MenuButtons(hasRunInProgress: hasRunInProgress),
+      footer: areButtonsInList ? null : buttons,
       children: [
         SizedBox(height: spacing.large),
         EntranceMotion(
@@ -99,8 +119,14 @@ class _MenuViewState extends ConsumerState<_MenuView> {
         Center(
           child: EffectChip(text: strings.prototypeNotice, tone: EffectTone.neutral),
         ),
+        if (areButtonsInList) buttons,
       ],
     );
+  }
+
+  double _shortestButtonsHeight({required int rowCount}) {
+    final gap = context.gameSpacing.mediumSmall;
+    return (context.gameSizes.buttonMinHeight + gap) * rowCount - gap;
   }
 
   Future<void> _showDiscardNotice() async {
@@ -138,14 +164,6 @@ class _MenuButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context);
     final spacing = context.gameSpacing;
-    final sourcesButton = ChunkyButton(
-      label: strings.sourcesScreenTitle,
-      onPressed: () => context.go(RoutePaths.sources),
-    );
-    final helpButton = ChunkyButton(
-      label: strings.helpScreenTitle,
-      onPressed: () => context.go(RoutePaths.help),
-    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -163,36 +181,65 @@ class _MenuButtons extends StatelessWidget {
           onPressed: () => context.go(RoutePaths.levelSelect),
         ),
         SizedBox(height: spacing.mediumSmall),
-        if (isTextTooLargeForRow(context)) ...[
-          sourcesButton,
-          SizedBox(height: spacing.mediumSmall),
-          helpButton,
-        ] else
-          IntrinsicHeight(
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Expanded(flex: strings.sourcesScreenTitle.length, child: sourcesButton),
-                SizedBox(width: spacing.mediumSmall),
-                Expanded(flex: strings.helpScreenTitle.length, child: helpButton),
-              ],
-            ),
-          ),
+        _MenuButtonRow(
+          first: (label: strings.dailyChallengeMenuButton, path: RoutePaths.dailyChallenge),
+          second: (label: strings.endingGalleryMenuButton, path: RoutePaths.endingGallery),
+        ),
+        SizedBox(height: spacing.mediumSmall),
+        _MenuButtonRow(
+          first: (label: strings.sourcesScreenTitle, path: RoutePaths.sources),
+          second: (label: strings.helpScreenTitle, path: RoutePaths.help),
+        ),
       ],
     );
   }
 }
 
+typedef _MenuDestination = ({String label, String path});
+
+class _MenuButtonRow extends StatelessWidget {
+  const _MenuButtonRow({required this.first, required this.second});
+
+  final _MenuDestination first;
+  final _MenuDestination second;
+
+  @override
+  Widget build(BuildContext context) {
+    final spacing = context.gameSpacing;
+    Widget buttonFor(_MenuDestination destination) =>
+        ChunkyButton(label: destination.label, onPressed: () => context.go(destination.path));
+    if (isTextTooLargeForRow(context)) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          buttonFor(first),
+          SizedBox(height: spacing.mediumSmall),
+          buttonFor(second),
+        ],
+      );
+    }
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(flex: first.label.length, child: buttonFor(first)),
+          SizedBox(width: spacing.mediumSmall),
+          Expanded(flex: second.label.length, child: buttonFor(second)),
+        ],
+      ),
+    );
+  }
+}
+
 class _MenuCity extends ConsumerWidget {
-  const _MenuCity({required this.content, required this.buttonRowCount});
+  const _MenuCity({required this.content, required this.buttonsHeight});
 
   final ContentBundle content;
-  final int buttonRowCount;
+  final double buttonsHeight;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final spacing = context.gameSpacing;
-    final rowHeight = context.gameSizes.buttonMinHeight + spacing.mediumSmall;
     final session = ref.watch(runSessionProvider).value;
     final progress = ref.watch(progressProvider).value;
     final isResidentKnown = session != null && progress != null;
@@ -227,7 +274,8 @@ class _MenuCity extends ConsumerWidget {
                   child: SizedBox(
                     width: double.infinity,
                     height:
-                        rowHeight * buttonRowCount +
+                        buttonsHeight +
+                        spacing.mediumSmall +
                         spacing.medium +
                         MediaQuery.paddingOf(context).bottom,
                   ),

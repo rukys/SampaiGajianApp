@@ -476,7 +476,7 @@ class _ContentValidator {
       if (ending.stars < _minStars || ending.stars > maxEndingStars) {
         _error(location, 'stars harus $_minStars sampai $maxEndingStars');
       }
-      for (final text in [ending.title, ending.text, ending.closingLine]) {
+      for (final text in [ending.title, ending.text, ending.closingLine, ending.hint]) {
         _validatePlayerText(text, location);
       }
       _validateIllustration(ending.illustration, location);

@@ -15,6 +15,7 @@ abstract class EndingDefinition with _$EndingDefinition {
     required String title,
     required String text,
     required String closingLine,
+    required String hint,
     String? illustration,
   }) = _EndingDefinition;
 

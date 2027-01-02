@@ -28,7 +28,7 @@ const _endingsJson = '''
 {
   "rules": {"near_zero_money_max_rupiah": 100000, "debt_limit_rupiah": 2000000, "bad_debt_overdue_days": 3},
   "endings": [
-    {"type": "secure", "stars": 3, "title": "Aman", "text": "Teks", "closing_line": "Penutup"}
+    {"type": "secure", "stars": 3, "title": "Aman", "text": "Teks", "closing_line": "Penutup", "hint": "Petunjuk"}
   ]
 }
 ''';

@@ -5,6 +5,7 @@ import '../content/content_ids.dart';
 import '../engine/player_action.dart';
 import '../save/run_save_load.dart';
 import 'active_run.dart';
+import 'daily_challenge.dart';
 import 'run_advance.dart';
 import 'run_session.dart';
 import 'session_providers.dart';
@@ -21,12 +22,17 @@ class RunSessionController extends AsyncNotifier<RunSession> {
     };
   }
 
-  Future<bool> startNewRun(LevelId levelId) async {
+  Future<bool> startNewRun(LevelId levelId, {ChallengeDate? challengeDate}) async {
     final content = await ref.read(contentProvider.future);
+    final level = content.bundle.levelOrNull(levelId);
+    if (level == null) {
+      return false;
+    }
     final run = startActiveRun(
       content: content.bundle,
       levelId: levelId,
-      seed: ref.read(seedSourceProvider)(),
+      seed: challengeDate?.seedFor(level) ?? ref.read(seedSourceProvider)(),
+      challengeDate: challengeDate,
     );
     if (run == null) {
       return false;
@@ -87,6 +93,21 @@ class RunSessionController extends AsyncNotifier<RunSession> {
           stars: content.endingOrNull(ending)?.stars ?? 0,
           reachedFinalDay: run.state.dayNumber >= level.daysPerRun,
           reachedGoal: run.state.hasReachedGoal,
+        );
+    final challengeDate = run.challengeDate;
+    if (challengeDate == null) {
+      return;
+    }
+    await ref
+        .read(progressProvider.notifier)
+        .recordDailyChallenge(
+          DailyChallengeResult(
+            date: challengeDate,
+            levelId: level.id.value,
+            stars: content.endingOrNull(ending)?.stars ?? 0,
+            finalMoneyRupiah: run.state.stats.moneyRupiah,
+            outstandingDebtRupiah: run.state.debtLedger.totalOutstandingRupiah,
+          ),
         );
   }
 }

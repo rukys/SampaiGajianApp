@@ -5,6 +5,7 @@ import '../engine/player_action.dart';
 import '../engine/run_start.dart';
 import '../engine/step_result.dart';
 import 'active_run.dart';
+import 'daily_challenge.dart';
 
 sealed class RunAdvance {
   const RunAdvance();
@@ -27,6 +28,7 @@ ActiveRun? startActiveRun({
   required ContentBundle content,
   required LevelId levelId,
   required int seed,
+  ChallengeDate? challengeDate,
 }) {
   return switch (startRun(content: content, levelId: levelId, seed: seed)) {
     RunStarted(:final state, :final logEntries) => ActiveRun(
@@ -34,6 +36,7 @@ ActiveRun? startActiveRun({
       state: state,
       logEntries: logEntries,
       lastStepEntries: logEntries,
+      challengeDate: challengeDate,
     ),
     RunStartFailed() => null,
   };
@@ -47,6 +50,7 @@ RunAdvance advanceRun(ActiveRun run, PlayerAction action, ContentBundle content)
         state: withoutUnknownPendingCards(state, content),
         logEntries: [...run.logEntries, ...logEntries],
         lastStepEntries: logEntries,
+        challengeDate: run.challengeDate,
       ),
       shouldSave: state.hasEnded || state.dayNumber != run.state.dayNumber,
     ),

@@ -13,6 +13,7 @@ import '../save/json_document_store.dart';
 import '../save/key_value_store.dart';
 import '../save/save_repository.dart';
 import 'background_report.dart';
+import 'daily_challenge.dart';
 import 'loaded_content.dart';
 import 'player_progress.dart';
 import 'progress_controller.dart';
@@ -20,6 +21,7 @@ import 'run_session.dart';
 import 'run_session_controller.dart';
 
 typedef SeedSource = int Function();
+typedef TodaySource = ChallengeDate Function();
 
 const _seedRange = 0x100000000;
 const progressKey = 'progress_v1';
@@ -64,6 +66,11 @@ final seedSourceProvider = Provider<SeedSource>((ref) {
   final random = Random.secure();
   return () => random.nextInt(_seedRange);
 });
+
+final todaySourceProvider = Provider<TodaySource>(
+  (ref) =>
+      () => ChallengeDate.fromClock(DateTime.now()),
+);
 
 final runSessionProvider = AsyncNotifierProvider<RunSessionController, RunSession>(
   RunSessionController.new,

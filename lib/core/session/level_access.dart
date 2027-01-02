@@ -29,9 +29,10 @@ LevelAccess levelAccessFor({
   required int levelNumber,
   required ContentBundle content,
   required PlayerProgress progress,
+  required bool unlockAllLevels,
 }) {
   final level = _levelByNumber(content, levelNumber);
-  if (levelNumber > firstLevelNumber) {
+  if (levelNumber > firstLevelNumber && !unlockAllLevels) {
     final unlockLevelId = level?.unlockAfterLevelId;
     final unlockLevel = unlockLevelId == null
         ? _levelByNumber(content, levelNumber - 1)

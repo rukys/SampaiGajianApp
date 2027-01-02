@@ -6,7 +6,6 @@ import '../../app/formatting/rupiah_format.dart';
 import '../../app/theme/game_theme_context.dart';
 import '../../app/widgets/character_name_field.dart';
 import '../../app/widgets/chunky_button.dart';
-import '../../app/widgets/game_dialog.dart';
 import '../../app/widgets/game_svg.dart';
 import '../../app/widgets/ribbon_banner.dart';
 import '../../app/widgets/star_row.dart';
@@ -16,6 +15,7 @@ import '../../core/session/level_access.dart';
 import '../../core/session/session_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'map_stop.dart';
+import 'replace_run_confirmation.dart';
 
 Future<bool> showLevelSheet(BuildContext context, {required MapStop stop}) async {
   final isStartRequested = await showModalBottomSheet<bool>(
@@ -164,36 +164,12 @@ class _PlayableLevelDetailsState extends ConsumerState<_PlayableLevelDetails> {
   }
 
   Future<void> _requestStart(LevelDefinition level) async {
-    final strings = AppLocalizations.of(context);
     final navigator = Navigator.of(context);
-    final hasRunInProgress = ref.read(runSessionProvider).value?.hasRunInProgress ?? false;
-    if (hasRunInProgress && !await _confirmReplaceRun(strings)) {
+    if (!await confirmReplacingRun(context, ref)) {
       return;
     }
     await ref.read(progressProvider.notifier).renameCharacter(level, _name.text);
     navigator.pop(true);
-  }
-
-  Future<bool> _confirmReplaceRun(AppLocalizations strings) async {
-    final isConfirmed = await showGameDialog<bool>(
-      context,
-      builder: (dialogContext) => GameDialog(
-        title: strings.replaceRunTitle,
-        actions: [
-          ChunkyButton(
-            label: strings.replaceRunConfirm,
-            variant: ChunkyButtonVariant.danger,
-            onPressed: () => Navigator.of(dialogContext).pop(true),
-          ),
-          ChunkyButton(
-            label: strings.cancelButton,
-            onPressed: () => Navigator.of(dialogContext).pop(false),
-          ),
-        ],
-        child: Text(strings.replaceRunMessage, style: dialogContext.gameTypography.bodyLarge),
-      ),
-    );
-    return isConfirmed ?? false;
   }
 }
 

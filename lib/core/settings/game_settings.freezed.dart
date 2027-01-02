@@ -16,7 +16,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$GameSettings {
 
- TextSizeOption get textSize; bool get isSoundOn; bool get isVibrationOn; bool get isCityMoving;
+ TextSizeOption get textSize; bool get isSoundOn; bool get isVibrationOn; bool get isCityMoving; bool get unlockAllLevels;
 /// Create a copy of GameSettings
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -30,20 +30,20 @@ $GameSettingsCopyWith<GameSettings> get copyWith => _$GameSettingsCopyWithImpl<G
 @override
 bool operator ==(Object other) {
   final _this = this as GameSettings;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameSettings&&(identical(other.textSize, _this.textSize) || other.textSize == _this.textSize)&&(identical(other.isSoundOn, _this.isSoundOn) || other.isSoundOn == _this.isSoundOn)&&(identical(other.isVibrationOn, _this.isVibrationOn) || other.isVibrationOn == _this.isVibrationOn)&&(identical(other.isCityMoving, _this.isCityMoving) || other.isCityMoving == _this.isCityMoving));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is GameSettings&&(identical(other.textSize, _this.textSize) || other.textSize == _this.textSize)&&(identical(other.isSoundOn, _this.isSoundOn) || other.isSoundOn == _this.isSoundOn)&&(identical(other.isVibrationOn, _this.isVibrationOn) || other.isVibrationOn == _this.isVibrationOn)&&(identical(other.isCityMoving, _this.isCityMoving) || other.isCityMoving == _this.isCityMoving)&&(identical(other.unlockAllLevels, _this.unlockAllLevels) || other.unlockAllLevels == _this.unlockAllLevels));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
   final _this = this as GameSettings;
-  return Object.hash(runtimeType,_this.textSize,_this.isSoundOn,_this.isVibrationOn,_this.isCityMoving);
+  return Object.hash(runtimeType,_this.textSize,_this.isSoundOn,_this.isVibrationOn,_this.isCityMoving,_this.unlockAllLevels);
 }
 
 @override
 String toString() {
   final _this = this as GameSettings;
-  return 'GameSettings(textSize: ${_this.textSize}, isSoundOn: ${_this.isSoundOn}, isVibrationOn: ${_this.isVibrationOn}, isCityMoving: ${_this.isCityMoving})';
+  return 'GameSettings(textSize: ${_this.textSize}, isSoundOn: ${_this.isSoundOn}, isVibrationOn: ${_this.isVibrationOn}, isCityMoving: ${_this.isCityMoving}, unlockAllLevels: ${_this.unlockAllLevels})';
 }
 
 
@@ -54,7 +54,7 @@ abstract mixin class $GameSettingsCopyWith<$Res>  {
   factory $GameSettingsCopyWith(GameSettings value, $Res Function(GameSettings) _then) = _$GameSettingsCopyWithImpl;
 @useResult
 $Res call({
- TextSizeOption textSize, bool isSoundOn, bool isVibrationOn, bool isCityMoving
+ TextSizeOption textSize, bool isSoundOn, bool isVibrationOn, bool isCityMoving, bool unlockAllLevels
 });
 
 
@@ -71,12 +71,13 @@ class _$GameSettingsCopyWithImpl<$Res>
 
 /// Create a copy of GameSettings
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? textSize = null,Object? isSoundOn = null,Object? isVibrationOn = null,Object? isCityMoving = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? textSize = null,Object? isSoundOn = null,Object? isVibrationOn = null,Object? isCityMoving = null,Object? unlockAllLevels = null,}) {
   return _then(GameSettings(
 textSize: null == textSize ? _self.textSize : textSize // ignore: cast_nullable_to_non_nullable
 as TextSizeOption,isSoundOn: null == isSoundOn ? _self.isSoundOn : isSoundOn // ignore: cast_nullable_to_non_nullable
 as bool,isVibrationOn: null == isVibrationOn ? _self.isVibrationOn : isVibrationOn // ignore: cast_nullable_to_non_nullable
 as bool,isCityMoving: null == isCityMoving ? _self.isCityMoving : isCityMoving // ignore: cast_nullable_to_non_nullable
+as bool,unlockAllLevels: null == unlockAllLevels ? _self.unlockAllLevels : unlockAllLevels // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }
@@ -162,10 +163,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( TextSizeOption textSize,  bool isSoundOn,  bool isVibrationOn,  bool isCityMoving)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( TextSizeOption textSize,  bool isSoundOn,  bool isVibrationOn,  bool isCityMoving,  bool unlockAllLevels)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _GameSettings() when $default != null:
-return $default(_that.textSize,_that.isSoundOn,_that.isVibrationOn,_that.isCityMoving);case _:
+return $default(_that.textSize,_that.isSoundOn,_that.isVibrationOn,_that.isCityMoving,_that.unlockAllLevels);case _:
   return orElse();
 
 }
@@ -183,10 +184,10 @@ return $default(_that.textSize,_that.isSoundOn,_that.isVibrationOn,_that.isCityM
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( TextSizeOption textSize,  bool isSoundOn,  bool isVibrationOn,  bool isCityMoving)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( TextSizeOption textSize,  bool isSoundOn,  bool isVibrationOn,  bool isCityMoving,  bool unlockAllLevels)  $default,) {final _that = this;
 switch (_that) {
 case _GameSettings():
-return $default(_that.textSize,_that.isSoundOn,_that.isVibrationOn,_that.isCityMoving);case _:
+return $default(_that.textSize,_that.isSoundOn,_that.isVibrationOn,_that.isCityMoving,_that.unlockAllLevels);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -203,10 +204,10 @@ return $default(_that.textSize,_that.isSoundOn,_that.isVibrationOn,_that.isCityM
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( TextSizeOption textSize,  bool isSoundOn,  bool isVibrationOn,  bool isCityMoving)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( TextSizeOption textSize,  bool isSoundOn,  bool isVibrationOn,  bool isCityMoving,  bool unlockAllLevels)?  $default,) {final _that = this;
 switch (_that) {
 case _GameSettings() when $default != null:
-return $default(_that.textSize,_that.isSoundOn,_that.isVibrationOn,_that.isCityMoving);case _:
+return $default(_that.textSize,_that.isSoundOn,_that.isVibrationOn,_that.isCityMoving,_that.unlockAllLevels);case _:
   return null;
 
 }
@@ -218,13 +219,14 @@ return $default(_that.textSize,_that.isSoundOn,_that.isVibrationOn,_that.isCityM
 @JsonSerializable()
 
 class _GameSettings implements GameSettings {
-  const _GameSettings({this.textSize = TextSizeOption.normal, this.isSoundOn = true, this.isVibrationOn = true, this.isCityMoving = true});
+  const _GameSettings({this.textSize = TextSizeOption.normal, this.isSoundOn = true, this.isVibrationOn = true, this.isCityMoving = true, this.unlockAllLevels = false});
   factory _GameSettings.fromJson(Map<String, dynamic> json) => _$GameSettingsFromJson(json);
 
 @override@JsonKey() final  TextSizeOption textSize;
 @override@JsonKey() final  bool isSoundOn;
 @override@JsonKey() final  bool isVibrationOn;
 @override@JsonKey() final  bool isCityMoving;
+@override@JsonKey() final  bool unlockAllLevels;
 
 /// Create a copy of GameSettings
 /// with the given fields replaced by the non-null parameter values.
@@ -239,18 +241,18 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameSettings&&(identical(other.textSize, textSize) || other.textSize == textSize)&&(identical(other.isSoundOn, isSoundOn) || other.isSoundOn == isSoundOn)&&(identical(other.isVibrationOn, isVibrationOn) || other.isVibrationOn == isVibrationOn)&&(identical(other.isCityMoving, isCityMoving) || other.isCityMoving == isCityMoving));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _GameSettings&&(identical(other.textSize, textSize) || other.textSize == textSize)&&(identical(other.isSoundOn, isSoundOn) || other.isSoundOn == isSoundOn)&&(identical(other.isVibrationOn, isVibrationOn) || other.isVibrationOn == isVibrationOn)&&(identical(other.isCityMoving, isCityMoving) || other.isCityMoving == isCityMoving)&&(identical(other.unlockAllLevels, unlockAllLevels) || other.unlockAllLevels == unlockAllLevels));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
 int get hashCode {
-    return Object.hash(runtimeType,textSize,isSoundOn,isVibrationOn,isCityMoving);
+    return Object.hash(runtimeType,textSize,isSoundOn,isVibrationOn,isCityMoving,unlockAllLevels);
 }
 
 @override
 String toString() {
-    return 'GameSettings(textSize: $textSize, isSoundOn: $isSoundOn, isVibrationOn: $isVibrationOn, isCityMoving: $isCityMoving)';
+    return 'GameSettings(textSize: $textSize, isSoundOn: $isSoundOn, isVibrationOn: $isVibrationOn, isCityMoving: $isCityMoving, unlockAllLevels: $unlockAllLevels)';
 }
 
 
@@ -261,7 +263,7 @@ abstract mixin class _$GameSettingsCopyWith<$Res> implements $GameSettingsCopyWi
   factory _$GameSettingsCopyWith(_GameSettings value, $Res Function(_GameSettings) _then) = __$GameSettingsCopyWithImpl;
 @override @useResult
 $Res call({
- TextSizeOption textSize, bool isSoundOn, bool isVibrationOn, bool isCityMoving
+ TextSizeOption textSize, bool isSoundOn, bool isVibrationOn, bool isCityMoving, bool unlockAllLevels
 });
 
 
@@ -278,12 +280,13 @@ class __$GameSettingsCopyWithImpl<$Res>
 
 /// Create a copy of GameSettings
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? textSize = null,Object? isSoundOn = null,Object? isVibrationOn = null,Object? isCityMoving = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? textSize = null,Object? isSoundOn = null,Object? isVibrationOn = null,Object? isCityMoving = null,Object? unlockAllLevels = null,}) {
   return _then(_GameSettings(
 textSize: null == textSize ? _self.textSize : textSize // ignore: cast_nullable_to_non_nullable
 as TextSizeOption,isSoundOn: null == isSoundOn ? _self.isSoundOn : isSoundOn // ignore: cast_nullable_to_non_nullable
 as bool,isVibrationOn: null == isVibrationOn ? _self.isVibrationOn : isVibrationOn // ignore: cast_nullable_to_non_nullable
 as bool,isCityMoving: null == isCityMoving ? _self.isCityMoving : isCityMoving // ignore: cast_nullable_to_non_nullable
+as bool,unlockAllLevels: null == unlockAllLevels ? _self.unlockAllLevels : unlockAllLevels // ignore: cast_nullable_to_non_nullable
 as bool,
   ));
 }

@@ -90,7 +90,9 @@ class _EndingViewState extends ConsumerState<EndingView> {
       footer: ButtonPair(
         first: ChunkyButton(
           label: strings.retryLevelButton,
-          onPressed: () => ref.read(runSessionProvider.notifier).startNewRun(run.state.levelId),
+          onPressed: () => ref
+              .read(runSessionProvider.notifier)
+              .startNewRun(run.state.levelId, challengeDate: run.challengeDate),
         ),
         second: ChunkyButton(
           label: strings.viewReportButton,
@@ -116,6 +118,12 @@ class _EndingViewState extends ConsumerState<EndingView> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              if (run.challengeDate case final challengeDate?)
+                Text(
+                  strings.challengeTag(challengeDate.asDateTime),
+                  style: typography.labelMedium,
+                  textAlign: TextAlign.center,
+                ),
               if (level != null)
                 Text(
                   strings.endingLevelLine(

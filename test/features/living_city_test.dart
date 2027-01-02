@@ -6,6 +6,7 @@ import 'package:sampai_gajian/app/widgets/game_svg.dart';
 import 'package:sampai_gajian/core/platform/sound_service.dart';
 import 'package:sampai_gajian/core/settings/settings_providers.dart';
 import 'package:sampai_gajian/features/level_select/level_select_screen.dart';
+import 'package:sampai_gajian/features/settings/setting_switch_row.dart';
 
 import '../app/test_app.dart';
 import '../core/memory_key_value_store.dart';
@@ -66,7 +67,12 @@ void main() {
     final router = await pumpTestApp(tester, store: store, isCityMoving: true);
     router.go(RoutePaths.settings);
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(Switch).last);
+    await tester.tap(
+      find.descendant(
+        of: find.widgetWithText(SettingSwitchRow, 'Kota bergerak'),
+        matching: find.byType(Switch),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(store.values[settingsKey], contains('"is_city_moving":false'));
 
